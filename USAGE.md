@@ -8,6 +8,9 @@
 | --- | --- | --- | --- |
 | 001 · Lights Out | [PDF](preprints/001-lights-out/paper.pdf) | [証明](research_notes/001-lights-out/) | [CITATION.cff](preprints/001-lights-out/CITATION.cff) |
 | 002 · クモ型木 | [PDF](preprints/002-spider-cooling/paper.pdf) | [証明](research_notes/002-spider-cooling/PROOF.md) | [CITATION.cff](preprints/002-spider-cooling/CITATION.cff) |
+| 003 · マルコフ連鎖の同一性検定 | [PDF](preprints/003-markov/paper.pdf) | [解説](research_notes/003-markov/) | [CITATION.cff](preprints/003-markov/CITATION.cff) |
+| 004 · 平面グラフと局所近傍 | [PDF](preprints/004-planar/paper.pdf) | [解説](research_notes/004-planar/) | [CITATION.cff](preprints/004-planar/CITATION.cff) |
+| 005 · 四面体の準測地線 | [PDF](preprints/005-tetrahedron/paper.pdf) | [解説](research_notes/005-tetrahedron/) | [CITATION.cff](preprints/005-tetrahedron/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
@@ -15,7 +18,7 @@
 
 ## 手元で確かめる
 
-Python 3.10 以上を用意し、リポジトリ直下で実行します。以下は 001 の例です。002 を調べるときは番号を置き換え、両方を調べるときは番号を省略します。
+Python 3.10 以上を用意し、リポジトリ直下で実行します。以下は 001 の例です。ほかの成果は番号を置き換えます。全件を検査するときは番号を省略します。
 
 ```sh
 git clone https://github.com/wowowo-wo/autonomous-math-research.git
@@ -31,7 +34,9 @@ python verify.py 001 --lean /path/to/lean
 | `--tests` | 上記に加え、Python による有限例の計算が再現するか |
 | `--lean` | 上記に加え、空の一時ディレクトリで Lean 証明を再ビルドし、検証スクリプトが指定した公理依存の検査に合格するか |
 
-最後のコマンドには Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
+
+001 と 002 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 

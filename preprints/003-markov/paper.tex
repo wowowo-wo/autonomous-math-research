@@ -1,0 +1,846 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Testing Symmetric Markov Chains from One Trajectory with O(n/epsilon) Transitions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\title{Testing Symmetric Markov Chains from One Trajectory with $O(n/\varepsilon)$ Transitions}
+\author{Ryo Fukano}
+\date{Research note 003 $\cdot$ Version 0.1.0\\
+\small\href{https://doi.org/10.5281/zenodo.25698267}{doi:10.5281/zenodo.25698267}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An unknown symmetric Markov chain on $n$ states is observed from an
+arbitrary starting state. We give a deterministic test of equality with
+a specified symmetric chain against spectral discrepancy greater than
+$\varepsilon$, with error at most $1/3$ from a single trajectory of
+$O(n/\varepsilon)$ transitions. Here the discrepancy is one minus the
+spectral radius of the entrywise geometric mean of the two transition
+matrices. The bound holds even for reducible chains. We use discounted
+return probabilities under the reference chain to cap the number of
+departures sampled from each state. Two checks on the occupation counts
+ensure that a separated chain must reveal substantial row discrepancies.
+We detect them with a weighted collision statistic whose fluctuations
+we bound one transition at a time.
+\end{abstract}
+
+\section{Testing without a restart}
+
+A single trajectory can miss most of a Markov chain. For instance, two
+transition matrices may agree on a closed component containing the starting
+state and differ everywhere else. Every observation then has the same law
+under the two chains. The spectral discrepancy proposed by Daskalakis,
+Dikkala and Gravin \cite{DDG} assigns such a pair discrepancy zero.
+
+Let $P$ and $Q$ be symmetric stochastic matrices on $n$ states, with $P$
+unknown and $Q$ given. Thus all entries are nonnegative, and each row
+sums to one. We use the matrix $H$ with entries
+$H_{ij}=\sqrt{P_{ij}Q_{ij}}$ and the discrepancy
+\begin{equation}\label{eq:delta}
+ \Delta(P,Q)=1-\rho(H),
+\end{equation}
+where $\rho$ is the largest absolute eigenvalue. To see how this
+definition relates to a single trajectory, let $p(v)$ and $q(v)$ denote
+the probabilities of the same path $v$ of $t$ transitions from $s$.
+Multiplying the transition probabilities along the path and summing over
+all possible paths gives
+\[
+ \sum_v\sqrt{p(v)q(v)}=(H^t\mathbf 1)_s
+ \le \sqrt n\,\rho(H)^t.
+\]
+The last bound follows from symmetry and Cauchy--Schwarz. A positive
+discrepancy thus entails separation of the two path laws from every
+starting state. The challenge is to use one test against all separated
+alternatives without knowing $P$.
+
+Daskalakis, Dikkala and Gravin \cite[Theorem 9 and \S6, question 1]{DDG}
+gave an upper bound involving the hitting time of $Q$ and conjectured
+that order $n/\eps$ would suffice. Cherapanamjeri and Bartlett
+\cite[\S5]{CB} removed the hitting-time dependence with a bound of
+$\widetilde O(n/\eps^4)$. We prove the conjectured upper bound for the
+following formulation \cite{atlas}.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic real RAM program using rational constants
+that satisfies the following guarantee. For $n\ge2$, rational $0<\eps\le1/4$,
+symmetric stochastic matrices $P,Q$ on $n$ states and any $s$, the
+program receives $n$, the numerator and denominator of $\eps$, the
+entries of $Q$, and a trajectory $X_0=s,X_1,\ldots,X_T$ of $P$, where
+\[
+ T=\left\lceil 10^{14}n/\eps\right\rceil.
+\]
+It halts on every input path and satisfies
+\[
+ \begin{aligned}
+ P=Q &\implies \Prob_P(\text{accept})\ge 2/3,\\
+ \Delta(P,Q)>\eps &\implies \Prob_P(\text{accept})\le 1/3.
+ \end{aligned}
+\]
+The probability is over the observed trajectory alone.
+\end{theorem}
+
+One might try to compare the empirical destinations from each state $i$
+with the reference row $Q_i$. There are two difficulties. Many rows
+may never be sampled, and the number of observations in a row depends
+on the destinations observed. Even for two states, starting at $i$
+and conditioning on two departures from $i$ in the first two transitions
+determines the first destination to be $i$.
+
+We address the first difficulty by constructing a vector from the
+observed counts. Under $Q$ it typically has large squared norm yet varies
+little along edges of high transition probability. Under a separated
+alternative, any such vector must assign substantial weight to rows on
+which $P$ differs from $Q$. To handle the second difficulty, we compare
+a quadratic statistic on each row with a sum of centered terms and
+control the fluctuations conditional on the past at each departure.
+
+The author submitted the Lean proof and its accompanying explanation
+as \texttt{ryo} on 25 December 2026 \cite{submission}. In a subsequent
+paper Rozho\v{n} \cite[abstract and \S6]{blocks} credits this proof of
+the sample bound and gives a repeated-block algorithm. Given the block
+size, his algorithm uses $O(n^2)$ preprocessing and constant time per
+transition. Here we use a single cap per state, chosen from the reference
+matrix. The uniform program in the submitted proof searches over decision
+tables. Theorem~\ref{thm:main} bounds the number of observations and
+makes no polynomial running time claim for that search.
+
+\paragraph{Organization.}
+Section~\ref{sec:occupation} describes the occupation checks and explains
+how they detect separation at the level of the rows.
+Section~\ref{sec:green} bounds the probability that the checks fail
+under $Q$. In Sections~\ref{sec:kernel} and~\ref{sec:path} we construct
+and analyze the statistic that detects the row discrepancies.
+Section~\ref{sec:search} gives a finite certificate for a decision table
+and proves that a single program can find one.
+
+\paragraph{Conventions and notation.}
+The state space is $\{0,\ldots,n-1\}$. All sums over $i,j$ are over
+states, and double sums count ordered pairs. We write $\Prob_P,\E_P$
+for probability and expectation from $s$ under $P$, and similarly for
+$Q$. When a starting state varies we indicate it as a subscript
+alongside the matrix. We use $0/0=0$ in sums of nonnegative ratios.
+All vector norms without subscripts are Euclidean.
+
+\section{What the occupation counts must reveal}\label{sec:occupation}
+
+We first specify two conditions on the observed path. These conditions
+involve $Q$ alone. We then show that if a path passes them, a separated
+alternative must differ substantially from $Q$ on the visited rows.
+
+\subsection{Capping departures}
+
+The relevant time scale for state $i$ is the number of visits we expect
+after first hitting $i$. We use a discounted sum to retain a simple
+matrix identity at a fixed observation horizon. For any positive integer
+$T$, let
+\begin{equation}\label{eq:green}
+ r=1-\frac{1}{2T},\qquad
+ G=(I-rQ)^{-1}=\sum_{\ell\ge0}r^\ell Q^\ell .
+\end{equation}
+The series converges because each $Q^\ell$ is stochastic and $0<r<1$.
+Thus $G$ is symmetric and nonnegative, with row sums $2T$. In
+particular $g_i=G_{ii}$ belongs to $[1,2T]$. It is the discounted
+expected number of visits to $i$ starting there, including time zero.
+
+\begin{definition}\label{def:counts}
+For a path $X_0,\ldots,X_T$, let
+$N_i=\sum_{t=0}^{T-1}\ind_{\{X_t=i\}}$ count departures from $i$.
+We use the cap $m_i=\lceil g_i\rceil$, the retained count
+$k_i=\min(N_i,m_i)$ and the vector $x$ with
+$x_i=k_i/\sqrt{m_i}$. Define
+\begin{equation}\label{eq:B}
+ B_Q(x)=\sum_{i,j}Q_{ij}
+    \frac{(x_i^2-x_j^2)^2}{x_i^2+x_j^2}.
+\end{equation}
+A path passes the occupation checks if
+\begin{equation}\label{eq:checks}
+ T\le 10^5\|x\|^2
+ \qquad\text{and}\qquad B_Q(x)\le10^5 n.
+\end{equation}
+\end{definition}
+
+For example, if $Q=I$, the path under $Q$ stays at $s$, the cap there
+is $2T$, and $\|x\|^2=T/2$ although a single state has been visited.
+All off-diagonal weights in \eqref{eq:B} are zero. More generally, for
+$a,b\ge0$ we have
+\begin{equation}\label{eq:ratio}
+ (a-b)^2\le \frac{(a^2-b^2)^2}{a^2+b^2}\le 2(a-b)^2
+\end{equation}
+by factoring the numerator. Using \eqref{eq:B} instead of the sum of
+squared differences allows us to compute both checks from the rational
+numbers $x_i^2$ and the entries of $Q$.
+
+\subsection{A spectral inequality}
+
+Write $h_i$ for the squared Hellinger distance between the two rows
+at $i$, in the convention
+\begin{equation}\label{eq:h}
+ h_i=1-\sum_j\sqrt{P_{ij}Q_{ij}}
+    =\frac12\sum_j(\sqrt{P_{ij}}-\sqrt{Q_{ij}})^2.
+\end{equation}
+The row sums give the equality, and $0\le h_i\le1$. The inequality
+below applies to every nonnegative vector, including vectors computed
+from paths of probability zero under $Q$.
+
+\begin{lemma}\label{lem:spectral}
+For symmetric stochastic $P,Q$ and $x\ge0$,
+\[
+ \Delta(P,Q)\|x\|^2\le B_Q(x)+2\sum_i x_i^2 h_i .
+\]
+\end{lemma}
+\begin{proof}
+By the spectral theorem, $x^\top Hx\le \rho(H)\|x\|^2$. The rows of $P$
+and columns of $Q$ sum to one, so
+\[
+ \Delta(P,Q)\|x\|^2
+ \le\|x\|^2-x^\top Hx
+ =\frac12\sum_{i,j}(x_i\sqrt{P_{ij}}-x_j\sqrt{Q_{ij}})^2 .
+\]
+We split the difference inside each square as
+\[
+ \sqrt{Q_{ij}}(x_i-x_j)+x_i(\sqrt{P_{ij}}-\sqrt{Q_{ij}}).
+\]
+Since $(a+b)^2\le2a^2+2b^2$, the first terms contribute at most
+$B_Q(x)$ by \eqref{eq:ratio}. The second terms contribute at most
+$2\sum_i x_i^2 h_i$ by \eqref{eq:h}.
+\end{proof}
+
+At the horizon of Theorem~\ref{thm:main}, if $\Delta(P,Q)>\eps$ and
+$x$ passes \eqref{eq:checks}, Lemma~\ref{lem:spectral} gives
+\begin{equation}\label{eq:signal}
+ \sum_i x_i^2h_i>\frac12(10^9-10^5)n .
+\end{equation}
+Indeed, $\eps\|x\|^2\ge\eps T/10^5\ge10^9 n$.
+Our statistic will detect a weighted sum as small as $10^6n$.
+The extra margin will allow us to check a finite collection of
+alternatives in Section~\ref{sec:search}.
+
+\section{Occupation bounds under the reference chain}\label{sec:green}
+
+We now prove that a path sampled from $Q$ is likely to satisfy both
+conditions in \eqref{eq:checks}. Throughout this section $T$ can be
+any positive integer. We will bound the expected size of
+\begin{equation}\label{eq:A}
+ A=\sum_i\left(m_i\ind_{\{N_i>0\}}+\frac{N_i^2}{m_i}\right)
+\end{equation}
+as well as $\E_Q B_Q(x)$. To see why $A$ is useful, put $y_i=N_i/x_i$
+when $N_i>0$ and $y_i=0$ otherwise. For $0<N_i\le m_i$ we have
+$y_i^2=m_i$, while for $N_i>m_i$ we have $y_i^2=N_i^2/m_i$.
+Consequently $\|y\|^2\le A$, and Cauchy--Schwarz gives
+\begin{equation}\label{eq:mass}
+ T^2=\left(\sum_i x_iy_i\right)^2\le A\|x\|^2.
+\end{equation}
+
+\subsection{Discounted visits and finite sums}
+
+The identity $G=I+rQG$ controls both individual columns of $G$ and
+their differences. For any pair $i,j$, put
+\[
+ R_{ij}=g_i+g_j-2G_{ij}.
+\]
+The column $G_{\cdot i}$ has maximum $g_i$. In fact, its maximum is
+positive and at any state other than $i$ the column value is $r$ times
+a weighted average of column values. In particular
+$G_{ij}\le\min(g_i,g_j)$ by symmetry, and $|g_i-g_j|\le R_{ij}$.
+For distinct $i,j$ the difference $G_{\cdot i}-G_{\cdot j}$ satisfies
+the same averaging identity off $\{i,j\}$. Its values at $i,j$ are
+$g_i-G_{ij}\ge0$ and $G_{ij}-g_j\le0$ respectively. Thus
+\begin{equation}\label{eq:column}
+ \|G_{\cdot i}-G_{\cdot j}\|_\infty\le R_{ij}.
+\end{equation}
+This also holds for $i=j$. Although some $R_{ij}$ may be large, their
+average along edges is small. Indeed, symmetry and
+$r(QG)_{ii}=g_i-1$ give
+\begin{equation}\label{eq:trace}
+ \sum_{i,j}Q_{ij}R_{ij}
+ =2\sum_i\left(g_i-\frac{g_i-1}{r}\right)\le 2n,
+\end{equation}
+where we used $g_i\ge1$ and $r\le1$.
+
+We use these bounds on discounted sums to estimate finite sums with no
+discount. For a real function $a$ on the states, write
+$S_\ell(a)=\sum_{t=0}^{\ell-1}a(X_t)$.
+\begin{lemma}\label{lem:moment}
+Suppose $u=a+rQu$ and $\|u\|_\infty\le b$. For every starting state
+and $0\le\ell\le T$ we have $|\E_Q S_\ell(a)|\le3b$. If also
+$\|a\|_\infty\le1$, then
+\[
+ \E_Q S_T(a)^2\le (1+6b)\E_Q S_T(|a|).
+\]
+\end{lemma}
+\begin{proof}
+Since $\E_Q[(Qu)(X_t)]=\E_Q[u(X_{t+1})]$, summing $a=u-rQu$ gives
+\[
+ \E_Q S_\ell(a)=u(s)-\E_Q u(X_\ell)
+       +(1-r)\sum_{t=1}^{\ell}\E_Q u(X_t).
+\]
+The absolute value is at most $(2+(1-r)\ell)b\le3b$. For the second
+moment, the diagonal terms in the expansion of $S_T(a)^2$ sum to at
+most $S_T(|a|)$. Given $X_0,\ldots,X_{t+1}$, the conditional mean of
+$\sum_{v=t+1}^{T-1}a(X_v)$ is the mean of a sum of length $T-1-t$
+starting at $X_{t+1}$. Its absolute value is at most $3b$ by the first
+bound. Multiplying by $a(X_t)$, taking expectations and adding over
+$t$ bounds twice the sum of cross terms by $6b\,\E_Q S_T(|a|)$.
+\end{proof}
+
+Applying Lemma~\ref{lem:moment} to $a=\ind_{\{i\}}$ with
+$u=G_{\cdot i}$ gives
+\begin{equation}\label{eq:single}
+ \E_Q N_i\le3g_i,\qquad \E_Q N_i^2\le(1+6g_i)\E_Q N_i .
+\end{equation}
+Taking instead $a=\ind_{\{i\}}-\ind_{\{j\}}$ and using
+\eqref{eq:column} and \eqref{eq:single}, we obtain
+\begin{equation}\label{eq:pair}
+ \E_Q(N_i-N_j)^2\le3(1+6R_{ij})(g_i+g_j).
+\end{equation}
+
+\subsection{The squared norm and its variation along edges}
+
+To bound $A$ we also need to account for the first visit to each state.
+Let $\tau_i$ be the first time $t\ge0$ with $X_t=i$, taking the value
+$\infty$ if there is no such time. We may continue the reference walk
+past $T$ when computing expectations. Conditional on $\tau_i=t<T$,
+the mean discounted number of visits from time $t$ onward, measured from
+time zero, is $r^t g_i$. All contributions are nonnegative, so
+\[
+ G_{si}\ge\sum_{t=0}^{T-1}\Prob_Q(\tau_i=t)\,r^t g_i
+    \ge r^Tg_i\Prob_Q(N_i>0).
+\]
+This remains valid if $i$ is unreachable, as the sum then vanishes.
+Since $r^T\ge1-T/(2T)=1/2$ and $m_i\le2g_i$, it follows that
+$\sum_i m_i\Prob_Q(N_i>0)\le4\sum_iG_{si}=8T$. The other terms
+in \eqref{eq:A} contribute at most $7\sum_i\E_QN_i=7T$ by
+\eqref{eq:single} and $m_i\ge g_i\ge1$. Hence
+\begin{equation}\label{eq:meanA}
+ \E_Q A\le15T.
+\end{equation}
+
+We next compare $x_i-x_j$ with $N_i-N_j$. The caps may differ across
+an edge, so we first compare both counts at the larger cap.
+\begin{lemma}\label{lem:clip}
+For all nonnegative counts $N_i,N_j$ and caps $m_i,m_j$ of
+Definition~\ref{def:counts},
+\[
+ (x_i-x_j)^2\le
+ 4\left(\frac{(N_i-N_j)^2}{g_i+g_j}+|g_i-g_j|+1\right).
+\]
+\end{lemma}
+\begin{proof}
+By interchanging $i,j$ we may take $c=m_i\ge d=m_j$. For $b=N_j$,
+both $\min(b,c)$ and $\min(b,d)\sqrt{c/d}$ belong to the interval
+\[
+ [\min(b,d),\ \min(b,d)+c-d].
+\]
+For the second number this follows from
+$d(\sqrt{c/d}-1)=\sqrt{cd}-d\le c-d$.
+Since $a\mapsto\min(a,c)$ is $1$-Lipschitz, we have
+\[
+ \sqrt c\,|x_i-x_j|\le |N_i-N_j|+c-d .
+\]
+After squaring and dividing by $c$, we use $g_i+g_j\le2c$ and
+$(c-d)^2/c\le c-d\le|g_i-g_j|+1$.
+\end{proof}
+
+By \eqref{eq:ratio}, Lemma~\ref{lem:clip} and \eqref{eq:pair},
+\[
+ \begin{aligned}
+ \E_Q B_Q(x)
+ &\le 8\sum_{i,j}Q_{ij}
+       \left(3(1+6R_{ij})+|g_i-g_j|+1\right)\\
+ &\le 8\sum_{i,j}Q_{ij}(4+19R_{ij})\le336n ,
+ \end{aligned}
+\]
+where the last bound uses \eqref{eq:trace}. This completes the
+estimates needed for the two occupation checks.
+
+\begin{proposition}\label{prop:green}
+Under $Q$, from any starting state, the probability that
+\eqref{eq:checks} fails is at most $1/20$.
+\end{proposition}
+\begin{proof}
+By \eqref{eq:mass}, failure of the first condition implies
+$A>10^5T$. From \eqref{eq:meanA} and $\E_Q B_Q(x)\le336n$,
+Markov's inequality and a union bound give failure probability at most
+$(15+336)/10^5<1/20$.
+\end{proof}
+
+\section{Comparing the destinations within a row}\label{sec:kernel}
+
+The checks in \eqref{eq:checks} ensure that a path either fails a check
+or has large weighted row discrepancy under the alternative. Since
+$P$ is unknown, we cannot evaluate the left side of \eqref{eq:signal}.
+Instead we compare pairs of destinations observed on departures from
+the same state. We first analyze a single row with a fixed cap.
+
+\subsection{The collision statistic}
+
+Fix a state $i$ and abbreviate $p=P_i$, $q=Q_i$, $m=m_i$.
+Set $\delta=1/(nm)$ and $u_j=\max(q_j,\delta)$.
+For two destinations $y,z$, define
+\begin{equation}\label{eq:f}
+ f(y,z)=\frac{\ind_{\{y=z\}}}{u_y}
+        -\frac{q_y}{u_y}-\frac{q_z}{u_z}
+        +\sum_j\frac{q_j^2}{u_j}.
+\end{equation}
+The floor $\delta$ keeps the collision weight finite even if $q_y=0$.
+For independent $Y,Y'$ with distribution $p$, expansion gives
+\[
+ \E f(Y,Y')=\sum_j\frac{(p_j-q_j)^2}{u_j}.
+\]
+For the actual path we keep the destinations of the first $k_i$
+departures from $i$ in a list $A_i$. Writing $f_i$ for \eqref{eq:f}
+in row $i$, we compute
+\begin{equation}\label{eq:z}
+ Z=\sum_i Z_i,\qquad
+ Z_i=\frac{1}{m_i}\sum_{1\le a<b\le k_i} f_i(A_i[a],A_i[b]).
+\end{equation}
+Repeated destinations at different positions count separately. Each
+$k_i$ is random, and conditioning on it could bias the destinations.
+We will take expectations as the path evolves, using the following test.
+
+\begin{definition}\label{def:witness}
+The decision table $b_*$ assigns to each path from $s$ the bit $1$
+if \eqref{eq:checks} holds and $Z<1000n$, and $0$ otherwise.
+The bit $1$ denotes acceptance.
+\end{definition}
+
+\subsection{Centering a lower bound}
+
+If $p_j$ greatly exceeds $u_j$, the contribution from collisions at
+$j$ can have large variance. For the analysis we may reduce the
+collision weight, because an upper bound on the probability that the
+reduced statistic is small also applies to $Z$. The reduction depends
+on $p$ and is used only in the proof.
+
+\begin{lemma}\label{lem:kernel}
+For probability vectors $p,q$ on $n$ states and integer $m\ge1$,
+put $h=1-\sum_j\sqrt{p_jq_j}$. There exist a scalar $\mu$, a function
+$b$ on states and a symmetric function $D$ on pairs of states with
+\begin{equation}\label{eq:decomp}
+ f(y,z)\ge\mu+b(y)+b(z)+D(y,z)
+ \qquad\text{for every }y,z.
+\end{equation}
+For independent $Y,Y'$ with distribution $p$, they satisfy
+\begin{align}
+ \mu&\ge\max(0,2h-1/m),\label{eq:mu}\\
+ \E b(Y)&=0,\qquad \E b(Y)^2\le8\mu,\label{eq:b}\\
+ \E D(Y,z)&=0\quad\text{for every }z,\qquad
+                 \E D(Y,Y')^2\le 16n.\label{eq:D}
+\end{align}
+When $p=q$, we have $\mu=0$, $b=0$ and $D=f$.
+\end{lemma}
+\begin{proof}
+We first construct the decomposition, then compare its mean and
+variances with the row discrepancy.
+
+\paragraph{Step 1. Decomposition.}
+Replace $1/u_j$ in the collision term by
+\[
+ c_j=\begin{cases}
+       1/u_j & \text{if }p_j\le4u_j,\\
+       4/p_j & \text{if }p_j>4u_j.
+     \end{cases}
+\]
+Then $c_j\le1/u_j$ and $0\le p_j c_j\le4$. Let $W(y,z)=c_y\ind_{\{y=z\}}$.
+We subtract its conditional means and add back its overall mean, setting
+\[
+ D(y,z)=W(y,z)-p_yc_y-p_zc_z+\sum_j p_j^2c_j.
+\]
+This is symmetric and centered in each variable with the other fixed.
+For the remaining terms put
+\[
+ \begin{aligned}
+ a_j&=p_jc_j-q_j/u_j,& b(j)&=a_j-\sum_\ell p_\ell a_\ell,\\
+ \lambda_j&=p_j^2c_j-2p_jq_j/u_j+q_j^2/u_j,&
+ \mu&=\sum_j\lambda_j .
+ \end{aligned}
+\]
+Expanding $\mu+b(y)+b(z)+D(y,z)$ gives \eqref{eq:f} with the collision
+term replaced by $W(y,z)$. This proves \eqref{eq:decomp}. If $p=q$,
+every $c_j=1/u_j$, so $a_j=\lambda_j=0$ and $D=f$.
+
+\paragraph{Step 2. Coordinate bounds.}
+For every coordinate $j$ we claim
+\begin{equation}\label{eq:cell}
+ \lambda_j\ge0,\qquad
+ (\sqrt{p_j}-\sqrt{q_j})^2\le\lambda_j+\delta,\qquad
+ p_j a_j^2\le8\lambda_j .
+\end{equation}
+
+\emph{Case 1.} If $p_j\le4u_j$, then
+$\lambda_j=(p_j-q_j)^2/u_j$ and $p_j a_j^2=(p_j/u_j)\lambda_j$.
+When $\max(p_j,q_j)\ge\delta$, we have
+$(\sqrt{p_j}+\sqrt{q_j})^2\ge u_j$. Factoring $p_j-q_j$ gives the
+middle inequality in \eqref{eq:cell} even without the additive
+$\delta$. Otherwise the squared difference of the square roots is
+at most $\delta$.
+
+\emph{Case 2.} If $p_j>4u_j$, then
+$\lambda_j=4p_j-2p_jq_j/u_j+q_j^2/u_j\ge2p_j$ since $q_j/u_j\le1$.
+Now $(\sqrt{p_j}-\sqrt{q_j})^2\le p_j$ and $0\le a_j\le4$,
+giving all three bounds in \eqref{eq:cell}.
+
+Summing \eqref{eq:cell} and using $n\delta=1/m$ gives \eqref{eq:mu}.
+The second moment of $b$ is the variance of $a_Y$, bounded by
+$\sum_j p_j a_j^2\le8\mu$. This proves \eqref{eq:b}.
+
+\paragraph{Step 3. The centered collision term.}
+In the product distribution of $Y,Y'$, $D$ is orthogonal to any
+function of either coordinate alone, by centering. Since $W-D$
+is a sum of such functions,
+\[
+ \E D(Y,Y')^2\le \E W(Y,Y')^2
+    =\sum_j p_j^2 c_j^2\le16n .
+\]
+This proves \eqref{eq:D}.
+\end{proof}
+
+\section{The statistic along a single trajectory}\label{sec:path}
+
+We now return to the random lists $A_i$. The deterministic inequality
+\eqref{eq:decomp} holds for every pair in every list. We will use
+centering only when a new destination is observed. This leaves the
+future return times unrestricted.
+
+\subsection{Conditional second moments}
+
+Use subscripts $i$ on $\mu,b,D$ to indicate the row in
+Lemma~\ref{lem:kernel}. At each prefix, let $A_i$ contain the retained
+destinations so far and $k_i$ be its current length. Define
+\[
+ \begin{aligned}
+ M_i&=\frac{1}{m_i}\sum_{1\le a<b\le k_i}
+                 D_i(A_i[a],A_i[b]),& M&=\sum_i M_i,\\
+ S_i&=\sum_{a=1}^{k_i} b_i(A_i[a]),&
+ L_i&=\frac{S_i^2}{m_i\mu_i+1}.
+ \end{aligned}
+\]
+At the next retained departure from $i$, the increment in $M$ will
+be $1/m_i$ times the sum of $D_i$ against the current list.
+To track its conditional variance, put
+\[
+ U_i(y)=\sum_{a=1}^{k_i}D_i(y,A_i[a]),\qquad
+ V_i=\sum_y P_{iy} U_i(y)^2 .
+\]
+We compensate for the increase in $M^2$ by assigning a coefficient to
+$V_i$ proportional to the number of places left in the list. The
+following nonnegative quantity also includes the cost of controlling
+the linear terms.
+\begin{equation}\label{eq:pot}
+ \Phi=M^2+\sum_i\left(
+       \frac{m_i-k_i}{m_i^2}V_i
+       +49n\frac{m_i-k_i}{m_i}+nL_i\right).
+\end{equation}
+
+\begin{lemma}\label{lem:pot}
+For any positive integer caps fixed before sampling, $\E_P\Phi\le49n^2$
+at every prefix of a path of $P$.
+\end{lemma}
+\begin{proof}
+Initially the lists are empty, so $\Phi=49n^2$. We show that its
+conditional mean cannot increase. Given $\F_t=\sigma(X_0,\ldots,X_t)$,
+write $i=X_t$. If $k_i=m_i$, there is no change. Otherwise abbreviate
+$m=m_i$ and $k=k_i$. The new destination $Y=X_{t+1}$ has conditional
+law $p=P_i$. In this proof primes denote values after the transition.
+
+Only the list for $i$ changes. By \eqref{eq:D}, the increment
+$M'-M=U_i(Y)/m$ is centered given $\F_t$, so
+\begin{equation}\label{eq:Mstep}
+ \E_P[(M')^2-M^2\mid\F_t]=V_i/m^2.
+\end{equation}
+In $V_i'$ the function $U_i(y)$ is replaced by $U_i(y)+D_i(y,Y)$.
+After conditioning, the cross term has mean zero for each $y$, and
+\[
+ \E_P[V_i'-V_i\mid\F_t]
+   =\sum_{y,z}p_y p_z D_i(y,z)^2\le16n .
+\]
+Thus the expected change in the first term in the sum in
+\eqref{eq:pot} is at most
+\[
+ -\frac{V_i}{m^2}+\frac{m-k-1}{m^2}16n
+ \le -\frac{V_i}{m^2}+\frac{16n}{m}.
+\]
+The negative term cancels \eqref{eq:Mstep}. Since
+$S_i'=S_i+b_i(Y)$, \eqref{eq:b} gives
+\[
+ n\E_P[L_i'-L_i\mid\F_t]\le
+    \frac{8n\mu_i}{m\mu_i+1}\le\frac{8n}{m}.
+\]
+Finally $49n(m-k)/m$ decreases by $49n/m$, more than the two
+remaining increases combined. Taking expectations proves the lemma
+by induction on $t$.
+\end{proof}
+
+\subsection{A deterministic implication for a large discrepancy}
+
+The centered collision sum $M$ equals $Z$ under the null hypothesis.
+For the alternative, \eqref{eq:decomp} gives a lower bound on $Z-M$.
+We now absorb the linear terms $S_i$ in that bound into the squares $L_i$.
+
+\begin{lemma}\label{lem:signal}
+For every realized family of lists of lengths $k_i\le m_i$,
+\begin{equation}\label{eq:allrows}
+ \sum_i\frac{k_i^2}{m_i}h_i
+ \le4\left(Z-M+\sum_i L_i+n\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We prove the bound row by row, suppressing the row subscript except
+on $Z_i,M_i$. For $k=0$ or $k=1$ we have $Z_i=M_i=0$ and
+$k^2h/m\le1$. For $k\ge2$, each position occurs in $k-1$ pairs, so
+\[
+ Z_i-M_i\ge\frac{k(k-1)}{2m}\mu+\frac{k-1}{m}S.
+\]
+Completing the square in $S$ gives
+\[
+ \frac{k-1}{m}S+\frac{S^2}{m\mu+1}\ge
+     -\frac{(k-1)^2(m\mu+1)}{4m^2}.
+\]
+It follows that
+\[
+ \begin{aligned}
+ 4(Z_i-M_i+L+1)
+ &\ge (k^2-1)\frac{\mu}{m}+4-\frac{(k-1)^2}{m^2}\\
+ &\ge \frac{k^2\mu}{2m}+\frac{k^2}{2m^2}
+ \ge \frac{k^2}{m}h .
+ \end{aligned}
+\]
+Here $2\le k\le m$, $\mu\ge0$, and $2h\le\mu+1/m$ by
+\eqref{eq:mu}. Summing over the rows proves \eqref{eq:allrows}.
+\end{proof}
+
+We state the resulting probability bound for a general alternative,
+since later we will apply it to a chain obtained by completing a
+substochastic matrix.
+\begin{proposition}\label{prop:tail}
+Under $P=Q$ the table $b_*$ rejects with probability at most
+$1/20+49/1000^2$. For any symmetric stochastic $P$ we have
+\begin{equation}\label{eq:tail}
+ \Prob_P\left(Z<1000n,\ \sum_i x_i^2h_i\ge10^6n\right)\le 1/100.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Under $P=Q$, Lemma~\ref{lem:kernel} gives $D_i=f_i$ in every row.
+Thus $\E_Q Z^2=\E_Q M^2\le49n^2$ by Lemma~\ref{lem:pot}.
+Markov's inequality applied to $Z^2$ and
+Proposition~\ref{prop:green} give the rejection bound.
+
+On the event in \eqref{eq:tail}, Lemma~\ref{lem:signal} implies
+\[
+ -M+\sum_i L_i>(250000-1000-1)n.
+\]
+In particular $|M|\ge100n$ or $\sum_i L_i\ge10^4n$. In either case
+$\Phi\ge10^4n^2$. The probability is at most $49/10^4<1/100$
+by Lemma~\ref{lem:pot}.
+\end{proof}
+
+It follows from \eqref{eq:signal} and \eqref{eq:tail} that $b_*$ itself
+accepts with probability at most $1/100$ whenever $\Delta(P,Q)>\eps$.
+We have therefore obtained the statistical bound using the reference
+matrix and the observed path alone.
+
+\section{A uniform program by finite search}\label{sec:search}
+
+The table $b_*$ uses the diagonal of $(I-rQ)^{-1}$ to choose caps.
+One can work directly with this formula in exact real arithmetic.
+We give the different implementation certified in the submitted
+proof \cite{submission}. It avoids computing the inverse by searching
+for a table whose error can be certified by finitely many comparisons.
+The existence proof for a certified table still uses $b_*$.
+
+\subsection{A finite family of alternatives}
+
+Fix $n,\eps,Q,s$ and $T$ as in Theorem~\ref{thm:main}. Consider all
+symmetric nonnegative matrices $R$ whose entries are integer multiples
+of $1/(100Tn)$ and whose row deficits satisfy
+\begin{equation}\label{eq:deficit}
+ 0\le\delta_i=1-\sum_j R_{ij}\le 1/T .
+\end{equation}
+For such a matrix, define
+\[
+ d_i(R,Q)=\sum_j\frac{(R_{ij}-Q_{ij})^2}{R_{ij}+Q_{ij}} .
+\]
+We use these quantities in place of the squared Hellinger distances
+because they involve only arithmetic and comparisons.
+
+\begin{definition}\label{def:screen}
+We retain $R$ if
+\begin{equation}\label{eq:retain}
+ \sum_i x_i^2 d_i(R,Q)\ge10^7 n
+\end{equation}
+for every pair of integer vectors $N,m$ such that
+$0\le N_i\le2T+1$, $1\le m_i\le2T+1$ and
+$x_i=\min(N_i,m_i)/\sqrt{m_i}$ satisfies \eqref{eq:checks}.
+\end{definition}
+
+The quantifier includes vectors that need not be occupation counts or
+caps for any path. This permits a finite search that uses no knowledge
+of how the caps were chosen. For a set $E$ of paths starting at $s$,
+write
+\[
+ w_R(E)=\sum_{v\in E}\prod_{t=0}^{T-1}R_{v_t v_{t+1}} .
+\]
+The total mass may be less than one by \eqref{eq:deficit}.
+
+\begin{definition}\label{def:cert}
+A decision table $b$ on the $n^T$ paths from $s$ is certified if
+\[
+ \Prob_Q(b=0)\le 1/8
+ \qquad\text{and}\qquad
+ w_R(\{b=1\})\le1/8 \quad\text{for every retained }R.
+\]
+\end{definition}
+
+To compare the two measures of row discrepancy we will complete $R$
+to a symmetric stochastic $P$, or start with such a $P$ and round
+down to $R$. Both operations lead to the same entrywise inequality.
+
+\begin{lemma}\label{lem:tri}
+Suppose $P$ is symmetric stochastic and $P\ge R$ entrywise.
+For any weights $0\le w_i\le L$ with $L\delta_i\le1$ for every $i$,
+\begin{align}
+ \sum_i w_i h_i&\le\sum_i w_i d_i(R,Q)+n,\label{eq:tri1}\\
+ \sum_i w_i d_i(R,Q)&\le8\sum_i w_i h_i+4n.\label{eq:tri2}
+\end{align}
+\end{lemma}
+\begin{proof}
+In a fixed row let $a,b,c$ be the vectors of entrywise square roots
+of $P_i,R_i,Q_i$, respectively. Since $(\sqrt u-\sqrt v)^2\le u-v$
+for $u\ge v\ge0$, we have $\|a-b\|^2\le\delta_i$.
+By \eqref{eq:ratio},
+$\|b-c\|^2\le d_i(R,Q)\le2\|b-c\|^2$.
+Using $\|a-c\|^2=2h_i$ and squaring the triangle inequality gives
+\[
+ \begin{aligned}
+ h_i &\le \|a-b\|^2+\|b-c\|^2\le\delta_i+d_i(R,Q),\\
+ d_i(R,Q)&\le4\|b-a\|^2+4\|a-c\|^2\le4\delta_i+8h_i .
+ \end{aligned}
+\]
+We multiply by $w_i$ and sum, using $\sum_i w_i\delta_i\le n$.
+\end{proof}
+
+\subsection{Existence and validity of certificates}
+
+We first show that $b_*$ passes the finite checks. The argument uses
+the alternative bound of Proposition~\ref{prop:tail} without assuming
+that the stochastic completion of $R$ has large spectral discrepancy.
+
+\begin{lemma}\label{lem:complete}
+The table $b_*$ of Definition~\ref{def:witness} is certified.
+\end{lemma}
+\begin{proof}
+The rejection bound under $Q$ in Proposition~\ref{prop:tail} is less
+than $1/8$. Given a retained $R$, add $\delta_i$ to $R_{ii}$ for each
+$i$ to obtain a symmetric stochastic $P\ge R$.
+
+For every path accepted by $b_*$, the actual counts and caps satisfy
+$N_i\le T$ and $1\le m_i\le2T$, and the path passes
+\eqref{eq:checks}. Hence \eqref{eq:retain} holds on that path.
+Since $x_i^2=k_i^2/m_i\le k_i\le T$, we can use \eqref{eq:tri2}
+with $L=T$ to obtain
+\[
+ \sum_i x_i^2 h_i\ge(10^7-4)n/8>10^6 n .
+\]
+Acceptance also requires $Z<1000n$. Consequently
+$\Prob_P(b_*=1)\le1/100$ by \eqref{eq:tail}. As every path has
+at least as much mass under $P$ as under $R$, this proves the second
+condition of Definition~\ref{def:cert}.
+\end{proof}
+
+Conversely, the finite collection tests all separated alternatives up to
+a small loss in path mass.
+\begin{lemma}\label{lem:sound}
+For any certified $b$ and symmetric stochastic $P$ with
+$\Delta(P,Q)>\eps$, we have $\Prob_P(b=1)\le1/8+1/100$.
+\end{lemma}
+\begin{proof}
+Round every entry of $P$ down to the nearest multiple of $1/(100Tn)$.
+The resulting matrix $R$ is symmetric and $0\le\delta_i\le1/(100T)$.
+For every vector tested in Definition~\ref{def:screen} we have
+$x_i^2\le m_i\le2T+1$. Since $(2T+1)\delta_i\le1$, we can use
+\eqref{eq:tri1} with $L=2T+1$. The bound \eqref{eq:signal} holds for
+every nonnegative $x$ satisfying \eqref{eq:checks}, so
+\[
+ \sum_i x_i^2d_i(R,Q)>
+    \left(\frac{10^9-10^5}{2}-1\right)n >10^7n .
+\]
+Thus $R$ is retained.
+
+The total mass of all prefixes of length $t$ transitions under $R$ is
+at most one. Extending them by one step loses at most $1/(100T)$ times
+this mass, by the deficit bound. After $T$ steps the total loss is
+at most $1/100$. Every path has at most its original mass under $P$,
+so the loss on any subset is also at most $1/100$. In particular
+$\Prob_P(b=1)\le w_R(\{b=1\})+1/100\le1/8+1/100$.
+\end{proof}
+
+\subsection{Computing the decision bit}
+
+It remains to give a single finite program that uses the same instructions
+for all instances and returns one bit for any path, including paths of
+zero probability. The following argument also specifies the arithmetic
+needed for the comparisons.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We compute $T$ by increasing an integer until its product with the
+numerator of $\eps$ is at least $10^{14}n$ times the denominator. We
+enumerate bit strings of length $n^T$ in increasing numerical order
+and test each against Definition~\ref{def:cert}. We use a fixed
+ordering of paths obtained by reading the $T$ states after $s$ as
+digits in base $n$. On finding the first certified string, we output
+its bit for the input path.
+
+To check the certificate, we evaluate the path sums by enumeration,
+multiplying the indicated matrix entries for each path. For the
+matrices $R$ we enumerate arrays of $n^2$ integers between $0$ and
+$100Tn$, divide by $100Tn$ and check symmetry and \eqref{eq:deficit}.
+We test retention by enumerating $N,m$ in Definition~\ref{def:screen}.
+Only the squares $x_i^2=\min(N_i,m_i)^2/m_i$ occur in the checks.
+Whenever a denominator in \eqref{eq:B} or $d_i(R,Q)$ vanishes, the
+program uses zero for that term.
+
+All loops have finite bounds. The integer enumerations can be performed
+with counters and the digits recovered by repeated subtraction and
+division with remainder. Thus exact real arithmetic, comparisons,
+rational constants and integer indexing suffice. By
+Lemma~\ref{lem:complete} a certified string exists. For fixed
+$n,\eps,Q,s$, taking the maximum over the finitely many input paths
+gives a common finite bound on steps and register indices. The program
+uses no random bits. Its probability of rejection under $Q$ is at most
+$1/8$ by certification, and its probability of acceptance when
+$\Delta(P,Q)>\eps$ is at most $1/8+1/100$ by
+Lemma~\ref{lem:sound}. Both errors are below $1/3$.
+\end{proof}
+
+The search space consists of $2^{n^T}$ tables. Evaluating $b_*$
+directly on the observed path avoids this enumeration. For example,
+Gaussian elimination gives the diagonal of $G$ in exact arithmetic.
+We can then determine each $m_i$ by comparing $g_i$ with the integers
+from $1$ to $2T$, and evaluate \eqref{eq:checks} and \eqref{eq:z}.
+This direct evaluation uses the statistical analysis of
+Proposition~\ref{prop:tail}. The formal program implements the finite
+search instead.
+
+\paragraph{Formal verification and authorship.}
+OpenAI Codex assisted the author with research, proof development,
+Lean formalization and writing. The Lean 4.33.1 proof of the
+TCS-3906 statement \cite{atlas,submission} was accepted on Prove2Me on
+25 December 2026 at 21:13:58 UTC. In that formulation a program
+must halt within a common step bound for all paths and coin strings
+at fixed parameters. The program in the proof ignores the coins.
+The formal verification covers the encoded statement. Neither the
+mathematical exposition nor its correspondence with the formal
+statement has undergone human verification.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

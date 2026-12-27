@@ -1,2 +1,5 @@
 # Retain the byte sequences covered by SHA256SUMS.
 * -text
+# Preserve verbatim whitespace in accepted external sources.
+lean/AutonomousMath/*/Submitted/*.lean -whitespace
+lean/AutonomousMath/*/Definitions/*.lean -whitespace

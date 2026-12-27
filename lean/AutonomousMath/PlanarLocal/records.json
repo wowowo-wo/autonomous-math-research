@@ -1,0 +1,74 @@
+{
+  "Planar": {
+    "theorem": "TCS500.Atlas.TCS4376",
+    "theorem_url": "https://prove2.me/theorems/eb6ca652-925d-5dea-8239-14d4aad4f01d",
+    "submission_url": "https://prove2.me/submissions/865b0abb-7064-4e1c-a5fe-a1486c1f7bba",
+    "account": "ryo",
+    "submitted": "2026-12-25T20:04:47.417743+00:00",
+    "accepted": "2026-12-25T20:40:57.250299+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/Planar.lean",
+    "sha256": "aedd1603ec1d466321bee098ece3b318cb0afdbb20491b5eb75f7886ec2220e6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "Reduction": {
+    "theorem": "ryo4376.Reduction",
+    "theorem_url": "https://prove2.me/theorems/cc9a1025-a685-5ec5-a5d2-d063bc358928",
+    "submission_url": "https://prove2.me/submissions/a0fd7122-334e-40fb-a3c4-05ae0fae3a9b",
+    "account": "ryo",
+    "submitted": "2026-12-25T19:55:03.90661+00:00",
+    "accepted": "2026-12-25T19:56:16.648479+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/Reduction.lean",
+    "sha256": "9fac40d5fcb15877ae8f431d4d31bca6324bef80dbdd1b6beb4856290afbc7c3",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "Prediction": {
+    "theorem": "ryo4376.Prediction",
+    "theorem_url": "https://prove2.me/theorems/8193a991-0893-520a-ab97-ab612d9d4541",
+    "submission_url": "https://prove2.me/submissions/94054567-cf7b-4101-bea6-d44cf123bf72",
+    "account": "ryo",
+    "submitted": "2026-12-25T20:35:28.535279+00:00",
+    "accepted": "2026-12-25T20:40:57.250299+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/Prediction.lean",
+    "sha256": "4c6028d86c5e0207ea67f7d4fda7a57c46088d491f585bd2a83e07866e3c1076",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "PrivateLoss": {
+    "theorem": "ryo4376.PrivateLoss",
+    "theorem_url": "https://prove2.me/theorems/4d6fbea6-f974-52b6-9d21-0cf424a3091d",
+    "submission_url": "https://prove2.me/submissions/c89ac578-94fa-4b71-8c2e-4626f3e4ce50",
+    "account": "ryo",
+    "submitted": "2026-12-25T20:31:22.949569+00:00",
+    "accepted": "2026-12-25T20:35:17.669067+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/PrivateLoss.lean",
+    "sha256": "18355c0b41d9efcec5bb7154ba218d94e6233dbb836107852038b98e34663d83",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "PublicRound": {
+    "theorem": "ryo4376.PublicRound",
+    "theorem_url": "https://prove2.me/theorems/ceb28a35-f9a7-5f42-b3e4-eb81c341ebba",
+    "submission_url": "https://prove2.me/submissions/d4236257-6f20-4371-a344-ead872f76922",
+    "account": "ryo",
+    "submitted": "2026-12-25T20:28:48.061267+00:00",
+    "accepted": "2026-12-25T20:31:00.499608+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/PublicRound.lean",
+    "sha256": "937db2a044550d2823116e8b12d4eb094686420ab02f957369e76000fefdc7e7",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "Sixth": {
+    "theorem": "ryo4376.Sixth",
+    "theorem_url": "https://prove2.me/theorems/351c5038-4c67-565d-a1a2-4812dcc5674e",
+    "submission_url": "https://prove2.me/submissions/20da19fe-3f52-429d-8037-afa071e55234",
+    "account": "ryo",
+    "submitted": "2026-12-25T20:25:51.15548+00:00",
+    "accepted": "2026-12-25T20:28:20.040689+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/Sixth.lean",
+    "sha256": "65ab94b07474be6022e6f735272920ff6d9d5535dc7f15eef82b6ed411473f99",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  }
+}

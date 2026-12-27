@@ -1,0 +1,14 @@
+{
+  "Markov": {
+    "theorem": "TCS500.Atlas.TCS3906",
+    "theorem_url": "https://prove2.me/theorems/1541a961-33aa-5caa-a212-2ad9121fa14d",
+    "submission_url": "https://prove2.me/submissions/e50793b9-733c-4ebc-9ffb-9bee9748f5d2",
+    "account": "ryo",
+    "submitted": "2026-12-25T21:12:23.200026+00:00",
+    "accepted": "2026-12-25T21:13:58.657822+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/Markov.lean",
+    "sha256": "ed8a853d5ca6b4517f612004c5a6dfdc99bf6ab2a52551421f3b5d393e324884",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  }
+}

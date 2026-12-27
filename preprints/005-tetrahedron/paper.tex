@@ -1,0 +1,450 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,tikz,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={A two-vertex quasigeodesic that misses part of the joining edge}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A two-vertex quasigeodesic that misses part of the joining edge}
+\author{Ryo Fukano}
+\date{Research note 005 $\cdot$ Version 0.1.0\\
+\small\href{https://doi.org/10.5281/zenodo.25698290}{doi:10.5281/zenodo.25698290}}
+\definecolor{ink}{RGB}{25,52,75}
+\definecolor{longarc}{RGB}{8,98,120}
+\definecolor{shortarc}{RGB}{162,57,17}
+\definecolor{cool}{RGB}{191,227,230}
+\definecolor{warm}{RGB}{255,232,188}
+\tikzset{
+  mesh/.style={draw=ink!68,thin},
+  ridge/.style={draw=ink,line width=.7pt},
+  longer/.style={draw=longarc,line width=1.7pt,line cap=round,line join=round},
+  shorter/.style={draw=shortarc,line width=1.7pt,dash pattern=on 3.5pt off 2.8pt,line cap=round},
+  ptmark/.style={circle,draw=ink,fill=white,inner sep=1.25pt},
+  tag/.style={font=\small,inner sep=2.1pt,text=ink}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Must a simple closed quasigeodesic through two vertices of a
+tetrahedron contain the joining edge if it avoids the other vertices?
+We answer this question of O'Rourke and V\^{\i}lcu by constructing
+a curve on a regular tetrahedron that meets the edge only at its
+endpoints and midpoint. Its two arcs unfold to straight
+segments in a strip of equilateral triangles. Varying their slopes gives
+examples with any positive odd number of interior crossings of the
+joining edge. For each positive integer $N$, all tetrahedra sufficiently
+close to regular have at least $N$ such curves through a prescribed
+pair of vertices.
+\end{abstract}
+
+\section{The edge joining two vertices}
+
+A simple closed polygonal curve on a convex polyhedron is a
+\emph{quasigeodesic} if the surface angle on each side of the curve is
+at most $\pi$ at every point~\cite[Section~1]{OV}. Away from vertices
+the two angles sum to $2\pi$, so the curve runs straight in each face
+and continues straight when we unfold across an edge. At a vertex of a
+regular tetrahedron the total angle is only $\pi$. Any two distinct
+directions there therefore meet the angle condition.
+
+O'Rourke and V\^{\i}lcu constructed simple closed quasigeodesics
+through exactly two vertices on every tetrahedron, allowing a
+doubled edge as a degenerate case. Their examples contain the
+edge between the two vertices.
+They asked whether every such curve must contain that
+edge~\cite[Sections~4 and~7, Open Problem~1]{OV}.
+In fact the curve can cross the interior of the edge just once.
+
+\begin{theorem}\label{main}
+Let $A$ and $B$ be distinct vertices of a regular tetrahedron.
+There is a simple closed quasigeodesic $\Gamma$ on its surface
+whose only tetrahedron vertices are $A$ and $B$ and for which
+\[
+  \Gamma\cap[A,B]=\{A,(A+B)/2,B\}.
+\]
+\end{theorem}
+
+We seek two locally straight arcs from $A$ to $B$ whose interiors
+are disjoint and which both leave the edge. We use the triangular
+lattice description of vertex-to-vertex arcs.
+Davis, Dods, Traub and Yang~\cite[Lemma~3.1 and Corollary~3.7]{DDTY}
+describe the endpoints by the parities of relatively prime lattice
+coordinates. A related result of Barnard, Meehan, Reading and
+Viel~\cite[Proposition~6.1]{BMRV} concerns arcs on the four-punctured
+sphere. For two distinct arcs with the same endpoints, the criterion for
+disjoint interiors up to isotopy is that the absolute determinant of
+their primitive direction vectors be two. Here we take the same
+tag at each shared endpoint in their terminology. The vectors
+$(1,1)$ and $(3,1)$ have this property.
+We check disjointness directly on the tetrahedron, where it matters
+that the actual straight arcs avoid each other.
+
+\paragraph{Organization.}
+We unfold the surface in Section~\ref{strip} to prove
+Theorem~\ref{main}. Section~\ref{explicit} locates each crossing
+in three dimensions and describes a triangulation of the two sides.
+In Section~\ref{family} we vary the directions and then the tetrahedron.
+
+\paragraph{Conventions and notation.}
+We write $[X,Y]$ for a closed segment and $XYZ$ for the closed
+triangle with the indicated vertices. A crossing of an edge is
+transverse in the plane of the two unfolded faces. We count crossings
+in the relative interior of the edge.
+
+\section{Two straight segments in a strip}\label{strip}
+
+We scale the tetrahedron to edge length one and name its other vertices
+$C$ and $D$. We first remove the two opposite
+edges $[A,C]$ and $[B,D]$, including their endpoints. The remaining
+surface is an open cylinder. Its planar development will let us compare
+the two paths at the same height.
+
+For planar coordinates $(x,y)$ we use the point
+$x(1,0)+y(1/2,\sqrt{3}/2)$.
+In the strip $0\le y\le1$ we mark the following vertices for each
+integer $k$ as follows.
+\[
+\begin{array}{c|cc}
+ & x=2k & x=2k+1\\ \hline
+ y=1 & D & B\\
+ y=0 & A & C
+\end{array}
+\]
+We divide the strip along $x=i$ and $x+y=i$ for all integers $i$.
+The resulting unit equilateral triangles map isometrically to the faces
+indicated by their labels. These maps agree on shared edges, giving a
+continuous map $F$ to the tetrahedron surface.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3cm,y=3cm]
+  \fill[ink!4] (0,0)--(2,0)--(2.5,.8660254)--(.5,.8660254)--cycle;
+  \draw[ridge] (0,0)--(3,0)--(3.5,.8660254)--(.5,.8660254)--cycle;
+  \foreach \i in {0,1,2} {
+    \draw[mesh] (\i+1,0)--(\i+.5,.8660254);
+  }
+  \draw[mesh] (1,0)--(1.5,.8660254);
+  \draw[ink,line width=1pt] (0,0)--(.5,.8660254) (2,0)--(2.5,.8660254);
+  \foreach \i/\a/\b in {0/A/D,1/C/B,2/A/D,3/C/B} {
+    \node[tag,below] at (\i,0) {$\a$};
+    \node[tag,above] at (\i+.5,.8660254) {$\b$};
+  }
+  \draw[longer] (0,0)--(3.5,.8660254);
+  \draw[shorter] (0,0)--(1.5,.8660254);
+  \foreach \n/\t/\pos/\dy in {P/.25/below left/-3,V/.3333333/below right/-2,U/.5/above right/3,W/.6666667/below right/-2,R/.75/above right/3} {
+    \node[ptmark] at ({3.5*\t},{.8660254*\t}) {};
+    \node[tag,\pos,yshift=\dy pt] at ({3.5*\t},{.8660254*\t}) {$\n$};
+  }
+  \node[ptmark] at (.75,.4330127) {};
+  \node[tag,above left,xshift=-7pt,yshift=-2pt] at (.75,.4330127) {$Q$};
+\end{tikzpicture}
+\caption{The dashed segment ends at $(1,1)$ and the solid segment
+at $(3,1)$. The two bold sloping copies of $AD$ bound one period of
+the strip. The last two triangles repeat the first two.}
+\label{development}
+\end{figure}
+
+In the period $0\le x\le2$ we see the faces
+$ACD,BCD,ABC,ABD$ in order from left to right.
+The sides $x=0$ and $x=2$ are both copies of $[A,D]$ with the
+same parametrization. The other internal seams give one copy each
+of $[C,D]$, $[B,C]$ and $[A,B]$. Thus in the open strip
+$0<y,y'<1$ we have
+\begin{equation}\label{period}
+ F(x,y)=F(x',y')
+ \quad\Longleftrightarrow\quad
+ y=y'\quad\text{and}\quad x-x'\in2\mathbb Z.
+\end{equation}
+In particular, the faces on either side of a seam unfold to opposite
+sides of the seam in the strip.
+
+For each positive odd integer $m$, we define a path from $A$ to $B$ by
+\[
+ \alpha_m(t)=F(mt,t),\qquad 0\le t\le1.
+\]
+All its interior points have height coordinate
+strictly between zero and one. Consequently it avoids all vertices
+in its interior, and by~\eqref{period} it is injective.
+The segment crosses each seam it meets transversely, since along it
+both $x$ and $x+y$ increase strictly.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We take $\Gamma$ to be the union of $\alpha_1$ and $\alpha_3$
+in Figure~\ref{development}. An interior intersection would by
+\eqref{period} have the same parameter $t$ on both arcs, with
+$3t-t\in2\mathbb Z$. This is impossible for $0<t<1$.
+Thus the two arcs form a simple closed curve. They are straight in
+the development. At each endpoint the two rays are distinct, so
+each of the angles between them on the surface is strictly less
+than the total angle $\pi$.
+
+The interior of $[A,B]$ lifts to the seams $x+y=2k$ in the open
+strip. Indeed the endpoints of these seams have labels $A$ and $B$,
+whereas the odd sums correspond to $C$ and $D$.
+Along $\alpha_1$ the sum is $2t$, and along $\alpha_3$ it is $4t$.
+The only interior crossing is therefore at $(3/2,1/2)$ on the
+second arc, halfway along the seam from $(2,0)$ to $(1,1)$.
+\end{proof}
+
+\section{The curve in three dimensions}\label{explicit}
+
+To identify the same curve on a solid tetrahedron we rescale to
+edge length $12\sqrt{2}$. Take
+\[
+ A=(0,0,0),\quad B=(0,12,12),\quad C=(12,0,12),\quad D=(12,12,0).
+\]
+The four points are affinely independent and all six squared distances
+equal $288$. Let $P,Q,R$ divide $[C,D]$ into quarters in that order.
+Let $U$ be the midpoint of $[A,B]$, let $V$ lie two thirds of the way
+from $B$ to $C$, and let $W$ lie two thirds of the way from $A$ to $D$.
+
+The short arc crosses $[C,D]$ at $Q$. For the long arc the seam
+equations are $3t\in\mathbb Z$ and $4t\in\mathbb Z$.
+Reading the five interior crossings in order gives
+\[
+\begin{array}{c|ccccc}
+ t & 1/4 & 1/3 & 1/2 & 2/3 & 3/4 \\ \hline
+ \text{edge} & CD & BC & AB & AD & CD\\
+ \text{point} & P & V & U & W & R
+\end{array}
+\]
+For example, the seam $x=1$ goes from $C$ to $B$ as $y$ goes
+from zero to one. The crossing at $y=1/3$ is therefore $V$.
+The complete cycle in Figure~\ref{views} is
+\begin{equation}\label{cycle}
+ A\longrightarrow P\longrightarrow V\longrightarrow U
+ \longrightarrow W\longrightarrow R\longrightarrow B
+ \longrightarrow Q\longrightarrow A.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.2]
+\foreach \dx in {0,2.65} {
+  \begin{scope}[xshift=\dx cm]
+    \fill[ink!5] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+    \draw[ridge] (-1,0)--(0,1)--(1,0)--(0,-1)--cycle;
+    \node[tag,left] at (-1,0) {$A$};
+    \node[tag,right] at (1,0) {$B$};
+    \node[tag,above] at (0,1) {$C$};
+    \node[tag,below] at (0,-1) {$D$};
+  \end{scope}
+}
+\fill[ink!9] (-1,0)--(0,-1)--(1,0)--cycle;
+\draw[ridge] (-1,0)--(0,-1)--(1,0)--cycle;
+\draw[longer] (-.333333,-.666667)--(0,0)--(.333333,.666667);
+\foreach \xx/\yy/\n/\p in {0/0/U/below right,.333333/.666667/V/above right,-.333333/-.666667/W/below left}{
+  \node[ptmark] at (\xx,\yy) {};
+  \node[tag,\p] at (\xx,\yy) {$\n$};
+}
+\begin{scope}[xshift=2.65cm]
+\fill[ink!9] (0,1)--(1,0)--(0,-1)--cycle;
+\draw[ridge] (0,1)--(1,0)--(0,-1)--cycle;
+\draw[longer] (-1,0)--(0,.5)--(.333333,.666667)
+              (-.333333,-.666667)--(0,-.5)--(1,0);
+\draw[shorter] (-1,0)--(1,0);
+\foreach \xx/\yy/\n/\p in {0/.5/P/above left,0/0/Q/above right,0/-.5/R/below right,.333333/.666667/V/above right,-.333333/-.666667/W/below left}{
+  \node[ptmark] at (\xx,\yy) {};
+  \node[tag,\p] at (\xx,\yy) {$\n$};
+}
+\end{scope}
+\end{tikzpicture}
+\caption{Orthographic projections of the two pairs of faces incident
+to $AB$ (left) and $CD$ (right), with the same screen coordinates
+in both views. Each view omits the other pair.
+The projected points $U$ and $Q$ coincide, but $U=(0,6,6)$ and
+$Q=(12,6,6)$. The dashed path lies on the two faces at $CD$.}
+\label{views}
+\end{figure}
+
+Every segment of~\eqref{cycle} has an endpoint with positive first
+coordinate. Hence the cycle meets the plane of first coordinate zero
+only at $A,U,B$. In particular, the point $(0,3,3)$ on $[A,B]$
+lies off the curve.
+
+\paragraph{Checking straightness from the coordinates.}
+We can also verify the angles directly in space. At a crossing
+$X$ of an edge directed from $Y$ to $Z$, let $e=Z-Y$ and let
+$u,v$ be the incoming and outgoing displacement vectors along
+the oriented cycle~\eqref{cycle}. The two unit tangents have
+equal components along the edge precisely when
+\begin{equation}\label{dots}
+ \frac{u\cdot e}{\|u\|}=\frac{v\cdot e}{\|v\|}.
+\end{equation}
+After unfolding, the tangents cross the edge in the same
+direction from one half-plane to the other. Thus their components
+perpendicular to the edge also agree if~\eqref{dots} holds.
+The following integer data suffice to check~\eqref{dots} at all
+six crossings.
+\[
+\begin{array}{c|c|rr|rr}
+ X & YZ & u\cdot e & v\cdot e & \|u\|^2 & \|v\|^2\\ \hline
+ P & CD & -72 & -24 &234&26\\
+ V & BC & -60 & -120&26&104\\
+ U & AB & -48 & -48&104&104\\
+ W & AD & 120 & 60&104&26\\
+ R & CD & -24 & -72&26&234\\
+ Q & CD & 0 & 0&216&216
+\end{array}
+\]
+For instance, at $P=(12,3,9)$ the next point is $V=(8,4,12)$.
+We get $u=(12,3,9)$, $v=(-4,1,3)$ and $e=(0,12,-12)$.
+Both the dot product and the norm for $u$ are three times
+the corresponding quantities for $v$.
+
+\paragraph{A triangulation of the two sides.}
+To describe the side angles by finite sums, we subdivide the four
+faces along the curve. The following table gives the triangles
+on each side. Figure~\ref{net} shows the same subdivision cut along
+the three edges incident to $B$.
+\begin{equation}\label{triangles}
+\begin{array}{c|l|l}
+ \text{face}&\text{side containing }C&\text{side containing }D\\ \hline
+ ACD& ACP,\ AQW,\ QWR& APQ,\ DRW\\
+ BCD& BRQ,\ CPV& BDR,\ BQV,\ VQP\\
+ ABC& AUC,\ UVC& UBV\\
+ ABD& AUW& BUD,\ UWD
+\end{array}
+\end{equation}
+For instance, in $ACD$ the segments $AP$, $AQ$ and $WR$ cut off
+$ACP$, $APQ$ and $DRW$. The diagonal $QW$ divides the remaining
+quadrilateral into $AQW$ and $QWR$. Interchanging $A,B$ and $C,D$
+gives the cuts in $BCD$, with $P,R$ and $W,V$ interchanged.
+The cut $UV$ in $ABC$ leaves $UBV$ and a quadrilateral divided by
+$UC$. Likewise $UW$ in $ABD$ leaves $AUW$ and a quadrilateral
+divided by $UD$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=4.45]
+  \coordinate (A) at (.5,.8660254);
+  \coordinate (C) at (0,0);
+  \coordinate (D) at (1,0);
+  \coordinate (B1) at (.5,-.8660254);
+  \coordinate (B2) at (-.5,.8660254);
+  \coordinate (B3) at (1.5,.8660254);
+  \coordinate (P) at (.25,0);
+  \coordinate (Q) at (.5,0);
+  \coordinate (R) at (.75,0);
+  \coordinate (U2) at (0,.8660254);
+  \coordinate (U3) at (1,.8660254);
+  \coordinate (V1) at (.166667,-.2886751);
+  \coordinate (V2) at (-.166667,.2886751);
+  \coordinate (W) at (.833333,.2886751);
+  \foreach \a/\b/\c in {A/C/P,A/Q/W,Q/W/R,B1/R/Q,C/P/V1,A/U2/C,U2/V2/C,A/U3/W} {
+    \filldraw[mesh,fill=cool] (\a)--(\b)--(\c)--cycle;
+  }
+  \foreach \a/\b/\c in {A/P/Q,D/R/W,B1/D/R,B1/Q/V1,V1/Q/P,U2/B2/V2,B3/U3/D,U3/W/D} {
+    \filldraw[mesh,fill=warm] (\a)--(\b)--(\c)--cycle;
+  }
+  \draw[ridge] (B1)--(B2)--(B3)--cycle (A)--(C)--(D)--cycle;
+  \draw[longer] (A)--(P)--(V1) (V2)--(U2) (U3)--(W)--(R)--(B1);
+  \draw[shorter] (A)--(Q)--(B1);
+  \foreach \p/\n/\pos in {A/A/above,C/C/below left,D/D/below right,B1/B/below,B2/B/above,B3/B/above,U2/U/above,U3/U/above,V1/V/below left,V2/V/below left,W/W/above right,P/P/above left,Q/Q/below right,R/R/below right} {
+    \node[ptmark] at (\p) {};
+    \node[tag,\pos,inner sep=3.7pt] at (\p) {$\n$};
+  }
+\end{tikzpicture}
+\caption{A net of the tetrahedron with the sixteen triangles
+of~\eqref{triangles}. The two copies of $U$ and the two copies of $V$
+are identified in pairs. The three copies of $B$ become one vertex.
+The shading distinguishes the sides of the curve.}
+\label{net}
+\end{figure}
+
+The subdivisions agree on shared edges. Comparing the columns
+of~\eqref{triangles}, the edges incident to triangles of both colors
+are precisely the eight segments in~\eqref{cycle}. Every vertex
+incident to both colors is an endpoint of one of those segments.
+Thus the common boundary is exactly $\Gamma$. At each of
+$P,Q,R,U,V,W$, the straight development in Figure~\ref{development}
+gives a half-plane on each side, so the incident triangle angles
+of each color sum to $\pi$. At $A$ and $B$ the two sums are
+positive and together equal $\pi$.
+
+\section{More crossings and nearby tetrahedra}\label{family}
+
+The proof of disjointness used only the difference of the two
+horizontal displacements. Increasing both displacements by two
+adds one crossing of $[A,B]$ to each arc.
+
+\begin{corollary}\label{many}
+For every positive integer $j$, a regular tetrahedron has a simple
+closed quasigeodesic through exactly the vertices $A,B$ with
+$2j-1$ crossings of the interior of $[A,B]$. For every positive
+integer $N$, each tetrahedron sufficiently close to the given
+one has such a curve for every $1\le j\le N$, with $A,B$ denoting
+the corresponding vertices.
+\end{corollary}
+
+\begin{proof}
+We use $\alpha_{2j-1}$ and $\alpha_{2j+1}$. At equal heights
+$t\in(0,1)$ their horizontal coordinates differ by $2t$, so
+\eqref{period} again gives disjoint interiors. Both arcs are
+straight in the strip, and their endpoint directions are distinct.
+For positive odd $m$ the crossings of $[A,B]$ on $\alpha_m$
+occur at $t=2k/(m+1)$ for $1\le k\le(m-1)/2$.
+This gives $(j-1)+j$ crossings on the closed curve.
+
+O'Rourke and V\^{\i}lcu~\cite[Lemma~9]{OV} show that the existence of a
+simple closed quasigeodesic through a given number of vertices
+persists under small perturbations when all side angles at those
+vertices are strictly less than $\pi$. We give the argument here
+to preserve the full list of edge crossings.
+Fix $j$ and retain the ordered list of faces traversed by each
+arc. For nearby vertex positions, develop each list in the plane
+by placing the first face and unfolding successive faces across
+the shared edges, using the new side lengths. Each
+new triangle has its third vertex in the open half-plane opposite the
+preceding triangle. Its location varies continuously, since the
+triangle inequalities are strict. We join the two developed endpoint
+vertices by a straight segment.
+
+For the original tetrahedron this segment meets the successive
+shared edges transversely, at interior points with strictly increasing
+parameters. Its endpoint rays lie strictly inside their first and last
+face angles. These finitely many strict conditions persist for small
+perturbations. Between consecutive crossings the segment stays
+in the specified triangle by convexity. Thus the folded arcs
+vary continuously with the vertices and have the same sequence
+of crossings.
+
+Two nonconsecutive segments of the original cycle are disjoint
+compact sets and have positive distance. All these separations
+persist, since there are only finitely many pairs. Consecutive
+segments still meet only at their common endpoint.
+At an edge crossing the segments lie in distinct faces, and at
+$A,B$ the two rays remain distinct. The side angles at $A,B$
+vary continuously as sums of angles in the same sectors of
+incident faces. Both were strictly less than $\pi$, so both
+remain less than $\pi$ for sufficiently small perturbations.
+The other points still have straight developments.
+
+For $1\le j\le N$ we intersect the resulting finitely many
+neighborhoods. The curves are distinct because their numbers of
+crossings differ.
+\end{proof}
+
+In particular, a uniform finite bound on the number of such
+two-vertex curves fails even among tetrahedra with six distinct
+edge lengths. Indeed arbitrarily small changes in vertex positions
+can separate all six lengths, since an equality of two squared lengths
+is a nontrivial polynomial equation. This addresses the counting
+question in~\cite[Section~7, Open Problem~2]{OV} for curves through
+two vertices.
+
+\paragraph{Formal verification and authorship.}
+The Lean 4.33.1 submission~\cite{ryo} checks the specific counterexample
+in Section~\ref{explicit}. It verifies that the curve is homeomorphic
+to a circle and is the common boundary of the two colors in a
+triangulation. The formal condition sums angles of corners at
+subdivision vertices. At interior points of boundary edges there
+are no such corners, and the geometric angle on each side is $\pi$.
+The formal conclusion uses the omitted point $(0,3,3)$.
+Corollary~\ref{many} is a separate mathematical argument.
+OpenAI Codex assisted with the research, formalization, figures and
+exposition. The results and their correspondence with the published
+questions have not been verified by a human.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

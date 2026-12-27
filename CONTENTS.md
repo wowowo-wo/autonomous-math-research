@@ -27,3 +27,28 @@ Version 0.1.0-rc1 · [10.5281/zenodo.25698018](https://doi.org/10.5281/zenodo.25
 All versions · [10.5281/zenodo.25698017](https://doi.org/10.5281/zenodo.25698017)
 
 [PDF](preprints/002-spider-cooling/paper.pdf) · [Citation](preprints/002-spider-cooling/CITATION.cff) · [Proof](lean/AutonomousMath/SpiderCooling/) · [Tests](computational/002-spider-cooling/) · [Japanese notes](research_notes/002-spider-cooling/)
+
+
+## 003 · Probability and algorithms
+
+[Testing Symmetric Markov Chains from One Trajectory with O(n/ε) Transitions](preprints/003-markov/)
+
+For an arbitrary starting state, a single trajectory of $O(n/\varepsilon)$ transitions suffices to distinguish $P=Q$ from discrepancy greater than $\varepsilon$ with error at most $1/3$. The [formal target](lean/AutonomousMath/MarkovTest/Definitions/Def_TCS500_D_Analysis.lean) assumes symmetric chains on $n\ge 2$ states and rational $0<\varepsilon\le 1/4$. The program searches finite decision tables exhaustively. The bound counts observations and gives no polynomial running time guarantee.
+
+[PDF](preprints/003-markov/paper.pdf) · [Citation](preprints/003-markov/CITATION.cff) · [Proof](lean/AutonomousMath/MarkovTest/) · [Tests](computational/003-markov/) · [Japanese notes](research_notes/003-markov/)
+
+## 004 · Graph theory
+
+[Local Neighborhoods Determine Planar Graphs up to Small Edit Distance](preprints/004-planar/)
+
+For every $\varepsilon>0$ there exists a radius $r$ such that two simple planar graphs on $n\ge 1$ vertices with identical multisets of rooted radius-$r$ balls differ by at most $\varepsilon n$ edge edits after relabeling. The radius is independent of the maximum degree. The [formal target](lean/AutonomousMath/PlanarLocal/Definitions/Def_TCS500_D_Graphs.lean) requires exact agreement of the multisets.
+
+[PDF](preprints/004-planar/paper.pdf) · [Citation](preprints/004-planar/CITATION.cff) · [Proof](lean/AutonomousMath/PlanarLocal/) · [Tests](computational/004-planar/) · [Japanese notes](research_notes/004-planar/)
+
+## 005 · Discrete geometry
+
+[A two-vertex quasigeodesic that misses part of the joining edge](preprints/005-tetrahedron/)
+
+On a regular tetrahedron, a simple closed polygonal curve passes through exactly two vertices $A$ and $B$. The curve satisfies the two-sided angle inequalities in the formalization, yet misses $(0,3,3)$, a point one quarter of the way from $A=(0,0,0)$ to $B=(0,12,12)$. This refutes the formal assertion that the entire segment $AB$ lies on every such curve.
+
+[PDF](preprints/005-tetrahedron/paper.pdf) · [Citation](preprints/005-tetrahedron/CITATION.cff) · [Proof](lean/AutonomousMath/Tetrahedron/) · [Tests](computational/005-tetrahedron/) · [Japanese notes](research_notes/005-tetrahedron/)

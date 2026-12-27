@@ -6,3 +6,12 @@ authors:
   - family-names: Fukano
     given-names: Ryo
     orcid: "https://orcid.org/0009-0001-8331-128X"
+repository-code: "https://github.com/wowowo-wo/autonomous-math-research"
+license: Apache-2.0
+abstract: "Lean formalizations and explanations for Lights Out, spider cooling, symmetric Markov chain testing, planar graph edit distance and a tetrahedral quasigeodesic counterexample. Original documentation is licensed separately under CC BY 4.0."
+keywords:
+  - Lean
+  - formal proofs
+  - graph theory
+  - Markov chains
+  - discrete geometry

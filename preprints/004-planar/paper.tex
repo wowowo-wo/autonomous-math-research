@@ -1,0 +1,1017 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+ pdftitle={Local Neighborhoods Determine Planar Graphs up to Small Edit Distance}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\type}{\operatorname{type}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\mass}{\mu}
+\newcommand{\eps}{\varepsilon}
+\title{Local Neighborhoods Determine Planar Graphs up to Small Edit Distance}
+\author{Ryo Fukano}
+\date{Research note 004 $\cdot$ Version 0.1.0\\
+\small\href{https://doi.org/10.5281/zenodo.25698285}{doi:10.5281/zenodo.25698285}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $\eps>0$ there is a radius $r$ such that two simple planar
+graphs on $n$ vertices with identical multisets of rooted radius-$r$
+neighborhoods differ, after relabeling, by at most $\eps n$ edge edits.
+The radius is independent of the maximum degree. We group vertices
+into sets of bounded diameter in the original graph and delete a small
+number of edges so that each set interacts with only a bounded number
+of other sets. We then predict how many vertices will lie in components
+of each isomorphism type after further deletions. A common random choice
+coordinates the predictions in the two graphs. Refining the classes
+of vertex sets allows us to control the error even when the components
+have unbounded order.
+\end{abstract}
+
+\section{The question of local determination}\label{intro}
+For a vertex $v$ of a graph $G$, write $B_G(v,r)$ for the induced
+subgraph on vertices at distance at most $r$ from $v$, rooted at $v$.
+The local view of $G$ at radius $r$ is the multiset of rooted
+isomorphism types of these balls, one for each vertex. Neighborhoods
+of fixed radius can fail to distinguish one long cycle from two shorter
+ones. For example, if $m>2r+1$, the local views of $C_{2m}$ and
+$C_m\sqcup C_m$ both consist of $2m$ copies of the path of length
+$2r$ rooted at its midpoint. Yet two edge deletions and two insertions
+suffice to pass from one graph to the other.
+
+Babu, Khoury and Newman \cite[pp.~21:2 and 21:15]{bkn} attribute to
+Sohler the question of whether agreement of local views implies a small
+edit distance for planar graphs of arbitrary degree. We prove the
+following assertion.
+
+\begin{theorem}\label{main}
+For every $\eps>0$ there is an integer $r\ge 1$ such that, for every
+$n\ge 1$, any two simple planar graphs $G,H$ of order $n$ with the same
+local view at radius $r$ admit a bijection $\pi:V(G)\to V(H)$ satisfying
+\[
+ \bigl|E(G)\mathbin{\triangle}\pi^{-1}E(H)\bigr|\le \eps n.
+\]
+Here $\pi^{-1}E(H)$ consists of the unordered pairs whose images are
+edges of $H$.
+\end{theorem}
+
+For a fixed degree bound, Newman and Sohler
+\cite[Theorem~3.1]{ns} showed that even approximate agreement of
+neighborhood frequencies suffices on hyperfinite families, including
+bounded-degree planar graphs. In such a family one can split each graph
+into components of bounded order by deleting an arbitrarily small
+fraction of its order in edges. Babu, Khoury and Newman
+\cite{bkn} obtained local determination for outerplanar graphs without
+a degree bound. Our hypothesis concerns exact agreement. In particular,
+a ball may contain all $n$ vertices, so the theorem alone gives no
+constant-query test in an adjacency-list model.
+
+The obstruction to a direct application of the bounded-degree argument
+is already visible in a star. Keeping the component of the center below
+order $k+1$ requires deleting at least $n-k$ edges. Instead we can
+group all leaves in a single set, with the center as a second set.
+These two sets interact along many edges but give just one edge in
+the quotient. We will allow such a set to be disconnected. To retain
+control of the geometry, we enclose each set in a connected subgraph
+of bounded diameter and bound the number of other such subgraphs
+that it meets.
+
+A second difficulty arises even after we have a quotient of bounded
+degree. Its vertices represent sets of unbounded size, so even a component
+of two quotient vertices can correspond to many different graphs.
+The usual estimate for fluctuations in finitely many component types
+does not give a uniform bound. We coordinate the cuts by sharing
+randomness across the two inputs. We use independent random labels
+only where we can average their effects over many sets with the same
+possible contributions to the component counts.
+
+\paragraph{Organization.}
+Section~\ref{hist} reduces the theorem to a prediction problem.
+Sections~\ref{bags}--\ref{merge} construct the quotient using local
+information. Section~\ref{part} uses planar separators to obtain a
+local random partition of this quotient. Sections~\ref{palette}
+and~\ref{variance} coordinate these partitions and bound the prediction
+error. Section~\ref{formal} describes the formal statement.
+
+\paragraph{Conventions and notation.}
+All graphs are finite, simple and undirected. We count edges without
+orientation. For a graph $F$ and a set $U$ of vertices, $F[U]$ denotes
+the induced subgraph. When used as a set, a ball denotes its vertex set.
+All random choices have finite support. Bounds called uniform may
+depend on a prescribed accuracy, but are independent of $n$ and the
+input graph. A local rule may use $n$ and common random choices, but
+for fixed values of these parameters its output at a vertex depends
+only on the rooted isomorphism type of a ball of uniformly bounded
+radius. We impose no limit on the time needed to inspect that ball.
+
+\section{Predicting component counts}\label{hist}
+
+A decomposition is useful here if its components can be matched to
+those of a second graph. We record the number of vertices covered by
+each type, so the error will count vertices left unmatched.
+
+Let $\mathcal T_n$ be the set of isomorphism types of connected graphs
+of orders $1$ through $n$. For a spanning subgraph $L\subseteq G$ write
+$h_L(t)$ for the number of vertices whose component in $L$ has type
+$t\in\mathcal T_n$. In particular an isolated vertex contributes one
+unit to the coordinate for the one-vertex graph. For a vector $z$
+on $\mathcal T_n$ we use $\|z\|_1=\sum_t |z(t)|$.
+
+\begin{proposition}\label{prediction}
+For every $\delta>0$ there is a radius $r\ge 1$ with the following
+property for each $n\ge 1$. There are a random seed $u$ and a rule
+$K_u$ assigning a vector in $\mathbb R^{\mathcal T_n}$ to every
+rooted ball of radius $r$ in an $n$-vertex planar graph. For each
+such graph $G$ there are spanning subgraphs $L_u\subseteq G$ with
+\begin{equation}\label{loss}
+ \E_u\left[ |E(G)\setminus E(L_u)|+
+ \left\|h_{L_u}-\sum_{v\in V(G)}K_u(B_G(v,r))\right\|_1\right]
+ \le \delta n .
+\end{equation}
+The law of $u$ and the rule are common to all these graphs.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Proposition~\ref{prediction}]
+Take $\delta=\eps/14$ and use the same seed on both graphs. Some seed
+has combined loss at most $2\delta n$. Let $L_G,L_H$ be the two
+subgraphs and $D$ the total number of deletions. The prediction sums
+agree since the local views agree. Thus
+\[
+ D+\|h_{L_G}-h_{L_H}\|_1\le 2\delta n .
+\]
+As in the component matching argument of \cite[Claim~2.2]{ns},
+we match as many whole components of each type as possible by
+isomorphisms. The remaining sets each have size
+$m=\|h_{L_G}-h_{L_H}\|_1/2$, since the positive and negative parts
+of the difference have equal sums. Any bijection between the two sets
+extends the isomorphisms. All edges still in dispute in the two
+subgraphs lie inside these sets, each of which spans at most $3m$
+edges by planarity. Reinstating the deleted edges gives edit cost
+at most $D+6m\le 14\delta n$, using $D,m\le 2\delta n$ separately.
+\end{proof}
+
+The subgraph $L_u$ in Proposition~\ref{prediction} may depend on all
+of $G$. We will use additional independent labels to produce a random
+subgraph and will predict its histogram by conditional expectation.
+For each public seed we can then fix the additional labels by averaging.
+
+\section{A quotient with controlled geometry}\label{bags}
+
+We first reduce the number of neighbors of each vertex in a quotient.
+An edge of the quotient, which we call a link, carries the number
+of original edges it represents. The construction must retain nearly
+all the original edges even when many of them meet a single vertex.
+
+\begin{definition}\label{state}
+A state consists of a spanning subgraph $F$ of $G$ and disjoint
+nonempty sets $X_x$ of vertices, called bags, indexed by $x$.
+Every endpoint of an edge of $F$ belongs to a bag. Each bag has a
+support $S_x\supseteq X_x$ such that $G[S_x]$ is connected. The mass
+of a bag and the weight of a link are
+\[
+ m_x=\sum_{v\in X_x}(1+\deg_G v),\qquad
+ w_{xy}=|E_F(X_x,X_y)|\quad(x\ne y).
+\]
+Here $E_F(X_x,X_y)$ denotes the edges with one endpoint in each bag.
+The quotient $Q$ has a link $xy$ exactly when $w_{xy}>0$.
+Two distinct bags conflict if their supports meet.
+\end{definition}
+
+We use the original degrees throughout. In particular,
+\begin{equation}\label{mass}
+ \sum_y w_{xy}\le m_x,\qquad
+ \sum_x m_x\le n+2|E(G)|\le 7n .
+\end{equation}
+Discarding a bag means deleting all surviving edges incident with its
+vertices and withdrawing the bag. This costs at most its mass.
+Its vertices remain in the spanning graph as isolated vertices.
+A support may contain such vertices.
+
+The bounds on a state are a conflict degree $D$, a diameter $L$ for
+each $G[S_x]$, and a factor $C\ge 1$ such that conflicting bags
+have masses within a factor $C$ of one another. We call two positive
+numbers comparable at factor $A$ if their ratio lies in $[1/A,A]$.
+A link is unresolved if its masses are not comparable at factor $C$.
+Let $U$ count the original edges on unresolved links. Initially
+$F=G$, each vertex is its own bag and support, and $(D,L,C)=(0,0,1)$.
+
+\begin{proposition}\label{terminal}
+For each $\eta>0$ there is a local construction with a public seed
+which deletes at most $\eta n$ edges in expectation and produces
+a state with uniform bounds $D,L,C$ and a uniform upper bound $d$ on
+the degree of $Q$. Every remaining link has comparable masses at
+factor $C$.
+\end{proposition}
+
+We prove this by decreasing $U$ in a bounded number of rounds.
+We may increase the state bounds after each round. In particular,
+the proportion by which $U$ decreases must be independent of these
+bounds. We give some estimates first.
+
+\begin{lemma}\label{sparse}
+For every set $W$ of bags the number of quotient links within $W$
+is at most $s|W|$, where $s=D+3\cdot 2^{2(D+1)}$. Consequently
+\begin{equation}\label{minweight}
+ \sum_{xy\in E(Q)}\min(m_x,m_y)\le s\sum_x m_x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+There are at most $D|W|$ conflicting pairs. Mark each member of
+$W$ independently with probability $1/2$, retaining a marked bag if
+none of its conflicts was marked. A nonconflicting pair survives
+together with probability at least $2^{-2(D+1)}$. The retained
+supports are pairwise disjoint connected sets. Contracting them in
+$G$ and simplifying gives a planar graph containing all the links
+between retained bags. Thus the expected number of retained links
+is at most $3|W|$. This proves the first assertion. Applying it to
+$\{x:m_x\ge t\}$ and summing over positive integers $t$ gives
+\eqref{minweight}.
+\end{proof}
+
+A link with weight less than $\tau\min(m_x,m_y)$ will be called light.
+By Lemma~\ref{sparse} all light links together cost at most $7s\tau n$.
+Among the remaining links with masses comparable at factor $A$, each
+one at $x$ has weight at least $\tau m_x/A$. Thus $x$ has at most
+$A/\tau$ such neighbors. Links with very unequal masses need a
+different treatment. On a star these include every link of the initial
+quotient if $n$ is large.
+
+\begin{lemma}\label{round}
+Given state bounds $D,L,C$ and $\lambda>0$, one can choose new uniform
+bounds and a local public random update with expected deletion cost
+at most $\lambda n$ and
+\begin{equation}\label{contraction}
+ \E U_{\rm new}\le (15/16)U .
+\end{equation}
+The update only merges and discards bags and deletes edges.
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{terminal} assuming Lemma~\ref{round}]
+Choose a positive integer $q$ with $3(15/16)^q\le\eta/3$.
+Apply the update $q$ times with $\lambda=\eta/(3q)$ and fresh randomness.
+The conditional bounds add for deletions and multiply for the
+unresolved edge count. As $U\le 3n$ initially, deleting all unresolved
+links after the last round costs at most $\eta n/3$ in expectation.
+Using the final state bounds we delete all light links with
+$7s\tau\le\eta/3$ and $\tau>0$. The remaining degree is at most
+$d=\lceil C/\tau\rceil$. All choices of constants can be made in
+advance from the bounds of the preceding rounds.
+\end{proof}
+
+\section{Separating scales and finding heavy neighbors}\label{scales}
+
+In a round we will combine bags that see the same set of much heavier
+neighbors. We first arrange for nearby bags of comparable masses to
+agree on which heavier neighbors they see. All costs in this section
+and Section~\ref{merge} concern a single round.
+
+Put $a=\lambda/6$. We will account for six operations, each of
+expected cost at most $an$. Choose $0<\tau\le 1$ with $7s\tau\le a$
+and delete the light links. The next operation deletes the links
+whose mass ratios lie in a gap between two thresholds $A$ and $B$.
+We explain how to choose these thresholds after describing the
+conditions on them.
+
+\subsection{Gaps and bins}
+
+Take $A=2^k\ge\max(2,C)$, with integral $k$, and $B>A$.
+For a link $xy$ put $b_{xy}=\max(m_x/m_y,m_y/m_x)$.
+After deleting the links with $A<b_{xy}<B$, each surviving link
+either has comparable masses at factor $A$ or can be directed
+upwards, from the lighter bag to one at least $B$ times as heavy.
+We use only these latter links for upward steps.
+
+To distinguish scales locally we assign a bin to each bag.
+Fix an integer $T>2k+1$ with $7(2k+1)/T\le a$. For a common shift
+$\sigma$, uniform on $\{0,\dots,T-1\}$, put
+\[
+ h_x=\lfloor\log_2 m_x\rfloor,\qquad
+ b(x)=\left\lfloor (h_x+\sigma)/T\right\rfloor.
+\]
+Discard bags with $(h_x+\sigma+k)\bmod T<2k+1$.
+The expected mass discarded is at most $an$ by \eqref{mass}.
+Two remaining bags of comparable masses at factor $A$ have the same
+bin. Indeed, $|h_x-h_y|\le k$, and all retained residues of
+$h_x+\sigma$ lie between $k+1$ and $T-k-1$. Conversely, masses in
+one bin differ by a factor less than $2^T$.
+
+We freeze the state at this point. Its bags and supports will serve
+as witnesses even for bags we later discard. Form an auxiliary graph
+$P$ on these bags, joining conflicting pairs and pairs linked at
+comparable masses at factor $A$. Its degree is at most
+\[
+ d_0=D+\lceil A/\tau\rceil.
+\]
+Each component of $P$ lies in a single bin. Within $P$-distance $l$,
+masses are comparable at factor $A^l$.
+
+For a bag $x$ define the sets
+\begin{align}
+ W_l(x)&=\bigcup_{z\in B_P(x,l)}S_z ,\label{corr}\\
+ Y_l(x)&=\{y:\text{ some } z\in B_P(x,l)
+                    \text{ has an upward link to }y\}.\label{targets}
+\end{align}
+The set $W_l(x)$ is connected in $G$. Consecutive supports along a
+$P$-path either intersect or have an edge joining them. Joining two
+bags of the ball via the center therefore gives the diameter bound
+$(2l+1)(L+1)$ in $G[W_l(x)]$. Each $y\in Y_l(x)$ has a support
+joined by an original edge to $W_l(x)$.
+
+\subsection{Few bags see four disjoint heavy supports}
+
+Let $p=3(D+1)$ and take $J\ge 1$ with $7p/J\le a$.
+Write $R=5^J$, and require
+\begin{equation}\label{biggap}
+ B>2^{T+1} A^{2R+1}.
+\end{equation}
+For $l\le R$, each $y\in Y_l(x)$ has mass at least $Bm_x/A^R$.
+Its bin is therefore strictly higher than that of $x$.
+Call $x$ exceptional if $Y_R(x)$ contains four bags with pairwise
+disjoint supports. A large number of such centers would yield too
+many edges in a planar graph.
+
+\begin{lemma}\label{exceptional}
+With $A,\tau,D,J$ fixed, the total mass of the exceptional bags is
+at most
+\[
+ \frac{28\cdot 2^{4(D+1)}(d_0+1)^{2R+1} A^R}{B}\,n .
+\]
+\end{lemma}
+\begin{proof}
+For a dyadic layer $2^j\le m_x<2^{j+1}$, $j\ge 0$, let $X_j$ be
+its exceptional bags and put
+$Y_j^*=\{y:m_y\ge B2^j/A^R\}$.
+For each $x\in X_j$ fix four witnesses from $Y_R(x)$.
+All belong to $Y_j^*$. No support indexed by $Y_j^*$ meets any
+$W_R(x)$ for $x\in X_j$. Indeed every bag in the latter union has
+mass less than $2^{j+1}A^R$, so \eqref{biggap} puts the mass ratio
+above $C$.
+
+Choose a maximal subset $X'_j\subseteq X_j$ at pairwise
+$P$-distance greater than $2R+1$. The balls of radius $2R+1$ cover
+$X_j$, whence
+$|X_j|\le (d_0+1)^{2R+1}|X'_j|$.
+The sets $W_R(x)$ for these centers are disjoint. An intersection
+would give two indices at distance at most one in $P$, one in
+each radius-$R$ ball.
+
+Sample a conflict-free subset of $Y_j^*$ as in Lemma~\ref{sparse}.
+For each $x\in X'_j$, the four witnesses have pairwise disjoint
+supports. It suffices to mark the four and leave all their conflicts
+unmarked, an event of probability at least $2^{-4(D+1)}$.
+For the centers with all four witnesses retained we
+contract $W_R(x)$, and for the sampled targets we contract their
+supports. These are disjoint connected sets. Retain only the four
+links from each successful center to its witnesses. The resulting
+simple bipartite planar graph with $c$ successful centers and $t$
+sampled targets has $4c\le 2(c+t)$, so $c\le t$.
+Taking expectations gives $|X'_j|\le 2^{4(D+1)}|Y_j^*|$.
+Finally,
+\[
+ \sum_{j\ge0} 2^{j+1}|Y_j^*|
+ =\sum_y\sum_{j:\,2^j\le A^Rm_y/B}2^{j+1}
+ \le \frac{4A^R}{B}\sum_y m_y .
+\]
+The assertion follows from \eqref{mass}.
+\end{proof}
+
+Choose $B$ large enough for \eqref{biggap} and for the last bound
+in Lemma~\ref{exceptional} to be at most $an$.
+This completes the conditions on a single gap.
+To control the cost of deleting the links in the gap, first choose
+an integer $N\ge 1$ with $3/N\le a$. Starting at any admissible
+$A_1$, we choose $T_1,B_1$ as above, then choose a power of two
+$A_2\ge B_1$, and so on for $N$ gaps. The open intervals
+$(A_i,B_i)$ are disjoint. Choosing a common uniform index before
+the shift costs at most $3n/N$ edges in expectation since any link
+belongs to at most one gap. All later bounds may be maximized over
+these finitely many choices.
+
+\subsection{Agreement in overlapping balls}
+
+We discard exceptional bags. At every other center $x$ the set
+$Y_R(x)$ has at most $p$ elements. A maximal family of disjoint
+supports in this set has at most three members, and each of them
+meets at most $D$ others. Moreover, $Y_R(x)$ occupies at most
+three bins. Representatives of distinct bins cannot conflict.
+
+Choose $i$ uniformly from $\{0,\ldots,J-1\}$, common to the graph,
+and let $l=5^i$. Discard the remaining centers with
+$Y_l(x)\ne Y_{5l}(x)$. Each of the nested sets
+$Y_{5^i}(x)$ is contained in $Y_R(x)$, so strict growth occurs
+at most $p$ times. The expected mass discarded in this step is at
+most $7pn/J\le an$. We call the survivors stable. Whenever stable
+$x,x'$ have $\dist_P(x,x')\le 4l$, we have
+\begin{equation}\label{stable}
+ Y_l(x')\subseteq Y_{5l}(x)=Y_l(x),
+ \qquad Y_l(x')=Y_l(x)
+\end{equation}
+by the triangle inequality and the reverse inclusion.
+In particular the equality holds when $W_l(x)$ meets $W_l(x')$,
+since then the distance is at most $2l+1$. The sets in
+\eqref{corr} and \eqref{targets} still refer to the frozen state.
+
+\section{Merging bags with the same chosen neighbors}\label{merge}
+
+The bins let us choose some of the heavy neighbors without ever
+choosing a source and a target from the same bin. The agreement
+in \eqref{stable} will control the geometry of the new bags.
+
+\begin{construction}\label{groups}
+For every bin that can occur with $1\le m_x\le 7n$ we independently
+toss a fair public bit. A stable bag $x$
+with bit zero is a source if some member of $Y_l(x)$ has bit one.
+Its choice $I(x)$ consists of all targets in the highest bit-one bin
+represented in $Y_l(x)$. For each distinct choice $I$ put
+\[
+ A_I=\{x:\text{$x$ is a source and } I(x)=I\},\qquad
+ m(I)=\sum_{x\in A_I}m_x .
+\]
+The sets $A_I$ are groups of sources. We will either discard a group
+or replace it by one bag.
+\end{construction}
+
+If sources belong to different groups, their sets $W_l(x)$ are disjoint
+by \eqref{stable}, since intersecting sets have the same bin and the
+same visible targets. Every such set is also disjoint from the supports
+of all chosen targets, because its constituent bags have bit zero.
+For a fixed source $x$ and each $y\in I(x)$ an edge of $G$ joins
+$W_l(x)$ to $S_y$.
+
+\subsection{How many small groups can occur?}
+
+A group with too little mass relative to the masses in its choice
+would give poor control of support intersections after merging.
+We count the different choices on any set of targets to pay for
+discarding such groups.
+
+\begin{lemma}\label{choices}
+There is a constant $F_0$ depending only on $D$ such that for every
+set $Z$ of frozen bags the number of distinct choices $I\subseteq Z$
+is at most $F_0|Z|$.
+\end{lemma}
+\begin{proof}
+Make a graph on the targets by joining pairs that occur together in
+a choice. We show that every induced subgraph on a set $Z$ has at
+most $s'|Z|$ edges for a constant $s'$ depending only on $D$.
+Conflicting pairs contribute at most $D|Z|$. For each other edge
+select one witnessing group. A single group witnesses at most $p^2$
+edges. Keeping one edge per group used in this assignment therefore
+leaves at least a $1/p^2$ fraction. For each kept edge choose a source
+in its group. The associated sets $W_l(x)$ are disjoint and each
+joins its two chosen endpoints by way of their supports.
+
+Sample conflict-free targets in $Z$ as in Lemma~\ref{sparse}.
+For the kept edges with both ends sampled, contract each sampled
+support and each corresponding $W_l(x)$ separately. Keeping just
+the two required incidences per such $W_l(x)$ and suppressing these
+degree-two vertices gives a simple planar graph on at most $|Z|$
+vertices. Each kept edge appears with probability at least
+$2^{-2(D+1)}$. Thus we may use $s'=D+3p^2 2^{2(D+1)}$.
+
+In every induced subgraph there is a vertex of degree at most
+$2s'$. Repeated removal gives an order with at most $2s'$ later
+neighbors per vertex. Each nonempty clique is specified by its
+first vertex and a subset of those later neighbors. Every choice
+is such a clique, including singleton choices. Thus $F_0=2^{2s'}$
+suffices.
+\end{proof}
+
+Put $\theta=a/(7F_0)$ and discard groups with
+$m(I)\le\theta\min_{y\in I}m_y$. By summing Lemma~\ref{choices}
+over $Z=\{y:m_y\ge t\}$ for positive integral $t$, we obtain
+\[
+ \sum_I\min_{y\in I}m_y\le F_0\sum_y m_y .
+\]
+This last discard costs at most $an$. We have now accounted
+for the light links, the gaps, the bins, the exceptional centers,
+the unstable centers and the small groups.
+
+\subsection{Supports and masses after merging}
+
+For each remaining group replace its bags by their union and use
+the support
+\begin{equation}\label{newsupport}
+ S'_I=\bigcup_{x\in A_I} W_l(x)\ \cup\ \bigcup_{y\in I} S_y.
+\end{equation}
+All other surviving bags keep their supports. Each $W_l(x)$ in
+\eqref{newsupport} is joined by an edge to every indicated $S_y$.
+Thus the union is connected, even if a target has been discarded.
+The constituent sets have diameter at most $(2l+1)(L+1)$ and the
+complete bipartite incidence pattern has diameter at most two.
+A bound for the new diameter is $3(2l+1)(L+1)+2$.
+
+We next show that for every surviving group and $y\in I$,
+\begin{equation}\label{mcmp}
+ \theta 2^{-T} m_y < m(I) \le H m_y,\qquad
+ H=(d_0+1)^l A^l/\tau .
+\end{equation}
+The lower bound follows from the discard rule since all targets of
+$I$ lie in one bin. For the upper bound, each $x\in A_I$ has a
+witness $z\in B_P(x,l)$ with an upward link to $y$.
+Then $m_x\le A^l m_z$ and $w_{zy}\ge\tau m_z$. At most
+$(d_0+1)^l$ different sources can use the same $z$, by symmetry
+of distance in $P$. Summing and using \eqref{mass} proves the upper
+bound. The same argument summed over \emph{all} groups choosing
+$y$ gives $\sum_{I\ni y}m(I)\le Hm_y$, so a target belongs to at
+most $b_*=\lceil H2^T/\theta\rceil$ surviving choices.
+
+It remains to check which supports can meet. For two distinct new
+groups, the unions of the sets $W_l(x)$ are disjoint, and these
+sets avoid all chosen target supports. Thus two new groups can
+conflict only through equal or intersecting target supports.
+An unchanged surviving bag $z$ cannot have its support meet
+$W_l(x)$ for a merged source $x$. If it did, then
+$\dist_P(z,x)\le l+1$, so $z$ would be a source of the same group by
+\eqref{stable}. Consequently a new group conflicts with at most
+$p(D+1)(b_*+1)$ other bags. An unchanged bag conflicts with at most
+$D+(D+1)b_*$ bags. By \eqref{mcmp}, conflicts have masses comparable
+at factor
+\[
+ C'= A\max(1,H,2^T/\theta)^2 .
+\]
+Indeed a conflict between two new groups requires at most two
+comparisons in \eqref{mcmp} and one old support comparison.
+This proves the new state bounds.
+
+\subsection{A uniform chance of resolving each link}
+
+We finish the proof of the round estimate by checking that all
+previously resolved edges remain resolved if they survive, and
+by counting successful bit choices for an upward link.
+
+\begin{proof}[Proof of Lemma~\ref{round}]
+Links at comparable masses at factor $A$ in the frozen state belong
+to $P$. If both bags survive, they lie in the same bin and see the
+same targets by \eqref{stable}. They are either both unchanged or
+merged into the same bag. Thus no surviving edge of such a link
+is unresolved at factor $C'$. No internal edge becomes a crossing
+edge. Since $A\ge C$, all newly unresolved edges were unresolved
+before the round.
+
+For an upward link $xy$ with both ends stable, consider the event
+that $x$ has bit zero, the bin of $y$ has bit one, and all other bins
+represented in $Y_l(x)$ have bit zero. At most three target bins occur,
+and the source bin differs from all of them. The event has probability
+at least $1/16$. On this event $y\in I(x)$, and $y$ itself is not a
+source. Either the group of $x$ is discarded or \eqref{mcmp} gives
+comparability to $y$ at factor $C'$. Hence each original edge
+on the link is deleted or resolved on this event.
+
+Conditioning on everything up to the bit choices and summing over
+original edges proves \eqref{contraction}. The expected cost is at
+most $6an=\lambda n$. Take maxima of the bounds over the finite
+choices of gaps and radii.
+
+For locality, initially a vertex can identify its own singleton bag
+and support. Suppose a uniform radius suffices at each vertex to
+determine its bag, its support and its incident surviving edges.
+Inspecting these data at all vertices of a bag and at their neighbors
+recovers incident links, weights and neighboring bags. To find all
+conflicts one can inspect all bag vertices within distance $2L$
+of a fixed bag vertex, since each support has diameter at most $L$.
+One extra layer gives original degrees when needed. Each of these
+operations increases the required radius by a bounded amount.
+
+The tests of membership in $Y_l(x)$, exceptionality and stability
+involve only boundedly many successive neighborhood expansions.
+To find the entire group of a source $x$, fix any $y\in I(x)$.
+All members of the group have a set $W_l$ joined to $S_y$.
+Their vertices are therefore within a uniformly bounded distance
+of $x$'s vertices. Equivalently one may use the diameter bound
+for \eqref{newsupport} before the small groups are discarded.
+Checking each candidate there recovers the group without choosing
+a distinguished vertex. All operations commute with isomorphisms,
+as the bits depend only on bins. This proves locality and completes
+the round estimate.
+\end{proof}
+
+\section{A local partition of the weighted quotient}\label{part}
+
+Fix a state supplied by Proposition~\ref{terminal}. We will partition
+the quotient into pieces of bounded size while paying little for
+crossing links. The weights matter here. A single link might represent
+a positive fraction of all edges. Also the quotient need not be given
+with a planar embedding, since a bag may be disconnected in the
+original graph.
+
+\subsection{Separators in induced subgraphs}
+
+A weighted planar separator will be used only as an existence result.
+The local rule will search for small sets with inexpensive boundary
+and will never need to select a planar drawing.
+
+\begin{lemma}\label{sep}
+There is a constant $c_0$ depending only on $D,L,d$ such that for any
+nonempty set $U$ of bags one can remove at most $c_0\sqrt{|U|}$ of
+them and leave each component of the induced quotient on the remaining
+bags with at most $2|U|/3$ vertices.
+\end{lemma}
+\begin{proof}
+For each $x\in U$ choose a representative $v_x\in X_x$.
+For each link $xy$ of $Q[U]$ choose a witnessing edge of $F$.
+Within $G[S_x]$ join $v_x$ by paths of length at most $L$ to the
+endpoints in $X_x$ of these chosen edges. The resulting connected
+set $T_x$ contains at most $1+dL$ vertices. Form the planar
+subgraph consisting of the representatives, the paths and the
+chosen edges. Its order is at most $(1+dL)|U|$.
+
+Give each representative weight $1/|U|$ and all other vertices
+weight zero. The planar separator theorem of Lipton and Tarjan
+\cite[Theorem~4]{lt} gives a set of at most
+$2\sqrt{2(1+dL)|U|}$ vertices whose removal leaves every component
+with weight at most $2/3$. Remove each bag whose $T_x$ meets
+this separator. Any vertex belongs to at most $D+1$ supports, so
+we can take $c_0=2(D+1)\sqrt{2(1+dL)}$. A path in the remaining
+quotient connects its representatives by paths avoiding the separator.
+The weight bound proves the result.
+\end{proof}
+
+Recursion gives a useful unweighted consequence. For any positive
+integer $k$, removing at most
+\begin{equation}\label{rec}
+ \frac{c_1|U|}{\sqrt k},\qquad
+ c_1=\frac{c_0}{1-\sqrt{2/3}},
+\end{equation}
+bags suffices to leave all components of order at most $k$.
+Indeed at a node of the recursion containing $h>k$ bags, charge
+$c_0/\sqrt h$ to each bag. The total pays for that separator. For one
+bag, reading back from its last charge, successive charges decrease
+by factors at most $\sqrt{2/3}$. Its total is at most $c_1/\sqrt{k}$.
+
+\begin{lemma}\label{weighted}
+For every $\xi>0$ there exists a uniform integer $k\ge1$ such that
+every induced quotient $Q[U]$ has a partition into connected sets
+of at most $k$ bags for which the weight of crossing links is at most
+$\xi m(U)$, where $m(U)=\sum_{x\in U}m_x$.
+\end{lemma}
+\begin{proof}
+Let $h_x=\lfloor\log_2 m_x\rfloor$. Across a quotient link the
+two levels differ by at most $b=\lceil\log_2 C\rceil+1$.
+For an integer $T$ with $b/T\le\xi/2$, choose a uniform shift
+$\sigma\in\{0,\ldots,T-1\}$ and cut links between different
+values of $\lfloor(h_x+\sigma)/T\rfloor$. A link is cut with
+probability at most $b/T$. The total link weight in $Q[U]$ is
+at most $m(U)$ by \eqref{mass}, so some shift costs at most
+$\xi m(U)/2$.
+
+Within each resulting band $V$ the ratio of any two masses is
+at most $2^T$. Use \eqref{rec} on $V$ and isolate the removed bags
+as singleton parts. The cost within this band is at most
+\[
+ \frac{c_1|V|}{\sqrt{k}}\max_{x\in V}m_x
+ \le \frac{2^T c_1}{\sqrt{k}}m(V)
+\]
+for nonempty $V$, since the incident weight at each bag is bounded
+by its mass. Take $k$ large enough for the coefficient to be at
+most $\xi/2$ and use the remaining connected components as parts.
+\end{proof}
+
+\subsection{Selecting pieces with independent labels}
+
+The existence of a cheap partition guarantees many local choices.
+We give a selection rule whose radius and label alphabet depend only
+on the uniform bounds and the required cost. The alphabet bound will
+be important for the prediction error.
+
+\begin{lemma}\label{private}
+For every $\eta>0$, one can assign mutually independent uniform
+labels from a finite alphabet of size $a_0$ to the bags and use them
+to form a partition $\mathcal P$ of $Q$ with expected crossing weight
+at most $\eta n$. There is a uniform $s_0\ge1$ such that the part
+$\mathcal P(x)$ containing $x$ lies in $B_Q(x,s_0)$ and is determined
+by the weighted ball and labels there, including the masses. Both
+$s_0$ and $a_0$ are independent of $n$.
+\end{lemma}
+\begin{proof}
+Put $\alpha=\eta/14$ and take $k$ from Lemma~\ref{weighted} with
+$\xi=\alpha/4$. At any stage let $U$ consist of the bags yet to
+be assigned. An eligible set is a nonempty connected set $S$ of
+at most $k$ bags in $Q[U]$ with
+\[
+ w(S,U\setminus S)\le\alpha m(S),
+\]
+where $w$ sums link weights between the indicated sets.
+In a partition given by Lemma~\ref{weighted} the sum of the boundary
+weights of all parts is at most $2\xi m(U)$. Consequently the parts
+that fail the test have combined mass at most $m(U)/2$.
+At least half the mass of $U$ therefore lies at bags belonging to
+an eligible set.
+
+We use the following random selection simultaneously in $Q[U]$.
+With fresh independent fair bits on the bags, let $x$ propose a
+set if its bit is one and every other bit within distance $2k$ is
+zero. Each proposer examines all eligible sets containing it.
+If there is one, it proposes one such set using additional independent
+marks as follows. Give every bag a uniform mark in
+$\{1,\ldots,2b_0^2\}$, where $b_0=(d+1)^{2k+1}$ bounds the size of a
+radius-$(2k+1)$ ball. If any two marks in its radius-$k$ ball
+agree, the proposer abstains. Otherwise it chooses the eligible set
+whose increasing list of marks is lexicographically first.
+All candidates lie inside the radius-$(k-1)$ ball, and their boundary
+weights can be read at radius $k$. Distinct proposers are more than
+$2k$ apart. Thus their chosen sets are disjoint, and we assign each
+as a part and withdraw it from $U$.
+
+For a bag belonging to any eligible set, the probability that it
+itself proposes and has distinct marks is at least
+$p_0=2^{-b_0-1}$, by the union bound on equal pairs of marks and
+independence of the bits. Conditional on the past, the expected
+remaining mass is at most $(1-p_0/2)m(U)$. After a fixed number $t$
+of rounds with $7(1-p_0/2)^t\le\eta/2$, give each unassigned bag
+its own part. The expected cost of this last step is at most $\eta n/2$.
+Crossing links paid for at earlier rounds have total weight at most
+$\alpha\sum_x m_x\le\eta n/2$, since each selected part pays its
+boundary in the then remaining graph.
+
+The full string of $t$ bit and mark pairs is one uniform label from
+a fixed alphabet. To identify the selected set containing a bag,
+we need only inspect possible proposers within distance $k$ and
+their tests within distance $2k+1$. Thus the radius needed to recover
+a round from its predecessor is at most $3k+1$ in the original
+quotient. Iterating gives, for example, $s_0=t(3k+1)+k+1$.
+All comparisons use the marked graph, with abstention on ties,
+so the rule respects all isomorphisms.
+\end{proof}
+
+\section{Coordinating the cuts}\label{palette}
+
+Fix $\eta>0$ and apply Proposition~\ref{terminal} and
+Lemma~\ref{private} with this parameter. For now condition on the
+public choices giving the state. Write
+\[
+ B_x=B_Q(x,s_0),\qquad \beta=(d+1)^{s_0},
+\]
+so $|B_x|\le\beta$ and $y\in B_x$ if and only if $x\in B_y$.
+The law of $\mathcal P(x)$ can be computed by enumerating the
+labels in $B_x$. We first use this law without drawing any actual
+labels. The aim is to obtain cuts that depend only on common randomness
+wherever the possible component types occur too infrequently for
+concentration.
+
+\subsection{A common choice of a palette}
+
+Suppose that each bag has a class, determined by some local rule.
+We will choose these classes recursively. Define the palette at $x$
+to be the \emph{set} of classes present in $B_x$. For fixed $n$
+all possible palettes form a finite set, since the input graphs
+and public choices range over finite sets. Give these palettes an order
+common to all inputs. For a sample of the partition in
+Lemma~\ref{private}, associate to $x$ the first palette in that order
+among the palettes of the bags of $\mathcal P(x)$. Denote its law by
+$p_x$. If $x,y$ belong to the same part they receive the same palette
+in this experiment. Consequently
+\begin{equation}\label{tv}
+ \TV(p_x,p_y)=\tfrac12\sum_i |p_x(i)-p_y(i)|
+ \le \Prob[\mathcal P(x)\ne\mathcal P(y)] .
+\end{equation}
+Indeed the probability of equal outcomes under any coupling is at
+most $\sum_i\min(p_x(i),p_y(i))=1-\TV(p_x,p_y)$.
+
+We would like to sample from all the $p_x$ using only a single
+public order. Write $P_0=a_0^\beta$. Each probability is an integral
+multiple of $1/P_0$ since the classes are fixed and the random
+labels used at $x$ number at most $\beta$. Define
+\[
+ A_x^*=\{(i,h): i\text{ is a palette},\
+                    1\le h\le P_0p_x(i),\ h\in\mathbb Z\}.
+\]
+Choose a public uniform order $\pi$ of all pairs with $1\le h\le P_0$
+and color $x$ by the first coordinate of the earliest member of
+$A_x^*$ in this order. Its law is $p_x$. For $d_{xy}=\TV(p_x,p_y)$
+the intersection and union of the two sets have sizes
+$P_0(1-d_{xy})$ and $P_0(1+d_{xy})$, respectively.
+If the first member of the union lies in the intersection, then
+the colors agree. Thus
+\begin{equation}\label{coupling}
+ \Prob_\pi[\text{different colors at }x,y]
+ \le \frac{2d_{xy}}{1+d_{xy}}\le 2d_{xy}.
+\end{equation}
+Delete all links between different colors. By \eqref{tv},
+\eqref{coupling} and Lemma~\ref{private}, the expected weight
+deleted is at most $2\eta n$.
+
+\subsection{Private refinement of large color components}
+
+Let $M\ge 1$ be an integer with $P_0\beta\le\eta\sqrt M$ and
+set $K=M\beta^2$. The choice of $K$ comes after fixing the random
+partition rule, so its radius and alphabet are independent of $K$.
+Consider the connected components of the quotient after the cuts
+between colors. Inside each component of at most $K$ bags keep all
+remaining links. Inside every larger component retain a link $xy$
+only if $x,y$ belong to the same part of an independently sampled
+partition $\mathcal P$ of the \emph{whole} quotient. We use one
+fresh collection of private labels for this sample. These additional
+cuts have expected weight at most $\eta n$, since they are a subset
+of the crossing links of that partition.
+
+A large component can occur only where the classes repeat many times.
+This follows from using the actual palettes as colors, rather than
+only their individual classes.
+
+\begin{lemma}\label{many}
+Every class represented in a monochromatic component of more than
+$K$ bags occurs at more than $M$ bags of the quotient.
+\end{lemma}
+\begin{proof}
+Let $i$ be the common color. At each bag $x$ of the component,
+$p_x(i)>0$, so some $z\in B_x$ has palette $i$. As $x\in B_z$,
+the class of $x$ belongs to $i$. Hence $i$ contains every class
+represented in the component. Each possible $z$ accounts for at
+most $\beta$ bags $x$, so there are more than $K/\beta$ such
+centers $z$. Each $B_z$ contains a representative of each class
+in $i$. One representative belongs to at most $\beta$ such balls.
+The number of distinct representatives of each class exceeds
+$K/\beta^2=M$.
+\end{proof}
+
+In the original graph keep the edges of $F$ internal to bags and
+those on the retained links. Denote the resulting spanning graph by
+$L$. For each bag $x$, write $Z_x$ for the vector whose coordinate
+$t$ counts vertices of $X_x$ in components of $L$ of type $t$.
+We have $\|Z_x\|_1=|X_x|$ and
+\begin{equation}\label{sumz}
+ h_L=h_{\rm iso}+\sum_x Z_x ,
+\end{equation}
+where $h_{\rm iso}$ accounts for all vertices withdrawn from the bags
+during the public rounds. They are isolated.
+
+With the public data fixed, $Z_x$ depends on private labels only in
+$B_x$. In a small monochromatic component it is deterministic.
+In a large one the final quotient component of $x$ lies in
+$\mathcal P(x)$. Given this part, one can trace the links of its
+induced subgraph that have the common color of $x$. Every reached
+bag lies in the same large monochromatic component as $x$.
+All original edges retained there, including those within bags,
+are known. Exploring the corresponding vertices of $G$ determines
+the component of each vertex in $X_x$, even if this set is
+disconnected. In either case $Z_x$ takes at most $P_0$ possible
+values.
+
+\section{Concentration after successive refinements}\label{variance}
+
+The bound on the number of possible vectors at one bag does not by
+itself control the number of different vectors across bags. We now
+refine the classes to put together bags of the same size with the
+same possible vectors. A refinement could split a large class into
+many small ones. We average over levels to pay for this loss of
+multiplicity only once per bag.
+
+\begin{construction}\label{levels}
+Choose a positive integer $J_0$ with $J_0\eta\ge 2$.
+The level-zero class of $x$ is its size $|X_x|$. Given level $j$
+classes, perform the construction of Section~\ref{palette} for
+every possible public order at that level. At level $j+1$ record
+the level $j$ class together with the function
+\[
+ \pi\longmapsto \{Z_x:\text{all private label assignments at level }
+                         j\text{ with order }\pi\}.
+\]
+Two bags are in the same new class exactly when these records agree.
+Repeat through level $J_0$. For the actual decomposition, choose
+$j$ uniformly from $0,\ldots,J_0-1$ and use a uniform public order
+at that level, independently of the previous public choices.
+\end{construction}
+
+The sets indexing the orders can always be fixed before seeing the
+input. At each level use the union of possible classes over all
+graphs of order $n$ and all earlier public choices, with all their
+possible palettes. The private partition operates with labels from
+the same alphabet at every level.
+
+\begin{lemma}\label{variancebound}
+For the graph $L$ of Construction~\ref{levels}, conditional on the
+state after the public rounds, the expected value of
+$\|h_L-\E_{\rm priv}h_L\|_1$ is at most $2\eta n$. The inner
+expectation fixes the level and the public order as well.
+\end{lemma}
+\begin{proof}
+Let $f_j(x)$ be the number of bags in the level $j$ class of $x$.
+These numbers decrease weakly with $j$. Fix a level $j$ and an
+order $\pi$ and consider a level-$(j+1)$ class $A$ of $\ell$ bags
+of common size $c$. Their common set of possible vectors has size
+at most $P_0$. If it has size one there is no fluctuation.
+Otherwise every bag of $A$ lies in a large monochromatic component,
+so $f_j(x)>M$ on $A$ by Lemma~\ref{many}.
+
+For each possible vector $q$ let $N_q$ count the bags $x\in A$
+with $Z_x=q$. Two such indicators are independent when the two
+balls $B_x$ are disjoint. For each $x$ at most $\beta^2$ bags
+have balls meeting $B_x$, including $x$ itself, since every bag
+of $B_x$ lies in at most $\beta$ balls. Each covariance is at most
+one. Hence $\Var(N_q)\le\ell\beta^2$. With all expectations in
+the next display over private labels, we get
+\begin{align*}
+ \E\left\|\sum_{x\in A}(Z_x-\E Z_x)\right\|_1
+ &\le \sum_q\|q\|_1\,\E|N_q-\E N_q|\\
+ &\le c P_0\beta\sqrt{\ell}.
+\end{align*}
+For $\ell>M$ this is at most $\eta c\ell$ by the choice of $M$.
+For $\ell\le M$ the triangle inequality gives $2c\ell$, and this
+latter charge is needed only if $f_j(x)>M\ge f_{j+1}(x)$.
+
+Summing over classes and using \eqref{sumz}, the expected deviation
+at level $j$ is bounded for every $\pi$ by
+\[
+ \eta n+2\sum_{x:\,f_j(x)>M\ge f_{j+1}(x)} |X_x|.
+\]
+Each bag contributes to the second term for at most one $j$.
+Averaging over orders and levels gives $(\eta+2/J_0)n\le 2\eta n$.
+\end{proof}
+
+\subsection{Recovering the prediction from an unmarked ball}
+
+We verify that the public rule can be evaluated on a ball of the
+original graph. This is essential because the input gives no
+correspondence between the vertices of distinct balls.
+
+\begin{proof}[Proof of Proposition~\ref{prediction}]
+Take $\eta=\delta/6$. The seed $u$ consists of the public choices
+for Proposition~\ref{terminal}, the level and the order. At a vertex
+$v$ the prediction is the conditional distribution of the type of
+its component in $L$ given $u$, regarded as a vector on
+$\mathcal T_n$. Its sum over vertices is $\E_{\rm priv}h_L$.
+
+We check locality inductively. The state, including incident links
+and full bags, is locally determined by Lemma~\ref{round} and the
+last two cuts of Proposition~\ref{terminal}. A ball of any fixed
+radius in the quotient, with all its bags and their original edges,
+can be explored within a uniformly bounded radius in $G$. Indeed
+each move to a neighboring bag uses an edge of $G$ and at most
+$L$ steps within each of the two supports. At the vertices reached
+one adds the fixed radius needed to identify the state. Sizes,
+and therefore level-zero classes, are locally available.
+
+If level $j$ classes are locally available, the palette laws use
+the classes in quotient balls of radius $2s_0$ and the finite label
+experiment of Lemma~\ref{private}. For any fixed order this gives all
+colors locally. Exploring to distance $K$ along links of one color
+decides whether the monochromatic component has more than $K$ bags.
+Indeed, if the exploration has not exhausted the component, a path
+to a vertex farther away already exhibits $K+1$ distinct bags.
+For a small component we have found the full component. For a large
+one, enumeration of the private labels in $B_x$ suffices by the
+argument following \eqref{sumz}. Thus the record for level $j+1$
+is local, including its entries for all orders. Taking all entries
+does not increase the radius. The same enumeration gives the
+conditional law at each original vertex of $X_x$ by counting label
+assignments. A withdrawn vertex gets the unit vector at the isolated
+type. This induction runs for a fixed number of levels. All the
+bounds on radii involve only the accuracy and the earlier uniform
+bounds. We can therefore use a single radius $r\ge1$ independent
+of $n$. The constructions commute with rooted isomorphisms since
+we average over all private labels and the public order compares
+objects defined in common across the graphs.
+
+The expected deletions are at most $\eta n$ for the state,
+$2\eta n$ for cuts between colors and $\eta n$ for private
+refinement. By Lemma~\ref{variancebound} the expected deviation is
+at most $2\eta n$. Their sum is at most $\delta n$. For each $u$
+and graph, choose a private assignment with combined loss at most
+its conditional expectation. Its graph $L_u$ satisfies
+\eqref{loss} after averaging over $u$.
+\end{proof}
+
+\section{Formal statement and provenance}\label{formal}
+
+The formal target \texttt{TCS500.Full.D.planarLocal} in the
+Atlas formulation of TCS-4376 \cite{atlas} uses a simple symmetric
+Boolean adjacency matrix and a witness for a crossing-free straight-line
+drawing. Every finite simple planar graph admits such a drawing
+by F\'ary's theorem \cite[p.~229]{fary}.
+The rooted comparison uses a permutation of all vertices
+preserving the induced ball and mapping its root to the other root.
+A rooted isomorphism of the two balls extends to such a permutation
+by any bijection of the complements. The permutation witnessing
+agreement of the multisets can differ from each of these individual
+extensions and from the final edit bijection. The edit count compares
+the two matrices only above the diagonal.
+
+The Prove2Me submission under the name ryo \cite{ryo} was accepted
+on 25 December 2026 (UTC). The main Lean proof applies a reduction
+from the prediction statement to a proof of that statement.
+The supporting proofs treat the merging step, the iteration of public
+rounds, the cost of the private partition and the final prediction.
+The proof here uses the weighted planar separator theorem directly
+and gives a separate selection rule for the local partition in
+Lemma~\ref{private}. The Lean development includes adaptations from
+Google DeepMind's \texttt{formal-papers} library \cite{dm}.
+
+\paragraph{Verification and authorship.}
+OpenAI Codex assisted Ryo Fukano with the proof, formalization and
+exposition. Prove2Me checked the formal submissions in Lean 4.33.1.
+The prose proof and its correspondence with the formal statements
+have not been independently verified by a human.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "Tetrahedron": {
+    "theorem": "tetrahedron_two_vertex_quasigeodesic_edge",
+    "theorem_url": "https://prove2.me/theorems/88853e9f-f035-596d-ab1c-dabd434f7902",
+    "submission_url": "https://prove2.me/submissions/ac5bdedb-fe9c-432f-96f8-e1379e3ea58f",
+    "account": "ryo",
+    "submitted": "2026-12-27T12:46:11.446013+00:00",
+    "accepted": "2026-12-27T12:49:01.282758+00:00",
+    "status": "ACCEPTED",
+    "source": "Submitted/Tetrahedron.lean",
+    "sha256": "2f9541df9b71a1e3a91db216d3cccfc1ab9c074c4a423d56c4ff11b9caf3140f",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  }
+}

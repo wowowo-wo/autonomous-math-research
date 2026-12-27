@@ -8,6 +8,11 @@ These instructions apply to this repository. Start with [README.md](README.md), 
 | --- | --- | --- |
 | 001 | `001-lights-out` | `LightsOut` |
 | 002 | `002-spider-cooling` | `SpiderCooling` |
+| 003 | `003-markov` | `MarkovTest` |
+| 004 | `004-planar` | `PlanarLocal` |
+| 005 | `005-tetrahedron` | `Tetrahedron` |
+
+Results 003–005 each have an independent `lakefile.lean` and Lean 4.33.1 toolchain in their source directory. Keep the submitted sources byte-identical. Generate replay modules using the result verifier.
 
 Use the `projects` mapping in [verify.py](verify.py) for execution. Match it against the catalogue and [Lake configuration](lean/lakefile.toml). Never infer a result ID from an internal lemma number, a date or the order of files. Keep published IDs stable. The date directory `20261227/` is a compatibility entry point for the original two results only.
 

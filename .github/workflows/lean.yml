@@ -7,16 +7,31 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        result: ["001", "002"]
+        include:
+          - {result: "001", version: "4.36.0", flag: "--lean"}
+          - {result: "002", version: "4.36.0", flag: "--lean"}
+          - {result: "003", version: "4.33.1", flag: "--lean433", project: MarkovTest}
+          - {result: "004", version: "4.33.1", flag: "--lean433", project: PlanarLocal}
+          - {result: "005", version: "4.33.1", flag: "--lean433", project: Tetrahedron}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Install Lean from the official release
+        env:
+          VERSION: ${{ matrix.version }}
         run: |
           set -eu
-          curl --fail --location https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location "https://github.com/leanprover/lean4/releases/download/v$VERSION/lean-$VERSION-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Prepare pinned mathlib dependencies
+        if: matrix.project
+        working-directory: lean/AutonomousMath/${{ matrix.project }}
+        run: |
+          python3 verify.py --generate-only
+          lake exe cache get $(grep -rhE '^(public )?import Mathlib\.' .lake/replay --include='*.lean' | awk '{print $NF}' | sort -u)
       - name: Check hashes, tests, proofs and axioms
-        run: python3 verify.py "${{ matrix.result }}" --lean "$RUNNER_TEMP/lean-4.36.0-linux/bin/lean"
+        run: python3 verify.py "${{ matrix.result }}" "${{ matrix.flag }}" "$(command -v lean)"

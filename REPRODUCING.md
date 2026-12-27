@@ -1,11 +1,34 @@
 # Reproducing the results
 
-Run these commands from the repository root with Python 3.10 or later and Lean 4.36.0. Both use only their standard distributions. Select `001` or `002` immediately after `verify.py` to check just one result. With no identifier, the verifier checks both.
+Python 3.10 or later suffices for `python verify.py --quick` (file integrity) and `python verify.py --tests` (also independent computations). Both commands cover all five results unless you specify a result number.
+
+## Results 003–005
+
+Each result has its own Lake project and a pinned Lean 4.33.1 and mathlib environment. Install the toolchain with elan. For example, run the following from the repository root for 003.
+
+```sh
+cd lean/AutonomousMath/MarkovTest
+lake exe cache get
+cd ../../..
+python verify.py 003
+```
+
+For 004 substitute [PlanarLocal](lean/AutonomousMath/PlanarLocal/), and for 005 use [Tetrahedron](lean/AutonomousMath/Tetrahedron/). The three manifests have the same mathlib revision. To reuse one prepared cache for all three, specify the packages directory. With both Lean versions installed, the following command rebuilds all five results.
+
+```sh
+python verify.py --lean /path/to/4.36.0/bin/lean --lean433 /path/to/4.33.1/bin/lean --packages lean/AutonomousMath/MarkovTest/.lake/packages
+```
+
+Each verifier builds fresh modules, checks the SHA-256 hashes of the submissions and checks their axiom reports. [MarkovTest](lean/AutonomousMath/MarkovTest/) contains one proof. PlanarLocal links six independent submissions, so its run may be long. Tetrahedron verifies the explicit example. Its perturbation argument appears only in the paper.
+
+## Results 001–002
+
+Run these commands from the repository root with Python 3.10 or later and Lean 4.36.0. Both use only their standard distributions. Select `001` or `002` immediately after `verify.py` to check just one result. Without an identifier, a full run also needs the 4.33.1 environment above.
 
 ```sh
 python verify.py --quick
 python verify.py --tests
-python verify.py --lean /path/to/lean
+python verify.py 001 --lean /path/to/lean
 ```
 
 The first command compares each result's files with its SHA-256 manifest. The second also runs the Python tests. The last runs both checks and compiles the proofs in empty temporary directories, checking the reported axioms. Supply the actual path to the Lean executable.
