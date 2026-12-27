@@ -1,0 +1,43 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lift
+'Boyles.Lift.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radii
+'Boyles.Lift.twice' depends on axioms: [propext, Quot.sound]
+Descent
+'Boyles.Lift.vanished' depends on axioms: [propext, Quot.sound]
+'Boyles.Lift.dropX' depends on axioms: [propext, Quot.sound]
+Twelve
+'Boyles.Lift.periodTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reflect
+'Boyles.Lift.liftEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip
+'Boyles.Lift.constraint' depends on axioms: [propext]
+'Boyles.Lift.firstTwo' does not depend on any axioms
+Quadrant
+'Boyles.Lift.quadrant' depends on axioms: [propext]
+Reduce71
+'Boyles.Lift.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boyles.Lift.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Patterns
+'Boyles.Lift.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+Basis71
+'Boyles.Lift.explicitBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boyles.Lift.conjecture51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boyles.Lift.infinitelyMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+Boyles
+'Boyles.counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ nonunique3248._native.native_decide.ax_1_1,
+ unique56._native.native_decide.ax_1_1]
+BoxBits
+'Boyles.Lift.localEq' depends on axioms: [propext, Quot.sound]
+Kernel71
+'Boyles.Lift.bitsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boyles.Lift.trivialIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boyles.Lift.conjecture52_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ nonunique3248._native.native_decide.ax_1_1,
+ unique56._native.native_decide.ax_1_1]
+13 modules, 20 axiom reports PASS

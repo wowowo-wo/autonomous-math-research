@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite this repository as a whole using this record. For an individual collection, use the CITATION.cff in its dated directory."
+type: software
+title: "Autonomous Mathematical Research"
+authors:
+  - family-names: Fukano
+    given-names: Ryo
+    orcid: "https://orcid.org/0009-0001-8331-128X"
