@@ -12,8 +12,8 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 
 | ID | Question | Manuscript | Lean |
 | --- | --- | --- | --- |
-| 001 | [Which square Lights Out boards have nullity two?](preprints/001-lights-out/) | [PDF](preprints/001-lights-out/paper.pdf) | [LightsOut](lean/AutonomousMath/LightsOut/) |
-| 002 | [How long can a spider graph take to cool?](preprints/002-spider-cooling/) | [PDF](preprints/002-spider-cooling/paper.pdf) | [SpiderCooling](lean/AutonomousMath/SpiderCooling/) |
+| 001 | [Which square Lights Out boards have nullity two?](preprints/001-lights-out/) | [PDF](preprints/001-lights-out/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25697964) | [LightsOut](lean/AutonomousMath/LightsOut/) |
+| 002 | [How long can a spider graph take to cool?](preprints/002-spider-cooling/) | [PDF](preprints/002-spider-cooling/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698018) | [SpiderCooling](lean/AutonomousMath/SpiderCooling/) |
 
 [Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
