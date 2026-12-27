@@ -6,6 +6,8 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 
 **Verification status.** Lean 4.36.0 checked the formal proofs. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with research and writing. See [disclosure and limits](AI_DISCLOSURE.md).
 
+[利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
+
 ## Research
 
 | ID | Question | Manuscript | Lean |
