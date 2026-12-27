@@ -9,3 +9,6 @@ repository-code: "https://github.com/wowowo-wo/autonomous-math-research"
 license: Apache-2.0
 title: "Local Neighborhoods Determine Planar Graphs up to Small Edit Distance"
 version: "0.1.0"
+doi: "10.5281/zenodo.25698285"
+date-released: 2026-12-27
+url: "https://zenodo.org/records/25698285"

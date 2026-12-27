@@ -14,9 +14,9 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | --- | --- | --- | --- |
 | 001 | [Which square Lights Out boards have nullity two?](preprints/001-lights-out/) | [PDF](preprints/001-lights-out/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25697964) | [LightsOut](lean/AutonomousMath/LightsOut/) |
 | 002 | [How long can a spider graph take to cool?](preprints/002-spider-cooling/) | [PDF](preprints/002-spider-cooling/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698018) | [SpiderCooling](lean/AutonomousMath/SpiderCooling/) |
-| 003 | [Testing Symmetric Markov Chains from One Trajectory with O(n/ε) Transitions](preprints/003-markov/) | [PDF](preprints/003-markov/paper.pdf) | [MarkovTest](lean/AutonomousMath/MarkovTest/) |
-| 004 | [Local Neighborhoods Determine Planar Graphs up to Small Edit Distance](preprints/004-planar/) | [PDF](preprints/004-planar/paper.pdf) | [PlanarLocal](lean/AutonomousMath/PlanarLocal/) |
-| 005 | [A two-vertex quasigeodesic that misses part of the joining edge](preprints/005-tetrahedron/) | [PDF](preprints/005-tetrahedron/paper.pdf) | [Tetrahedron](lean/AutonomousMath/Tetrahedron/) |
+| 003 | [Testing Symmetric Markov Chains from One Trajectory with O(n/ε) Transitions](preprints/003-markov/) | [PDF](preprints/003-markov/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698267) | [MarkovTest](lean/AutonomousMath/MarkovTest/) |
+| 004 | [Local Neighborhoods Determine Planar Graphs up to Small Edit Distance](preprints/004-planar/) | [PDF](preprints/004-planar/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698285) | [PlanarLocal](lean/AutonomousMath/PlanarLocal/) |
+| 005 | [A two-vertex quasigeodesic that misses part of the joining edge](preprints/005-tetrahedron/) | [PDF](preprints/005-tetrahedron/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698290) | [Tetrahedron](lean/AutonomousMath/Tetrahedron/) |
 
 [Overview of 001–002](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 

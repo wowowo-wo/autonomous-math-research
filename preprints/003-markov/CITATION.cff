@@ -9,3 +9,6 @@ repository-code: "https://github.com/wowowo-wo/autonomous-math-research"
 license: Apache-2.0
 title: "Testing Symmetric Markov Chains from One Trajectory with O(n/ε) Transitions"
 version: "0.1.0"
+doi: "10.5281/zenodo.25698267"
+date-released: 2026-12-27
+url: "https://zenodo.org/records/25698267"

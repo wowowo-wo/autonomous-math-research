@@ -1,5 +1,9 @@
 # Local Neighborhoods Determine Planar Graphs up to Small Edit Distance
 
+Version 0.1.0 · [10.5281/zenodo.25698285](https://doi.org/10.5281/zenodo.25698285)
+
+All versions · [10.5281/zenodo.25698284](https://doi.org/10.5281/zenodo.25698284)
+
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Japanese notes](../../research_notes/004-planar/) · [Checks](../../computational/004-planar/check.py)
 
 Ryo Fukano · Prove2Me account [ryo](https://prove2.me/submissions/865b0abb-7064-4e1c-a5fe-a1486c1f7bba) · Result 004

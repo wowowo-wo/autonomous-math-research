@@ -9,3 +9,6 @@ repository-code: "https://github.com/wowowo-wo/autonomous-math-research"
 license: Apache-2.0
 title: "A two-vertex quasigeodesic that misses part of the joining edge"
 version: "0.1.0"
+doi: "10.5281/zenodo.25698290"
+date-released: 2026-12-27
+url: "https://zenodo.org/records/25698290"

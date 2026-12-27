@@ -1,5 +1,9 @@
 # Testing Symmetric Markov Chains from One Trajectory with O(n/ε) Transitions
 
+Version 0.1.0 · [10.5281/zenodo.25698267](https://doi.org/10.5281/zenodo.25698267)
+
+All versions · [10.5281/zenodo.25698266](https://doi.org/10.5281/zenodo.25698266)
+
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Japanese notes](../../research_notes/003-markov/) · [Checks](../../computational/003-markov/check.py)
 
 Ryo Fukano · Prove2Me account [ryo](https://prove2.me/submissions/e50793b9-733c-4ebc-9ffb-9bee9748f5d2) · Result 003

@@ -1,5 +1,9 @@
 # A two-vertex quasigeodesic that misses part of the joining edge
 
+Version 0.1.0 · [10.5281/zenodo.25698290](https://doi.org/10.5281/zenodo.25698290)
+
+All versions · [10.5281/zenodo.25698289](https://doi.org/10.5281/zenodo.25698289)
+
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Japanese notes](../../research_notes/005-tetrahedron/) · [Checks](../../computational/005-tetrahedron/check.py)
 
 Ryo Fukano · Prove2Me account [ryo](https://prove2.me/submissions/ac5bdedb-fe9c-432f-96f8-e1379e3ea58f) · Result 005

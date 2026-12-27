@@ -8,13 +8,13 @@
 | --- | --- | --- | --- |
 | 001 · Lights Out | [PDF](preprints/001-lights-out/paper.pdf) | [証明](research_notes/001-lights-out/) | [CITATION.cff](preprints/001-lights-out/CITATION.cff) |
 | 002 · クモ型木 | [PDF](preprints/002-spider-cooling/paper.pdf) | [証明](research_notes/002-spider-cooling/PROOF.md) | [CITATION.cff](preprints/002-spider-cooling/CITATION.cff) |
-| 003 · マルコフ連鎖の同一性検定 | [PDF](preprints/003-markov/paper.pdf) | [解説](research_notes/003-markov/) | [CITATION.cff](preprints/003-markov/CITATION.cff) |
-| 004 · 平面グラフと局所近傍 | [PDF](preprints/004-planar/paper.pdf) | [解説](research_notes/004-planar/) | [CITATION.cff](preprints/004-planar/CITATION.cff) |
-| 005 · 四面体の準測地線 | [PDF](preprints/005-tetrahedron/paper.pdf) | [解説](research_notes/005-tetrahedron/) | [CITATION.cff](preprints/005-tetrahedron/CITATION.cff) |
+| 003 · マルコフ連鎖の同一性検定 | [PDF](preprints/003-markov/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698267) | [解説](research_notes/003-markov/) | [CITATION.cff](preprints/003-markov/CITATION.cff) |
+| 004 · 平面グラフと局所近傍 | [PDF](preprints/004-planar/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698285) | [解説](research_notes/004-planar/) | [CITATION.cff](preprints/004-planar/CITATION.cff) |
+| 005 · 四面体の準測地線 | [PDF](preprints/005-tetrahedron/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698290) | [解説](research_notes/005-tetrahedron/) | [CITATION.cff](preprints/005-tetrahedron/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-今回の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。全版共通の DOI は各論文の README に記載しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。全版共通の DOI は各論文の README に記載しています。
 
 ## 手元で確かめる
 
