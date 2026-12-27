@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this work if you use its proofs or software."
+type: software
+title: "A Polynomial-Time Algorithm for the Cooling Number of Spider Graphs, Formalized in Lean 4"
+version: "0.1.0-rc1"
+authors:
+  - family-names: Fukano
+    given-names: Ryo
+    orcid: "https://orcid.org/0009-0001-8331-128X"

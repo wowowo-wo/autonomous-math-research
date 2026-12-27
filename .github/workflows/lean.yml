@@ -1,0 +1,22 @@
+name: Verify formalizations
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        result: ["001", "002"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Lean from the official release
+        run: |
+          set -eu
+          curl --fail --location https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+      - name: Check hashes, tests, proofs and axioms
+        run: python3 verify.py "${{ matrix.result }}" --lean "$RUNNER_TEMP/lean-4.36.0-linux/bin/lean"

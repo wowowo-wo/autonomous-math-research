@@ -1,0 +1,152 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Two Conjectures of Boyles on Square Lights Out: A Proof and a Counterexample in Lean 4}
+\author{Ryo Fukano}
+\date{Research note 001 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quiet pattern on a square Lights Out board is a set of buttons whose
+combined presses leave every light unchanged. We give an explicit basis of
+two quiet patterns on every board of side $2\cdot3^k-1$ for positive $k$.
+A descent on the periods of a reflected solution reduces uniqueness to
+the board of side five. We also show that the nullity changes when the side
+increases from $57-1$ to $57^2-1$. These results prove Conjecture 5.1
+and disprove Conjecture 5.2 of Boyles.
+\end{abstract}
+
+\section{Two questions about nullity}
+Pressing a button toggles its light and its horizontal and vertical neighbours.
+Only the parity of each press count matters. Thus the quiet patterns on an
+$n$ by $n$ board form a binary vector space. Write $d_n$ for its dimension.
+Boyles \cite[Section 5]{boyles} conjectured that $d_n=2$ infinitely often,
+in particular for $n=2\cdot3^k-1$. A second conjecture predicts
+$d_{a^k-1}=d_{a-1}$ for every odd positive integer $a$ with $21\nmid a$
+and every positive integer $k$.
+
+\begin{theorem}
+For $k\ge1$ and $n=2\cdot3^k-1$, a basis is given by the indicator
+$P(i,j)=[3\nmid i][j\text{ odd}]$ and its transpose $Q$.
+\end{theorem}
+The second conjecture fails at $a=57$, $k=2$, since $d_{56}=0$
+and $d_{3248}>0$.
+
+\paragraph{Organization.} We first show that reflection reduces the
+infinite family to a single finite calculation. We then use the same row
+recurrence to compare the two kernels in the counterexample.
+\paragraph{Conventions and notation.} Rows and columns start at one.
+All sums are over $\mathbb F_2$. Brackets denote indicator functions.
+A board has a frame of zeros at coordinates $0,n+1$.
+
+\section{Descent of periods}
+A quiet pattern $f$ satisfies
+\begin{equation}\label{quiet}
+ f(i,j)=f(i-1,j)+f(i+1,j)+f(i,j-1)+f(i,j+1).
+\end{equation}
+The sequence $[3\nmid i]$ equals the sum of its two neighbours,
+whereas the two neighbours of $[j\text{ odd}]$ sum to zero.
+Both factors vanish on their respective frame lines since $6\mid n+1$.
+Hence $P$ and $Q$ satisfy \eqref{quiet}. Their values at $(1,1),(1,2)$
+are $(1,0)$ and $(1,1)$, respectively. It suffices to prove that these
+two positions determine every solution.
+
+Reflect the board repeatedly in its frame lines. Opposite neighbours
+on either side of a reflection line agree, so \eqref{quiet} holds on the
+lines as well. Each coordinate has period $2(n+1)=4\cdot3^k$.
+Let $X(r)$ sum the two translations by $\pm r$ along the first axis,
+and define $Y(r)$ along the second. Squaring a sum of commuting
+translations in characteristic two gives the sum of their squares. Thus
+\begin{equation}\label{radii}
+ (X(r)+Y(r))f=f\qquad(r=1,2,4,8,\ldots).
+\end{equation}
+
+\begin{lemma}
+If $3p$ is a period in both coordinates and $p=4\cdot3^{s+1}$ for
+$s\ge0$, then $p$ is a period in both coordinates.
+\end{lemma}
+\begin{proof}
+Put $A=4^{3^s}$. Then $A=1+3^{s+1}u$ with $u\equiv1\pmod3$.
+For $s=0$ we have $u=1$. Cubing the expression for $A$ gives
+the next coefficient $u+3^{s+1}u^2+3^{2s+1}u^3$, again one modulo three.
+Hence $4A$ and $4A^2$ are congruent to $4+p$ and $4-p$ modulo $3p$.
+Adding \eqref{radii} at these two powers of two gives
+\[
+ C=X(p)X(4)f=Y(p)Y(4)f,
+\]
+since $X(4+p)+X(4-p)=X(p)X(4)$ and likewise for $Y$.
+On these periodic functions $X(p)^2=X(2p)=X(p)$ and similarly for $Y$.
+Thus $X(p)C=Y(p)C=C$. The function $C$ is a sum of translates of $f$,
+so the same two equations applied to $C$ give $X(4)C=Y(4)C$.
+Equation \eqref{radii} at $r=4$ now gives $C=0$.
+
+Set $g=X(p)f$. Since $X(4)g=0$, the first coordinate of $g$ has
+period eight. As $8\mid 2p$, we obtain $X(p)g=0$. Idempotence gives
+$X(p)g=g$, so $g=0$. The first coordinate of $f$ therefore has periods
+$2p$ and $3p$, hence also their difference $p$. Interchanging the axes
+gives the second assertion.
+\end{proof}
+
+\section{Determination by the first row}
+Iterating the lemma gives period twelve. Since $n+1\equiv6\pmod{12}$,
+row and column six vanish. We can therefore solve on the first five
+rows and columns with a zero frame.
+
+For width $m$, let $H$ add the left and right neighbours of a row
+with zero padding. Starting from $b_0=0,b_1=x$, equation \eqref{quiet}
+determines the remaining rows by
+\begin{equation}\label{row}
+ b_{t+1}=b_{t-1}+b_t+Hb_t.
+\end{equation}
+For $m=5$ the five iterations give $b_6=(H^5+H^4)x$.
+Equivalently, testing the 32 rows with the code below gives exactly
+$0,14,21,27$ for the initial rows with $b_6=0$, reading column one as
+the low bit. Their low two bits are distinct. Thus the first two
+positions determine the first five entries, then the entire five-column
+strip by \eqref{row}, and finally every column by the transposed recurrence.
+This proves Theorem 1.
+
+\section{A counterexample at 57}
+For side $m$ write $F_m(x)=b_{m+1}$. The quiet space is isomorphic to
+$\ker F_m$ by restriction to the first row. The following Python code
+specifies the finite calculations. Each retained column has a distinct
+highest set bit, so its count gives the rank by binary elimination.
+\begin{verbatim}
+def F(m, x):
+    a, mask = 0, (1 << m) - 1
+    for _ in range(m):
+        a, x = x, (a ^ x ^ (x << 1) ^ (x >> 1)) & mask
+    return x
+
+def rank(m):
+    piv = {}
+    for j in range(m):
+        x = F(m, 1 << j)
+        while x and x.bit_length() in piv:
+            x ^= piv[x.bit_length()]
+        if x:
+            piv[x.bit_length()] = x
+    return len(piv)
+\end{verbatim}
+The ranks for $56$ and $3248$ are $56$ and $3212$.
+Consequently the first kernel is trivial and the second contains a
+nonzero vector. Since $57$ is odd and $21\nmid57$, this contradicts
+Conjecture 5.2.
+
+The formal proof needs only the distinction between zero and positive
+nullity. In \texttt{Boyles.lean}, two compiled checks verify a left inverse
+on the standard basis for side 56 and a nonzero initial row
+\texttt{seed} with zero terminal row for side 3248. These checks use
+\texttt{native\_decide}, so they rely on the Lean compiler and runtime.
+The precise value $d_{3248}=36$ comes from the separate elimination above.
+
+\paragraph{Verification and authorship.}
+OpenAI Codex assisted with the research, proofs, implementation and exposition.
+Lean 4.36.0 checked the formal proofs. No human has verified the results or
+the correspondence of the formal statements with the original questions.
+The prose and Python programs have not been formally verified.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

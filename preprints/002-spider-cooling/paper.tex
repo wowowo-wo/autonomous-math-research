@@ -1,0 +1,240 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A Polynomial-Time Algorithm for the Cooling Number of Spider Graphs, Formalized in Lean 4}
+\author{Ryo Fukano}
+\date{Research note 002 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cooling spreads one edge per round from all cold vertices. If any warm
+vertices remain, a player must cool one of them. We give a polynomial-time
+algorithm for maximizing the number of rounds on a spider with arbitrary
+arm lengths. The number of arms is part of the input. We convert the
+problem into an assignment of two ordered lists of times to arms. An
+exchange argument bounds the number of unfinished groups that a dynamic
+program must retain. The Lean formalization proves correctness and a
+polynomial bound on counted operations in terms of the number of vertices.
+\end{abstract}
+
+\section{Cooling a spider}
+A spider consists of paths meeting only at a common endpoint, the centre.
+The paths are its arms. All vertices start warm. At the start of each round
+all neighbours of cold vertices become cold simultaneously. If possible,
+we must then choose one warm vertex to cool. The cooling number is the
+maximum number of rounds until every vertex is cold, including a last round
+of propagation alone. Bonato et al.\ \cite[Section 7]{cooling} ask for the
+complexity of cooling spiders.
+
+\begin{theorem}
+Given positive arm lengths $L_1,\dots,L_d$, one can compute the
+cooling number and test whether it is at least a given threshold in time
+polynomial in $N=1+\sum_i L_i$ on a word RAM.
+\end{theorem}
+For an explicitly given tree, tracing each arm takes linear time in total.
+The bound concerns the number of vertices. A binary list of arm lengths
+can be exponentially shorter.
+
+\paragraph{Organization.} We express survival for a prescribed number of
+rounds by distances, then assign times to arms. Two exchanges restrict
+the possible orders of these assignments enough to obtain a polynomial
+dynamic program.
+\paragraph{Conventions and notation.} Lengths count edges. Depth is
+distance from the centre. The threshold $T$ fits in a word. For a longer
+binary input one can charge reading separately and cap it at $N+1$.
+
+\section{From rounds to lengths}
+Each round cools at least one vertex, so it suffices to test $2\le T\le N$.
+Put $h=T-1$. We use the distance condition for a sequence of choices
+in \cite[Lemma 2.3]{cooling}, with an extra vertex for the final round.
+Assign the times $1,\ldots,h$ and one additional copy of $h$ to distinct
+vertices. The required condition for each pair is
+\begin{equation}\label{dist}
+ \operatorname{dist}(v_i,v_j)>|t_i-t_j|.
+\end{equation}
+Indeed, by the end of round $j$, a choice at time $i\le j$ has cooled its
+closed ball of radius $j-i$. If round $h+1$ occurs, take as the extra
+vertex any vertex still warm after round $h$. Conversely, withhold one of
+the two vertices labelled $h$ and choose the others in time order.
+By \eqref{dist} every choice is legal and the withheld vertex remains warm.
+
+If the centre has time $c$, remove its label and require depth at least
+$f(t)=|t-c|+1$ for every remaining time. This suffices for pairs on
+distinct arms. If the centre is absent, try each $2\le q\le h+1$ with
+\[
+ f(t)=\max(q-t,t-q+1).
+\]
+To see necessity for some $q$, initially take $q=\min_i(t_i+x_i)$,
+where $x_i$ is depth. Then $x_i\ge q-t_i$. Comparing with a minimizer
+in \eqref{dist} and bounding distance by the sum of depths gives
+$x_i\ge t_i-q+1$, also true for the minimizer by positivity.
+Decreasing $q$ to $h+1$ if necessary only weakens these lower bounds.
+Conversely $f(s)+f(t)\ge t-s+1$ for $s\le t$, as required across arms.
+
+On a single arm let $a,b$ be the extreme times among $s>0$ labels,
+counting repetitions. The minimum length is
+\begin{equation}\label{arm}
+ b-a+s-1+\min(f(a),f(b)).
+\end{equation}
+In order of increasing depth, starting at time $u$, the total variation
+of time is at least $b-a+\min(u-a,b-u)$. Each step needs one extra edge
+by \eqref{dist}, and $f$ is 1-Lipschitz. This proves the lower bound.
+Start at the extreme with smaller $f$, at precisely that depth, and follow
+the times monotonically with increments one larger than the absolute
+time differences. This attains the bound and satisfies every pairwise
+constraint.
+
+\section{Two lists of times}
+Choose arms for the remaining copies of $h$, allowing both on one arm.
+Call these at most two arms special. All other arms are ordinary.
+Arrange the remaining times in two lists, omitting empty ranges.
+\[
+\begin{array}{c|cc|c}
+ &\text{left}&\text{right}&e\\ \hline
+ \text{centre at }c&c-1,\ldots,1&c+1,\ldots,h-1&1\\
+ q\le h&q-1,\ldots,1&q,\ldots,h-1&0\\
+ q=h+1&h-1,\ldots,1&\varnothing&1
+\end{array}
+\]
+Rank $j$ starts at one and has depth bound $j+e$.
+On one side \eqref{arm} simplifies to the largest rank plus $e+s-1$.
+On both sides the extreme times differ by $X+Y-1+e$, where $X,Y$
+are the largest ranks. Hence decreasing the largest ranks at fixed
+counts cannot increase the required length. The same holds on a special
+arm, since its fixed labels are at the outer end of the right list or at
+rank zero when $c=h$ or $q=h+1$.
+
+In each list, order the nonempty assignments by increasing largest rank
+and pack them consecutively with their counts unchanged. Each new
+endpoint is at most the previous maximum for that arm, since all labels
+packed so far originally lay at or below that rank. We may thus assume one
+interval per arm per list.
+
+Write $(x,y;a,b)$ for an ordinary arm taking $a,b$ positions after
+$x,y$ positions on the two sides. Call it split if both counts are positive.
+For $X=x+a$, $Y=y+b$ its required length is
+\begin{equation}\label{cost}
+ C=x+y+2(a+b)+\min(X,Y)-2+2e.
+\end{equation}
+A left-only arm needs $x+2a-1+e$, and a right-only arm needs $y+2b-1+e$.
+
+\section{Ordering the split arms}
+Among feasible interval assignments minimize first the number of split
+arms and then the sum of their endpoints. The special arms do not enter
+either objective. In the exchanges below, intervening intervals shift
+earlier without changing size, so their length requirements cannot grow.
+
+\paragraph{Common order.}
+Suppose $B=(k,l;c,d)$ precedes $A=(i,j;a,b)$ on the left, with
+the opposite order on the right. Interchanging the sides and the names
+together if needed, assume $c\le b$. Delete the left interval of $B$
+and give its count to $A$. Shorten the right interval of $A$ by $c$
+and give those positions to $B$, moving intervening intervals forward.
+The new $A$ is $(i-c,j;a+c,b-c)$ and $B$ takes $d+c$ positions
+on the right after $l-c$. If $b>c$, the sum of the starting offsets
+for $A$ drops by $c$ and neither endpoint increases. If $b=c$, the
+saving for $A$ is $j+c+\min(i+a,j+b)-1+e\ge0$. For $B$ the saving
+is $k+c+\min(k+c,l+d)-1+e\ge0$. We have reduced the number of split
+arms, a contradiction.
+
+\paragraph{Separation by length.}
+Consider a split arm $B=(x,y;c,d)$, with $X=x+c\le Y=y+d$ after
+possibly interchanging sides. Any ordinary arm $A$ preceding $B$ in
+either list must have actual length
+\begin{equation}\label{sep}
+ L_A<2X-1+e.
+\end{equation}
+Suppose otherwise and write $A=(i,j;a,b)$, allowing a zero count.
+By common order every nonempty interval of $A$ precedes $B$ on its
+side. Set $D=x+2c+X-1+e$ and $r=\min(b,D)$.
+Remove the old left interval of $A$ and replace the left interval of
+$B$ by $a+c$ positions for $A$ ending at $X$. On the right transfer
+$r$ positions from $A$ to $B$, keeping endpoint $Y$ fixed.
+
+The saving for $B$ is $D-r$. If $b\le D$, the new length required
+by $A$ is $2X-1+e-(x-a)\le L_A$. Otherwise $A$ is now split.
+For $a>0$, substitution in \eqref{cost} bounds the increase by
+$x-a-i+2c-2D+X-1\le-D-e$, since its old minimum endpoint was
+at least one. For $a=0$ the increase is at most
+$x+2c-2D+X-1+e=-D$. Thus the exchange is feasible. The only case
+preserving the number of split arms is $a=0$, $b>D$. In that case
+the pair $(X,Y)$ is replaced by $(X,j+b-D)$ with a strictly smaller
+second entry, again a contradiction.
+
+Number the split arms in their common order from 1 to $m$, and let $u_i$
+be the smaller endpoint of arm $i$. By \eqref{cost} its length is at least
+$3u_i+2e$, since $a+b\ge2$. Applying \eqref{sep} at the next arm gives
+\begin{equation}\label{growth}
+ u_{i+1}\ge 3u_i/2.
+\end{equation}
+
+\section{Why four unfinished groups suffice}
+We now enumerate the intervals of the special arms and check
+\eqref{arm} for them. Delaying this reservation allowed the exchanges to
+move special intervals. All costs still use the original ranks, and no
+ordinary interval may cross a reservation.
+
+Group $i$ consists of the gaps following split arm $i-1$ up to split
+arm $i$, together with arm $i$ itself. Start at rank zero on both sides,
+with $u_0=0$, and add a final group for the suffixes. Removing the
+special intervals leaves at most three gaps per side in each group.
+
+Within one gap the arms may be sorted by increasing length. If a longer
+arm takes $a$ positions before a shorter one taking $b$, put the shorter
+first with $u=b+\lfloor a/2\rfloor$ positions and the longer second
+with $v=\lceil a/2\rceil$. The bounds $2u\le a+2b$ and
+$u+2v\le\max(2a,a+2b)$ follow by parity of $a$ and show feasibility.
+After rank $x$, an arm of length $L$ can advance up to
+$\max(x,\lfloor(x+L+1-e)/2\rfloor)$, capped at the end of the gap.
+This is nondecreasing in $x$, so taking the maximum never hurts.
+
+Every ordinary arm used in group $i$ has length at least
+$u_{i-1}+1+e$. For $i<m$ its length is less than $2u_{i+1}-1+e$
+by \eqref{sep}. If $j\ge i+4$, then \eqref{growth} gives
+$u_{j-1}\ge(3/2)^2u_{i+1}$. Hence every arm used in group $i$ is
+shorter than every arm used in group $j$.
+
+Read the ordinary arms once in increasing order. A state records the next
+arm, progress on both lists, whether the suffix group has been created,
+and up to four unfinished groups. Each group stores the two endpoints of
+each remaining gap and the required length of its unassigned split arm,
+if any. A transition can create the next group by choosing a positive-width
+interval on each side for a split arm and recording its cost and preceding
+gaps. Alternatively it can declare the remaining suffixes final. Neither
+action consumes an arm. A consuming transition skips the next arm, assigns
+it to a pending split arm of affordable cost, or advances one gap greedily.
+Delete completed groups. Accept when both lists are exhausted and all
+requirements are met.
+
+An accepting path gives actual intervals and hence a placement by
+\eqref{arm}. Conversely, follow a normalized assignment, opening groups
+only as far as needed for the next arm. If group $i$ is the earliest
+unfinished group, no arm of group $i+4$ or later can be needed before
+group $i$ is complete. The four available places therefore suffice.
+Empty suffixes require no additional place.
+
+The outer choices use a constant number of integers bounded by $O(N)$.
+Each state also has a constant number of such entries, and opening a
+group requires at most four interval coordinates. Transitions either
+consume an arm, advance the lists, or finalize the suffix. Thus memoization
+takes polynomial time. Testing thresholds downwards from $N$ gives the maximum.
+
+\paragraph{Cost model.}
+The formal algorithm uses a dense table with 57 state fields bounded by
+$4N$. Even a linear scan of its at most $(4N+1)^{57}$ addresses
+costs polynomial time. The theorem \texttt{Clock.solution} bounds counted
+blocks, including variable-length iterations. Fixed blocks use boundedly
+many operations on words of $O(\log(N+1))$ bits, taking word size large
+enough for these polynomial addresses. This word RAM interpretation is
+a separate argument, detailed in \texttt{CLOCK.md}.
+
+\paragraph{Verification and authorship.}
+OpenAI Codex assisted with the research, proofs, implementation and exposition.
+Lean 4.36.0 checked the formal proofs. No human has verified the results or
+the correspondence of the formal statements with the original questions.
+The prose and Python programs have not been formally verified.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

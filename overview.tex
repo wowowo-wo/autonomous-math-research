@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\title{Autonomous Mathematical Research}
+\author{Ryo Fukano}
+\date{Collection of 27 December 2026}
+\begin{document}
+\maketitle
+\section*{001 \quad Quiet patterns on square boards}
+Which buttons can be pressed together without changing any light?
+On a square of side $2\cdot3^k-1$ for $k\ge1$, precisely four sets
+of buttons work. One pattern selects rows indivisible by three and
+odd columns. Its transpose supplies the other basis vector. Reflection
+and descent reduce uniqueness to a board of side five.
+This proves Boyles's Conjecture 5.1. The kernels for sides 56 and 3248
+have different dimensions, contradicting Conjecture 5.2.
+Two finite checks in the counterexample rely on the Lean compiler and runtime.
+
+\section*{002 \quad Cooling a spider graph}
+Each round, cold vertices cool their neighbours. The player must then
+cool one more vertex if possible. With arm lengths $2,5,5,5$, the game
+can last eight rounds. For arbitrary positive arm lengths, we compute the
+maximum by assigning times to two ordered lists. An exchange argument
+allows the algorithm to retain at most four unfinished groups at once.
+The formal cost bound is polynomial in the number of vertices.
+The word RAM interpretation is a separate written argument.
+
+\section*{Verification and sources}
+OpenAI Codex assisted with both projects. Lean 4.36.0 checked the
+formal proofs. No human has verified the results or the correspondence
+of the formal statements with the original questions.
+The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}
+links each article to its proof sources and independent Python checks.
+\end{document}

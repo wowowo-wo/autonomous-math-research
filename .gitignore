@@ -5,3 +5,11 @@ __pycache__/
 .lake/
 .DS_Store
 Thumbs.db
+
+*.aux
+*.blg
+*.bbl
+*.out
+*.synctex.gz
+paper.log
+overview.log

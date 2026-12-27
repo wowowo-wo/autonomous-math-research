@@ -1,0 +1,203 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compression.lean
+'Cooling63.lex_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dynamics.lean
+'Cooling63.cooling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Counting.lean
+'Cooling63.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Arm.lean
+'Cooling65.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spider.lean
+'Cooling65.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Capacity.lean
+'Cooling65.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Decision.lean
+'Cooling65.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Moves.lean
+'Cooling65.Packing.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Plans.lean
+'Cooling65.Packing.noExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Normal.lean
+'Cooling65.Packing.normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.fourGroups' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sorting.lean
+'Cooling65.Packing.sortGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge.lean
+'Cooling65.Packing.arm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.charge_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Columns.lean
+'Cooling65.Packing.intervalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frontier.lean
+'Cooling65.Packing.packRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.liveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.memoBound' depends on axioms: [propext, Quot.sound]
+Bands.lean
+'Cooling65.Packing.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ranks.lean
+'Cooling65.Packing.splitCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Summary65.lean
+'Cooling65.Packing.exactCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reserve.lean
+'Cooling65.Packing.playBook' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fill.lean
+'Cooling65.Packing.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.reconstructColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Restore.lean
+'Cooling65.Packing.bookAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.intervals_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Books.lean
+'Cooling65.Packing.allBooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.bookCount' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.decideBooks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Queue.lean
+'Cooling65.Packing.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tickets.lean
+'Cooling65.Packing.assignment_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Online.lean
+'Cooling65.Packing.onlineAssignments' depends on axioms: [propext, Classical.choice, Quot.sound]
+States.lean
+'Cooling65.Packing.stateCount' depends on axioms: [propext, Quot.sound]
+Decode.lean
+'Cooling65.Packing.tab_lookup' depends on axioms: [propext, Quot.sound]
+Table.lean
+'Cooling65.Packing.bottomUp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Factory.lean
+'Cooling65.Packing.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reduced.lean
+'Cooling65.Packing.certifiedPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.work' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.search_eq' depends on axioms: [propext, Quot.sound]
+Grading.lean
+'Cooling65.Packing.grading' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutOrder.lean
+'Cooling65.Packing.fullCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Holes.lean
+'Cooling65.Packing.Holes.exactRanks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Runs65.lean
+'Cooling65.Packing.Holes.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frame65.lean
+'Cooling65.Packing.pickFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.carve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frames.lean
+'Cooling65.Packing.allFrames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.frameCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SplitBlocks.lean
+'Cooling65.Packing.splitBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.blockChain' depends on axioms: [propext, Quot.sound]
+Cap65.lean
+'Cooling65.Packing.Frame.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Frame.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Route65.lean
+'Cooling65.Packing.traceOfBest65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Untrace65.lean
+'Cooling65.Packing.routeOfTrace65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sweep65.lean
+'Cooling65.Packing.sweep_iff65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Budget65.lean
+'Cooling65.Packing.totalBound65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trial65.lean
+'Cooling65.Packing.trial_eq65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Chunks65.lean
+'Cooling65.Packing.chunkRank65' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneChunk65.lean
+'Cooling65.Packing.oneChunk65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.uniqueChunk65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Locate65.lean
+'Cooling65.Packing.groupOfCut65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.singleBefore65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lane65.lean
+'Cooling65.Packing.gapSide65' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.rankSeg65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Slot65.lean
+'Cooling65.Packing.slotUnique65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Window65.lean
+'Cooling65.Packing.groupWindow65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Assign65.lean
+'Cooling65.Packing.assignTasks65' depends on axioms: [propext, Classical.choice, Quot.sound]
+GapCover65.lean
+'Cooling65.Packing.gapCover65' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderGap65.lean
+'Cooling65.Packing.coverSteps65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tag65.lean
+'Cooling65.Packing.tagLabel65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.subSteps65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Forward65.lean
+'Cooling65.Packing.sweepComplete65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Undo65.lean
+'Cooling65.Packing.linkIds65' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.stepsPlan65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Region65.lean
+'Cooling65.Packing.regionGap65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.regionSplit65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.slotFull65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local65.lean
+'Cooling65.Packing.gapLocal65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.splitLocal65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Merge65.lean
+'Cooling65.Packing.mergeLocal65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Join65.lean
+'Cooling65.Packing.joinCover65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.joinFit65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tile65.lean
+'Cooling65.Packing.joinApart65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.tile65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Correct65.lean
+'Cooling65.Packing.joinedLegal65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.routedLegal65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.sweepCorrect65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cooling65.lean
+'Cooling65.Packing.decideCorrect65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.coolingCorrect65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Probes65.lean
+'Cooling65.Packing.rowEq65' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.rowWidth65' depends on axioms: [propext, Quot.sound]
+Scan65.lean
+'Cooling65.Packing.measuredEq65' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.measuredBound65' depends on axioms: [propext, Quot.sound]
+ScanAll65.lean
+'Cooling65.Packing.checkEq65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.scanTotalBound65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Meter65.lean
+'Cooling65.Packing.Clock.orderSpec' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.Clock.testTime' depends on axioms: [propext, Quot.sound]
+ClockRow65.lean
+'Cooling65.Packing.Clock.cellTime' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.Clock.cellEq' depends on axioms: [propext, Quot.sound]
+ClockTable65.lean
+'Cooling65.Packing.Clock.dpEq' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.Clock.dpTime' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.Clock.prepareEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.prepareTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClockKeys65.lean
+'Cooling65.Packing.Clock.bookCode' depends on axioms: [propext, Quot.sound]
+'Cooling65.Packing.Clock.frameCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClockSweep65.lean
+'Cooling65.Packing.Clock.sweepEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.sweepTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClockMax65.lean
+'Cooling65.Packing.Clock.roundsEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.roundsTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poly65.lean
+'Cooling65.Packing.Clock.maximumSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.thresholdSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.maxPolynomial' does not depend on any axioms
+'Cooling65.Packing.Clock.decPolynomial' does not depend on any axioms
+Input65.lean
+'Cooling65.Packing.Clock.toInput_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.inputWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Words65.lean
+'Cooling65.Packing.Clock.decodeBound' depends on axioms: [Quot.sound]
+'Cooling65.Packing.Clock.splitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.reservedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.Clock.addressBound' depends on axioms: [propext, Quot.sound]
+Examples.lean
+true
+'Cooling65.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.normalForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.liveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling65.Packing.memoBound' depends on axioms: [propext, Quot.sound]
+74 modules, 122 distinct declarations checked

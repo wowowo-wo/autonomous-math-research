@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite this repository as a whole using this record. For an individual collection, use the CITATION.cff in its dated directory."
+message: "Cite this repository as a whole using this record. For an individual result, use the CITATION.cff in its preprint directory."
 type: software
 title: "Autonomous Mathematical Research"
 authors:

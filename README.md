@@ -2,24 +2,23 @@
 
 **Ryo Fukano** · [ORCID](https://orcid.org/0009-0001-8331-128X)
 
-This repository collects mathematical research developed with AI assistance. Each `YYYYMMDD/` directory contains one collection, with its own proofs, verification instructions, AI disclosure and citation metadata. The directory date identifies the collection. Publication dates may differ.
+This repository pairs mathematical manuscripts with Lean proofs and independent computational checks. Results have stable identifiers across revisions. [History](history.md) records when they appeared.
 
-研究成果を日付ごとにまとめています。各回のページから、トピック別の解説、証明、検証手順をたどれます。
+**Verification status.** Lean 4.36.0 checked the formal proofs. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with research and writing. See [disclosure and limits](AI_DISCLOSURE.md).
 
-## Collections
+## Research
 
-| Date | Topics | Verification |
-| --- | --- | --- |
-| [2026-12-27](20261227/README.md) | [Square Lights Out and Boyles’s conjectures](20261227/lights-out/README.md) · [Cooling numbers of spider graphs](20261227/spiders/README.md) | [Lean 4.36.0](20261227/REPRODUCING.md) · [No human verification](20261227/AI_DISCLOSURE.md) |
+| ID | Question | Manuscript | Lean |
+| --- | --- | --- | --- |
+| 001 | [Which square Lights Out boards have nullity two?](preprints/001-lights-out/) | [PDF](preprints/001-lights-out/paper.pdf) | [LightsOut](lean/AutonomousMath/LightsOut/) |
+| 002 | [How long can a spider graph take to cool?](preprints/002-spider-cooling/) | [PDF](preprints/002-spider-cooling/paper.pdf) | [SpiderCooling](lean/AutonomousMath/SpiderCooling/) |
 
-## Reproduce a collection
+[Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
-Choose a date above and follow the instructions in its `REPRODUCING.md`. For example, from the repository root, check the file hashes for the first collection with
+日本語の解説は [Lights Out](research_notes/001-lights-out/README.md) と [クモ型木の冷却数](research_notes/002-spider-cooling/README.md) にあります。
 
-```sh
-python 20261227/verify.py --quick
-```
+## Verification and citation
 
-## Citation and licensing
+Run `python verify.py --quick` to check file integrity. To rebuild one proof and run its independent tests, use `python verify.py 001 --lean /path/to/lean` or substitute `002`.
 
-For a specific result, cite the `CITATION.cff` in its dated directory. For the repository as a whole, use the [repository citation](CITATION.cff). See [licensing terms](LICENSE.md) for code, proofs and documentation.
+Each preprint has its own `CITATION.cff`. Use the [repository citation](CITATION.cff) for the collection as a whole.
