@@ -1,0 +1,403 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cl}{\operatorname{CL}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{Sharp Cooling Bounds and Exact Spectra for Lexicographic Graph Products}
+\author{Ryo Fukano}
+\date{Research note 008 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Graph cooling spreads one edge per round, followed by a compulsory
+choice of one more vertex whenever possible. We study how long this can last
+when each vertex of a connected graph is replaced by a copy of another graph.
+Fix the original cooling number $n\ge2$. For triangle-free bases the largest
+possible product value is $\lfloor4n/3\rfloor+1$, and trees attain every
+integer from $n$ to that value. For general connected bases the maximum is
+$\lfloor3n/2\rfloor$ except at $n=3$, where it is five. Again there are no
+gaps. Two distance functions allow us to compress repeated choices in
+the same copy. We also determine the exact values for paths and cycles with
+every nonempty second factor.
+\end{abstract}
+
+\section{How much can substitution prolong cooling?}
+In the cooling process of Bonato et al.\ \cite{intro}, every vertex starts
+warm. Each round begins with simultaneous propagation from every cold
+vertex to its neighbours. If any warm vertices remain, one must then choose
+one to cool. Cold vertices stay cold. The cooling number $\cl(G)$ is the
+largest possible number of rounds until the whole graph is cold, counting
+a final round consisting only of propagation.
+
+The lexicographic product $G\circ H$ replaces each vertex of $G$ by a
+copy of $H$, called a fibre, and joins two distinct fibres by all possible
+edges exactly when the corresponding vertices of $G$ are adjacent.
+For a connected base $G$ of order at least two and $n=\cl(G)$,
+Bonato et al.\ \cite[Theorem 5.1]{products} proved
+\[
+ n\le\cl(G\circ H)\le\floor{3n/2}+1.
+\]
+They asked which increments up to $\floor{n/2}+1$ are attainable
+and proposed the upper bound $\floor{4(n+1)/3}$ for trees
+\cite[Section 7]{products}. Their centipedes already give ratios tending
+to $4/3$ \cite[Theorem 5.7]{products}. We obtain the following exact ranges.
+
+\begin{theorem}\label{main}
+Fix an integer $n\ge2$. Let $G$ range over connected graphs with
+$\cl(G)=n$, and let $H$ range over nonempty graphs. The possible values
+of $\cl(G\circ H)$ are all the integers from $n$ to
+\[
+ U(n)=
+ \begin{cases}5& n=3,\\ \floor{3n/2}&n\ne3.\end{cases}
+\]
+Restricting $G$ to triangle-free graphs, or further to trees, gives in
+either case all integers from $n$ to $V(n)=\floor{4n/3}+1$.
+All these ranges persist if $H$ must be connected. For any fixed $H$
+with a vertex having two distinct non-neighbours other than itself,
+the lower endpoints become $\max(n,3)$ and the upper endpoints stay the same.
+\end{theorem}
+
+Here the choice of $G$ may depend on the desired value. Even with this
+freedom the proposed top increment occurs only for $n=3$. In that case
+one base, $P_5$, suffices for all three values. For trees our bound
+improves the proposed integer bound by one when $n\equiv2\pmod3$.
+The order condition on $G$ matters. For the single-vertex tree
+$K_1\circ P_4=P_4$ has cooling number three, exceeding $\floor{8/3}$.
+
+For paths and cycles one can fix both factors. The distinction between
+complete second factors and two kinds of noncomplete factors also appears
+in \cite[Theorems 5.3 and 5.4]{products}. In terms of the complement
+of $H$, put $t=0$ for a singleton and otherwise put
+$t=1+\min(2,\Delta(\overline H))$.
+
+\begin{theorem}\label{linear}
+For $p\ge2$ and $c\ge3$ the exact values are
+\begin{align*}
+ \cl(P_p\circ H)&=\floor{(p+2+t)/2}
+  -[(p,t)\in\{(2,2),(3,3)\}],\\
+ \cl(C_c\circ H)&=\floor{(c+4+t)/3}
+  -[(c,t)\in\{(3,2),(5,3)\}].
+\end{align*}
+\end{theorem}
+
+For the edgeless graph on two vertices, $t=2$, this gives equality in
+both lower bounds of \cite[Theorems 5.5 and 5.6]{products} throughout
+their respective domains. For example $C_8$ yields four rounds with this
+factor and five with the edgeless graph on three vertices.
+
+\paragraph{Organization.}
+Section~\ref{compression} compares propagation from opposite ends of
+a sequence of choices. The resulting bounds are attained by adding
+leaves and triangles to paths in Section~\ref{attain}. For
+Theorem~\ref{linear}, Section~\ref{circle} instead uses the variation of
+the choice times around a cycle.
+
+\paragraph{Conventions and notation.}
+Graphs are finite, simple and undirected. The base is connected and has
+at least two vertices except in the explicit singleton example.
+The factor $H$ is nonempty and may be disconnected. The subscripts
+of $P_p$ and $C_c$ denote orders. Distances count edges, times start at
+one, and square brackets denote indicators.
+
+\section{Compressing a projected sequence}\label{compression}
+When choosing twice in a fibre is possible, projecting the two choices
+to the base repeats a vertex. We first describe the distance inequalities
+needed to replace such repetitions.
+
+A sequence of manual choices $v_i$ at times $i=1,\ldots,m$ is legal
+precisely when $d(v_i,v_j)>j-i$ for every $i<j$
+\cite[Lemma 2.3]{products}. Indeed, by the time of the choice in round
+$j$, propagation from $v_i$ has covered its closed ball of radius $j-i$.
+It follows that at least $q\ge2$ rounds are possible if and only if
+distinct vertices can be assigned the $q$ labels
+$1,\ldots,q-1,q-1$ so that each pair satisfies
+\begin{equation}\label{dist}
+ d(v_i,v_j)>|t_i-t_j|,
+\end{equation}
+where $t_i,t_j$ are their labels. The extra vertex of label $q-1$
+is one still warm at the end of that round. Conversely, withholding
+either of the two final vertices gives the required manual choices and
+ensures another round. In particular $q\le 1+\operatorname{diam}(G)$
+for a process on $G$.
+
+Between distinct fibres the product distance is the base distance,
+by lifting and projecting paths. Two different vertices within a fibre
+have distance one if adjacent and two otherwise, since a neighbouring
+fibre exists. Lifting the labelled vertices to one representative per
+fibre proves the lower bound $n$. If $t=3$, one may put labels $1,2,2$
+in a single fibre by taking the first vertex nonadjacent to both others.
+
+Project only the $m$ manual choices of an optimal product process to $G$.
+The result consists of single occurrences $S$ and consecutive double
+occurrences $D$. Every pair except the two entries within a $D$
+satisfies \eqref{dist} at its positions. We process these letters from
+the left, maintaining this condition across the entire current sequence,
+including already fixed positions. Each operation fixes its output
+permanently. A leading $S$ needs no change.
+
+\subsection{Two distance functions}
+A pair of successive doubles can be shortened from four positions to three,
+as in the insertion argument of \cite[Theorem 5.1]{products}.
+We need a second insertion option to handle a singleton between doubles.
+
+Consider a block $DD$ or $DSD$ and translate its positions to
+$1,\ldots,r$, where $r=4$ or $5$. Let $v_j$ denote the entire
+current sequence with these translated indices. Define
+\[
+ A(z)=\min_{j\le1}\bigl(j+d(v_j,z)\bigr),\qquad
+ B(z)=\max_{k\ge r}\bigl(k-d(v_k,z)\bigr).
+\]
+For each such $j,k$, the distance $d(v_j,v_k)$ is at least $k-j+1$.
+The triangle inequality gives $A(z)>B(z)$. Both functions change by
+at most one along an edge. We have $A(v_1)=1$ and $B(v_r)=r$ since
+neither endpoint is repeated on its own exterior side. Thus $B(v_1)\le0$
+and $A(v_r)\ge r+1$. On a path joining the endpoints there are vertices
+$x,y$ with $A(x)=3$ and $B(y)=3$. They are distinct.
+
+Keep positions $j\le1$ fixed and shift $k\ge r$ to $k-1$.
+Since $A(x)=3$ and $B(x)\le2$, distances from $x$ to these exterior
+vertices are at least $3-j$ and $k-2$, respectively. Hence $x$ fits
+position two. Likewise $A(y)\ge4$ and $B(y)=3$ allow $y$ at position
+three when $r=5$. In a $DD$ block we can therefore use $v_1,x,v_4$.
+
+In a $DSD$ block the middle vertex $u=v_3$ has $A(u)\ge4$ and
+$B(u)\le2$, so it differs from both $x$ and $y$ and fits either
+interior position. If $x$ is nonadjacent to $u$, use the interior
+pair $x,u$. If $y$ is nonadjacent to $u$, use $u,y$. If both are
+neighbours of $u$ and $G$ is triangle-free, then $x,y$ are nonadjacent
+and we may use $x,y$. In each case the unchanged exterior pairs remain
+legal because their time differences have not increased.
+
+\subsection{The last round}
+A terminal $D$ or $DS$ admits a common operation. Delete the second
+occurrence of the double. Write $w$ for the old final vertex, at
+position $h$. In the shortened sequence $w$ is at $h-1$. Every
+other retained vertex at position $j$ has distance at least $h-j+1$
+from $w$, and hence at least $h-j$ from any neighbour of $w$.
+Such a neighbour remains warm at the end of round $h-1$, so the last
+deletion costs no round.
+
+For triangle-free $G$ we use the preceding operations on $DD$ and
+$DSD$, and delete one copy of the double in $DSS$, fixing all three
+remaining entries. Each of these operations costs one choice and
+consumes at least four input positions. A terminal $D$ or $DS$ is handled
+as above. Hence $n\ge m-\floor{m/4}$ and the product lasts at most
+$m+1\le V(n)$ rounds.
+
+For general $G$, keep the $DD$ operation. When a $DS$ is followed by
+more input, delete one copy of the double and fix the two remaining
+vertices of that block. For $b$ operations costing one choice we have
+$n\ge m-b$. In the quantity $m-3b$, a nonterminal $DS$ contributes
+zero, a $DD$ or a single $S$ contributes one, and a terminal $D$ or
+$DS$ contributes two or three. Every nonempty suffix processed from
+a block boundary contributes at least one in total.
+
+If the sequence begins with $S$ or $DD$ and has further input, the
+total is therefore at least two. A lone $D$ also suffices. If the
+sequence begins with $DS$, reverse the manual sequence before processing.
+This preserves all distance inequalities. It ends in $SD$, so the last
+$D$ must be processed as a terminal double. Except for a lone $S$ or
+a lone $DD$, we now have $3b+2\le m$. Thus $3n\ge3(m-b)\ge2m+2$.
+A lone $S$ gives at most two rounds. A lone $DD$ has $m=4$ and gives
+$n\ge3$, allowing five rounds, within $\floor{3n/2}$ for $n\ge4$.
+This proves both upper bounds of Theorem~\ref{main}.
+
+\section{Attaining the full ranges}\label{attain}
+Fix $H$ with $t=3$. To realize a product value $m+1$ for $m\ge3$,
+we begin with a path $v_0,\ldots,v_m$. We add at most one leaf at each
+internal vertex, and, in the general construction only, a vertex adjacent
+to both ends of certain internal edges. Each such vertex forms a triangle
+on its edge. No two added vertices are joined. The diameter remains $m$.
+Indeed, the additions do not shorten the spine, and each added vertex
+has an internal neighbour on it, so every distance is at most $m$.
+The product diameter is $m$ as well.
+
+\subsection{Interpolation by leaves}
+Suppose an initial construction has product value $m+1$ and base
+value at most the desired $n\le m+1$. Add one leaf at a time at
+internal vertices still lacking a leaf. Distances between old vertices
+stay fixed, so the product retains its witnesses and value. The base
+value never decreases and increases by at most one per leaf. To see the
+latter, delete the new leaf from any witnessing placement that uses it.
+If its label precedes the final two, shift later labels down by one.
+If it is one of the final two, the remaining vertices are themselves a
+legal sequence of manual choices.
+
+When all internal vertices have leaves, choose $v_0$ and then the
+leaves in order from $v_1$ through $v_{m-1}$, withholding $v_m$.
+Distances between leaves exceed their index differences by two, and
+the distance from either endpoint to a leaf exceeds its spine distance by
+one. Thus \eqref{dist} holds, giving base value $m+1$. The intermediate
+base value $n$ must therefore occur.
+
+\subsection{Trees}
+The initial tree has leaves at the odd indices $3,5,\ldots$ up to
+$m-2$. In the product use a double at $v_0$ and at each of these leaves,
+and use a double at $v_m$ for even $m$ or a single there for odd $m$.
+This assigns the manual times $1,\ldots,m$, with times $i,i+1$ at the
+leaf of index $i$. Leave a second vertex of time $m$ in the final fibre.
+Each double uses a nonadjacent pair, and a final double uses a first
+vertex nonadjacent to both later vertices. The distances just computed
+for the leaves, together with $d(v_0,v_m)=m$, give \eqref{dist}.
+Thus the product value is $m+1$.
+
+In any connected graph on $N$ vertices, a process lasting $q$ rounds
+has at least $q-1$ manual choices. Propagation in each round from
+two through $q$ cools at least one new vertex, by connectedness. Hence
+$q\le\floor{N/2}+1$. For $m=2r$ the initial tree has $3r-1$ vertices,
+and for $m=2r+1$ it has $3r+1$. In either case its cooling number is
+at most $\ceil{3m/4}$. This is at most $n$ precisely when
+$m+1\le V(n)$, so interpolation gives the whole claimed tree range
+for $m\ge3$.
+
+\subsection{General connected bases}
+To attain every $m+1\le\floor{3n/2}$ with $m\ge3$, write $m=3a+r$,
+$0\le r\le2$. Use the word $(DS)^a$, appending nothing, $S$, or $D$
+when $r=0,1,2$, respectively. The first and last letters use the endpoints
+$v_0,v_m$. For each internal letter occupying times $[l,h]$ add a vertex
+adjacent to the spine vertices indexed by $[h-1,l]$ and use its fibre.
+Thus a double uses a leaf and a single uses the third vertex of a triangle.
+
+For successive or nonsuccessive internal letters in time order, the
+distance between their added vertices is
+\[
+ 2+(h_2-1)-l_1=h_2-l_1+1.
+\]
+From the left endpoint to such a vertex the distance is $h$, and from
+the right it is $m-l+1$. These give \eqref{dist}, with the same
+within-fibre choices and final witness as for trees. Again the product has
+value $m+1$.
+
+The base partitions into one clique per letter. The first takes $v_0,v_1$.
+Each internal letter takes its new vertex and all its spine neighbours.
+The last takes the remaining $v_{m-1},v_m$ or just $v_m$ if $r=1$.
+Indeed each internal $S$ of $(DS)^a$ ending at time $3i$ uses indices
+$3i-1,3i$, and the following internal $D$ uses $3i+1$.
+Manual choices are pairwise nonadjacent, so the base value is at most
+the number of cliques plus one, namely
+\[
+ 2a+[r>0]+1=\ceil{2(m+1)/3}\le n.
+\]
+Interpolation completes the construction.
+
+\subsection{Small values and the top increment}
+For product value three and base values two and three, respectively,
+use $K_2$ and the three-leaf star. The latter permits two leaf choices and
+a third leaf as witness. In both products one fibre suffices for three
+rounds and the diameter is two. For product value two take $G=H=K_2$.
+For all the constructions requiring $t=3$ the connected factor $P_4$
+suffices. This completes the proof of Theorem~\ref{main}, including
+$n=3$ since $V(3)=5$.
+
+For the same base $P_5$, factors $K_1,K_2,P_4$ give values $3,4,5$,
+respectively, as also seen in \cite[Table 3]{products} and in
+Theorem~\ref{linear}. Hence even the interpretation of the increment
+question requiring a single base for each $n$ admits all the proposed
+increments exactly when $n=3$.
+
+\section{Exact values on paths and cycles}\label{circle}
+The upper bounds for arbitrary bases ignore the order of fibres along a
+path or cycle. To exploit this order, fix a target $T\ge3$ and a witness
+for $T$ rounds. In a path base, join the endpoints by a new path of
+length $T-1$. This gives a cycle of length $p+T-2$. A new route between
+used fibres through this arc is longer than every time difference, so
+the witness still works. We can therefore derive both bounds on a cycle.
+
+\subsection{Variation of the time labels}
+For each used fibre $i$, let $I_i$ be the interval from the earliest
+to the latest label in it, of length $d_i$ and midpoint $z_i$.
+Here $d_i\in\{0,1\}$, with length one requiring $t\ge2$.
+A fibre with three vertices must have labels $T-2,T-1,T-1$ and
+requires $t=3$. A single used fibre is thus possible only for
+$T=t=3$, which is attainable.
+
+Suppose there are $b\ge2$ used fibres. Let $\epsilon=1$ if the final
+two labels share a fibre and zero otherwise. Then
+$b+\sum_i d_i=T-\epsilon$. In time order the intervals have disjoint
+interiors, and when the final time is shared between intervals a singleton
+at that time can come last. Write $\alpha,\beta$ for the first and last
+interval lengths in this order. The range of the midpoints is
+$T-2-(\alpha+\beta)/2$. The distance required between distinct fibres is
+\begin{equation}\label{weight}
+ w_{ij}=1+|z_i-z_j|+(d_i+d_j)/2,
+\end{equation}
+by taking the furthest pair of times.
+
+Along a cycle of length $c$, sum \eqref{weight} over consecutive used
+fibres in spatial order, counting both arcs even for $b=2$.
+The total variation of the midpoints is at least twice their range, so
+\[
+ c\ge b+\sum_i d_i+2(T-2)-\alpha-\beta
+    =3T-4-s,\qquad s=\epsilon+\alpha+\beta .
+\]
+For a path this gives $p\ge2T-2-s$.
+
+If $t\le1$ all intervals have length zero, and $\epsilon\le t$.
+If $\epsilon=0$ then $\beta=0$, and the same holds when $t=2$
+and $\epsilon=1$ because a triple is impossible. Thus $s\le t$ in
+all cases. For $T=3,t=2$ one has $s\le1$, since with $\epsilon=1$
+both intervals are singletons. For $T=4,t=3$ one has $s\le2$, since
+with $\epsilon=1$ there are only three distinct labels to distribute
+and at most one interval can have positive length.
+
+\subsection{Placements at the bounds}
+To attain the maximum possible $s$, group the labels in the same
+parentheses into a single fibre and place every other label in its own
+fibre. The choices below cover all cases except the single-fibre case.
+\[
+\begin{array}{c|l|c}
+\text{Condition}&\text{Labels grouped together}&s\\ \hline
+t=0 & \text{none} &0\\
+t=1\ \text{or}\ (t,T)=(2,3)&(T-1,T-1)&1\\
+t=2,\ T\ge4\ \text{or}\ (t,T)=(3,4)&(1,2),\ (T-1,T-1)&2\\
+t=3,\ T\ge5&(1,2),\ (T-2,T-1,T-1)&3
+\end{array}
+\]
+Equal labels need only distinct vertices. For different labels in one
+fibre choose a nonadjacent pair, or in a triple use two non-neighbours
+of the earliest vertex.
+
+Arrange the intervals in time order and separate successive fibres by
+exactly \eqref{weight}. For a cycle close the last gap with $T-1$
+edges, the required distance from the final to the first fibre.
+Every arc between two used fibres satisfies \eqref{dist} by choosing any
+one label in each intermediate fibre and applying the triangle inequality
+to the time differences. The midpoints increase monotonically along
+the open part, so the variation bound is attained. Deleting the closing
+arc gives the path placement at its bound. Additional edges can be put
+in the closing arc or appended to the path.
+
+Solving these length inequalities for $T$ gives the two floor functions.
+For $t=2$ the tightened threshold for three rounds excludes just $P_2$
+and $C_3$ from the predicted value three. For $t=3$ the tightened
+threshold for four rounds excludes just $P_3$ and $C_5$ from the
+predicted value four. Two rounds are always possible, and a single
+fibre gives three for $t=3$. This proves Theorem~\ref{linear}.
+
+\section*{Formalization and verification}
+In Lean 4.36.0 the predicates for play use a reflexive one-step relation
+and an additional warm vertex at the end of the penultimate round.
+The graph model specifies shortest-path distances. A tree admits a
+ranking with adjacent ranks distinct and at most one lower neighbour per
+vertex, by rooting the tree. Conversely a cycle would have a vertex of
+maximum rank with two lower neighbours.
+
+The declarations \texttt{Cooling63.treeRange} and
+\texttt{Cooling64.generalRange} give the two spectra.
+The proof of \texttt{Cooling63.cooling\_product} gives the triangle-free
+bound. The declaration \texttt{Arcs.classification} gives the two
+formulas. The formal proofs use direct constructions for intermediate
+values and a counting injection for the circular bound, so the proofs
+in the text differ in places from the formal derivations.
+
+OpenAI Codex assisted with research, proofs, code and exposition.
+Lean checked the formal proofs. No human has verified the results or
+the correspondence of the formal statements with the original questions.
+The prose and the independent finite checks in Python have not been
+formally verified.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

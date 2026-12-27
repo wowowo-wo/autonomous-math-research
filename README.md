@@ -4,7 +4,7 @@
 
 This repository pairs mathematical manuscripts with Lean proofs and independent computational checks. Results have stable identifiers across revisions. [History](history.md) records when they appeared.
 
-**Verification status.** Results 001–002 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with research and writing. See [disclosure and limits](AI_DISCLOSURE.md).
+**Verification status.** Results 001–002 and 006–015 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 under human direction. See [disclosure and limits](AI_DISCLOSURE.md).
 
 [利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
 
@@ -17,10 +17,20 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | 003 | [Testing Symmetric Markov Chains from One Trajectory with O(n/ε) Transitions](preprints/003-markov/) | [PDF](preprints/003-markov/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698267) | [MarkovTest](lean/AutonomousMath/MarkovTest/) |
 | 004 | [Local Neighborhoods Determine Planar Graphs up to Small Edit Distance](preprints/004-planar/) | [PDF](preprints/004-planar/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698285) | [PlanarLocal](lean/AutonomousMath/PlanarLocal/) |
 | 005 | [A two-vertex quasigeodesic that misses part of the joining edge](preprints/005-tetrahedron/) | [PDF](preprints/005-tetrahedron/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698290) | [Tetrahedron](lean/AutonomousMath/Tetrahedron/) |
+| 006 | [How far must a patrol reach on a grid, and do triods detect every large chordal radius?](preprints/006-patrol/) | [PDF](preprints/006-patrol/paper.pdf) | [Patrol](lean/AutonomousMath/Patrol/) |
+| 007 | [Can one invisible-robber patrol achieve the full-information capture radius?](preprints/007-reversible-patrol/) | [PDF](preprints/007-reversible-patrol/paper.pdf) | [ReversiblePatrol](lean/AutonomousMath/ReversiblePatrol/) |
+| 008 | [How much can a lexicographic product increase the cooling number?](preprints/008-cooling/) | [PDF](preprints/008-cooling/paper.pdf) | [Cooling](lean/AutonomousMath/Cooling/) |
+| 009 | [How many stacks are necessary on narrow hexagonal parallelograms?](preprints/009-hexagonal/) | [PDF](preprints/009-hexagonal/paper.pdf) | [Hexagonal](lean/AutonomousMath/Hexagonal/) |
+| 010 | [What can rule 57 compute if each site must update once per sweep?](preprints/010-rule57/) | [PDF](preprints/010-rule57/paper.pdf) | [Rule57](lean/AutonomousMath/Rule57/) |
+| 011 | [How far can a grid triangle extend beyond its grid?](preprints/011-grid-triangles/) | [PDF](preprints/011-grid-triangles/paper.pdf) | [GridTriangles](lean/AutonomousMath/GridTriangles/) |
+| 012 | [Can a noncrossing glider fail to be pure?](preprints/012-strands/) | [PDF](preprints/012-strands/paper.pdf) | [Strands](lean/AutonomousMath/Strands/) |
+| 013 | [How many fours or sevens can a fixed number of mines produce on the square lattice?](preprints/013-minesweeper/) | [PDF](preprints/013-minesweeper/paper.pdf) | [Minesweeper](lean/AutonomousMath/Minesweeper/) |
+| 014 | [Which of ten conjectured obstructions to timed crossover actually prevent it?](preprints/014-timed-gates/) | [PDF](preprints/014-timed-gates/paper.pdf) | [TimedGates](lean/AutonomousMath/TimedGates/) |
+| 015 | [How many distinct row-plus-column sums can occur at empty cells?](preprints/015-row-column-mines/) | [PDF](preprints/015-row-column-mines/paper.pdf) | [RowColumnMines](lean/AutonomousMath/RowColumnMines/) |
 
-[Overview of 001–002](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
+[Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
-5件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
+15件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
 
 ## Verification and citation
 

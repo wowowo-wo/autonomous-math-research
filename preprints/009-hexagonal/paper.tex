@@ -1,0 +1,398 @@
+\documentclass{article}
+\addtolength{\textheight}{23pt}
+\addtolength{\topmargin}{-12pt}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\HP}{\mathrm{HP}}
+\title{Total Acquisition on Hexagonal Parallelograms of Widths Five and Nine}
+\author{Ryo Fukano}
+\date{Research note 009 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In total acquisition each vertex starts with one token. A stack can move
+onto a neighbouring stack at least as large as itself. On a hexagonal
+parallelogram with five rows and $n\ge7$ columns, the minimum attainable
+number of stacks is $\lceil n/6\rceil$. A stack can contain 32 tokens,
+but a finite separation argument bounds the average by 30. On the
+nine-row board with 32 columns the minimum is ten, one above the volume
+bound. We prove the latter obstruction by counting cells in the four
+outermost rows. Both statements have Lean formalizations.
+\end{abstract}
+
+\section{Two questions on narrow boards}
+A hexagonal parallelogram $\HP(m,n)$ consists of the cells in $m$ rows
+and $n$ columns of a hexagonal tiling. Neighbours share an edge.
+At each move the entire stack at one cell is transferred to a nonempty
+neighbour whose current stack is at least as large. Starting with one token
+per cell, write $a_t$ for the minimum number of occupied cells attainable.
+
+Hocquard \cite[Theorems 6.1 and 6.11]{hocquard} proved that 32 is the
+maximum stack size and that the resulting volume bound $\lceil mn/32\rceil$
+is sharp for $m,n\ge11$. For narrower boards, the two questions about
+widths five and nine in \cite[Chapter 9, Question 8]{hocquard} have different
+answers.
+
+\begin{theorem}\label{five}
+For every positive $n$, each position with $k$ stacks on $\HP(5,n)$
+satisfies $5n\le30k$. For $n\ge7$,
+$a_t(\HP(5,n))=\lceil n/6\rceil$.
+\end{theorem}
+
+A large stack on five rows separates the remaining cells into two
+parts. The size of one part modulo five limits the total excess that
+can accumulate above 30 tokens per stack. At width nine a different
+obstruction occurs.
+
+\begin{theorem}\label{nine}
+We have $a_t(\HP(9,32))=10$.
+\end{theorem}
+
+Here $9\cdot32$ tokens would exactly fill nine maximum stacks.
+We show that covering the two outermost rows this efficiently forces
+gaps in one of the rows next to them. This gives a counterexample to the
+proposed equality for all lengths at least 11 at width nine.
+Length 32 was among the six cases left undecided in the interval
+$[11,44]$ by \cite[Theorem 6.13]{hocquard}.
+
+\paragraph{Organization.}
+Section 2 records the known constructions and the local restrictions on a
+large stack. Section 3 uses those restrictions to order stacks on five
+rows. Sections 4 and 5 derive incompatible covering requirements on nine
+rows.
+
+\paragraph{Conventions and notation.}
+Cells have coordinates $(x,y)$ with $0\le x<n$ and $0\le y<m$.
+The six steps are $(1,0),(0,1),(1,-1)$ and their negatives.
+Distances refer to the infinite lattice. The first row is row zero.
+A stack's footprint is the set of cells from which its tokens originated.
+
+\section{Constructions and the two roots of a large stack}
+For the upper bounds we use the constructions of Hocquard
+\cite[Theorem 6.13 and Remark 6.14]{hocquard}. The five-row boards of
+lengths $5$, $7$ through $12$, and $18$ admit respectively one, two
+and three stacks. For lengths 13 through 17 concatenate a block of length
+five with one of length 8 through 12. For $n\ge19$ prepend a length-12
+block to a solution of length $n-12$. This adds exactly two stacks.
+Two copies of the five-stack construction on $\HP(9,16)$ suffice for
+Theorem~\ref{nine}. These moves stay within their respective blocks.
+
+We need more information than the maximum stack size alone.
+Once a cell empties it stays empty. Drawing an edge from each emptied cell
+to its destination gives one rooted tree per final stack. At each vertex
+the child subtrees were absorbed in a legal order, so $d$ children give
+mass at most $2^d$. A star consists of a cell and its six neighbours.
+
+\begin{lemma}\label{split}
+Every stack has at most 32 tokens. If it has at least 31, its last
+merge joins two trees of sizes 16 and either 15 or 16. Each root had
+four children before this merge. The two roots and these eight children
+fill the union of the two stars.
+\end{lemma}
+\begin{proof}
+Suppose a root has six children. Each child has at most three children
+of its own, since its parent and the two adjacent siblings are unavailable.
+Hence each child has mass at most eight. The first two absorbed masses
+are at most one and two. To reach 31, the next four must have total
+mass at least 27. The third absorbed mass is at most four, so it must be
+at least three and each of the last three must exceed four. These four
+children therefore need at least $2+3+3+3=11$ children of their own.
+Only ten positions are available. Indeed, the second ring has twelve
+positions and the two radial positions beyond the two excluded directions
+are inaccessible to these four children. Thus a root with six children
+has mass at most 30.
+
+With five or fewer children the doubling bound gives 32. At mass 31
+or 32 the root must have five children. Immediately before the last
+merge the receiving tree has mass at most 16, so both trees have mass
+at least 15 and each root needs at least four children. The union of two
+adjacent stars consists of ten cells, giving exactly four children per
+root. The receiving tree is at least as large as the moving tree, giving
+the asserted sizes.
+\end{proof}
+
+Call these trees halves and the union of their stars $F$. In a half of
+mass $m$, successive child masses are $1,2,4,m-8$, since any shortfall
+before the last absorption would give at most 14. Thus each half contains
+at least $1+4+(0+1+2+3)=11$ cells within distance two of its root.
+The two radius-two balls together have 24 cells, as is seen from the
+row counts $4,5,6,5,4$ for horizontally adjacent roots and rotation.
+If either root is within one row or column of an edge, at least three
+cells of its radius-two ball lie outside the board. This leaves fewer
+than 22 positions. Each root is therefore at least two rows and two
+columns from the respective edges.
+
+Mass at least doubles along any path towards the root. Every half lies
+within radius four, and at most one cell per half lies outside radius
+three. Indeed, a path of length four requires a branch of size eight,
+then one of size four, then one of size two, and all three are unique.
+
+\section{A separating colouring on five rows}
+The two roots of each footprint of mass at least 31 lie in row two.
+Translate the columns so that they are at $(5,2),(6,2)$. The footprint
+then lies in columns 1 through 10. We use the window of columns 0 through
+11 with all five rows, padding the board if necessary.
+
+\begin{lemma}\label{cut}
+For such a footprint of mass $m$, the other cells of the window can
+be coloured left and right with no edge between different colours.
+Left cells have column at most six, right cells have column at least five,
+and the number $\ell$ of left cells satisfies $13\le\ell\le47-m$.
+\end{lemma}
+\begin{proof}
+We give the finite enumeration, including the restrictions that make
+its scope independent of the board length. For a cell $v$ and $b\le8$,
+let $T(v,b)$ be the family of footprints of trees rooted at $v$ whose
+cells other than $v$ avoid $F$. Start with $T(v,1)=\{\{v\}\}$.
+For $b>1$ take all disjoint unions
+\[
+ U\cup V,\qquad U\in T(v,b-j),\quad V\in T(w,j),
+ \quad 1\le j\le\lfloor b/2\rfloor,
+\]
+where $w$ ranges over neighbours of $v$ outside $F$ in the window.
+This follows in both directions by removing or adding the last merge.
+
+To form a half of size $a$, start with its root. In order, for each
+$b$ in $1,2,4,a-8$, append a disjoint member of $T(v,b)$ for a
+neighbour $v$ of that root distinct from the other root. Lemma~\ref{split}
+ensures that all descendants below these neighbours must avoid $F$.
+Pair disjoint halves, retaining only distinct unions for each size pair.
+
+For each union, remove it and find the connected components of the remaining
+window. Starting from the set $\{0\}$ of possible left counts, process
+each component $K$ by adding to each count one of the following permissible
+increments. Allow $|K|$ if all columns of $K$ are at most six. Allow zero
+if all columns of $K$ are at least five. The numbers of distinct unions
+and of unions for which no final count belongs to $[13,47-m]$ are
+\[
+\begin{array}{c|rr}
+ (a,m-a)&\text{unions}&\text{failures}\\\hline
+ (15,16)&5444&0\\
+ (16,15)&5444&0\\
+ (16,16)&23544&0
+\end{array}
+\]
+The accompanying \texttt{check.py} reproduces this table. Independently,
+the Lean proof enumerates the unions and checks specific colourings, so it
+does not need correctness of a component search.
+\end{proof}
+
+Return to the original board. Added or deleted columns outside the
+footprint are monochromatic on the affected ends of the window.
+Consequently the total number of left cells on the actual board is
+congruent to $\ell$ modulo five. Since each other footprint is connected,
+it has a single colour in this cut.
+
+Each large footprint $U$ assigns a score to every footprint, giving
+zero on its left, one to itself and two on its right. Sort all footprints
+by the sum of their scores. To see why this works, write $p,p+1$ for
+the root columns of $U$. Any other large footprint has its two root
+columns strictly to one side of this pair, since their row-two cells are
+disjoint. For a footprint on the left of $U$, its root column is at most
+$p+1$. Every large footprint farther right thus scores it zero, just as
+it scores $U$. Every large footprint farther left already scores $U$
+two. Hence this footprint has a strictly smaller total than $U$, by
+the contribution from $U$ itself. The reverse holds on the right.
+It follows that the number of tokens preceding $U$ in this order is
+exactly its left count.
+
+After $j$ footprints with total mass $M$, maintain $M-30j\le2$,
+starting at zero. A mass at most 30 preserves this bound. Before a mass
+31 the possible residues of $M$ modulo five are $3,4,0,1$, so the
+excess is at most one. Before a mass 32 they are $3,4,0$, so the excess
+is at most zero. Thus $5n-30k\le2$ at the end. The left side is divisible
+by five, proving Theorem~\ref{five}.
+
+\section{How nine maximum stacks would have to lie}
+Suppose now that $\HP(9,32)$ admits nine stacks. All have mass 32.
+In each half the branch of size eight has to use three neighbours
+outside $F$, the most available at any child. In particular it cannot
+start at a common neighbour of the two roots, where there are just two.
+Its child masses are $1,2,4$.
+
+Every branch of size four can be arranged with children of masses one
+and two. The other possibility is three leaves. In the six directions
+around the branch root, its parent and an occupied neighbour of its
+parent block two consecutive directions. This follows from saturation
+of $F$ at a main root and saturation of all three exterior neighbours
+at the child of mass eight. Three leaves among the remaining four
+directions include two adjacent ones. Merge that pair first and absorb
+the resulting stack after the single leaf. Thus the numbers of cells at
+depths zero through four in each half may be taken to be
+$1,4,6,4,1$. Call the last cell the tip.
+
+\subsection{Bounds in two bands}
+Call rows 0 and 1 the upper band, rows 7 and 8 the lower band.
+Classify stacks by the rows of the two roots, which must be between 2
+and 6. The table gives upper bounds for stacks directed upwards (A--D)
+and for central stacks (E). Rotate the board by a half-turn for stacks
+directed downwards.
+\[
+\begin{array}{c|c|rrrr}
+ &\text{root rows}&\text{both bands}&\text{row 0}&\text{row 8}&
+ \text{lower band}\\\hline
+ A&2,2&15&8&0&0\\
+ B&2,3&13&7&0&1\\
+ C&3,3&13&7&0&2\\
+ D&3,4&13&5&1&5\\
+ E&4,4&10&2&2&10
+\end{array}
+\]
+At $h$ rows above $(x,r)$, a ball of radius $k\ge h$ meets columns
+$[x+h-k,x+k]$. For A, B and C the unions of the two radius-three balls
+therefore cover at most $(6,7)$, $(5,6)$ and $(5,6)$ cells in rows 0
+and 1 respectively. Only tips can reach farther or reach the lower band.
+For E only cells of depth at least three reach the bands and at most two
+tips reach the two extreme rows combined.
+
+For D, take the roots to be $X=(0,3)$ and $Y=(0,4)$ after translating
+and, if necessary, reflecting by $(x,r)\mapsto(-x-r,r)$. From $X$ a
+path to row 7 must take four downward steps. The first step would be to
+$Y$ or to a common neighbour, neither available as the child of size
+eight. Similarly the half at $Y$ cannot meet row 0. At most three
+depth-two cells from $X$ can reach row 1, by the radius-two interval
+there. At most four more cells at depth three and one tip can reach the
+upper band, and only these last five can meet row 0. From $Y$ at most
+five cells reach either band, proving the table.
+
+We need two refinements. First, B or C sending $r$ cells to the lower
+band covers at most $7-r$ cells in row 0 and at most $15-3r$ cells in
+the upper band. The latter follows from $13-r$ except when $r=2$.
+Then both halves of a C send their tips down. Each branch of size eight
+starts in row 4 and misses the upper band entirely. In each half only
+the four proper descendants of the children of sizes two and four can
+meet that band, giving at most eight cells in total.
+
+Second, D covers at most nine cells in the upper band, or eight if it
+meets row 8. A depth-three path from $Y$ to the upper band has to pass
+through $(1,3)$ and $(2,2)$, since $X$ and the remaining alternative
+$(1,2)$ in $F$ are unavailable as internal descendants. The first of
+these cells is a common neighbour and starts a branch of size at most
+four, so at most one such path exists.
+
+If this path exists, $X$ contributes at most seven cells to the upper
+band. Indeed, eight would require all four depth-three cells there.
+There are just three candidates for the child of mass eight at $X$.
+\begin{itemize}
+\item At $(-1,3)$ only one exterior neighbour lies in row 2. Both
+children of sizes two and four would have to be in that row for their
+children to reach the upper band.
+\item At $(1,2)$ one of the three necessary exterior neighbours is the
+occupied $(2,2)$.
+\item At $(0,2)$ the three children must occupy $(-1,2),(0,1),(1,1)$.
+Now consider the child of mass four at $X$. At $(1,2)$ it would have
+only one free neighbour, $(2,1)$. At $(-1,3)$ it would have no free
+neighbour in row 2. The remaining choice $(-1,4)$ is too far from
+the upper band for its grandchild to reach it.
+\end{itemize}
+Thus $X$ and the depth-three cells from $Y$ together contribute at
+most eight. The tip from $Y$ can add one unless it is used in row 8.
+
+\subsection{Choosing the orientation}
+\begin{lemma}\label{orient}
+After a possible half-turn there are four upward stacks of types A, B
+or C covering at least 31 cells of row 0. In row 1 all other stacks
+together cover cells within an interval of seven columns and at most one
+additional cell.
+\end{lemma}
+\begin{proof}
+The bands contain 128 cells, only seven short of $9\cdot15$. Thus at
+most three stacks differ from A in either orientation. If an E occurs
+there is only one E and at most one further exception. Each orientation
+needs at least four stacks, since otherwise its extreme row receives
+at most $3\cdot8+3+2<32$ cells.
+
+With an E the orientations split four and four. A D is impossible
+since its own extreme row would receive at most $3\cdot8+5+2<32$.
+Choose the upper side so that E contributes at most one cell to row 0.
+Its two tips ensure that this is possible. E can cover at most seven
+consecutive columns in row 1 by the radius-four intervals. A downward
+B or C sending $r$ cells upwards leaves at least $1+r$ cells in row 8
+for E. Hence $r\le1$, as required.
+
+Without E choose four upward and five downward stacks. Write $x,d$
+for the upward counts of B or C combined and of D, and $y,e$ for the
+corresponding downward counts. Let $l,m$ count cells sent by types B
+and C from the upper side to the lower band and conversely. Let $a$
+count cells of row 0 covered by downward D stacks. We have
+\[
+ x+d+y+e\le3,\qquad 3d+x+l\le a\le e
+\]
+by the exceptional stack count and row 0. Therefore $d=0$.
+Counting the lower band using the two refinements yields
+\[
+ 64\le 75-6e-a-3m+l\le 75-6e-3m.
+\]
+Thus $e\le1$. If $e=0$ then $x=l=0$, so the upper band requires
+$m\ge64-4\cdot15=4$, contradicting the last inequality.
+Consequently $e=1$, $m\le1$, and at least 31 cells of row 0 are covered
+by the four upward stacks. The downward D has roots in rows 4 and 5.
+Their radius-four intervals in row 1 together span at most six columns.
+This proves the claim.
+\end{proof}
+
+\section{Three gaps in row one}
+For each of the four upward stacks assign eight slots in row 0, columns
+$[s,s+7]$. For A take $s=x-2$ where $x$ is the left root column.
+For B take $s=x-2$ where $x$ is the root column in row 2. For C take
+$s=x-1$ where $x$ is the left root column. These starts are nonnegative.
+The radius-four intervals show that each stack lies within its slots in
+row 0. B and C can use only their first seven slots. At most one of
+the 32 slots is unused, counting each slot for its own stack, by
+Lemma~\ref{orient}. Therefore any B or C uses all seven and needs both
+tips there.
+
+The usual range in row 1 is $[s,s+6]$. It contains the radius-three
+intervals for all three types, hence all contributions of B or C.
+A can extend to $s-1$ or $s+7$ only by using the corresponding left or
+right tip. This leaves the corresponding endpoint of its row 0 slots
+unused, since that endpoint requires the same tip.
+
+Order the starts increasingly. Consecutive starts differ by at least
+seven, since an overlap of two columns would cost two unused slots.
+Mark each column $s+7$ if its slot is used and the next stack's first
+slot is used, omitting this second condition for the last stack. A
+single unused slot can rule out at most one mark. Each of the at least
+three marks is on the board. It lies beyond its own stack's reach in
+row 1 because the right tip is used in row 0. If there is a next stack,
+its first slot is used, so its start lies strictly beyond the mark by
+disjointness, and it cannot extend leftward in row 1. All more distant
+stacks miss the mark as well.
+
+These marks in row 1 differ by at least seven columns. An interval of
+seven consecutive columns can contain at most one of them. Even with
+one further cell this contradicts Lemma~\ref{orient}. Together with the
+construction in Section 2 this proves Theorem~\ref{nine}.
+
+\section*{Verification and provenance}
+The Lean proof of Theorem~\ref{five} combines
+\texttt{Hex.Five.mean} with the formula proved in
+\texttt{Hex.Five.minimum}.
+Theorem~\ref{nine} corresponds to \texttt{Hex.Bands.minimum}.
+The finite check in the width-five proof uses \texttt{native\_decide},
+so its trusted base includes native compilation. The width-nine proof
+does not require this extension. The accompanying Python program checks
+the nine constructions, the width-five enumeration and the numerical
+inequalities in the four-against-five case.
+
+The upper-bound forests in \texttt{Bases.lean} adapt the parent arrays
+of Herv\'e Hocquard \cite{hocquard}, distributed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The files are in the ancillary directory
+\texttt{anc/hexagonal/parallelograms/narrow/boards/}. We converted
+row-major indices to coordinate pairs and ordered children by subtree
+mass to obtain binary merge expressions. The lower bounds are the
+contribution of this note.
+
+\paragraph{Disclosure.}
+AI generated the arguments, formalization and manuscript. No human has
+independently verified the work. Lean checks the formal statements.
+Their correspondence with the problem, the exposition and the literature
+assessment remain subject to review.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this version with its Git commit when using the manuscript or proofs."
+type: software
+title: "Total Acquisition on Hexagonal Parallelograms of Widths Five and Nine"
+version: "0.1.0-rc1"
+url: "https://github.com/wowowo-wo/autonomous-math-research/tree/main/preprints/009-hexagonal"
+repository-code: "https://github.com/wowowo-wo/autonomous-math-research"
+authors:
+  - family-names: Fukano
+    given-names: Ryo
+    orcid: "https://orcid.org/0009-0001-8331-128X"

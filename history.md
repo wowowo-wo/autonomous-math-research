@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+Added ten [GitHub preprints](CONTENTS.md) numbered 006 through 015, with Lean sources, verification logs, computational checks and Japanese notes. No new DOI was assigned for these ten preprints. Human verification remains pending.
+
 Zenodo archived [003](https://doi.org/10.5281/zenodo.25698267), [004](https://doi.org/10.5281/zenodo.25698285), [005](https://doi.org/10.5281/zenodo.25698290) as separate preprints, version 0.1.0, from [this source revision](https://github.com/wowowo-wo/autonomous-math-research/tree/3044b86befd389bfd7057bb86bd6c9a4a8bc6da6). The public records and this catalogue link back to the release files.
 
 Added [003](preprints/003-markov/), [004](preprints/004-planar/) and [005](preprints/005-tetrahedron/) with separate manuscripts, checks and Lean 4.33.1 projects. Prove2Me accepted the first two results on 25 December UTC and the third on 27 December UTC. Each project records the submissions and exact UTC times.

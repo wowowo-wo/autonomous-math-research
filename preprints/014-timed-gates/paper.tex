@@ -1,0 +1,264 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Timed Crossover Gates for Nine Sandpile Neighborhoods}
+\author{Ryo Fukano}
+\date{Research note 014 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Concha-Vega and Perrot conjectured that ten subsets of the Moore neighborhood admit no timed crossover in the parallel sandpile model. Three explicit configurations give timed crossovers for nine of them, including the full Moore neighborhood. In both single-input experiments the designated output fires for the first time at the same delay, and both transverse sides stay silent through that delay. For the remaining neighborhood, code 35, each firing advances exactly one row per time step. This prevents equal delays in the two directions.
+\end{abstract}
+\section{Crossing before a deadline}
+In a parallel sandpile, a signal may reach an unintended output
+one step too late to matter. For example, in our construction for
+the eight-neighbor Moore rule, an input on the left makes the right
+output fire at time nine. The bottom output fires one step later.
+An input at the top makes the bottom output fire at time nine,
+with both vertical sides quiet through that time.
+
+Concha-Vega and Perrot~\cite[Sec.~3.5]{timed} conjectured that
+ten representative neighborhoods, including the full Moore
+neighborhood, forbid such a timed crossover. The same list occurs
+in Concha-Vega's thesis~\cite[Sec.~4.3.5]{thesis}. We resolve
+each of the ten cases.
+
+\begin{theorem}\label{classification}
+Among the codes
+\[
+35,\ 99,\ 103,\ 115,\ 119,\ 163,\ 227,\ 243,\ 247,\ 255,
+\]
+exactly code $35$ admits no timed crossover gate. The classification
+is unchanged if both intended outputs must fire for the first time
+at the common delay.
+\end{theorem}
+
+The gates use a uniform neighborhood and send one grain in each
+selected direction. Nonuniform rules and weighted transfers have
+also been studied~\cite{weighted}. Our result concerns a single
+gate tested separately at its two inputs. It leaves open questions
+of composition, synchronization and prediction complexity.
+
+\paragraph{Organization.}
+Section~\ref{definitions} fixes the timing and boundary conditions.
+Section~\ref{no} excludes code $35$. Section~\ref{yes} gives the
+nine witnesses. Section~\ref{checks} describes reproducibility
+and the scope of formal verification.
+
+\paragraph{Conventions.}
+The origin is the top left corner. The first coordinate increases
+to the right and the second downward. In diagrams and firing lists,
+two digits $xy$ denote $(x,y)$. Brackets around a condition denote
+its indicator.
+
+\section{Dynamics and ports}\label{definitions}
+A code selects a set $D$ of displacements by summing the
+corresponding distinct weights from \cite[Def.~2]{timed}.
+\[
+\begin{array}{c|rrrrrrrr}
+\text{direction}&N&E&S&W&NW&NE&SE&SW\\\hline
+\text{weight}&128&64&32&16&8&4&2&1
+\end{array}
+\]
+For example $35=32+2+1$ sends grains south, southeast and
+southwest. Set $\theta=|D|$. Begin with a stable height function
+$g\colon\mathbb Z^2\to\{0,\ldots,\theta-1\}$, zero off a rectangle
+of width $W$ and height $H$. Add one grain at a port $a$, so
+$h_0(p)=g(p)+[p=a]$. The entire lattice evolves simultaneously by
+\begin{equation}\label{rule}
+\begin{aligned}
+ F_t&=\{p:h_t(p)\ge\theta\},\\
+ h_{t+1}(p)&=h_t(p)-\theta[p\in F_t]
+                +\sum_{d\in D}[p-d\in F_t].
+\end{aligned}
+\end{equation}
+A cell fires once at time $t$ if it belongs to $F_t$. The rectangle
+bounds the initial support only. A grain that leaves it can return.
+
+Use four noncorner ports, one on each side, and pair opposite
+sides. Each pair consists of an input and an output, with either
+orientation allowed. The timed condition following
+\cite[Def.~1]{timed} requires a common integer $T>0$. Run two
+experiments from the same $g$, adding a grain at just one input
+each time. In each experiment the paired output must fire at time
+$T$, and neither of the two sides belonging to the other pair may
+contain a firing cell at any time $0,\ldots,T$. This tests the
+entire sides, including the corners. Later firings are unrestricted.
+
+\section{One row per step}\label{no}
+For code $35$, a firing cell at time $t$ must lie on row $r+t$,
+where $r$ is the input row. We prove this together with the bound
+$h_t(p)\le5$ everywhere. Initially the maximum height is at most
+three and only the input can fire. If the assertion holds at time
+$t$, all transfers go to the next row, which was stable. A receiver
+there reaches height at most $2+3=5$. Each firing cell loses
+three grains and receives none, so it becomes stable. All remaining
+cells stay stable. This proves the induction even if a row receives
+too few grains for any firing.
+
+A gate requires $W,H\ge3$ because the ports avoid corners.
+A vertical crossing can run only downward and forces $T=H-1$.
+The horizontal ports have row coordinates between $1$ and $H-2$,
+so their row difference is at most $H-3$ in absolute value.
+They cannot realize the same delay. This excludes every choice
+of initial configuration, orientation and delay for code $35$.
+
+\section{Three configurations}\label{yes}
+For all positive examples use a top input $n$, bottom output $s$,
+left input $w$ and right output $e$. Table~\ref{ports} gives their
+coordinates. The three diagrams in Figure~\ref{gates} specify
+\emph{deficits}. A digit $j$ means height $\theta-j$, while a dot
+means zero grains. Thus one diagram works even when the codes
+have different thresholds.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{clcccccc}
+ & Codes & $W\times H$ & $n$ & $s$ & $w$ & $e$ & $T$\\\hline
+ A & $99,103,227$ & $7\times7$ & 40 & 16 & 01 & 65 & 6\\
+ B & $163$ & $7\times9$ & 50 & 28 & 01 & 67 & 8\\
+ C & $115,119,243,247,255$ & $8\times10$ & 50 & 29 & 01 & 75 & 9
+\end{tabular}
+\caption{Ports and common delay for each configuration.}
+\label{ports}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[t]{.31\linewidth}
+\centering
+\textbf{A}\quad $T=6$\par\smallskip
+\setlength{\arraycolsep}{2pt}
+\fbox{$\begin{array}{ccccccc}
+\cdot&\cdot&\cdot&\cdot&\mathbf{1}&\cdot&\cdot\\
+\mathbf{1}&\cdot&\cdot&\cdot&1&\cdot&\cdot\\
+\cdot&1&\cdot&1&1&\cdot&\cdot\\
+\cdot&\cdot&1&2&\cdot&\cdot&\cdot\\
+\cdot&\cdot&2&1&\cdot&\cdot&\cdot\\
+\cdot&1&\cdot&\cdot&1&1&\mathbf{1}\\
+\cdot&\mathbf{1}&\cdot&\cdot&\cdot&\cdot&\cdot
+\end{array}$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+\centering
+\textbf{B}\quad $T=8$\par\smallskip
+\setlength{\arraycolsep}{2pt}
+\fbox{$\begin{array}{ccccccc}
+\cdot&\cdot&\cdot&\cdot&\cdot&\mathbf{1}&\cdot\\
+\mathbf{1}&1&\cdot&\cdot&\cdot&1&\cdot\\
+\cdot&1&1&\cdot&\cdot&1&\cdot\\
+\cdot&\cdot&\cdot&1&\cdot&1&\cdot\\
+\cdot&\cdot&\cdot&1&1&\cdot&\cdot\\
+\cdot&\cdot&\cdot&1&2&\cdot&\cdot\\
+\cdot&\cdot&1&\cdot&\cdot&1&\cdot\\
+\cdot&\cdot&1&\cdot&\cdot&\cdot&\mathbf{1}\\
+\cdot&\cdot&\mathbf{1}&\cdot&\cdot&\cdot&\cdot
+\end{array}$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+\centering
+\textbf{C}\quad $T=9$\par\smallskip
+\setlength{\arraycolsep}{2pt}
+\fbox{$\begin{array}{cccccccc}
+\cdot&\cdot&\cdot&\cdot&\cdot&\mathbf{1}&\cdot&\cdot\\
+\mathbf{1}&1&1&\cdot&\cdot&1&1&\cdot\\
+\cdot&\cdot&1&2&\cdot&2&\cdot&\cdot\\
+\cdot&\cdot&\cdot&3&1&\cdot&\cdot&\cdot\\
+\cdot&\cdot&\cdot&1&3&\cdot&\cdot&\cdot\\
+\cdot&\cdot&1&\cdot&\cdot&1&1&\mathbf{1}\\
+\cdot&\cdot&1&\cdot&\cdot&\cdot&\cdot&\cdot\\
+\cdot&\cdot&1&\cdot&\cdot&\cdot&\cdot&\cdot\\
+\cdot&\cdot&1&\cdot&\cdot&\cdot&\cdot&\cdot\\
+\cdot&\cdot&\mathbf{1}&\cdot&\cdot&\cdot&\cdot&\cdot
+\end{array}$}
+\end{minipage}
+\caption{Initial configurations. Each digit counts grains still
+needed to fire. Bold digits mark the four ports. Dots are empty
+cells. The diagrams are read from left to right and top to bottom.}
+\label{gates}
+\end{figure}
+
+\paragraph{Complete firing sets.}
+The lines below give $F_0,\ldots,F_T$ separated by vertical bars.
+A letter stands for all the codes in that row of Table~\ref{ports}.
+For the left input to A we give a separate line per code.
+{\small
+\begin{verbatim}
+A n   40 | 41 | 32 42 | 23 33 | 24 34 | 15 45 | 16 55
+99 w  01 | 12 | 23 | 34 | 45 | 55 | 65
+103 w 01 | 12 | 23 | 32 34 | 33 41 42 45 | 24 55 | 15 65
+227 w 01 | 12 | 23 | 34 | 33 45 | 24 32 55 | 15 42 65
+B n   50 | 51 | 52 | 53 | 44 | 35 | 26 34 | 27 33 45 | 28 56
+B w   01 | 12 | 11 | 22 | 33 | 34 44 | 35 45 | 26 56 | 27 67
+C n   50 | 51 61 | 52 | 43 | 34 | 25 | 26 | 27 | 28 | 29
+C w   01 | 11 | 21 22 | 32 | 43 | 33 34 | 25 44 | 26 55 | 27 65 | 28 75
+\end{verbatim}
+}
+
+Here is a finite way to verify every entry, including omissions.
+Let $B$ be the rectangle enlarged by one cell on all four sides.
+For each line, write $L_t$ for the listed set and
+$u_t(p)=\sum_{i<t}[p\in L_i]$. For each $t=0,\ldots,T$ and
+each $p\in B$, direct substitution gives
+\begin{equation}\label{check}
+ [p\in L_t]=
+ \left[g(p)+[p=a]+\sum_{d\in D}u_t(p-d)
+             \ \ge\ \theta(1+u_t(p))\right].
+\end{equation}
+In particular, the entire finite computation can be reproduced by
+the following loop, with an initially zero counter $u$ on the lattice.
+\begin{quote}
+For each listed set $L$ in chronological order, collect all $p\in B$
+passing the inequality in \eqref{check} with $u_t=u$. Check that
+this set equals $L$. Then increment $u(p)$ by one for each $p\in L$.
+\end{quote}
+All listed firings are inside the original rectangle. If the earlier
+lists are correct, points outside $B$ have received no grains.
+Summing \eqref{rule} through time $t-1$ gives exactly the height
+test in \eqref{check}. Thus induction proves that the lists are
+complete on the infinite lattice.
+
+For a top input all listed first coordinates are strictly between
+$0$ and $W-1$. For a left input all second coordinates are strictly
+between $0$ and $H-1$. Each intended output first occurs in the
+last set. These facts verify both versions of Theorem~\ref{classification}.
+
+\paragraph{Where the delay comes from.}
+Consider C with code $255$. From the top, cells $43$ and $34$
+fire in sequence. Cells $33$ and $44$ receive only two grains
+each, short of the three required. From the left, cells $21$ and
+$22$ together activate $32$, which activates $43$. Cell $33$ gets
+its three grains from $22,32,43$ and cell $44$ from $43,33,34$.
+This opens the path to the right. Cell $28$ fires at time nine,
+so the bottom output $29$ fires at time ten. The one-step delay
+is enough to satisfy the timed condition.
+
+\section{Verification and symmetries}\label{checks}
+The Lean theorem \texttt{Cross.classification} covers both choices
+of the first-firing condition for the ten representatives.
+\texttt{Cross.sound} relates the finite lists of grain deliveries
+and firings to the dynamics on $\mathbb Z^2$. The witnesses are
+checked by kernel reduction. The theorem \texttt{Cross.negative}
+uses the row invariant. From the repository root run
+\texttt{python verify.py 014 --lean /path/to/lean} with Lean 4.36.0.
+
+Rotating or reflecting the displacements, configuration and ports
+together preserves \eqref{rule} and the timed conditions. The
+independent Python check replays the two experiments for each
+positive code under all eight symmetries. The resulting distinct
+codes number 45. The orbit of $35$ consists of $25,35,70,140$.
+These symmetry counts and the late firing at time ten are
+supplementary checks outside the formal classification.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex assisted with research, proofs, programs and writing.
+Lean 4.36.0 checked the formal proofs. No human has verified the results
+or the correspondence of the formal statements with the original questions.
+The exposition and Python checks have not been formally verified.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

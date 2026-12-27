@@ -1,0 +1,130 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The Largest Triangle Cut Out\\by Three Grid Lines}
+\author{Ryo Fukano}
+\date{Research note 011 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three lines, each through two points of an $n$ by $n$ unit grid, can enclose a triangle much larger than the grid itself. For $n\ge4$ we prove that the largest area is $((n-2)^2+1)^2$, as proposed by Giovanni Resta. We classify all maximizing triples up to the symmetries of the square. A bound in terms of three integer determinants reduces large grids to two cases. The small grids admit a finite verification using integer arithmetic.
+\end{abstract}
+
+\section{Lines determined by a square grid}
+In a grid of six rows and six columns of points the enclosing square has
+area 25. Yet three lines through pairs of these points can enclose area
+289. Resta \cite[comments]{resta} gave a construction and proposed the
+maximum in general. We address the maximum only. The main sequence in
+that entry concerns the minimum.
+\begin{theorem}
+Let $m=n-1\ge3$, $K=(m-1)^2+1$. Among nondegenerate triangles cut out by
+three lines, each containing two distinct points of $\{0,\ldots,m\}^2$,
+the maximum area is $K^2$. Up to square symmetries, the unique maximizing
+set of lines is
+\[
+ y=(m-2)x+2,\qquad y=(m-1)x-(m-1)^2,\qquad y=mx.
+\]
+\end{theorem}
+Indeed the first line contains $(0,2),(1,m)$, the second $(m-1,0),(m,m-1)$
+and the third $(0,0),(1,m)$. The shear $Y=y-(m-1)x$ preserves area and
+gives $Y=2-x,1-K,x$, with base $2K$ and height $K$.
+
+\paragraph{Organization.} We bound the offset of each line in terms of
+its direction. For large grids this excludes all but two determinant
+patterns. We check the remaining small grids separately.
+\paragraph{Conventions and notation.} We now centre the square at the
+origin. Each line has equation $\det(v,p)=c$, with $v=(x,y)$ a primitive
+integer direction, determined up to sign.
+
+\section{A sharp bound for fixed directions}
+Dividing a difference of two grid points by the gcd of its coordinates
+gives a step along the segment whose endpoints are still grid points.
+Thus $|x|,|y|\le m$. The midpoint of the step has coordinates bounded
+in absolute value by $(m-|x|)/2,(m-|y|)/2$. With
+$L(v)=|x|+|y|$ and $H(v)=mL(v)-2|xy|$, this gives $2|c|\le H(v)$.
+Both extremes are possible, since taking the appropriate corner of the
+midpoint rectangle gives grid endpoints. Bilinearity in $|x|,|y|$
+gives $0\le H(v)\le m^2$ by checking the four corners.
+
+Write $a,b,c$ for the cyclic determinants of $(v_2,v_3),(v_3,v_1),(v_1,v_2)$,
+and order the lines so their absolute values satisfy $1\le A\le B\le C$.
+Then $av_1+bv_2+cv_3=0$. Consequently $D=ac_1+bc_2+cc_3$ is translation
+invariant, where $c_i$ are the offsets. Translating the intersection of
+the first two lines to zero leaves third offset $D/c$. The remaining
+vertices are multiples of $v_1,v_2$ with multipliers of absolute values
+$|D/c|/B,|D/c|/A$. Thus the area satisfies
+\begin{equation}\label{area}
+ S=\frac{D^2}{2ABC}\le\frac{T^2}{8ABC},\qquad
+ T=AH(v_1)+BH(v_2)+CH(v_3).
+\end{equation}
+
+\section{Large grids}
+For $m\ge14$ we have $3m^4/4<K^2$ by evaluating at 14 and observing
+that $K/m^2$ increases. The direction relation gives
+$CL(v_3)\le AL(v_1)+BL(v_2)$. Since $H(v)\le mL(v)$ and
+$H(v)+mL(v)\le2m^2$, we have
+\[
+ T\le m^2\min(A+B+C,2(A+B)).
+\]
+When $A\ge2$, the resulting bound for $S/m^4$ is largest at $C=B$:
+$(A+B+C)^2/C$ decreases up to $C=A+B$, after which the other
+numerator is constant. Hence $S/m^4\le9/(8A)$. If $A=1<B$, equality
+$B=C$ would make $v_1$ divisible by $B$, so $C\ge B+1$ and
+$S/m^4\le(B+1)/(2B)$. If $A=B=1$ and $C\ge3$, the bound is $2/C$.
+
+\paragraph{Three unit determinants.}
+Orient all nonvertical vectors to the right. Opposite nonzero slopes
+would yield determinant of absolute value at least two. After reflection
+and orientation of any vertical vector, all are in the closed first
+quadrant. One is the sum $(x,y)$ of the other two. Hence
+$T\le2m(x+y)-2xy\le2m^2$ and $S\le m^4/2$.
+
+\paragraph{Determinants of magnitudes one, one and two.}
+Changing signs and applying square symmetries gives $v_3=(x,y)$,
+$0\le x\le y$, and $v_1,v_2=v_3\pm(s,t)$ with $|xt-ys|=1$.
+If $y\le m/2$, evaluation at the corners of the half-size square gives
+$H(v_3)\le m^2/2$. Then $T\le3m^2$ suffices.
+Otherwise primitivity gives $x>0$ and $|t|\le m-y<y$. Thus
+$y|s|\le x(y-1)+1\le xy$. Also $st\ge0$, since opposite nonzero signs
+give determinant magnitude at least $x+y$. If $y=m$ then $t=0$
+and $m|s|=1$, impossible. Both outer vectors therefore have nonnegative
+coordinates and
+\[
+ T/2=2m(x+y)-4xy-2st\le2m(x+y)-4xy\le2K.
+\]
+The expression before the last bound strictly decreases in $x$ and,
+at $x=1$, strictly increases in $y$. Thus equality requires
+$(x,y)=(1,m-1)$ and $st=0$. The determinant gives $s=0,t=\pm1$.
+Equation \eqref{area} now gives the claimed area and directions.
+
+\section{Finite cases and equality}
+For each $3\le m\le13$ enumerate $0\le x\le m$, $-m\le y\le m$,
+retaining just $\gcd(x,y)=1$ and either $x>0$ or $y>0$. For every
+unordered triple of distinct vectors compute $8ABCK^2-T^2$.
+The value is always nonnegative. For each $m$ its zeros are exactly
+the four sets obtained from $\{(1,j):m-2\le j\le m\}$ by transposition
+and reflection with signs normalized. The accompanying \texttt{check.py}
+reproduces the enumeration. The formal check in \texttt{R011Small.lean}
+uses \texttt{native\_decide}, relying on the Lean compiler and runtime.
+
+All three support bounds are positive for the maximizing directions.
+Equality in \eqref{area} requires extreme offsets and a common sign for
+$ac_1,bc_2,cc_3$. The two choices differ by a half turn about the centre.
+This proves uniqueness. Lean verifies the area comparison, attainment
+and normalized equality classification for primitive directions ordered
+by determinant magnitude. The reduction from arbitrary pairs of grid
+points and interpretation of square symmetries are the geometric arguments
+given here.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out mathematical exploration, proof development,
+formalization, computation and writing under the author's direction.
+Lean 4.36.0 checked the formal statements described above.
+No human has verified the results or their correspondence with the
+original questions. The exposition and Python checks are outside the
+formal verification.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

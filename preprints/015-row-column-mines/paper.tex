@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{How Many Different Clues Fit\\on a Super Minesweeper Board?}
+\author{Ryo Fukano}
+\date{Research note 015 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+On an $n$ by $n$ board, each empty cell displays the number of mines in its row and column together. For every $n\ge5$ the largest possible number of distinct clues is $2n-3$. The upper bound holds even if zero is absent. A triangular construction realizes every value from $0$ to $2n-4$ and proves a conjecture of Bubbler.
+\end{abstract}
+
+\section{An extremal question}
+Kamenetsky's puzzle \cite{puzzle} asks for a board of order six
+with all nine clues from 0 to 8. In a comment on RobPratt's solution,
+Bubbler proposed the corresponding interval for every order at least
+five \cite{bubbler}. Dover outlined a diagonal construction alternating
+vertical and horizontal runs of mines \cite{dover}. We give a different
+construction and bound the number of clues without prescribing the
+smallest one. We make no claim of priority for proposing a general
+construction.
+
+Write $a_{ij}\in\{0,1\}$ for a cell, with 1 indicating a mine.
+When $a_{ij}=0$, its clue $s_{ij}$ is its row sum plus its column sum.
+Equivalently, take a bipartite graph with one vertex per row and column
+and one edge per empty cell. The clue on an edge $uv$ is
+$2n-\deg(u)-\deg(v)$.
+
+\begin{theorem}
+For $n\ge5$ the maximum number of distinct clues on one board is
+$2n-3$. One board displays the entire interval $[0,2n-4]$ of integers.
+\end{theorem}
+\begin{proof}
+Compare any two empty cells. If they share a row or column, their
+clues differ by at most $n-1$. Otherwise they are opposite corners of
+a rectangle. Each of the other two corners contributes equally to
+both clues. After cancellation each clue has only $2(n-2)$ possible
+contributions left. Hence the diameter of every nonempty clue set is
+at most $2n-4$, proving the upper bound.
+
+Set $p=n-2$, $r=\lceil p/2\rceil$ and $q=\lfloor p/2\rfloor$.
+Number rows and columns from 1. Start with mines everywhere and clear
+the following cells.
+\begin{itemize}
+\item Clear the last row and last column, and the cell $(p+1,p+1)$.
+\item In the upper left $p$ by $p$ square, clear row $p$ and the
+diagonal cells $(i,i)$ for $1\le i\le r$.
+\item In each column $r+j$, for $1\le j\le q$, clear the interval
+of rows $j+1$ through $p-j$. An interval may be empty.
+\end{itemize}
+Row $p$ has one mine. Column $r+j$ has $2j$ mines since it has
+$p-2j$ cells in the interval and two more empty cells. For
+$1\le i\le r$, row $i$ meets precisely the intervals $1\le j\le i-1$,
+as $i-1\le q$ and $2i-1\le p$. Its row sum is $p+1-i$ and column $i$
+has sum $p-1$. Thus the following cells suffice.
+\[
+\begin{array}{lll}
+\text{Cells}&\text{Indices}&\text{Clues}\\ \hline
+(n,n), (p,n)&&0,1\\
+(n,r+j),(p,r+j)&1\le j\le q&2j,2j+1\\
+(i,r+i-1)&2\le i\le r&p+i-1\\
+(i,i)&1\le i\le r&2p-i\\
+(p+1,p+1)&&2p
+\end{array}
+\]
+The second line reaches $2q+1\ge p$. The third covers $p+1$ through
+$p+r-1$, and the fourth starts at $2p-r\le p+r$. There is no gap.
+\end{proof}
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Super.maximum} gives both simultaneous
+attainment and a bound on the length of any duplicate-free list of
+attained clues. Only the entries within the board are read. The proof
+uses no enumeration of small orders.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out mathematical exploration, proof development,
+formalization, computation and writing under the author's direction.
+Lean 4.36.0 checked the formal statements described above.
+No human has verified the results or their correspondence with the
+original questions. The exposition and Python checks are outside the
+formal verification.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

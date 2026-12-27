@@ -1,0 +1,383 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{Fours and Sevens on the Infinite Minesweeper Grid}
+\author{Ryo Fukano}
+\date{Research note 013 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Place $n$ mines on the square lattice and label every other cell by the
+number of mines among its eight neighbours. The largest number of fours
+per mine approaches $3/2$ as $n$ grows, but no finite nonempty pattern
+achieves this ratio. A discharging certificate on $5\times5$ windows
+proves the strict bound. For sevens we obtain an exact formula for every
+$n$. It has a square-root boundary term and two quadratic families of
+exceptions. One family comes from an obstruction to leaving an extra
+cell empty in a square tiling. The formula corrects two tabulated values.
+\end{abstract}
+
+\section{Two extremal problems}
+Let $M$ be a finite set of mines in $\Z^2$. Two cells are neighbours if
+their maximum-coordinate distance is one. A cell outside $M$ displays
+the number of its neighbours in $M$. For $j>0$ write $a_j(n)$ for the
+largest number of cells displaying $j$ when $|M|=n$. The maximum exists
+since every such cell neighbours a mine and there are at most $8n$ of them.
+
+Kamenetsky tabulated the first 32 terms for fours and sevens
+\cite{four,seven}. Diomidov observed that repeating separated patterns
+makes $a_4(n)-n$ arbitrarily large and asked about the maximum ratio
+$a_4(n)/n$ \cite{four}. Our first result answers the ratio question.
+
+\begin{theorem}\label{four}
+For every $n\ge1$ we have $2a_4(n)<3n$, and
+$\lim_{n\to\infty} a_4(n)/n=3/2$. Thus the supremum is not attained.
+\end{theorem}
+
+For sevens we can also determine the cost of the boundary. Define
+\[
+ E=\{24r^2+36r+13:r\in\Z_{\ge0}\}
+ \cup\{24r^2+44r+19:r\in\Z_{\ge0}\}.
+\]
+\begin{theorem}\label{seven}
+For every $n\ge1$,
+\[
+ a_7(n)=\floor{\frac{n+2-\sqrt{6n+3}}2}-\mathbf1_E(n).
+\]
+For $k\ge1$ let $A=3k+(k\bmod2)$ and let $\epsilon(k)=1$ if
+$k$ is odd and $A=h^2$ for a positive $h\equiv4\pmod6$, and zero
+otherwise. The fewest mines needed for at least $k$ sevens is
+\[
+ m(k)=2k+1+\ceil{2\sqrt A}+\epsilon(k).
+\]
+\end{theorem}
+
+In particular $a_7(10)=2$ and $a_7(27)=8$, where revision 8 of
+\cite{seven} gives 1 and 7. The following configurations already show why
+those values are too small. Stars are mines, and all unshown cells are empty.
+\[
+\begin{array}{cccc}
+ *&*&*&*\\ *&7&7&*\\ *&*&*&*
+\end{array}
+\qquad\qquad
+\begin{array}{ccccccc}
+ *&*&*&*&*&*&*\\ *&7&7&*&7&7&*\\ *&*&*&*&*&*&*\\
+ *&7&7&*&7&7&*\\ *&*&*&*&*&*&*
+\end{array}
+\]
+
+The two problems have different local constraints. A seven has just
+one empty neighbour, so adjacent sevens form disjoint pairs. Expanding
+each seven to a square turns such pairs into tiles. A four can have
+up to four neighbours that are themselves fours. We bound the average
+number of fours next to a mine by moving an integer charge between cells.
+
+\section{Fours per mine}
+\subsection{A periodic lower bound and its limitations}
+Ionascu, Pritikin and Wright \cite[Theorem 4]{kings} give $3/5$ as a
+lower bound for the limiting density of kings with at most four
+neighbouring kings each. Cruz Cabrera \cite{lean} reports a Lean proof
+of optimality. We use the complement of the periodic pattern given in
+\cite{lean}, up to exchanging coordinates and translating.
+
+In an infinite pattern place mines at the cells $(x,y)$ for which
+$x+2y$ is 0 or 1 modulo 5. The eight neighbour offsets change this
+residue by each nonzero class twice. Every empty cell thus displays
+four. Keep only the mines in a square of side $5k$. This leaves
+$10k^2$ mines and at least $15k^2-20k$ fours, since only boundary
+cells inside the square can lose the label. For any $n\ge10$ take
+$k=\floor{\sqrt{n/10}}$ and add the remaining mines far from the square.
+Since $10k^2\le n<10(k+1)^2$, the lower limit of $a_4(n)/n$ is
+at least $3/2$.
+
+Why does the corresponding density bound not finish the proof?
+Repeat a finite pattern with enough spacing to preserve the labels,
+and let a period contain $f$ fours, $n$ mines and $u$ other empty cells.
+The fours qualify as kings with at most four neighbouring kings.
+A density bound of $3/5$ gives $2f\le3n+3u$. We need a strict
+inequality with no allowance for $u$.
+
+\subsection{A local certificate}
+Let $D$ be the set of all fours, $g(p)$ the number of neighbours of
+$p$ in $D$, and
+\[
+ b(p)=8\,\mathbf1_M(p)(6-g(p)).
+\]
+Counting incidences between mines and fours gives
+\[
+ \sum_p b(p)=8(6|M|-4|D|).
+\]
+The summands need not be nonnegative. For instance the central mine in
+the following window has seven neighbouring fours, with dots denoting
+other empty cells.
+\[
+\begin{array}{ccccc}
+ \cdot&*&*&*&\cdot\\
+ \cdot&4&4&4&\cdot\\
+ *&4&*&4&*\\
+ *&4&*&4&*\\
+ \cdot&\cdot&\cdot&\cdot&\cdot
+\end{array}
+\]
+We use automated discharging as in \cite{stolee}, with a table of
+transfers on overlapping windows as in \cite{lean}. Our table concerns
+incidences with mines and includes a strict inequality at the first mine.
+
+Index cells from the top left, increasing $x$ to the right and $y$
+downwards. Let $W$ be the $5\times5$ binary mine pattern centred at $p$.
+For $0\le i<4$, $0\le j<5$ define four arrays by
+\begin{align*}
+ R(i,j)&=W(i+1,j),& L(i,j)&=W(i,j),\\
+ B(i,j)&=W(j,i+1),& T(i,j)&=W(j,i).
+\end{align*}
+For such an array $C$ put $I(C)=\sum_{i,j}2^{i+4j}C(i,j)$.
+The certificate consists of 5,768 decimal integers. In the file
+\texttt{R013Packed.lean} they appear as the string \texttt{Windows.encoded}.
+For each integer $v$ set $F(\floor{v/17})=(v\bmod17)-8$.
+All other entries, including $F(0)$, are zero.
+Write $F(C)$ for $F(I(C))$, and put
+\[
+ \Delta(p)=F(R)-F(L)+F(B)-F(T).
+\]
+
+\begin{lemma}\label{window}
+For every binary window $W$ the residual $b(p)-\Delta(p)$ is
+nonnegative. It is at least 22 if the centre is a mine and the
+twelve cells preceding it in row order contain no mine.
+\end{lemma}
+\begin{proof}[Finite verification]
+The window contains all eight neighbours of each neighbour of $p$.
+The following integer test therefore uses all the required information.
+Here $z$ runs from 0 through $2^{25}-1$, once per window.
+\begin{quote}\small
+Set $W(x,y)$ to bit $x+5y$ of $z$, starting at bit zero.
+Count the empty cells in the central $3\times3$ square other than $p$
+whose eight neighbours have bit sum four, obtaining $g$.
+Compute $r=8W(2,2)(6-g)-F(R)+F(L)-F(B)+F(T)$.
+Check $r\ge0$, and additionally $r\ge22$ if $z\bmod8192=4096$.
+\end{quote}
+All $33{,}554{,}432$ tests pass, including the $4{,}096$ windows subject
+to the stronger test. The declaration \texttt{Windows.window} executes
+this check by native evaluation. The table lookups store $F+8$, whose
+constant terms cancel. For a mined centre the implementation counts
+three centre cells in each of three overlapping strips of five columns
+and three rows. The centre mine contributes zero. For an empty centre
+the value of $g$ is immaterial. No symmetry reduction or floating-point
+comparison is used.
+\end{proof}
+
+The right window of one cell equals the left window of its right
+neighbour. The same holds vertically for the bottom and top windows.
+Only finitely many windows touch a mine and $F(0)=0$, so
+$\sum_p\Delta(p)=0$. In the topmost occupied row, the leftmost mine
+meets the strict condition of Lemma~\ref{window}. Consequently
+\[
+ 8(6|M|-4|D|)=\sum_p (b(p)-\Delta(p))\ge22.
+\]
+This proves Theorem~\ref{four}.
+
+\section{How many mines are needed for \texorpdfstring{$k$}{k} sevens?}
+\subsection{A lower bound from two expansions}
+Choose any $k$ sevens and write $V$ for their set. Each has just one
+empty neighbour. Thus $V$ induces isolated cells and disjoint pairs.
+Let $s$ count the isolated cells and $d$ the diagonal pairs. Put
+$Q=\{0,1\}^2$, $S=V+Q$ and $W=S-Q$, using elementwise vector sums
+and differences of sets.
+
+Two distinct translates $v+Q$ intersect precisely when their starting
+cells are neighbours. An axial pair gives a rectangle of area six,
+a diagonal pair a union of area seven, and an isolated cell a square
+of area four. Hence
+\[
+ |S|=3k+s+d,\qquad s\equiv k\pmod2.
+\]
+The set $W$ consists of the chosen cells and all their neighbours.
+Besides $V$, at most one empty cell per isolated cell can lie in $W$,
+so $|M|\ge |W|-k-s$.
+
+Let $w,t$ be the numbers of nonempty columns and rows of $S$. Adjoining
+a copy shifted one cell left adds at least one cell per row and gives
+at least $w+1$ columns. Adjoining a copy of this enlarged set shifted
+one cell up now adds at least $w+1$ cells. This yields $W$, whence
+\[
+ |W|\ge |S|+w+t+1,\qquad wt\ge |S|.
+\]
+In particular, with $A$ as in Theorem~\ref{seven},
+\begin{equation}\label{budget}
+ |M|\ge 2k+d+1+w+t\ge 2k+1+\ceil{2\sqrt A}.
+\end{equation}
+
+\subsection{When equality would trap an empty neighbour}
+Suppose $k$ is odd, $A=h^2$ and $h\equiv4\pmod6$.
+If $|M|=2k+1+2h$, then \eqref{budget} gives $w+t\le2h$
+and $wt\ge|S|\ge h^2$, forcing $w=t=h$, $s=1$ and $d=0$.
+The set $S$ is the product of its two coordinate projections.
+Since $|W|=(h+1)^2$, both projections are intervals. Indeed, adjoining
+the translate of a finite integer set by $-1$ adds one new point per
+maximal run. Translate $S$ to $\{0,\ldots,h-1\}^2$.
+
+We have a tiling by $2\times3$ and $3\times2$ rectangles and one
+$2\times2$ square with top left cell $(a,b)$. For a primitive cube root
+of unity $\omega$, assign weights $\omega^{x+y}$ and $\omega^{x-y}$
+in turn. Every rectangle of area six has total weight zero for both
+assignments. The whole board has weight one for each since $h\equiv1$
+modulo three. The square has respective weights
+\[
+ \omega^{a+b}(1+\omega)^2=\omega^{a+b+1},\qquad
+ \omega^{a-b}(1+\omega)(1+\omega^{-1})=\omega^{a-b}.
+\]
+It follows that $a\equiv b\equiv1\pmod3$. Neither coordinate can be
+0 or $h-2$, so the square is strictly inside $S$.
+
+Let $u$ be the unique empty neighbour of the isolated seven $v=(a,b)$.
+Then $u\notin V$ and $u+Q\subset S$. As $u+Q\ne v+Q$, it meets
+$v'+Q$ for some other $v'\in V$. Thus $v'$ has both its partner
+and $u$ as empty neighbours, a contradiction. The extra mine counted
+by $\epsilon(k)$ is necessary.
+
+\section{Constructing an optimal board}
+\subsection{Turning tiles into sevens}
+We use left-aligned shapes with positive row lengths nondecreasing
+from top to bottom. For such a shape of width $w$ and height $t$,
+\[
+ |S-Q|=|S|+w+t+1.
+\]
+The two expansions above attain equality because rows are intervals
+and the columns after horizontal expansion are also intervals.
+
+Tile a shape of area $A$ with $\floor{k/2}$ rectangles of area six
+as above and, for odd $k$, one $2\times2$ square. In each rectangle
+select the two top left cells of the two $2\times2$ squares it contains.
+In the extra square select its top left cell $v=(x,y)$. The selected
+set $V$ satisfies $V+Q=S$, and selected cells from different tiles
+cannot be neighbours.
+
+Require the extra square to end its top row at column $x+1$, with the
+preceding row absent or ending at or before column $x$. For
+$u=v+(1,-1)$ this gives $(u+Q)\cap S=\{(x+1,y)\}$. Thus $u$ neighbours
+$v$ alone among the selected cells. Mine every cell of $S-Q$ except
+$V$ and, for odd $k$, $u$. Each selected cell now displays seven, at a
+cost of exactly
+\[
+ A+w+t+1-k-(k\bmod2)=2k+1+w+t
+\]
+mines. It remains to achieve $w+t\le\ceil{2\sqrt A}+\epsilon(k)$.
+
+If $k$ is odd and $A=h^2$ with $h\equiv2\pmod6$, take the full square
+of side $h$ and put the extra square at the top right. Fill the rest of
+the first two rows with tiles of width three, and the remaining $h-2$
+rows with tiles of height three. This includes $h=2$.
+
+\subsection{Choosing the dimensions}
+In all remaining cases set $T=6\ceil{k/2}$ and $p=\ceil{2\sqrt T}$.
+Then
+\begin{equation}\label{p}
+ p=\ceil{2\sqrt A}+\epsilon(k).
+\end{equation}
+For even $k$ we have $T=A$. For odd $k$, $T=A+2$. Put
+$p_0=\ceil{2\sqrt A}$ and $P=\floor{p_0^2/4}\ge A$. This $P$ is a
+square or a product of consecutive integers. Their respective residue
+sets modulo six are $\{0,1,3,4\}$ and $\{0,2\}$. As $A\equiv4\pmod6$,
+we cannot have $P=A+1$. If $P\ge A+2$, then $p=p_0$. Otherwise $P=A$
+is a square $h^2$ and only $h\equiv4\pmod6$ remains. Then $p_0=2h$
+and $h(h+1)\ge h^2+2$ gives $p=2h+1$, proving \eqref{p}.
+
+First construct a shape of area $T$ using only the rectangles. Set
+$h=\floor{p/2}$, $j=p-h$ and $e=hj-T$. Then $j=h$ or $h+1$, and
+$0\le e\le h-1$ since $(p-1)^2<4T\le p^2$.
+Except when $h=j\equiv3\pmod6$, choose $\delta$ by
+\[
+\begin{array}{c|cccc}
+ hj\bmod6 &0&1&4&2\\ \hline
+ \delta &0&1&2&1
+\end{array}
+\]
+The residues 1 and 4 occur only for a square and 2 only for consecutive
+integers. Consequently
+\[
+ P'=(h-\delta)(j+\delta)=hj-(hj\bmod6)\ge T.
+\]
+Both sides have length at least two. Indeed $h\ge2$, the case
+$\delta=1$ cannot occur for $h=2$ since $e\le h-1$, and $\delta=2$
+requires $e\ge4$.
+
+Orient this rectangle with width $a$ and height $b$. If one side is
+even and the other divisible by three, tile it uniformly. Otherwise
+one side is divisible by six. Take that side as the height, so the
+width is coprime to six and at least five. Write $a=3+2r$, $r\ge1$,
+and partition into one vertical strip of width three followed by $r$
+strips of width two. Fill each strip with tiles of its own width.
+
+\subsection{Removing the excess}
+In either tiling let the rightmost strip have width $\ell\in\{2,3\}$.
+Remove its top $q=(P'-T)/6$ tiles. At least one tile remains in the
+strip. Indeed if $q>0$, then $6q\le h-1-\delta^2$, so $h\ge7$ and
+\[
+ (6/\ell)(q+1)\le3(q+1)\le(h+5-\delta^2)/2\le h-\delta\le b.
+\]
+
+In the deferred case $h=j\equiv3\pmod6$ we have $3\le e\le h-1$,
+hence $h\ge9$. In the square of side $h$, fill the leftmost $h-3$
+columns with tiles of width two. In the last three columns skip the
+top row and fill the remaining $h-1$ rows with tiles of width three.
+Remove the top $(e-3)/6$ tiles from this last strip. At least one
+remains since $2((e-3)/6+1)\le h-1$.
+
+The shape now has area $T$, nondecreasing row lengths and width plus
+height at most $p$. For odd $k$, take the top surviving tile of the
+rightmost strip. If its width is two, delete its top row. If its width
+is three, delete its rightmost column. This leaves the required square
+with the preceding row ending strictly before its right edge.
+Row lengths still increase weakly, and any empty top row can be dropped.
+The area is now $A$. This finishes the upper bound for $m(k)$.
+
+\section{Inverting the threshold}
+Additional mines can always be placed far enough away to preserve
+all selected sevens. Thus $a_7(n)$ is the greatest $k$ with $m(k)\le n$,
+or zero if no positive $k$ works. For $k\ge0$ put
+$B(k)=2k+1+\ceil{2\sqrt{3k}}$. Solving
+$2k+1+2\sqrt{3k}\le n$ gives the floor in Theorem~\ref{seven} as
+the greatest $k$ with $B(k)\le n$.
+
+For positive even $k$ we have $m(k)=B(k)$. For odd $k$, let
+$p_1=\ceil{2\sqrt{3k}}$. Replacing $3k$ by $3k+1$ raises $p_1$ exactly
+when $\floor{p_1^2/4}=3k$. As $3k$ is odd this cannot be a product
+of consecutive integers. Hence $3k=h^2$ with $h\equiv3\pmod6$, and
+the increase is one. The separate obstruction in Section~3 occurs when
+$3k+1=h^2$ with $h\equiv4\pmod6$. These conditions are disjoint,
+and in both cases $m(k)=B(k)+1$.
+
+Since $B(k+1)-B(k)\ge2$, the inverse drops by one precisely at
+$n=B(k)$ for these exceptional $k$. Substitution of $h=6r+3$ and
+$h=6r+4$ respectively yields the two families in $E$. This proves
+Theorem~\ref{seven}.
+
+\section*{Formalization and verification}
+In Lean 4.36.0, \texttt{P14.main} uses finite sets of integer pairs.
+The upper bound permits any subset of the fours. The attainment
+statement requires the full set, and the limit concerns all positive
+mine counts. The formal lower construction cuts the pattern in
+coordinates $(x+2y,y)$ instead of $(x,y)$. The local check and the
+empty-window lookup use \texttt{native\_decide}, so the proof additionally
+trusts the Lean compiler and runtime.
+
+For sevens, \texttt{Sevens.feasible} takes two numbers $n,k$ and
+requires duplicate-free lists of $n$ mines and $k$ selected sevens.
+It therefore means at least $k$ sevens. The declarations
+\texttt{Sevens.minimum}, \texttt{Sevens.exact\_count} and
+\texttt{Sevens.maximum} verify the threshold, its inverse and maximality
+using only the standard axioms. Integer square roots suffice because
+$\ceil{\sqrt d}=1+\floor{\sqrt{d-1}}$ for positive integral $d$.
+
+OpenAI Codex assisted with research, proofs, code and exposition.
+No human has verified the results or their correspondence with the
+original problems. The prose and the independent Python checks are
+outside the formal proofs.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

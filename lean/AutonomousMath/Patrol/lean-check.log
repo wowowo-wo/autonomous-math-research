@@ -1,0 +1,30 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R006Four
+R006Grid
+R006Patrol
+'Patrol.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Patrol.excluded' depends on axioms: [propext, Quot.sound]
+'Patrol.chordal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Patrol.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+R006Lift
+R006Abstract
+R006Tripod
+'Patrol.noTripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Patrol.noCliqueTripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Patrol.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+R006Post
+R006Affine
+R006Lower
+R006Verify
+R006Upper
+R006Read
+R006Metric
+R006Data
+R006Pieces
+R006Retract
+'Four.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+R006Sound
+R006Main
+'Rect.machine_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rect.wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound, gridChecked._native.native_decide.ax_1_1]
+18 modules, 10 distinct axiom reports PASS

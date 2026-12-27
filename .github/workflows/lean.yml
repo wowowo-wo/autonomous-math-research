@@ -15,6 +15,16 @@ jobs:
           - {result: "003", version: "4.33.1", flag: "--lean433", project: MarkovTest}
           - {result: "004", version: "4.33.1", flag: "--lean433", project: PlanarLocal}
           - {result: "005", version: "4.33.1", flag: "--lean433", project: Tetrahedron}
+          - {result: "006", version: "4.36.0", flag: "--lean"}
+          - {result: "007", version: "4.36.0", flag: "--lean"}
+          - {result: "008", version: "4.36.0", flag: "--lean"}
+          - {result: "009", version: "4.36.0", flag: "--lean"}
+          - {result: "010", version: "4.36.0", flag: "--lean"}
+          - {result: "011", version: "4.36.0", flag: "--lean", mathlib: GridTriangles}
+          - {result: "012", version: "4.36.0", flag: "--lean"}
+          - {result: "013", version: "4.36.0", flag: "--lean", mathlib: Minesweeper}
+          - {result: "014", version: "4.36.0", flag: "--lean"}
+          - {result: "015", version: "4.36.0", flag: "--lean"}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,5 +43,9 @@ jobs:
         run: |
           python3 verify.py --generate-only
           lake exe cache get $(grep -rhE '^(public )?import Mathlib\.' .lake/replay --include='*.lean' | awk '{print $NF}' | sort -u)
+      - name: Prepare Mathlib for grid triangles or Minesweeper
+        if: matrix.mathlib
+        working-directory: lean/AutonomousMath/${{ matrix.mathlib }}
+        run: lake exe cache get
       - name: Check hashes, tests, proofs and axioms
         run: python3 verify.py "${{ matrix.result }}" "${{ matrix.flag }}" "$(command -v lean)"

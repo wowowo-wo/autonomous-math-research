@@ -1,0 +1,208 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Almost-Sure Capture on a Reversible Patrol}
+\author{Ryo Fukano}
+\date{Research note 007 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cop sees no robber and must move along one publicly announced walk, but the cop can secretly reverse direction. We show that on any finite connected graph the least radius for almost-sure capture equals the winning radius of an unrestricted cop who sees the robber. In particular it is zero on every finite tree. A single walk permits a hidden choice among arbitrarily many prescribed pursuit paths after the same observable prefix.
+\end{abstract}
+\section{One patrol can realize many pursuits}
+The cop must announce an entire walk before the robber chooses a
+starting vertex. What can private randomness buy if the robber watches
+every move? Chiarelli et al.~\cite{patrol} studied a cop committed to
+following the walk in order. Kowal~\cite[Sects.~1.3 and 6]{kowal}
+allowed reversals and asked for the exact almost-sure radius on
+trees. A nine-vertex example~\cite{trure} hides four choices with
+three distinct destinations. We construct a single
+walk that permits a hidden choice among \emph{any} finite list of paths.
+
+Let $G=(V,E)$ be a nonempty finite connected simple undirected graph.
+A cop chooses a starting vertex and announces a walk from it. The
+robber then chooses a starting vertex. In each round the cop may wait
+or move one step along the walk in either direction, subject to the
+restriction on reversing at the start in Kowal's GameR. The robber
+then waits or moves to a neighbor. Capture occurs at graph distance
+at most $\rho$ at placement or after either move. An optional initial
+robber move makes no difference, since waiting is legal and the
+robber chooses the initial position.
+
+The cop cannot see the robber. The robber knows the walk and policy,
+observes the cop's vertices and remembers the entire play. The
+walk index, direction and private random choices are hidden except
+insofar as the vertices reveal them. Random tapes are independent.
+Almost-sure capture means probability one against each robber policy.
+The full-information game gives the cop the robber's position and
+allows an arbitrary edge move or wait at each turn.
+
+\begin{theorem}\label{main}
+For every integer $\rho\ge0$, one reversible patrol cop can capture
+almost surely at radius $\rho$ if and only if one full-information
+cop can force capture at that radius. In particular the two minimum
+radii agree.
+\end{theorem}
+
+Kehagias, Mitsche and Pra{\l}at~\cite[Thm.~2.1]{invisible} used
+random walks to obtain finite expected capture time against an
+invisible robber. Here every random choice must be implemented on
+the same announced walk. The difficulty is that the robber might
+learn the chosen continuation while the cop is still approaching its
+starting vertex.
+
+\paragraph{Organization.}
+Section~\ref{device} constructs a walk that conceals the choice up to
+a common vertex. Section~\ref{chase} proves Theorem~\ref{main} and
+specializes it to trees. Section~\ref{audit} describes the formal checks.
+
+\paragraph{Conventions.}
+A walk is a word of oriented edges. Its length counts edges.
+Concatenation requires matching endpoints. A bar denotes reversal
+of order and orientation.
+
+\section{A common vertex history}\label{device}
+The same vertex can occur at many indices of a patrol. Reversing
+at different occurrences lets the cop reproduce the same observed
+history while ending at different indices.
+
+\begin{lemma}\label{secret}
+Fix a vertex $o$ with a neighbor. Let $W_1,\ldots,W_m$, $m\ge1$,
+be nonempty walks from $o$. There is a closed walk $Q$ at $o$ of
+length $N$ with the following property. After entering a copy of $Q$
+in the forward direction, the cop can choose any $i$ and
+\begin{enumerate}
+\item trace exactly the observed walk $Q$ in the first $N$ moves,
+\item trace $W_i$ immediately thereafter, and
+\item reach the end index of the copy facing forward within $2N$
+moves in total.
+\end{enumerate}
+All reversals take place at $o$. A single entry edge from a neighbor
+of $o$ keeps them away from the initial vertex and index.
+\end{lemma}
+
+\begin{proof}
+Set $E_i=W_i\overline W_i$ and, starting with the empty walk $Q_0$,
+put
+\[
+ Q_i=Q_{i-1} E_i E_i Q_{i-1},\qquad Q=Q_m .
+\]
+Inductively $Q_i$ equals its reverse, and its first half
+$Q_{i-1}E_i$ ends at $o$. Each $Q_i$ is a suffix of $Q$.
+Thus for any chosen $i$ we may factor
+\[
+ Q=P E_i A\overline A,\qquad A\overline A=Q_{i-1},
+\]
+where $P$ and $A$ are closed at $o$. For $i=1$, $A$ is empty.
+
+Move forward through $P E_i A$, then turn and retrace $A$.
+The observed edges so far spell $Q$. The cop is at the index just
+after $P E_i$, facing backward. Continuing backward through $E_i$
+spells $\overline E_i=E_i$, beginning with $W_i$. Turn again and move
+forward through $E_i A\overline A$. The length is
+$N+2|E_i|+|Q_{i-1}|\le 2N$ because $Q_i$ is a suffix of $Q$.
+\end{proof}
+
+Announce the entry edge followed by repeated copies of $Q$. A trial
+starts at each new copy. Its length can depend on the private choice.
+Only the first $N$ moves must be indistinguishable. If a finite walk
+is desired, the cop can instead return along the entire copy after a
+trial and turn at the index just beyond the entry edge.
+
+\section{From visible play to a hidden choice}\label{chase}
+We first determine which starting vertices work in the
+full-information game. Write $D(v)$ for the closed neighborhood
+of $v$. States $(c,r)$ record the vertices immediately before a cop
+move. Put $B_0=\{(c,r):\dist(c,r)\le\rho\}$ and define
+\begin{align*}
+ B_{h+1}=B_h\cup\{(c,r):\ &\exists y\in D(c)\ \text{such that}\\
+ &\dist(y,r)\le\rho\ \text{or}\
+    (\forall s\in D(r))\ (y,s)\in B_h\}.
+\end{align*}
+Induction identifies $B_h$ with the states from which the cop can
+force capture within $h$ cop moves. A move either catches immediately
+or must work against every reply. The sets stabilize by $H=|V|^2$,
+since each strict increase adds at least one state.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If every row of $B_H$ omits a state, the robber starts outside $B_H$
+and stays outside after each reply. The fixed point guarantees such
+a reply to every move and rules out immediate capture. This strategy
+uses only the current vertices, so it defeats every reversible patrol.
+
+Otherwise choose $o$ with $\{o\}\times V\subseteq B_H$. For a state
+in $B_H$ call its first entry stage its rank. From any positive rank
+a witnessing move captures immediately or strictly lowers rank after
+every reply. Such a move cannot be a wait, because the robber could
+wait too. Fix one such move per state.
+
+A singleton graph is immediate. Otherwise list all length-$H$ edge
+walks from $o$. Every shorter chase from $o$ extends to a member of
+this list, since every vertex has a neighbor. Use Lemma~\ref{secret},
+choosing an independent uniform index in each trial.
+
+Fix the robber's private tape and all earlier trial choices. If the
+robber is still free, then either the common prefix captures the
+robber or the entire history through the reply to move $N$ is the
+same for every current choice. In the latter case simulate a
+full-information chase from the resulting state, using the fixed
+rank strategy against the robber's responses to the simulated
+vertices. Every prefix of this chase is observable under some choice
+of index, since it extends to a listed walk. Capture occurs by move
+$H$ of the chase.
+
+Extend that chase to $W_i$. When the cop actually chooses $i$,
+induction on the observed moves gives the same responses up to
+capture. Even if the robber learns $i$ during the chase, this
+information is already available in the simulated history.
+The actual cop never consults the robber's position.
+
+At most $m-1$ choices allow survival for any fixed past. Thus at most
+$(m-1)^s$ of the $m^s$ lists of $s$ choices survive. Averaging over
+the robber's tape preserves the bound
+\[
+ \Pr(\text{survival through }s\text{ trials})\le (1-1/m)^s .
+\]
+This tends to zero. For the repeated walk, the expected number
+of cop moves is at most $1+2Nm$ by summing the geometric tail.
+\end{proof}
+
+\begin{corollary}
+On every finite tree, the minimum almost-sure capture radius in
+GameR is zero.
+\end{corollary}
+\begin{proof}
+Root the tree at $o$. A visible cop at the root moves to the child
+whose subtree contains the robber. Unless captured, the robber must
+remain a strict descendant, since leaving would require passing
+through the cop. The cop's depth strictly increases until capture.
+Theorem~\ref{main} applies. In a nonsingleton tree the only walks
+needed in Lemma~\ref{secret} are the root-to-leaf paths, since each
+such chase extends to one of them.
+\end{proof}
+
+\section{Formal scope}\label{audit}
+The Lean development includes the construction on edge words,
+the visible-game dichotomy (\texttt{Hidden.dichotomy}), a finite
+test (\texttt{Hidden.finiteTest}) and the rooted-tree conclusion
+(\texttt{Hidden.Tree.allTrees}). It represents trees by parent and
+depth data. The probabilistic statement uses the limiting fraction
+of surviving finite choice lists for each history-dependent robber.
+The interpretation for independently randomized robber policies,
+the expected-time estimate and the optional finite-walk reset above
+are mathematical arguments in this note. The general Lean bound in
+\texttt{Hidden.Trial.valid} is $3N$ moves. The sharper bound $2N$
+for our particular construction is proved here in prose.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex assisted with research, proofs, programs and writing.
+Lean 4.36.0 checked the formal proofs. No human has verified the results
+or the correspondence of the formal statements with the original questions.
+The exposition and Python checks have not been formally verified.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

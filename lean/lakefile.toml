@@ -1,5 +1,5 @@
 name = "AutonomousMath"
-defaultTargets = ["LightsOut", "SpiderCooling"]
+defaultTargets = ["LightsOut", "SpiderCooling", "Patrol", "ReversiblePatrol", "Cooling", "Hexagonal", "Rule57", "Strands", "TimedGates", "RowColumnMines"]
 
 [[lean_lib]]
 name = "LightsOut"
@@ -10,6 +10,46 @@ roots = ["Lift", "Radii", "Descent", "Twelve", "Reflect", "Strip", "Quadrant", "
 name = "SpiderCooling"
 srcDir = "AutonomousMath/SpiderCooling"
 roots = ["Compression", "Dynamics", "Counting", "Arm", "Spider", "Capacity", "Decision", "Moves", "Plans", "Normal", "Sorting", "Bridge", "Columns", "Frontier", "Bands", "Ranks", "Summary65", "Reserve", "Fill", "Restore", "Books", "Queue", "Tickets", "Online", "States", "Decode", "Table", "Factory", "Reduced", "Grading", "CutOrder", "Holes", "Runs65", "Frame65", "Frames", "SplitBlocks", "Cap65", "Route65", "Untrace65", "Sweep65", "Budget65", "Trial65", "Chunks65", "OneChunk65", "Locate65", "Lane65", "Slot65", "Window65", "Assign65", "GapCover65", "OrderGap65", "Tag65", "Forward65", "Undo65", "Region65", "Local65", "Merge65", "Join65", "Tile65", "Correct65", "Cooling65", "Probes65", "Scan65", "ScanAll65", "Meter65", "ClockRow65", "ClockTable65", "ClockKeys65", "ClockSweep65", "ClockMax65", "Poly65", "Input65", "Words65", "Examples"]
+
+[[lean_lib]]
+name = "Patrol"
+srcDir = "AutonomousMath/Patrol"
+roots = ["R006Four", "R006Grid", "R006Patrol", "R006Lift", "R006Abstract", "R006Tripod", "R006Post", "R006Affine", "R006Lower", "R006Verify", "R006Upper", "R006Read", "R006Metric", "R006Data", "R006Pieces", "R006Retract", "R006Sound", "R006Main"]
+
+[[lean_lib]]
+name = "ReversiblePatrol"
+srcDir = "AutonomousMath/ReversiblePatrol"
+roots = ["R007Hidden", "R007Game", "R007Paths", "R007Trial", "R007Tail", "R007Dodge", "R007Tree", "R007Patrol", "R007Decision"]
+
+[[lean_lib]]
+name = "Cooling"
+srcDir = "AutonomousMath/Cooling"
+roots = ["R008Compression", "R008Waves", "R008Words", "R008Dynamics", "R008Counting", "R008General", "R008Arcs", "R008Trees", "R008Build", "R008Base", "R008Paths", "R008Product", "R008Range", "R008Singleton", "R008Strip", "R008Cliques", "R008Lower", "R008Attainment", "R008Classification", "R008SameBase"]
+
+[[lean_lib]]
+name = "Hexagonal"
+srcDir = "AutonomousMath/Hexagonal"
+roots = ["R009Hex", "R009Budget9", "R009Bound", "R009Play", "R009Center", "R009Board", "Bases", "R009Ranges", "R009Local", "R009Account", "R009Rank5", "R009Window9", "R009Sort5", "R009Geometry9", "R009Strip5", "R009Strata9", "R009Normalize5", "R009Loss9", "R009Mask5", "R009Middle9", "R009Half5", "R009Cross9", "R009Check5", "R009Saturate9", "R009Enum5", "R009Pass5", "R009Reach9", "R009Slots9", "R009Minimum5", "R009Halo9", "R009Lock9", "R009Charges9", "R009Rotate9", "R009Side9", "R009Groups9", "R009Rows9", "R009Minimum9"]
+
+[[lean_lib]]
+name = "Rule57"
+srcDir = "AutonomousMath/Rule57"
+roots = ["R010Gates", "R010Circuit", "R010Control", "R010Multi", "R010Pulse", "R010Affine", "R010Even", "R010Parity", "R010Converse", "R010Extension", "R010Bank", "R010Merge", "R010Factor", "R010Tie", "R010Schedule", "R010Reduction", "R010Window", "R010Strip", "R010AllLayers", "R010Three", "R010Cardinal"]
+
+[[lean_lib]]
+name = "Strands"
+srcDir = "AutonomousMath/Strands"
+roots = ["R012Boundary", "R012Core66", "R012Graph", "R012Trace", "R012Potential", "R012Screen", "R012Tracks", "R012Sides", "R012Colour", "R012Full", "R012Clip", "R012Purity", "R012Main"]
+
+[[lean_lib]]
+name = "TimedGates"
+srcDir = "AutonomousMath/TimedGates"
+roots = ["R014Witnesses", "R014Vertical", "R014Classification"]
+
+[[lean_lib]]
+name = "RowColumnMines"
+srcDir = "AutonomousMath/RowColumnMines"
+roots = ["R015Super"]
 
 # Independent Lean 4.33.1 Lake targets with pinned mathlib manifests.
 # Build from AutonomousMath/MarkovTest, AutonomousMath/PlanarLocal or

@@ -1,0 +1,171 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Full Sweeps of Elementary Cellular Automaton Rule 57}
+\author{Ryo Fukano}
+\date{Research note 010 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the Boolean maps realized by a sequence of full sweeps of rule 57 on a ring. In each sweep every site updates once, with arbitrary ties. On three sites exactly the permutations occur. For $n\ge4$, the strictly sequential sweeps generate the alternating group on configurations. With ties, a nonpermutation is attainable precisely when one can choose $2^{n-3}$ disjoint pairs of inputs with equal outputs within each pair. We give a synthesis procedure from a truth table.
+\end{abstract}
+
+\section{Schedules and truth tables}
+On a binary ring the rule at $i$ preserves its bit if its left and
+right neighbours are $0,1$, respectively, and flips it otherwise.
+A sweep is an ordered partition of the sites. All updates of one part
+read the same configuration. A strict sweep has only singleton parts.
+The Lean predicate \texttt{Legal} also allows empty parts. Deleting
+them preserves the induced map.
+
+Vielhaber \cite[pp.~171--173]{viel} reported the three-site result
+and the group computations for $4\le n\le10$. He proposed a criterion
+\cite[Theorem 3 and open problem 1]{viel}
+assuming generation of the alternating group and asked for a way to
+synthesize schedules without searching a tree of words. Salo
+\cite{salo} studied universality with individual updates. In a sweep,
+one cannot simply omit the other sites.
+\begin{theorem}
+For $n\ge4$ the strict sweeps generate precisely the even permutations
+of the $2^n$ configurations. Allowing ties adds exactly the maps $f$ with
+\begin{equation}\label{pair}
+ \sum_y\left\lfloor |f^{-1}(y)|/2\right\rfloor\ge 2^{n-3}.
+\end{equation}
+For $n=3$ arbitrary sweeps generate precisely the permutations.
+\end{theorem}
+The sum counts disjoint equal-output pairs. We prove the group hypothesis
+constructively and establish necessity directly for simultaneous updates
+of any size.
+\paragraph{Organization.} We build local gates from strict sweeps and
+use them to realize three-cycles. We then count the collisions forced
+by ties and use a single type of tied sweep for synthesis.
+\paragraph{Conventions and notation.} Sites increase to the right modulo
+$n$. Words act from left to right. Addition of bits means exclusive or.
+
+\section{Local gates built from complete sweeps}
+Write $1,2,3$ for three consecutive sites. Each single-site update is an
+involution. If two halves of a block are permutations of the same set of
+sites, append the omitted sites in any order to the first half and prepend
+them in reverse order to the second. The added operations cancel. Each
+block therefore costs two full sweeps. Use the following lists of blocks,
+with the first list continuing on the second line.
+\begin{verbatim}
+N = 2121 3232 312123 123231 321213 321213 2121
+    312123 123231 3232 132321 132321 2121 321213
+C = 2121 1 3232 132321 312123 1 312123 2323 123231
+\end{verbatim}
+In $C$ an isolated 1 denotes the translated $N$ centred at site 1.
+The first list flips only bit 2. The second adds bit 3 to bit 2.
+A direct check loops over all 32 assignments to sites 0 through 4.
+For each digit $i$ of a nonsingleton block, replace $x_i$ by
+$x_i+1+(1+x_{i-1})x_{i+1}$, and for an isolated 1 replace $x_1$
+by $x_1+1$. The final difference vanishes off site 2 and is respectively
+$1$ and $x_3$ there. This includes $n=4$ by identifying the two outer
+sites. The costs are 28 and 70 sweeps. Reflection combined with bit
+complement preserves the rule, so reflecting the word $C$ and adding
+$N$ implements the opposite controlled addition. Three alternating
+controlled additions exchange neighbours.
+
+For four consecutive bits $a,b,c,d$, let $D$ repeat the updates of
+$b,c,b,c$ three times. Holding $a,d$ fixed, the four choices
+$00,01,10,11$ yield flips of $b$, neither, neither, and $c$,
+respectively, by the same bit formula. Thus $D$ adds $(1+a)(1+d)$
+to $b$ and $ad$ to $c$. If $E$ adds $c$ to $b$, the word $DEDE$
+adds only $ad$ to $b$. This gives a doubly controlled flip in 152
+sweeps. Exchanges allow arbitrary wiring.
+
+\section{Even permutations}
+A flip with $m\le n-2$ controls is available by induction. For $m\ge3$,
+split the controls into groups of sizes $\lceil m/2\rceil,\lfloor m/2\rfloor$
+with products $P,Q$. Borrow a spare bit $z$. Alternate the additions of
+$P$ to $z$ and $zQ$ to the target twice. Both operations have fewer
+controls, $z$ is restored, and the target changes by $PQ$.
+
+An affine change of coordinates sends any ordered triple of distinct
+points to $0,e_0,e_1$, since the two differences are linearly independent
+and row operations are available. Complement all coordinates so the
+first point becomes the all-ones vector. Flip coordinate 0 controlled by
+all except 0 and 2, and coordinate 1 controlled by all except 1 and 3.
+The supports of the two involutions meet only at the all-ones point.
+Their alternating product of length four thus cycles the three indicated
+points and fixes all others. Reversal supplies the inverse. Three-cycles
+generate the alternating group, while each individual update consists
+of $3\cdot2^{n-3}$ transpositions, an even number.
+
+\section{Ties and the first loss of information}
+A simultaneous part decomposes into contiguous components that do not
+read each other's updated sites. Before the first component of length
+$k\ge2$ the map is bijective. Its collisions pull back to disjoint pairs
+of original inputs and persist under all later operations.
+
+For $2\le k\le9$ the following entries count pairs for a ring of size
+$s=k,k+1,k+2$. They are obtained by applying the bit formula to sites
+$0,\dots,k-1$ simultaneously on all $2^s$ inputs and summing half the
+multiplicities rounded down as in \eqref{pair}.
+\[
+\begin{array}{c|rrrrrrrr}
+ k&2&3&4&5&6&7&8&9\\\hline
+ k&-&0&6&10&16&28&62&144\\
+ k+1&0&4&8&16&36&72&152&328\\
+ k+2&2&6&14&32&68&144&308&656
+\end{array}
+\]
+For $s\ge4$ each entry is at least $2^{s-3}$. Additional exterior
+bits beyond the two neighbours multiply the count by two per bit.
+
+For $k\ge10$, in the first ten sites a substring $10uv10$ allows
+the simultaneous complementation of $u,v$ in the input without changing
+the output. The two inner outputs depend only on their sum and the
+adjacent outputs are protected by the outer bits. The following enumeration
+uses bit zero first and selects 141 disjoint pairs.
+\begin{verbatim}
+used = set()
+for i in range(5):
+    for x in range(1024):
+        y = x ^ (12 << i)
+        if (x >> i) & 51 == 17 and not ({x,y} & used):
+            used.update([x,y])
+assert len(used) == 282
+\end{verbatim}
+Extending both members identically gives $141\cdot2^{n-10}>2^{n-3}$
+pairs. This proves necessity.
+
+\section{Routing the pairs}
+Let $h=2^{n-3}$. Update sites 1 and 2 together and then each remaining
+site separately. The first update merges four local inputs into two
+pairs exactly when sites 0 and 3 read $01$. Otherwise at least one
+inner input is recovered independently, then the other. Thus the sweep
+has $h$ doubleton fibres and $6h$ singleton fibres.
+
+Label each active point by its prescribed final output. Given
+\eqref{pair}, permute $h$ disjoint equally labelled pairs into the
+doubletons and all other points into singletons. Apply the sweep.
+Now at least $h$ states are vacant. For each further merger route just
+one equally labelled pair into a doubleton and put a vacant point in
+each remaining doubleton. Any odd routing becomes even by exchanging
+the selected pair's destinations. When each label remains only once,
+route to the desired outputs, adjusting parity on two vacant points.
+This constructs a schedule directly from the fibres.
+
+For three sites the two zeros in the table show that every component
+is bijective. For completeness one can start with the identity and
+repeatedly append each of the six strict orders and each of the six
+orders with a tied pair, retaining only unseen truth tables. The closure
+has $40320=8!$ elements, as checked by the companion program.
+Lean proves the three-site claim by realizing transpositions, and
+verifies the general characterizations, with compiled finite checks for
+the collision bounds. The Python compiler and its running time are
+outside the formal result.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out mathematical exploration, proof development,
+formalization, computation and writing under the author's direction.
+Lean 4.36.0 checked the formal statements described above.
+No human has verified the results or their correspondence with the
+original questions. The exposition and Python checks are outside the
+formal verification.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

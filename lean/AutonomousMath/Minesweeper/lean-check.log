@@ -1,0 +1,98 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R013P14
+'P14.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.strict_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Packed
+R013Sevens
+'Sevens.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.calculate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.display_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.ten_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.twentyseven_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.first_values' does not depend on any axioms
+'Sevens.board_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Asymptotic
+'P14.ratio_no_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.optimal_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.optimal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Bits
+R013Bits.lean:22:25: warning: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+R013Bits.lean:22:29: warning: Unused tactic linter: `omega` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+R013Bits.lean:27:27: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+R013Bits.lean:22:29: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+R013Bits.lean:27:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+R013Neighbors
+'P14.cnt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.g_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Windows
+'Windows.window' depends on axioms: [propext, Classical.choice, Quot.sound, window._native.native_decide.ax_1_1]
+R013Board
+'Sevens.board_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.board_calculate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.exact_upto_32_except_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.exact_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.exact_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Dimensions
+'Sevens.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Flow
+'P14.east_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.south_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.support' depends on axioms: [propext, Classical.choice, Quot.sound, empty_flows._native.native_decide.ax_1_1]
+R013Bridge
+R013Color
+R013Shape
+R013Plans
+'Sevens.plans' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Strict
+'P14.strictAll' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ window._native.native_decide.ax_1_1,
+ P14.empty_flows._native.native_decide.ax_1_1✝]
+R013Exception
+'Sevens.square_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.board_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.board_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.exact_upto_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.exact_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Realize
+'Sevens.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Tiles
+R013Tiles.lean:88:38: warning: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+R013Main
+'P14.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Windows.window._native.native_decide.ax_1_1,
+ P14.empty_flows._native.native_decide.ax_1_1✝]
+R013Cover
+R013Cover.lean:11:38: warning: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+R013Construct
+'Sevens.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+R013Exact
+'Sevens.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sevens.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+22 modules, 39 distinct axiom reports PASS

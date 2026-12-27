@@ -1,0 +1,330 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Patrol Capture on Grids and Chordal Graphs}
+\author{Ryo Fukano}
+\date{Research note 006 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+A cop announces a walk and must catch a robber who knows the entire walk. On a rectangular grid, the minimum capture radius is half the shorter side rounded down. A finite certificate of affine inequalities proves the lower bound simultaneously for all sizes. On chordal graphs we disprove Conjecture 5.3 of Chiarelli, Dorbec, Stojaković and Taranenko. For every integer radius at least two, a clique with four attached paths attains that radius without either proposed weak retract.
+\end{abstract}
+\section{A robber who knows the future}
+A cop walks from one end of a rectangular grid to the other along
+a middle row. Once the cop and robber share a column, half the
+shorter side suffices for capture. Can a more intricate patrol
+improve on this sweep? We show that the answer is no. We also
+give connected chordal graphs on which all the obstructions
+proposed in \cite[Conj.~5.3]{patrol} are absent, yet the robber can
+still escape.
+
+We use the public patrol game of Chiarelli et al.~\cite{patrol}.
+On a finite connected simple graph $G$, the cop announces a walk
+$C_0,C_1,\ldots$ and the robber chooses an initial vertex $R_0$.
+In round $t\ge1$ the cop moves to $C_t$ and then the robber moves
+to $R_t$. Either player may wait. Capture at integer radius $r\ge0$
+occurs at placement or after either move if the graph distance is at
+most $r$. Write $\widetilde\rho(G)$ for the least radius at which
+some patrol forces capture. The reversible game of Kowal~\cite{kowal}
+allows private decisions during play. Here the robber knows every
+cop move in advance.
+
+\begin{theorem}\label{grid}
+For $1\le n\le m$ and the path $P_n$ on $n$ vertices,
+\[
+ \widetilde\rho(P_n\mathbin{\square} P_m)=\lfloor n/2\rfloor .
+\]
+\end{theorem}
+
+Theorem~4.1 of \cite{patrol} gives lower and upper bounds, with
+a gap even on large squares. Theorem~\ref{grid} attains the upper
+bound after rounding. Our lower bound uses a computer-checked
+family of sets of possible robber positions.
+
+A triod has three paths from one common center, otherwise disjoint.
+In a clique-triod the paths instead start at three distinct vertices
+of a clique and are otherwise disjoint from each other and from that
+clique. Length counts edges. A weak retraction onto a subgraph fixes
+the subgraph pointwise and maps edges to edges or single vertices.
+
+\begin{theorem}\label{chord}
+For every integer $\rho\ge2$ there is a connected chordal graph on
+$8\rho$ vertices with patrol capture radius $\rho$ having neither of
+the following as a weak retract.
+\begin{itemize}
+\item a triod with all three arms of length at least $2\rho$,
+\item a clique-triod with all three arms of length at least $2\rho-1$.
+\end{itemize}
+\end{theorem}
+
+This disproves the necessity direction of \cite[Conj.~5.3]{patrol}.
+The first example has sixteen vertices. We make no minimality claim.
+
+\paragraph{Organization.}
+Section~\ref{sets} describes how to certify evasion by retaining
+several possible robber histories. Section~\ref{rectangle} treats
+grids. Section~\ref{clique} gives the chordal construction and a
+direct evasion proof. Section~\ref{lean} explains verification.
+
+\paragraph{Conventions.}
+Write $d$ for graph distance and $[A]$ for the indicator of a
+condition $A$. Grid coordinates start at zero. All intervals of
+coordinates include their endpoints.
+
+\section{Keeping several histories}\label{sets}
+A robber position $R_t$ must be safe against two consecutive cop
+positions. Indeed, survival requires
+\[
+ d(R_t,C_t)>r,\qquad d(R_t,C_{t+1})>r .
+\]
+For a finite patrol the second test is omitted at the last position.
+If every finite prefix admits a surviving history, an infinite
+one exists. In the finitely branching tree of surviving histories,
+choose at each step a child with descendants at arbitrarily large
+depth. The robber can choose this branch in advance.
+
+\begin{lemma}\label{local}
+At each cop vertex $p$ allow a family $\mathcal F_p$ of nonempty
+sets of vertices at distance greater than $r$ from $p$. Suppose at
+least one family is nonempty. Suppose also that for every edge $pq$
+and $S\in\mathcal F_p$ some $T\in\mathcal F_q$ satisfies
+\begin{equation}\label{condition}
+ \forall y\in T\quad\exists x\in S\quad
+ d(x,q)>r\quad\text{and}\quad d(x,y)\le1 .
+\end{equation}
+Then every patrol admits evasion at radius $r$.
+\end{lemma}
+\begin{proof}
+Nonemptiness propagates along paths, and for a wait take $T=S$.
+Follow any finite patrol with a sequence of sets supplied by the
+hypothesis. Choose a point of the last set and work backward using
+\eqref{condition}. Each predecessor is safe both before and after
+the cop move. Apply the preceding infinite-branch argument.
+\end{proof}
+
+It suffices to certify a predecessor for each point of $T$. There
+is no requirement that every $x$ in the earlier set have a safe
+continuation. This distinction lets the robber exploit knowledge
+of the future.
+
+\section{A certificate for all rectangles}\label{rectangle}
+Put $k=\lfloor n/2\rfloor$. For the upper bound, sweep row $k$
+from the first column to the last, as in \cite[Thm.~4.1]{patrol}.
+The robber's column minus the cop's starts nonnegative and ends
+nonpositive. It changes by at most one after each individual move.
+At equality the distance is at most $k$.
+
+For $k=0$ this settles the theorem. Otherwise consider a corner
+square of side $2k$. Clamp each coordinate of the cop to the
+corresponding interval of this square. This gives a legal patrol
+and can only decrease distances to points of the square. It
+therefore suffices to evade at radius $k-1$ on the square.
+When $k=1$, take the vertex opposite the cop on the four-cycle
+after each reply and at placement. The cop cannot reach this
+vertex in one move and the opposite vertex changes by at most
+one step.
+
+\begin{lemma}\label{affine}
+On $\{0,\ldots,2k-1\}^2$ for every $k\ge2$, the families of
+Lemma~\ref{local} exist at radius $k-1$.
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+We describe the finite witness supplied with this paper. Its two
+files are \texttt{headers.txt} and \texttt{checks.txt}. All numerical
+tests are on integer coefficients. Each of the 5,801 regions in the
+header contains a value $k$, a cop point $p$, a list of sets and a
+mask. The lists have 66,092 sets in total. Each set is a union of
+horizontal or vertical integer segments. The size parameter $k$,
+cop coordinates and segment endpoints are given by forms
+\[
+ a_0+a_1u_1+a_2u_2+a_3u_3,\qquad u_1,u_2,u_3\in\mathbb N .
+\]
+For fixed $k$, take all instances with that value of $k$ and their
+images under square symmetries, transforming the cop and the sets
+together. Retain those with the cop on the board. These are the
+families $\mathcal F_p$. Overlap of regions causes no difficulty.
+The verifier checks the following conditions.
+
+\paragraph{Seeds and safety.}
+Ten regions at the origin cover $2\le k\le11$ separately.
+Two further regions at the origin have $k=12+2u_3$ and
+$k=13+2u_3$. Together these cover every $k\ge2$. Each list and
+each union is nonempty. The endpoints are ordered and on the
+board. Write $[l_j,h_j]$ for the range of coordinate $j$ on a
+segment, and put
+\[
+ g_j^+=l_j-p_j,\qquad g_j^-=p_j-h_j .
+\]
+The verifier requires one of the four gaps or one of the four sums
+$g_1^\pm+g_2^\pm$ to be at least $k$, with signs chosen
+independently. Each expression is a lower bound on Manhattan
+distance to every point of the segment. All comparisons are
+coefficientwise, including the constant terms, and hence hold
+for all nonnegative parameter values.
+
+\paragraph{Transitions.}
+For each marked parameter the verifier considers both $u_j=0$
+and $u_j=1+v_j$ with $v_j\ge0$, leaving unmarked parameters free.
+These cases cover all instances. For each case and each of the
+four unit moves from $p$ to $q$, the certificate either proves
+$q$ outside the board or supplies a destination region. A
+substitution of the form $u'_j=b_j+c_jv_j$ with $b_j,c_j\ge0$
+and a square symmetry must give precisely the original size and
+the new cop position $q$. Here $v_j=u_j$ for an unsplit parameter.
+For each source set the certificate selects a destination set.
+
+The verifier processes each destination segment from its lower
+endpoint to its upper endpoint. A cut at $a$ assigns the part
+through $a$ to one check and leaves the part starting at $a+1$.
+The final check takes the remainder. This covers all target
+points even if a part is empty. Each part carries a translation
+$\delta\in\{(0,0),(\pm1,0),(0,\pm1)\}$ and the index of a
+source segment. The translated part must lie inside that source
+segment and pass the safety test at $q$. Thus $x=y+\delta$ is
+a witness for \eqref{condition}. Applying the same symmetry to
+both sides preserves the condition for transformed source sets.
+
+\paragraph{Finite computation.}
+The decoder and checks in the accompanying Lean sources evaluate
+to true on the two files (\texttt{Rect.gridChecked}).
+The general soundness theorem \texttt{Rect.machine\_sound} derives
+evasion from acceptance using the implications above. No bound on
+the parameters or completeness assumption about the search for
+sets is needed.
+\end{proof}
+
+Lemma~\ref{affine}, the clamping argument and the middle-row sweep
+prove Theorem~\ref{grid}.
+
+\section{Four arms on a clique}\label{clique}
+Set $r=\rho-1\ge1$. Start with a clique on $\mathbb Z/4\mathbb Z$,
+called the core. For each index $i$ add a path with vertices
+$(i,1),\ldots,(i,2r+1)$ in order. Join $(i,1)$ to both members
+of $S_i=\{i,i+1\}$. Add no further edges. We call this path
+arm $i$, and its second coordinate the depth. Core vertices have
+depth zero. Two arms are opposite if their indices differ by two.
+
+The graph is connected and has $4+4(2r+1)=8\rho$ vertices.
+Removing each arm from its tip inward and then the core gives an
+ordering in which the remaining neighbors of each removed vertex
+form a clique. In any induced cycle of length at least four, the
+first removed vertex would have two nonadjacent remaining neighbors.
+Thus the graph is chordal.
+
+For $u$ in the core and $i\ne j$,
+\begin{align*}
+ d(u,(i,x))&=x+[u\notin S_i],\\
+ d((i,x),(j,y))&=x+y+[i,j\text{ are opposite}].
+\end{align*}
+Indeed the only choice in a shortest path between arms is how to
+pass through the core. The attachment sets intersect precisely
+for nonopposite distinct arms. The diameter is $4r+3$, attained
+only by tips of opposite arms.
+
+A weak retract is isometric since a shortest ambient path projects
+to a walk of no greater length. Two tips of the proposed triod
+would be at least $4r+4$ apart. The three tips of the proposed
+clique-triod would have pairwise distances at least $4r+3$.
+Both possibilities are excluded, the latter because each arm has
+only one opposite.
+
+At radius $r+1$ the cop starts in the core, enters each arm in
+turn to depth $r$ and returns, moving within the core as needed.
+Every core vertex remains in range throughout. A surviving robber
+must stay in a single arm, and the cop at depth $r$ covers that
+entire arm.
+
+\begin{lemma}\label{escape}
+At radius $r$ the robber can evade every patrol on this graph.
+\end{lemma}
+\begin{proof}
+Extend any finite patrol at both ends so that it starts with a
+wait in the core and ends in the core. Restriction of a safe play
+gives a safe play on the original patrol. We track the robber
+\emph{before} replying to a cop arrival at a core vertex $u=C_s$.
+Call arm $j$ available if some surviving history has $R_{s-1}$ in
+that arm at a depth in the following list.
+\[
+ r+1,\qquad r\ \ (u\notin S_j),\qquad r+2\ \ (u\in S_j).
+\]
+Different arms may use different histories. We show that at least
+three arms are always available at these times. After the first
+cop wait all four are available at depth $r+1$. During a core step
+one can restore depth $r+1$ in each available arm.
+
+Consider an excursion into arm $a$ from core vertex $C_s=v$ to
+the next core vertex $C_e=w$. Both $v,w$ belong to $S_a$. Let
+$h_t$ be the cop depth, with peak $p$. Every available arm other
+than $a$ stays available by returning to depth $r+1$ and waiting.
+If $p\le r$ and $a$ was available, use the depths
+\[
+ r+1+\max(h_t,h_{t+1})\qquad (s\le t<e)
+\]
+in arm $a$ for $R_t$. These start and end at $r+2$, change by at
+most one, and never exceed $2r+1$. The first is reachable since
+$v\in S_a$, and each is safe against both cop positions.
+
+Suppose now that $p\ge r+1$. To keep three arms available it
+suffices to restore any previously missing arm $i\ne a$. If $i$
+is opposite $a$, choose either arm $j$ adjacent in cyclic order to
+both. Otherwise choose $j$ opposite $a$. In both cases $j$ is
+available and there is a common vertex
+$u\in(S_j\cap S_i)\setminus S_a$.
+
+Shift the time origin to a peak. Then $s\le-p$, $e\ge p$ and
+$h_t\ge p-|t|$. Put $b=-1$ if $j$ is opposite $a$ and $b=0$
+if $i$ is opposite $a$. For $s\le t<e$, take
+\[
+ R_t=
+ \begin{cases}
+ (j,\min(r+1,b-t)) & t<b,\\
+ u                 & t=b,\\
+ (i,\min(r+1,t-b)) & t>b .
+ \end{cases}
+\]
+These positions are consecutive legal moves. At $t=b$ both cop
+depths are at least $r$ and the extra edge to $u$ gives safety.
+Depth $r+1$ on either other arm is always safe. For $t<b$ at a
+smaller depth, its sum with either $h_t$ or $h_{t+1}$ is at least
+$p+b$. For $t>b$ the corresponding bound is $p-b-1$. Each bound
+is at least $r+1$ except possibly on the side opposite $a$, where
+the distance formula supplies the extra unit. This remains true at
+the core endpoints because $v,w\in S_a$.
+
+At time $s$ the prescribed depth is $r+1$ or $r$. In the latter
+case $j$ is opposite $a$, so $v\notin S_j$ and the preceding
+available depth cannot be $r+2$. Thus the first step is legal.
+Likewise depth $r$ at $e-1$ occurs only if $i$ is opposite $a$,
+so $w\notin S_i$ and this depth is allowed. This restores $i$.
+
+The invariant gives a safe history up to the last core arrival.
+The robber can wait for the final reply. The infinite-branch
+argument of Section~\ref{sets} finishes the proof.
+\end{proof}
+
+The distance obstruction, the sweep at radius $r+1$ and
+Lemma~\ref{escape} prove Theorem~\ref{chord}.
+
+\section{Verification}\label{lean}
+The Lean statements are \texttt{Rect.wins\_iff} and
+\texttt{Four.refutation}. To reproduce both checks, run
+\texttt{python verify.py 006 --lean /path/to/lean} from the
+repository root with Lean 4.36.0. The grid proof uses
+\texttt{native\_decide} for the concrete table, so its verification
+also trusts Lean's compiler and runtime. The general certificate
+argument and the chordal proof are independent of that computation.
+A separate Python check explores the sets of all surviving robber
+positions on small graphs directly.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex assisted with research, proofs, programs and writing.
+Lean 4.36.0 checked the formal proofs. No human has verified the results
+or the correspondence of the formal statements with the original questions.
+The exposition and Python checks have not been formally verified.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

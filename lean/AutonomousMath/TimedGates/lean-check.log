@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R014Witnesses
+'Cross.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g99_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g103_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g227_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g163_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g115_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g119_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g243_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g247_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.g255_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+R014Vertical
+'South.impossible' depends on axioms: [propext, Quot.sound]
+R014Classification
+'Cross.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cross.negative' depends on axioms: [propext, Quot.sound]
+'Cross.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+3 modules, 14 distinct axiom reports PASS

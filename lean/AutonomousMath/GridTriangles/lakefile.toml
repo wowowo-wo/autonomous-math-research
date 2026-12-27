@@ -1,0 +1,10 @@
+name = "GridTriangles"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "GridTriangles"
+roots = ["R011Bounds", "R011Large", "R011Small", "R011Area"]

@@ -1,0 +1,327 @@
+\documentclass{article}
+\usepackage{amsthm,amsmath,amssymb,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\se}{\mathsf{SE}}
+\newcommand{\es}{\mathsf{ES}}
+\newcommand{\et}{\mathsf{ET}}
+\newcommand{\te}{\mathsf{TE}}
+\newcommand{\al}{\mathcal A}
+\title{Purity of Noncrossing Gliders in Stranded Cellular Automata}
+\author{Ryo Fukano}
+\date{Research note 012 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+A noncrossing glider on a stranded cellular automaton always admits
+a rule generating the same diagram with the purity bit set to straight.
+This answers a question of Renner. We prove the result for every finite
+number of strands and every period, under two readings of the turning
+rule. When the rule uses the full parent cells, a finite graph of the
+four cells at each end reduces the problem to two rules. One forces
+zero drift by a parity argument. For the other, eight cells at one end
+force an occupied cell to repeat at intervals of sixteen cells throughout
+a row, contradicting finiteness.
+\end{abstract}
+
+\section{A question about the turning rule}
+Stranded cellular automata describe how strands in a braid or weave
+continue from row to row \cite{holden}. A glider is a moving pattern
+whose shape repeats. A glider can have more than one rule because its
+evolution need never use certain entries of the rule table. In
+particular, purity asks whether one specified entry can be set to
+straight while preserving the whole pattern.
+
+Renner classified one- and two-strand gliders and related purity to
+nesting for noncrossing gliders \cite[Theorems 5.1, 6.5 and 7.19]{renner}.
+The question immediately after Corollary 7.20 asks whether a noncrossing
+glider can fail to be pure. Our answer is no. We derive the candidate
+rules independently of the characterization in Theorem 7.21 of
+\cite{renner}. In particular, we fix the order of the bits explicitly.
+We also distinguish the two ways of reading the parent cells described
+below, since these lead to different dynamics.
+
+\subsection{Cells and local rules}
+Number the cells of a row by $j\in\mathbb Z$. At time $t+1$ cell $j$
+is the child of cells $j$ and $j+1$ at time $t$. Thus cell $j$ sends
+strands to its left child $j-1$ or right child $j$. The two input slots
+of a cell, left and right, receive strands from the left and right parent
+respectively. We exclude both kinds of crossing. The remaining alphabet
+$\al$ consists of the following six cells.
+\[
+\begin{array}{c|cc|c}
+ \text{cell}&\text{from left parent}&\text{from right parent}&
+ \text{type}\\\hline
+ E&-&-&\mathsf E\\
+ A&\text{straight}&-&\mathsf S\\
+ B&-&\text{straight}&\mathsf S\\
+ C&\text{straight}&\text{straight}&\mathsf S\\
+ L&-&\text{turn left}&\mathsf T\\
+ R&\text{turn right}&-&\mathsf T
+\end{array}
+\]
+A left parent $x$ sends a strand to the child precisely for
+$x\in\{B,C,R\}$. A right parent $y$ does so for $y\in\{A,C,L\}$.
+Let $F(x,y)$ be the resulting child. With no input it is $E$. With
+one input it is the corresponding straight or turning cell as chosen
+by the rule. With two inputs it is $C$ for straight, and the transition
+is forbidden for turn.
+
+Index the bits of a rule $r$ from 0 to 8 by
+\[
+ \mathsf{SS},\ \se,\ \mathsf{ST},\ \es,\ \mathsf{EE},\
+ \et,\ \mathsf{TS},\ \te,\ \mathsf{TT}
+\]
+in that order. The pair lists the left type first. Bit $i$ has weight
+$2^i$, and one means turn. Bit 4 is zero. In the \emph{full-parent}
+convention we use the types of $x,y$ as given. In the \emph{incoming-only}
+convention replace the type of any parent sending no strand to this
+child by $\mathsf E$.
+
+The distinction matters in reading \cite{renner}. The description near
+Figure 7 on page 13 removes strands that do not enter the child. If this
+also changes the input types, item 24 of Theorem 6.5 on page 62 cannot
+be generated. In our notation its transition $AA\to LB$, with external
+empty cells suppressed, would require $\es$ to give both turn and
+straight. With full parents the two inputs are $\es$ and $\mathsf{SS}$,
+and the transition is possible.
+
+\subsection{Periodicity and drift}
+Consider a nonempty finite family of strands running through all rows
+$t\ge0$. The rows obey a fixed rule and repeat up to translation.
+More precisely there are integers $p>0$ and $m$ such that the cell at
+$(t,j)$ reappears at $(t+p,j-m)$ for every $t,j$. A repetition of the
+normalized row after $p$ steps suffices, since the rule commutes with
+translation. Label the strands in increasing order of their input slots.
+This order is preserved. Within a cell two strands must go straight,
+and strands from adjacent cells entering the same child enter it in
+order. Thus the $i$th strand after a period occupies the translated
+slot of the $i$th strand before it.
+
+Give slot $e$ in cell $j$ position $2j+t+e$, where $e$ is zero on the
+left and one on the right. A left turn contributes $+1$ to the decrease
+in this position, a right turn $-1$, and a straight step zero. Therefore
+every strand has the same leftward displacement
+\[
+ D=2m-p
+\]
+in a period. This is the numerator of the speed in
+\cite[pp.~14--15]{renner}, using a period of length $p$.
+
+\begin{theorem}\label{pure}
+Under either input convention, if $D\ne0$, the same rows are generated
+by a rule whose $\se$ bit is zero when $D>0$, or whose $\es$ bit is zero
+when $D<0$.
+\end{theorem}
+This is purity in the sense of \cite[Definitions 7.1--7.3]{renner}.
+We do not impose the additional restriction on null chains used in the
+definition of a glider. Our result leaves crossing and zero-drift
+patterns outside its scope.
+
+\section{Consequences at the ends}
+Reflecting cell $j$ to $-j-t$ swaps $A,B$ and $L,R$, interchanges the
+two input types in each bit and changes $D$ to $-D$. It suffices to
+consider $D>0$. Suppose there is no generating rule with $\se$ straight.
+Then the given rule has $\se$ turning and must actually use that bit
+at a nonempty child. Otherwise we can clear it. Such a child is $R$,
+so $D<p$.
+
+First $\et$ is straight. Indeed the leftmost strand turns left at some
+time because $D>0$. If $\et$ turns, that strand will turn left forever,
+since the next left parent is empty. This gives $D=p$.
+
+This already suffices for the incoming-only convention. A left turn of
+the rightmost strand sends it into the right slot of the next child.
+With one input the child reads $\et$, and with two inputs it must be
+$C$. Either way this strand goes straight, then reads $\se$ against
+an empty right parent and turns right. Translation by two steps modulo
+$p$ therefore injects the left turns into the right turns of this
+strand, contradicting $D>0$.
+
+Henceforth use full parents. Here a parent sending no strand to the
+child may still affect the turn. We claim that $\te$ is straight.
+Otherwise a right turn of the rightmost strand would repeat forever,
+which is impossible. This strand does turn left at some time. If it then
+goes straight, the next step is a right turn by $\se$. Thus it must
+continue turning left forever, again giving $D=p$. We have fixed four
+bits, leaving 32 possible rules.
+
+\section{A finite test for arbitrary periods}
+For $k\ge1$ read the $k$ cells ending with the last nonempty cell,
+using empty cells as padding on the left. A word $w=w_1\ldots w_k$
+has internal child word
+\[
+ M(w)=F(w_1,w_2)\cdots F(w_{k-1},w_k).
+\]
+For $k=1$ this word is empty. Use the following directed edges, omitting
+every candidate involving a forbidden transition.
+\[
+ w\ \longrightarrow\
+ \begin{cases}
+ M(w)F(w_k,E)& w_k\in\{B,C,R\},\\
+ F(a,w_1)M(w),\quad a\in\al& w_k\in\{A,L\}.
+ \end{cases}
+\]
+In the first case the last occupied cell keeps its index. In the second
+it moves one index left, and we allow every possible unknown left
+parent. A periodic moving diagram therefore gives a closed walk,
+possibly among many walks that do not come from diagrams.
+
+Start with all five nonempty letters. At each width retain the strongly
+connected components containing a directed cycle, including self-loops.
+Prepend each possible letter to each retained word to form the candidate
+vertices at the next width. Use only edges between candidate vertices.
+Every actual closed walk survives, since dropping the left letter
+projects its sequence of windows to a closed walk at the previous width.
+
+Weight a word by $f(w)=[w_k=L]-[w_k=R]$, the left displacement of the
+rightmost strand. To test a component for a positive closed walk, start
+with $V_0=0$ and set
+\[
+ V_{i+1}(v)=\max\bigl(\{V_i(v)\}\cup
+           \{V_i(u)+f(u):u\to v\}\bigr).
+\]
+These are maximum weights for walks of length at most $i$ ending at
+$v$. At a fixed point the edge inequalities sum to a nonpositive weight
+on each closed walk. Conversely, without positive cycles one can remove
+repeated vertices without loss of weight, so the values stabilize by
+the round equal to the number of vertices.
+
+At width four test the original rule for a positive walk, discarding
+components where every word ends in $L$ because $D<p$. To test the
+other end apply the same procedure to the reflected rule with weight
+$-f$, retaining even components entirely at unit speed. The two lists
+of rules passing these necessary conditions are
+\[
+ \begin{array}{c|l}
+ \text{right end} &14,15,78,79,259\\
+ \text{reflected left end}&10,14,74,75,78,330,331 .
+ \end{array}
+\]
+This finite calculation and the two below are reproduced by
+\texttt{check.py}. Only rules 14 and 78 remain. The width of the
+diagram and its period have not been bounded.
+
+\section{Rule 14 and a parity invariant}
+For this rule the turning inputs are $\se,\mathsf{ST},\es$.
+At a cell $C$ label its two strands individually $A$ and $B$.
+Give a strand at time $t$ in cell $j$ the colour
+\[
+ j+t+[\text{strand labelled }R]\pmod 2 .
+\]
+An $A$ or $L$ goes to $j-1$ and becomes $B$ or $L$. An $R$ goes to
+$j$ and becomes $A$. A $B$ goes to $j$ and becomes $A$ or $R$.
+Only $B\to A$ changes colour.
+
+In such a change the right parent has type $\mathsf S$, since both
+$\se$ and $\mathsf{ST}$ turn. Thus the next strand to the right is
+in cell $j+1$ and is straight. The changed colour is exactly the old
+colour of this neighbour. The rightmost strand can never change colour.
+Once a neighbour to the right has constant colour, the strand to its
+left can change at most once more. Induction from the right shows that
+eventually no strand changes colour. Since a transition $B\to A$
+would recur after every period, it never occurs.
+
+For the leftmost strand, the empty left parent and the bits $\es,\et$
+force $A\to L$ and $L\to B$. Since $B\to A$ is excluded, this gives
+the cycle
+\[
+ A\longrightarrow L\longrightarrow B\longrightarrow R
+ \longrightarrow A.
+\]
+Its four steps sum to zero displacement, contradicting $D>0$.
+
+\section{Rule 78 forces an infinite row}
+The turning inputs for rule 78 are $\se,\mathsf{ST},\es,\mathsf{TS}$.
+The rule is invariant under reflection, so consider its right-moving
+reflection and test for positive weight $-f$. At width eight the
+procedure of Section 3 gives 59 cyclic components with a total of
+18,324 vertices. Exactly one admits a positive closed walk. Its internal
+edges form the seven-cycle in the second column of the table below,
+in order from phase 0 to phase 6 and back. Let $s_t$ denote the decrease
+in the index of the rightmost occupied cell at the step from phase $t$,
+and $b_t$ the first letter of that phase's eight-letter word.
+\[
+\begin{array}{c|c|cc|c}
+ t&\text{rightmost eight}&s_t& b_t&\text{forced word of length 17}\\\hline
+ 0&\mathtt{ACELBBRB}&0&A&\mathtt{ACELBBRBEARRRLEAA}\\
+ 1&\mathtt{BRBEARRR}&0&B&\mathtt{BRBEARRRLEAACELBB}\\
+ 2&\mathtt{RRRLEAAA}&1&R&\mathtt{RRRLEAACELBBRBEAR}\\
+ 3&\mathtt{EAACELBB}&0&E&\mathtt{EAACELBBRBEARRRLE}\\
+ 4&\mathtt{LBBRBEAR}&0&L&\mathtt{LBBRBEARRRLEAACEL}\\
+ 5&\mathtt{EARRRLEA}&1&E&\mathtt{EARRRLEAACELBBRBE}\\
+ 6&\mathtt{RLEAACEL}&1&R&\mathtt{RLEAACELBBRBEARRR}
+\end{array}
+\]
+The period of the diagram is therefore a multiple of seven. We make no
+assumption that the rest of the diagram has period seven.
+
+\begin{lemma}
+Consider a column whose cell index decreases by $s_t$ at phase $t$.
+Suppose the letter in this column is always $b_t$, and that the rows in
+this moving frame repeat with a period divisible by seven. The column
+sixteen cells to the left then also has letter $b_t$ at phase $t$.
+\end{lemma}
+\begin{proof}
+Use states $(t,w)$ with $w=z_k\cdots z_0$ ending at the specified column,
+so $z_0=b_t$. With $u=t+1$ modulo seven, the possible next words in the
+moving frame are contained in
+\[
+ \begin{cases}
+ M(w)b_u& s_t=0,\\
+ F(a,z_k)M(w),\quad a\in\al& s_t=1.
+ \end{cases}
+\]
+Use these transitions for $k\ge1$, requiring the last letter to be
+$b_u$ and rejecting forbidden transitions. In the first case we impose
+no constraint on the parent to the right of the column. In the second
+case the column shifts left, so its next letter is already determined
+by two parents in the word.
+
+Begin at $k=0$ with the seven states $(t,b_t)$. Extend the retained
+states one letter to the left, form the graph above and retain all
+vertices on directed cycles, as in Section 3. Any actual periodic trace
+survives each extension. For $k=1,\ldots,16$ the successive retained
+vertex counts are
+\[
+ 12,9,10,9,8,13,11,12,9,10,8,12,8,9,12,7.
+\]
+At $k=16$ the words are exactly those in the final column of the table.
+Their first and last letters agree in each phase.
+\end{proof}
+
+The column seven cells left of the last occupied cell satisfies the
+lemma's hypotheses. Its moving frame repeats because the last occupied
+cell translates with the entire diagram. The proof used no information
+to the right of the specified column. Thus we can apply the lemma
+repeatedly, obtaining the same letter at offsets $7+16h$ from the end
+for every integer $h\ge0$. In phase zero this letter is $A$. Infinitely
+many cells of that row would be occupied, contradicting finiteness.
+This excludes the last rule and proves Theorem~\ref{pure}.
+
+\section*{Scope of verification}
+The Lean 4.36.0 theorem \texttt{Strand.pureGlider} uses the ordered
+strand representation in \texttt{Tracks}. It verifies both conventions,
+all positive periods, every finite positive strand count and either sign
+of the displacement. The passage from unlabelled rows to ordered strands
+is explained in Section 1. The formal statement takes the strands,
+their order and their periodic translation as hypotheses.
+
+The formal proof tests the rule tables directly and checks inequalities
+and labels on finite graphs. Nine uses of \texttt{native\_decide} in the
+dependencies of the theorem put Lean's compiler and runtime in the
+trusted base. The Python computation independently reconstructs the
+graphs using strongly connected components. It also reproduces the
+difference between the two conventions on item 24 of \cite[Theorem 6.5]{renner}.
+
+\paragraph{Disclosure.}
+AI generated the arguments, formalization and manuscript. No human has
+independently verified the work. Lean checks the formal statement.
+Its correspondence with the original question, the exposition and the
+literature assessment remain subject to review.
+
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

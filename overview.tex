@@ -3,7 +3,7 @@
 \hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
 \title{Autonomous Mathematical Research}
 \author{Ryo Fukano}
-\date{Collection of 27 December 2026}
+\date{Updated 28 December 2026}
 \begin{document}
 \maketitle
 \section*{001 \quad Quiet patterns on square boards}
@@ -25,9 +25,84 @@ allows the algorithm to retain at most four unfinished groups at once.
 The formal cost bound is polynomial in the number of vertices.
 The word RAM interpretation is a separate written argument.
 
+
+\section*{003 \quad Testing a Markov chain}
+A single trajectory suffices to test the specified symmetric Markov
+chain hypothesis with $O(n/\varepsilon)$ transitions. The bound
+concerns observations. The exhaustive search can be expensive.
+
+\section*{004 \quad Planar graphs from local data}
+For each $\varepsilon>0$, matching multisets of rooted neighbourhoods
+of a suitable fixed radius in two simple planar graphs on $n$ vertices
+guarantee a relabelling with at most $\varepsilon n$ edge edits.
+
+\section*{005 \quad A curve on a tetrahedron}
+A simple closed polygonal curve on a regular tetrahedron passes through
+exactly two vertices and satisfies the required angle inequalities,
+yet omits part of their joining edge. The formal proof checks a
+specific example.
+
+\section*{006 \quad Patrols on grids and chordal graphs}
+A robber knows a patrolling cop's entire walk. On a rectangular grid
+the minimum capture radius is half the shorter side rounded down.
+For each radius at least two, a clique with four attached paths
+gives a counterexample to a proposed characterization on chordal graphs.
+
+\section*{007 \quad Reversible patrols}
+When the direction of travel can change secretly, a single patrol
+walk suffices for almost-sure capture at the full-information winning
+radius on every finite connected graph. This radius is zero on trees.
+
+\section*{008 \quad Cooling graph products}
+Let a connected graph of order at least two have cooling number $n$.
+Its lexicographic product with a nonempty graph has cooling number
+at most $\lfloor 3n/2\rfloor$, except at $n=3$ where the sharp bound
+is five. For triangle-free bases the bound is $\lfloor 4n/3\rfloor+1$.
+Trees attain every value from $n$ through this latter bound.
+
+\section*{009 \quad Merging stacks on hexagonal boards}
+On a five-row parallelogram of length $n\ge7$, the smallest possible
+number of surviving stacks is $\lceil n/6\rceil$. A nine-row board
+of length 32 requires ten stacks, contradicting a proposed formula.
+
+\section*{010 \quad Full sweeps of rule 57}
+On a ring of $n\ge4$ sites, strict sweeps generate all even permutations.
+Allowing ties adds exactly the maps with $2^{n-3}$ disjoint pairs of
+inputs agreeing in output within each pair. We give a procedure for
+compiling a truth table into sweeps.
+
+\section*{011 \quad Triangles outside a grid}
+Three lines, each determined by two points of an $n$ by $n$ unit grid
+with $n\ge4$, enclose area at most $((n-2)^2+1)^2$.
+The maximizing triple is unique up to symmetries of the square.
+
+\section*{012 \quad Gliders without crossings}
+A periodic diagram of finitely many strands with nonzero drift and no
+crossings admits a pure generating rule. We treat two readings of the
+turning rule and separate the diagram interpretation from the formal
+theorem on ordered tracks.
+
+\section*{013 \quad Fours and sevens in Minesweeper}
+On the infinite square lattice, the optimal number of fours per mine
+tends to $3/2$ but never reaches it for a finite nonempty mine set.
+The exact formula for sevens corrects two entries of OEIS A302931,
+revision 8.
+
+\section*{014 \quad Timed crossover gates}
+Three sandpile configurations realize timed crossovers for nine of
+ten proposed obstructions. In the remaining case every firing advances
+one row per step, preventing the two required signals from arriving
+after equal delays.
+
+\section*{015 \quad Row and column clues}
+An empty cell displays the total number of mines in its row and column.
+An $n$ by $n$ board with $n\ge5$ can display exactly $2n-3$ different
+clues. The upper bound holds even without a zero, and the construction
+attains every clue from zero through $2n-4$.
+
 \section*{Verification and sources}
-OpenAI Codex assisted with both projects. Lean 4.36.0 checked the
-formal proofs. No human has verified the results or the correspondence
+OpenAI Codex researched and wrote papers 006--015. Lean 4.36.0 checked the formal statements of 001--002 and 006--015.
+The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}
 links each article to its proof sources and independent Python checks.

@@ -1,0 +1,10 @@
+name = "Minesweeper"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Minesweeper"
+roots = ["R013P14", "R013Packed", "R013Sevens", "R013Asymptotic", "R013Bits", "R013Neighbors", "R013Windows", "R013Board", "R013Dimensions", "R013Flow", "R013Bridge", "R013Color", "R013Shape", "R013Plans", "R013Strict", "R013Exception", "R013Realize", "R013Tiles", "R013Main", "R013Cover", "R013Construct", "R013Exact"]

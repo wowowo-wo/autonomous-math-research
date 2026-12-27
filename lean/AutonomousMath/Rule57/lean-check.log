@@ -1,0 +1,43 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R010Gates
+'Sweeps.basicGates' depends on axioms: [propext, Classical.choice, Quot.sound]
+R010Circuit
+R010Control
+R010Multi
+R010Pulse
+R010Affine
+R010Even
+'Sweeps.strictRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+R010Parity
+R010Converse
+'Sweeps.strictIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+R010Extension
+R010Bank
+R010Merge
+R010Factor
+'Sweeps.Bank.iffBuilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+R010Tie
+R010Schedule
+'Sweeps.synthesize' depends on axioms: [propext, Classical.choice, Quot.sound]
+R010Reduction
+'Sweeps.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+R010Window
+R010Strip
+R010AllLayers
+'Sweeps.classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sweeps.Local.checked._native.native_decide.ax_1_1]
+R010Three
+'Sweeps.Three.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweeps.Three.bijections' depends on axioms: [propext, Classical.choice, Quot.sound]
+R010Cardinal
+'Sweeps.attainable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sweeps.Local.checked._native.native_decide.ax_1_1]
+'Sweeps.injectiveCase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Sweeps.Local.checked._native.native_decide.ax_1_1]
+21 modules, 11 distinct axiom reports PASS

@@ -1,0 +1,46 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R012Boundary
+'Strand.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+R012Core66
+R012Graph
+R012Trace
+R012Potential
+R012Screen
+R012Tracks
+R012Sides
+R012Colour
+R012Full
+'Strand.Tracks.full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ beltChecked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ copies._native.native_decide.ax_1_1,
+ mir._native.native_decide.ax_1_1,
+ Tracks.full._native.native_decide.ax_1_5]
+R012Clip
+R012Purity
+'Strand.Tracks.leftPure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ beltChecked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ copies._native.native_decide.ax_1_1,
+ mir._native.native_decide.ax_1_1,
+ preserves._native.native_decide.ax_1_1,
+ Tracks.full._native.native_decide.ax_1_5,
+ Tracks.leftPure._native.native_decide.ax_1_2]
+R012Main
+'Strand.pureGlider' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ beltChecked._native.native_decide.ax_1_1,
+ classified._native.native_decide.ax_1_1,
+ copies._native.native_decide.ax_1_1,
+ mir._native.native_decide.ax_1_1,
+ mirrorBits._native.native_decide.ax_1_1,
+ preserves._native.native_decide.ax_1_1,
+ reflectRuns._native.native_decide.ax_1_1,
+ Tracks.full._native.native_decide.ax_1_5,
+ Tracks.leftPure._native.native_decide.ax_1_2]
+13 modules, 4 distinct axiom reports PASS

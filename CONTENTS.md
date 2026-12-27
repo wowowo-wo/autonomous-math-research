@@ -64,3 +64,83 @@ Version 0.1.0 · [10.5281/zenodo.25698290](https://doi.org/10.5281/zenodo.256982
 All versions · [10.5281/zenodo.25698289](https://doi.org/10.5281/zenodo.25698289)
 
 [PDF](preprints/005-tetrahedron/paper.pdf) · [Citation](preprints/005-tetrahedron/CITATION.cff) · [Proof](lean/AutonomousMath/Tetrahedron/) · [Tests](computational/005-tetrahedron/) · [Japanese notes](research_notes/005-tetrahedron/)
+
+## 006 · Graph theory
+
+[Patrol Capture on Grids and Chordal Graphs](preprints/006-patrol/)
+
+A cop announces a walk and must catch a robber who knows the entire walk. On a rectangular grid, the minimum capture radius is half the shorter side rounded down. A finite certificate of affine inequalities proves the lower bound simultaneously for all sizes. On chordal graphs we disprove Conjecture 5.3 of Chiarelli, Dorbec, Stojaković and Taranenko. For every integer radius at least two, a clique with four attached paths attains that radius without either proposed weak retract.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/006-patrol/paper.pdf) · [Lean](lean/AutonomousMath/Patrol/) · [Checks](computational/006-patrol/) · [日本語](research_notes/006-patrol/) · [Citation](preprints/006-patrol/CITATION.cff)
+
+## 007 · Graph theory
+
+[Almost-Sure Capture on a Reversible Patrol](preprints/007-reversible-patrol/)
+
+A cop sees no robber and must move along one publicly announced walk, but the cop can secretly reverse direction. We show that on any finite connected graph the least radius for almost-sure capture equals the winning radius of an unrestricted cop who sees the robber. In particular it is zero on every finite tree. A single walk permits a hidden choice among arbitrarily many prescribed pursuit paths after the same observable prefix.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/007-reversible-patrol/paper.pdf) · [Lean](lean/AutonomousMath/ReversiblePatrol/) · [Checks](computational/007-reversible-patrol/) · [日本語](research_notes/007-reversible-patrol/) · [Citation](preprints/007-reversible-patrol/CITATION.cff)
+
+## 008 · Graph theory
+
+[Sharp Cooling Bounds and Exact Spectra for Lexicographic Graph Products](preprints/008-cooling/)
+
+Let n be the cooling number of a connected base graph with at least two vertices. For triangle-free bases the product has cooling number at most floor(4n/3) + 1. Trees realize every integer from n to this bound. For general connected bases the sharp upper bound is floor(3n/2), except at n = 3 where it is 5. We determine every intermediate value and give exact formulas for path and cycle bases with any nonempty second factor. Lean checks the formal statements in a graph model with specified shortest-path distances. No human has verified the results or their correspondence with the original questions.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/008-cooling/paper.pdf) · [Lean](lean/AutonomousMath/Cooling/) · [Checks](computational/008-cooling/) · [日本語](research_notes/008-cooling/) · [Citation](preprints/008-cooling/CITATION.cff)
+
+## 009 · Combinatorics
+
+[Total Acquisition on Hexagonal Parallelograms of Widths Five and Nine](preprints/009-hexagonal/)
+
+We prove that the total acquisition number of the five-row hexagonal parallelogram of length n is ceil(n/6) for every n at least seven. We also prove that the nine-row board of length 32 needs ten stacks, disproving the proposed volume formula for all lengths at width nine. The new arguments concern lower bounds. The upper-bound certificates in Bases.lean are adapted from Hervé Hocquard, arXiv:2612.32412v3, CC BY 4.0. Both results are formalized in Lean 4.36.0. One width-five finite check uses native_decide.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/009-hexagonal/paper.pdf) · [Lean](lean/AutonomousMath/Hexagonal/) · [Checks](computational/009-hexagonal/) · [日本語](research_notes/009-hexagonal/) · [Citation](preprints/009-hexagonal/CITATION.cff)
+
+## 010 · Cellular automata
+
+[Full Sweeps of Elementary Cellular Automaton Rule 57](preprints/010-rule57/)
+
+We characterize the Boolean maps realized by a sequence of full sweeps of rule 57 on a ring. In each sweep every site updates once, with arbitrary ties. On three sites exactly the permutations occur. For $n\ge4$, the strictly sequential sweeps generate the alternating group on configurations. With ties, a nonpermutation is attainable precisely when one can choose $2^{n-3}$ disjoint pairs of inputs with equal outputs within each pair. We give a synthesis procedure from a truth table.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/010-rule57/paper.pdf) · [Lean](lean/AutonomousMath/Rule57/) · [Checks](computational/010-rule57/) · [日本語](research_notes/010-rule57/) · [Citation](preprints/010-rule57/CITATION.cff)
+
+## 011 · Discrete geometry
+
+[The Largest Triangle Cut Out by Three Grid Lines](preprints/011-grid-triangles/)
+
+Three lines, each through two points of an $n$ by $n$ unit grid, can enclose a triangle much larger than the grid itself. For $n\ge4$ we prove that the largest area is $((n-2)^2+1)^2$, as proposed by Giovanni Resta. We classify all maximizing triples up to the symmetries of the square. A bound in terms of three integer determinants reduces large grids to two cases. The small grids admit a finite verification using integer arithmetic.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/011-grid-triangles/paper.pdf) · [Lean](lean/AutonomousMath/GridTriangles/) · [Checks](computational/011-grid-triangles/) · [日本語](research_notes/011-grid-triangles/) · [Citation](preprints/011-grid-triangles/CITATION.cff)
+
+## 012 · Dynamical systems
+
+[Purity of Noncrossing Gliders in Stranded Cellular Automata](preprints/012-strands/)
+
+Every noncrossing periodic diagram of finitely many strands with nonzero drift admits a turning rule generating the same diagram with the purity bit set to straight. This answers the existence question following Corollary 7.20 of Alexa Renner, arXiv:2601.21007. We treat both full-parent and incoming-only readings of the rule. For the full-parent reading a finite graph at each boundary leaves two possible rules. A parity argument excludes one, and the other forces a nonempty column to repeat indefinitely. Lean 4.36.0 verifies the theorem for ordered strand tracks, with native_decide used for finite computations.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/012-strands/paper.pdf) · [Lean](lean/AutonomousMath/Strands/) · [Checks](computational/012-strands/) · [日本語](research_notes/012-strands/) · [Citation](preprints/012-strands/CITATION.cff)
+
+## 013 · Extremal combinatorics
+
+[Fours and Sevens on the Infinite Minesweeper Grid](preprints/013-minesweeper/)
+
+On the infinite Minesweeper grid the greatest possible number of fours per mine tends to 3/2, but no finite nonempty configuration attains this ratio. A local discharging certificate proves the strict inequality. For sevens we determine the maximum for every positive number of mines and the minimum number of mines needed for any prescribed target. The formula corrects entries 10 and 27 of OEIS A302931, revision 8. Lean checks both results. The proof for fours uses native_decide and additionally trusts the Lean compiler and runtime. No human has verified the results or the correspondence with the questions.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/013-minesweeper/paper.pdf) · [Lean](lean/AutonomousMath/Minesweeper/) · [Checks](computational/013-minesweeper/) · [日本語](research_notes/013-minesweeper/) · [Citation](preprints/013-minesweeper/CITATION.cff)
+
+## 014 · Cellular automata
+
+[Timed Crossover Gates for Nine Sandpile Neighborhoods](preprints/014-timed-gates/)
+
+Concha-Vega and Perrot conjectured that ten subsets of the Moore neighborhood admit no timed crossover in the parallel sandpile model. Three explicit configurations give timed crossovers for nine of them, including the full Moore neighborhood. In both single-input experiments the designated output fires for the first time at the same delay, and both transverse sides stay silent through that delay. For the remaining neighborhood, code 35, each firing advances exactly one row per time step. This prevents equal delays in the two directions.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/014-timed-gates/paper.pdf) · [Lean](lean/AutonomousMath/TimedGates/) · [Checks](computational/014-timed-gates/) · [日本語](research_notes/014-timed-gates/) · [Citation](preprints/014-timed-gates/CITATION.cff)
+
+## 015 · Extremal combinatorics
+
+[How Many Different Clues Fit on a Super Minesweeper Board?](preprints/015-row-column-mines/)
+
+On an $n$ by $n$ board, each empty cell displays the number of mines in its row and column together. For every $n\ge5$ the largest possible number of distinct clues is $2n-3$. The upper bound holds even if zero is absent. A triangular construction realizes every value from $0$ to $2n-4$ and proves a conjecture of Bubbler.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/015-row-column-mines/paper.pdf) · [Lean](lean/AutonomousMath/RowColumnMines/) · [Checks](computational/015-row-column-mines/) · [日本語](research_notes/015-row-column-mines/) · [Citation](preprints/015-row-column-mines/CITATION.cff)

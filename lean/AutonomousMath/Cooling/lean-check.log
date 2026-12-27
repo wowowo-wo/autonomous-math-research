@@ -1,0 +1,46 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R008Compression
+'Cooling63.lex_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Waves
+'Cooling.dsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Words
+'Cooling.cap' depends on axioms: [propext, Quot.sound]
+R008Dynamics
+'Cooling63.cooling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Counting
+'Cooling63.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008General
+'Cooling64.cooling_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Arcs
+'Arcs.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Trees
+R008Build
+'Arcs.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Base
+'Cooling63.Comb.exactBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Paths
+'Arcs.exactCooling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arcs.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Product
+'Cooling63.Comb.exactProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Range
+'Cooling63.treeRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling63.forkRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Singleton
+'Cooling63.singletonProductValue' depends on axioms: [propext, Quot.sound]
+R008Strip
+'Cooling64.Strip.geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Cliques
+'Cooling64.Strip.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Lower
+'Cooling64.Strip.productValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Attainment
+'Cooling64.Strip.baseValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008Classification
+'Cooling64.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling64.generalRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cooling64.topIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+R008SameBase
+'Cooling64.Example.sameBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+20 modules, 24 distinct axiom reports PASS

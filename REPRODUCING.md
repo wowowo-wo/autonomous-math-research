@@ -1,6 +1,6 @@
 # Reproducing the results
 
-Python 3.10 or later suffices for `python verify.py --quick` (file integrity) and `python verify.py --tests` (also independent computations). Both commands cover all five results unless you specify a result number.
+Python 3.10 or later suffices for `python verify.py --quick` (file integrity) and `python verify.py --tests` (also independent computations). Both commands cover all results unless you specify a result number.
 
 ## Results 003–005
 
@@ -13,7 +13,7 @@ cd ../../..
 python verify.py 003
 ```
 
-For 004 substitute [PlanarLocal](lean/AutonomousMath/PlanarLocal/), and for 005 use [Tetrahedron](lean/AutonomousMath/Tetrahedron/). The three manifests have the same mathlib revision. To reuse one prepared cache for all three, specify the packages directory. With both Lean versions installed, the following command rebuilds all five results.
+For 004 substitute [PlanarLocal](lean/AutonomousMath/PlanarLocal/), and for 005 use [Tetrahedron](lean/AutonomousMath/Tetrahedron/). The three manifests have the same mathlib revision. To reuse one prepared cache for all three, specify the packages directory. After the [Mathlib setup for 011 and 013](#mathlib) and with both Lean versions installed, the following command rebuilds all results.
 
 ```sh
 python verify.py --lean /path/to/4.36.0/bin/lean --lean433 /path/to/4.33.1/bin/lean --packages lean/AutonomousMath/MarkovTest/.lake/packages
@@ -21,9 +21,9 @@ python verify.py --lean /path/to/4.36.0/bin/lean --lean433 /path/to/4.33.1/bin/l
 
 Each verifier builds fresh modules, checks the SHA-256 hashes of the submissions and checks their axiom reports. [MarkovTest](lean/AutonomousMath/MarkovTest/) contains one proof. PlanarLocal links six independent submissions, so its run may be long. Tetrahedron verifies the explicit example. Its perturbation argument appears only in the paper.
 
-## Results 001–002
+## Results 001–002 and 006–015
 
-Run these commands from the repository root with Python 3.10 or later and Lean 4.36.0. Both use only their standard distributions. Select `001` or `002` immediately after `verify.py` to check just one result. Without an identifier, a full run also needs the 4.33.1 environment above.
+Run these commands from the repository root with Python 3.10 or later and Lean 4.36.0. Only 011 and 013 in this group require [Mathlib](#mathlib). Select a result number such as `001` or `002` immediately after `verify.py` to check just one result. Without an identifier, a full run also needs the 4.33.1 environment above.
 
 ```sh
 python verify.py --quick
@@ -40,6 +40,19 @@ The first command compares each result's files with its SHA-256 manifest. The se
 * [Lights Out verifier](lean/AutonomousMath/LightsOut/verify.py) builds 13 modules. The counterexample uses compiled `native_decide` computations for 56 and 3248, so it also relies on Lean's compiler and runtime. The infinite family proof avoids these computations.
 * [Spider verifier](lean/AutonomousMath/SpiderCooling/verify.py) builds 74 modules including three shared modules from the original P63 collection. The proof uses only standard Lean axioms. The correspondence between counted operations and a word RAM is explained in the [cost audit](lean/AutonomousMath/SpiderCooling/CLOCK.md). Lean does not certify the Python implementation or its running time.
 
+
+## Mathlib
+
+011 and 013 each have a separate Lake package. Their manifests pin Mathlib v4.36.0. With the matching Lean and Lake on PATH, run the following from the repository root for 011. Replace `GridTriangles` with `Minesweeper` and `011` with `013` for the other package.
+
+```sh
+cd lean/AutonomousMath/GridTriangles
+lake exe cache get
+cd ../../..
+python verify.py 011 --lean /path/to/lean
+```
+
+The first run needs network access and disk space for dependencies. To share an existing build of the same pinned dependencies, set `RESEARCH_PACKAGES` to the absolute path of its `.lake/packages` directory instead. Leave it unset to use each local package. The remaining 4.36.0 projects build from Lean's standard distribution. Use `cd lean` and `lake build Patrol` for an example Lake build. For clean builds, digest checks and axiom reports use the Python verifier.
 
 ## Manuscripts
 

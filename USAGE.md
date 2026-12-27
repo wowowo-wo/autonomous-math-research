@@ -11,10 +11,20 @@
 | 003 · マルコフ連鎖の同一性検定 | [PDF](preprints/003-markov/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698267) | [解説](research_notes/003-markov/) | [CITATION.cff](preprints/003-markov/CITATION.cff) |
 | 004 · 平面グラフと局所近傍 | [PDF](preprints/004-planar/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698285) | [解説](research_notes/004-planar/) | [CITATION.cff](preprints/004-planar/CITATION.cff) |
 | 005 · 四面体の準測地線 | [PDF](preprints/005-tetrahedron/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.25698290) | [解説](research_notes/005-tetrahedron/) | [CITATION.cff](preprints/005-tetrahedron/CITATION.cff) |
+| 006 · 格子と弦グラフの巡回捕獲 | [PDF](preprints/006-patrol/paper.pdf) | [解説](research_notes/006-patrol/) | [CITATION.cff](preprints/006-patrol/CITATION.cff) |
+| 007 · 可逆な巡回路での捕獲 | [PDF](preprints/007-reversible-patrol/paper.pdf) | [解説](research_notes/007-reversible-patrol/) | [CITATION.cff](preprints/007-reversible-patrol/CITATION.cff) |
+| 008 · 辞書式積の冷却数 | [PDF](preprints/008-cooling/paper.pdf) | [解説](research_notes/008-cooling/) | [CITATION.cff](preprints/008-cooling/CITATION.cff) |
+| 009 · 六角格子の集積数 | [PDF](preprints/009-hexagonal/paper.pdf) | [解説](research_notes/009-hexagonal/) | [CITATION.cff](preprints/009-hexagonal/CITATION.cff) |
+| 010 · セルオートマトン規則57 | [PDF](preprints/010-rule57/paper.pdf) | [解説](research_notes/010-rule57/) | [CITATION.cff](preprints/010-rule57/CITATION.cff) |
+| 011 · 格子点と最大三角形 | [PDF](preprints/011-grid-triangles/paper.pdf) | [解説](research_notes/011-grid-triangles/) | [CITATION.cff](preprints/011-grid-triangles/CITATION.cff) |
+| 012 · 糸の交差しないグライダー | [PDF](preprints/012-strands/paper.pdf) | [解説](research_notes/012-strands/) | [CITATION.cff](preprints/012-strands/CITATION.cff) |
+| 013 · マインスイーパーの4と7 | [PDF](preprints/013-minesweeper/paper.pdf) | [解説](research_notes/013-minesweeper/) | [CITATION.cff](preprints/013-minesweeper/CITATION.cff) |
+| 014 · 砂山の時刻指定交差ゲート | [PDF](preprints/014-timed-gates/paper.pdf) | [解説](research_notes/014-timed-gates/) | [CITATION.cff](preprints/014-timed-gates/CITATION.cff) |
+| 015 · 行と列の地雷数 | [PDF](preprints/015-row-column-mines/paper.pdf) | [解説](research_notes/015-row-column-mines/) | [CITATION.cff](preprints/015-row-column-mines/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。全版共通の DOI は各論文の README に記載しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜015 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -36,9 +46,26 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-001 と 002 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011 と 013 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜015 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
+
+## 人が原問題と照合するとき
+
+006〜015 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+
+| 論文 | 最初の照合箇所 |
+| --- | --- |
+| [006](preprints/006-patrol/) | 格子の辺長を頂点数で数えているか。逃亡者が巡回路の未来を知る条件と弦グラフの弱レトラクトの定義を照合する。 |
+| [007](preprints/007-reversible-patrol/) | 警官の現在頂点と、巡回路上の位置・進行方向の情報を区別する。確率の量化と本文の試行長評価を確認する。 |
+| [008](preprints/008-cooling/) | 冷却が伝播する順番、距離を与えたグラフの仮定、第二因子の条件、冷却数が 3 の例外を照合する。 |
+| [009](preprints/009-hexagonal/) | 六角格子の隣接方向、幅と長さの順、既報の上界用データと本稿の下界を区別して調べる。 |
+| [010](preprints/010-rule57/) | 一巡で全サイトが一度ずつ更新されるか。同時更新の読み取り時点と、真理値表を実現する操作の範囲を照合する。 |
+| [011](preprints/011-grid-triangles/) | 二つの格子点の座標差から原始方向を取る操作と、正規化した等号条件を元の三直線に戻す操作を確認する。 |
+| [012](preprints/012-strands/) | 原著で親セルを読む二通りの解釈を比較し、図から順序付きの糸への変換が保存する情報を確認する。 |
+| [013](preprints/013-minesweeper/) | 無限格子上の有限な地雷集合、指定した表示の個数と最大値の違い、OEIS の添字と版を照合する。 |
+| [014](preprints/014-timed-gates/) | 入力は二実験に分かれる。時刻 0、非角の端点、横断する二辺全体の禁止時間、近傍番号を照合する。 |
+| [015](preprints/015-row-column-mines/) | 空白だけで行と列の地雷を数える条件、0 がない配置への上界の適用、最小サイズ 5 の作図を確認する。 |
 
 ## 研究を追加・改訂する
 
@@ -47,7 +74,7 @@ python verify.py 001 --lean /path/to/lean
 1. [AI・保守担当者向け手順](AGENTS.md)に沿って、英語原稿、Lean、検算、日本語解説を対応づけます。
 2. 論文のディレクトリで `tectonic paper.tex` を実行し、生成した PDF と引用情報を確認します。
 3. 変更したファイルだけをステージし、差分を確認してからハッシュを更新します。検査で不一致が出たら、先に原因を調べます。
-4. 対象の検証を実行し、[履歴](history.md)と目録を更新します。Zenodo は独立した研究成果ごとに登録し、同じ成果の改訂は同じレコードの新版として扱います。
+4. 対象の検証を実行し、[履歴](history.md)と目録を更新します。Zenodo に登録する場合は、著者による研究と確認の範囲を利用条件と照合し、独立した研究成果ごとに登録します。同じ成果の改訂は同じレコードの新版として扱います。
 
 ## English quick start
 

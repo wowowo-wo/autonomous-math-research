@@ -1,0 +1,86 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+R009Hex
+R009Budget9
+'Hex.Bands.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Bound
+R009Play
+R009Center
+R009Board
+Bases
+R009Ranges
+'Hex.upper5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.upper9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.lower5structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.lower9structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Local
+'Hex.slab5' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Account
+'Hex.bands5' depends on axioms: [propext, Quot.sound]
+'Hex.marks9' depends on axioms: [propext, Quot.sound]
+R009Rank5
+'Hex.Five.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Five.constantColor' depends on axioms: [propext, Quot.sound]
+R009Window9
+'Hex.noWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Sort5
+'Hex.Five.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Geometry9
+'Hex.abcWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Strip5
+'Hex.Five.resize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Five.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Strata9
+'Hex.Bands.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Normalize5
+'Hex.Five.widthFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Loss9
+'Hex.Bands.lossC' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Mask5
+'Hex.Five.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Middle9
+'Hex.Bands.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Bands.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Half5
+'Hex.Five.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Cross9
+'Hex.Bands.nearer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Bands.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Bands.dRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Check5
+'Hex.Five.found' depends on axioms: [propext, Quot.sound]
+R009Saturate9
+'Hex.Bands.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Enum5
+'Hex.Five.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Pass5
+'Hex.Five.verified' depends on axioms: [propext, Classical.choice, Quot.sound, verified._native.native_decide.ax_1_1]
+R009Reach9
+'Hex.Bands.yBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Slots9
+'Hex.Bands.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Minimum5
+'Hex.Five.separating' depends on axioms: [propext, Classical.choice, Quot.sound, verified._native.native_decide.ax_1_1]
+'Hex.Five.mean' depends on axioms: [propext, Classical.choice, Quot.sound, verified._native.native_decide.ax_1_1]
+'Hex.Five.minimum' depends on axioms: [propext, Classical.choice, Quot.sound, verified._native.native_decide.ax_1_1]
+R009Halo9
+'Hex.Bands.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Lock9
+'Hex.Bands.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Bands.diagonalSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Charges9
+'Hex.Bands.chargeTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Bands.chargeD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Bands.Budget.add' depends on axioms: [propext, Quot.sound]
+R009Rotate9
+'Hex.Bands.towardsTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Side9
+'Hex.Bands.front' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Groups9
+'Hex.Bands.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Rows9
+'Hex.Bands.selectSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hex.Bands.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+R009Minimum9
+'Hex.Bands.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+37 modules, 47 distinct axiom reports PASS
