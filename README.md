@@ -4,7 +4,7 @@
 
 This repository pairs mathematical manuscripts with Lean proofs and independent computational checks. Results have stable identifiers across revisions. [History](history.md) records when they appeared.
 
-**Verification status.** Results 001–002 and 006–015 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 under human direction. See [disclosure and limits](AI_DISCLOSURE.md).
+**Verification status.** Results 001–002 and 006–016 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
 
 [利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
 
@@ -27,10 +27,11 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | 013 | [How many fours or sevens can a fixed number of mines produce on the square lattice?](preprints/013-minesweeper/) | [PDF](preprints/013-minesweeper/paper.pdf) | [Minesweeper](lean/AutonomousMath/Minesweeper/) |
 | 014 | [Which of ten conjectured obstructions to timed crossover actually prevent it?](preprints/014-timed-gates/) | [PDF](preprints/014-timed-gates/paper.pdf) | [TimedGates](lean/AutonomousMath/TimedGates/) |
 | 015 | [How many distinct row-plus-column sums can occur at empty cells?](preprints/015-row-column-mines/) | [PDF](preprints/015-row-column-mines/paper.pdf) | [RowColumnMines](lean/AutonomousMath/RowColumnMines/) |
+| 016 | [How small can a graph preserving simultaneous terminal flows be?](preprints/016-flow-transport/) | [PDF](preprints/016-flow-transport/paper.pdf) | [FlowTransport](lean/AutonomousMath/FlowTransport/) |
 
 [Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
-15件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
+16件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
 
 ## Verification and citation
 

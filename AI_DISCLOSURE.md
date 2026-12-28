@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–015. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–016. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -15,3 +15,7 @@ The [verification guide](REPRODUCING.md) explains how to rebuild the proofs and 
 Ryo Fukano directed the project and is the named author. OpenAI Codex conducted the searches, devised arguments, wrote the formalizations and tests, and prepared the papers. The literature searches do not establish novelty. These preprints are available for review on GitHub with no DOI.
 
 The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006, 009, 010, 011, 012 and 013, specific finite computations use `native_decide` and depend on Lean's compiler and runtime. Other parts of the same articles can have smaller trust requirements. Consult each build log. The geometric interpretation in 011 and the passage from diagrams to ordered tracks in 012 include arguments in prose.
+
+## Preprint 016
+
+Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.

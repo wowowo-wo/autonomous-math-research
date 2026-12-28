@@ -116,3 +116,16 @@ Each entry links to the declaration and to its preprint.
 - [`Super.maximum`](AutonomousMath/RowColumnMines/R015Super.lean#L193)
 
 [Build log](AutonomousMath/RowColumnMines/lean-check.log) · The reported results use only standard Lean axioms.
+
+## [016 · Flow Sparsification by Finite Metric Transport](../preprints/016-flow-transport/)
+
+- [`FlowLift.simple_sparsification`](AutonomousMath/FlowTransport/FlowSimple.lean#L50)
+- [`FlowLift.flow_sparsification`](AutonomousMath/FlowTransport/FlowMain.lean#L16)
+- [`FlowLift.rational_sparsification`](AutonomousMath/FlowTransport/FlowMain.lean#L45)
+- [`FlowLift.routes_iff`](AutonomousMath/FlowTransport/FlowDual.lean#L125)
+- [`FlowLift.finite_transport_box`](AutonomousMath/FlowTransport/FlowTransport.lean#L91)
+- [`FlowSelection.exists_small_family`](AutonomousMath/FlowTransport/FlowBound.lean#L94)
+- [`FlowRational.rational_transport`](AutonomousMath/FlowTransport/FlowProjection.lean#L125)
+- [`FlowLP.bounded_response`](AutonomousMath/FlowTransport/FlowBudget.lean#L85)
+
+[Build log](AutonomousMath/FlowTransport/lean-check.log) · Only standard Lean axioms. The running-time guarantee in Section 5 is not formalized.

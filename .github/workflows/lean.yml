@@ -25,6 +25,7 @@ jobs:
           - {result: "013", version: "4.36.0", flag: "--lean", mathlib: Minesweeper}
           - {result: "014", version: "4.36.0", flag: "--lean"}
           - {result: "015", version: "4.36.0", flag: "--lean"}
+          - {result: "016", version: "4.36.0", flag: "--lean", mathlib: FlowTransport}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +44,7 @@ jobs:
         run: |
           python3 verify.py --generate-only
           lake exe cache get $(grep -rhE '^(public )?import Mathlib\.' .lake/replay --include='*.lean' | awk '{print $NF}' | sort -u)
-      - name: Prepare Mathlib for grid triangles or Minesweeper
+      - name: Prepare the pinned Lean 4.36.0 Mathlib package
         if: matrix.mathlib
         working-directory: lean/AutonomousMath/${{ matrix.mathlib }}
         run: lake exe cache get

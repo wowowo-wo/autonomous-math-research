@@ -1,0 +1,611 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdftitle={Flow Sparsification by Finite Metric Transport},
+  pdfauthor={Ryo Fukano}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\title{Flow Sparsification by\\Finite Metric Transport}
+\author{Ryo Fukano}
+\date{Research note 016 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every finite undirected capacitated graph with $k$ labelled terminals
+admits, for each $\eps>0$, a flow sparsifier of quality $1+\eps$ whose
+number of vertices is bounded solely in terms of $k$ and $\eps$.
+We approximate the region of simultaneously routable demands by
+inequalities indexed by terminal pseudometrics and realize all the
+selected tests on a single graph. Its capacities come from couplings of probability
+measures assigned to the original vertices. The key step is to map a
+cube into the Wasserstein space of a finite subset with Lipschitz
+constant arbitrarily close to one. The map sends each prescribed
+point to its own point mass, with a size bound independent of the
+separation of these points.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G=(V,E,c)$ be a finite undirected graph with nonnegative real
+capacities and a set $A$ of $k\ge2$ labelled terminals. Its
+\emph{demand region} $\D(G)\subseteq\R_+^d$, where $d=\binom{k}{2}$,
+consists of the nonnegative demands on unordered terminal pairs that
+can be routed simultaneously. Each demand may be split among simple
+paths, which may pass through other terminals. The total load on each
+edge must be at most its capacity.
+
+A \emph{flow sparsifier of quality $1+\eps$} is a capacitated graph $H$
+containing the same labelled terminals and satisfying
+\[
+ \D(G)\subseteq\D(H)\subseteq(1+\eps)\D(G).
+\]
+How small can $H$ be if we may introduce new nonterminal vertices?
+Moitra \cite[Chapter~7]{Moitra} asked whether a size bound depending
+only on $k$ permits constant quality. Andoni, Gupta and Krauthgamer
+\cite{AGK} constructed a sketch of the demand region and asked whether
+a graph could provide the same guarantee. Krauthgamer and Mosenzon
+\cite[Section~5, Direction~2]{KM} asked for bounds at quality $1+\eps$.
+
+\begin{theorem}\label{main}
+For every $0<\eps\le1$, every $k$-terminal graph $G$ admits a flow
+sparsifier $H$ of quality $1+\eps$ and size bounded solely in terms
+of $k$ and $\eps$. More precisely, one can take
+\begin{equation}\label{size}
+ \log |V(H)|\le C^{k^2}\eps^{-m/2}\log(2/\eps),
+ \qquad m=\max\{d-k-1,0\},
+\end{equation}
+where $C$ is an absolute constant. For rational input the construction
+can be performed deterministically in time
+$f(k,\lceil1/\eps\rceil)L^{O(1)}$, where $L$ is the binary input
+length and $f$ is computable.
+\end{theorem}
+
+\paragraph{Scope of formal verification.}
+Lean 4.36.0 verifies the existence of $H$, both inclusions for the
+demand regions and the size bound~\eqref{size}. The deterministic
+running-time bound for rational input is proved in
+Section~\ref{sec:algorithm} and has not been formalized.
+
+Even for six terminals, exact sparsifiers can require arbitrarily many
+vertices \cite{KM}. Chen and Tan \cite[Theorem~2]{CT} showed that for
+six terminals this obstruction persists at some positive error if
+$H$ must be obtained by contraction. A contraction sends each vertex
+of $G$ to a single vertex of $H$. We allow each vertex of $G$ to be
+distributed over several vertices of $H$, keeping the terminals at
+distinct point masses.
+
+\paragraph{From tests to a graph.}
+A pseudometric satisfies the metric axioms except that distinct
+points may have distance zero. Each pseudometric on $A$ gives a linear
+constraint on the demand region. Suppose we have selected a finite family of such tests.
+For each test we label the vertices of $G$ by points of a cube, with
+the terminal labels prescribed. The cost of an edge is its capacity
+times the distance between its labels. We seek a finite set of states
+that keeps the total cost within a factor $1+\eta$ of the minimum. Rounding to a grid may change the distance across a very
+short edge by an arbitrarily large factor. We control this change by
+coupling the distributions at its endpoints.
+
+For a finite set $S$ with pseudometric $\rho$, let $W_1^\rho(\mu,\nu)$
+be the minimum of $\sum_{s,t}\rho(s,t)\gamma(s,t)$ over probability
+measures $\gamma$ on $S\times S$ with marginals $\mu,\nu$. We write
+$W_1$ when $\rho$ is given by the sup norm.
+
+\begin{theorem}\label{transport}
+Let $B\subseteq\R^k$ be a closed bounded axis-parallel box with the
+sup norm, and let $P\subseteq B$ with $1\le |P|\le k$. For
+$0<\eta\le1$ there is a finite set $P\subseteq S\subseteq B$ with
+$|S|\le(Ck/\eta)^{Ck}$ and a probability measure $L_x$ on $S$ for
+each $x\in B$ such that
+\[
+ L_p=\delta_p\quad(p\in P),\qquad
+ W_1(L_x,L_y)\le(1+\eta)\norm{x-y}\quad(x,y\in B).
+\]
+Here $\delta_p$ is the point mass at $p$.
+\end{theorem}
+
+The bound is independent of how close the prescribed points are to
+each other. In Section~\ref{sec:graph} we use this theorem to construct
+$H$ by taking a product over the tests, following the edgewise transport
+idea of Charikar, Leighton, Li and Moitra \cite[Section~V]{CLLM}.
+Section~\ref{sec:transport} proves Theorem~\ref{transport}.
+Section~\ref{sec:tests} selects the tests and explains the exponent
+in \eqref{size}. Section~\ref{sec:algorithm} treats rational input. Throughout, $C$ denotes an absolute
+constant that may increase from line to line.
+
+\section{Constructing the sparsifier}\label{sec:graph}
+
+\subsection{Testing a demand}
+
+For a terminal pseudometric $q$, define its extension cost by
+\[
+ \Phi_G(q)=\min_{\rho|_{A\times A}=q}\|\rho\|_G,
+ \qquad \|\rho\|_G=\sum_{uv\in E}c_{uv}\rho(u,v),
+\]
+where $\rho$ ranges over pseudometrics on $V$. An extension exists
+by mapping all nonterminals to one terminal. Truncation at $\diam_q A$
+preserves $q$, so compactness gives attainment. See also \cite{MM}
+for the relation between metric extension and sparsification.
+
+\begin{lemma}\label{dual}
+A demand $y\ge0$ belongs to $\D(G)$ if and only if
+$\ip{y}{q}\le\Phi_G(q)$ for every terminal pseudometric $q$.
+\end{lemma}
+\begin{proof}
+For a routing, sum the triangle inequality along each path, weighted
+by the amount of flow on it. This gives $\ip{y}{q}\le\|\rho\|_G$
+for every extension $\rho$ of $q$.
+
+Conversely, if the path flow constraints are infeasible, Farkas' lemma
+gives lengths $\ell_e\ge0$ and weights $w_{ab}\ge0$ such that every
+$a$--$b$ path has length at least $w_{ab}$ and
+$\ip{y}{w}>\sum_e c_e\ell_e$. Indeed, these are the multipliers of the
+edge capacity upper bounds and the demand lower bounds, respectively.
+Truncate the shortest-path distances at $\max_{a,b}w_{ab}$, including
+infinite distances between components. The resulting pseudometric
+restricts to a terminal pseudometric $q\ge w$ and has cost at most
+$\sum_e c_e\ell_e$. Thus the test for $q$ fails.
+\end{proof}
+
+Delete zero-capacity edges and treat components separately, keeping
+lone terminals as isolated vertices. Disjoint union preserves quality.
+The extra factor $k$ in size is absorbed in \eqref{size}.
+
+We may thus assume $G$ is connected with positive capacities, so
+$\Phi_G(q)>0$ for $q\ne0$. Let $\Q_G=\{q:\Phi_G(q)\le1\}$.
+For a family $\T\subseteq\Q_G$ of normalized tests, write
+\[
+ P(\T)=\{y\ge0:\ip{y}{q}\le1\text{ for all }q\in\T\}.
+\]
+By homogeneity, $\D(G)=P(\Q_G)$. We will prove the following in
+Section~\ref{sec:tests}.
+
+\begin{proposition}\label{tests}
+For $0<\eta\le1$ there is a family $\T\subseteq\Q_G$ separating
+the terminals, with
+\[
+ |\T|\le C^{k^2}\eta^{-m/2},\qquad
+ \D(G)\subseteq P(\T)\subseteq(1+\eta)\D(G).
+\]
+Separation means that for each $a\ne b$ some $q\in\T$ has $q_{ab}>0$.
+\end{proposition}
+
+\subsection{One graph for all the tests}
+
+\begin{proof}[Proof of the existence and size assertions of Theorem~\ref{main}]
+Take $\eta=\eps/3$ and the family $\T$ of Proposition~\ref{tests}.
+We construct a graph satisfying
+\begin{equation}\label{target}
+ \D(G)\subseteq\D(H)\subseteq(1+\eta)P(\T).
+\end{equation}
+
+\paragraph{Vertex distributions.}
+For each $q\in\T$, choose a minimizing extension $\rho_q$. With
+$D_q=\diam_q A$, label each vertex $u$ by its truncated distances to
+the terminals,
+\[
+ x_u^q=\big(\min\{\rho_q(u,a),D_q\}\big)_{a\in A}\in[0,D_q]^A.
+\]
+The triangle inequality gives $\norm{x_u^q-x_v^q}\le\rho_q(u,v)$.
+For terminals $a,b$ the coordinate indexed by $a$ gives equality. Apply Theorem~\ref{transport} in
+this cube to the distinct terminal labels. Denote the resulting set
+by $S_q$ and the measure at $x_u^q$ by $\mu_u^q$.
+
+Use the product $\Omega=\prod_{q\in\T}S_q$ as the vertex set of $H$.
+To each $u\in V$ assign $\mu_u=\bigotimes_{q\in\T}\mu_u^q$ on $\Omega$.
+The terminal measures are point masses at distinct states, since $\T$
+separates the terminals. Label these states by the corresponding
+terminals.
+
+\paragraph{Capacities.}
+Orient each edge $uv$ of $G$ arbitrarily. Let $\gamma_{uv}$ be the
+product over $q$ of optimal couplings of $\mu_u^q$ and $\mu_v^q$.
+Distribute $c_{uv}$ according to $\gamma_{uv}$, adding the two
+orientations of each state pair. Explicitly, for $s\ne t$ put
+\[
+ c^H_{st}=\sum_{uv\in E}c_{uv}
+       \big(\gamma_{uv}(s,t)+\gamma_{uv}(t,s)\big).
+\]
+Thus for any pseudometric $\rho$ on $\Omega$,
+\begin{equation}\label{cost}
+ \|\rho\|_H=\sum_{uv\in E}c_{uv}
+          \sum_{s,t\in\Omega}\gamma_{uv}(s,t)\rho(s,t).
+\end{equation}
+
+\paragraph{Preserving every feasible demand.}
+Let $q$ be any terminal pseudometric and $\rho$ any extension to $H$.
+Then $(u,v)\mapsto W_1^\rho(\mu_u,\mu_v)$ is a pseudometric on $V$.
+Its triangle inequality follows by gluing couplings over their common
+marginal. It extends $q$ because the terminal measures are point masses.
+Using the couplings $\gamma_{uv}$ as competitors in \eqref{cost} gives
+\[
+ \Phi_G(q)\le\sum_{uv\in E}c_{uv}W_1^\rho(\mu_u,\mu_v)
+ \le\|\rho\|_H.
+\]
+Minimizing over $\rho$ yields $\Phi_G(q)\le\Phi_H(q)$ for every $q$.
+Lemma~\ref{dual} gives the first inclusion in \eqref{target}.
+
+\paragraph{Controlling the selected tests.}
+For $q\in\T$, the pseudometric $\rho(s,t)=\norm{s_q-t_q}$ extends $q$.
+Each $\gamma_{uv}$ projects to an optimal coupling in this coordinate.
+Hence \eqref{cost} gives
+\[
+ \Phi_H(q)\le\sum_{uv\in E}c_{uv}W_1(\mu_u^q,\mu_v^q)
+ \le (1+\eta)\|\rho_q\|_G\le1+\eta.
+\]
+This proves the second inclusion in \eqref{target}. The quality follows
+from Proposition~\ref{tests} and $(1+\eta)^2\le1+\eps$.
+
+Finally,
+\[
+ \log|V(H)|=\sum_{q\in\T}\log |S_q|
+ \le Ck\log(Ck/\eta)\,|\T|.
+\]
+Since $m\le k^2$, we can absorb $3^{m/2}$ and all polynomial factors
+in $k$ into $C^{k^2}$. Proposition~\ref{tests} then gives \eqref{size}.
+\end{proof}
+
+\section{Finite transport on a cube}\label{sec:transport}
+
+\begin{proof}[Proof of Theorem~\ref{transport}]
+If $P=\{p\}$, take $S=P$ and $L_x=\delta_p$ for all $x$. Otherwise write
+$D(z)=\dist(z,P)$ for $z\in\R^k$. We want to round at a resolution
+proportional to $D(z)$. This suggests one grid for each dyadic scale,
+which would give infinitely many grids near $P$. We first collapse
+the regions where the scale is far from every distance in $P$.
+
+\paragraph{A Lipschitz map constant on annuli.}
+For each nonempty $U\subseteq P$ choose $p_U\in U$, and write
+$r_U=\diam U$, $s_U=\dist(U,P\setminus U)$, with $s_P=\infty$.
+On each nonempty annulus
+\[
+ A_U=\{z:4r_U\le\norm{z-p_U}\le\eta s_U/16\}
+\]
+set $F(z)=p_U$. The singleton annuli contain the prescribed points.
+
+This prescription is $K$-Lipschitz for $K=(1-\eta/8)^{-1}$.
+Indeed, if $A_U,A_W$ are nonempty, then $U,W$ are disjoint or nested.
+Otherwise $s_U\le r_W$ and $s_W\le r_U$, contradicting
+$64r_U\le\eta s_U$ and $64r_W\le\eta s_W$.
+For disjoint sets, both outer radii are at most
+$\eta\norm{p_U-p_W}/16$. For $W\subsetneq U$ we have $s_W\le r_U$,
+so $A_W$ lies within $(1+\eta/16)r_U$ of $p_U$, while $A_U$ starts
+at radius $4r_U$. In either case the distance between the annuli
+is at least $\norm{p_U-p_W}/K$.
+Extend $F$ to $\R^k$ with the same constant by extending each coordinate
+by the Lipschitz infimum formula and clipping to $B$.
+
+\paragraph{A finite range.}
+Set $b=\eta^2/(128k)$. On the annuli put $Q(z)=z$. Elsewhere choose
+the dyadic scale $h$ with $h/2<D(z)\le h$ and the first $p\in P$
+with $\norm{z-p}\le h$ in a fixed order. Round each coordinate of $z-p$
+to a nearest multiple of $bh$ and add $p$ back, breaking ties consistently.
+Then
+\begin{equation}\label{round}
+ \norm{Q(z)-z}\le bD(z).
+\end{equation}
+Whenever the grid for $(p,h)$ is used, some $p'\in P$ satisfies
+\begin{equation}\label{scale}
+ h/16\le\norm{p-p'}\le64h/\eta.
+\end{equation}
+Otherwise let $U=\{w\in P:\norm{w-p}<h/16\}$. Then $r_U\le h/8$,
+$s_U\ge64h/\eta-h/16$ and
+\[
+ 4r_U\le h/2<D(z)\le\norm{z-p_U}\le17h/16\le\eta s_U/16,
+\]
+contradicting $z\notin A_U$. Each ordered pair $p,p'$ therefore
+accounts for at most $1+\log_2(1024/\eta)$ scales. Each grid gives at
+most $(3+2/b)^k$ rounded points. Since $F$ takes values in $P$ on
+the annuli, $S=F(Q(\R^k))$ has size at most $(Ck/\eta)^{Ck}$.
+
+\paragraph{Smoothing before rounding.}
+Put $a=\eta/8$ and let $\sigma_x$ be the uniform measure on the cube
+of centre $x$ and radius $aD(x)$, with $\sigma_p=\delta_p$ for $p\in P$.
+The map $Q$ is Borel measurable. The annuli are closed, and the
+choices of scale, centre and grid point partition their complement into
+countably many Borel sets when ties are resolved by a fixed order.
+Let $L_x$ be the law of $F(Q(Z))$ for $Z$ of law $\sigma_x$.
+This fixes the required point masses.
+
+Write $\Delta=\norm{x-y}$ and assume $D(x)\ge D(y)$. If $D(x)=0$,
+the claim follows from the point masses, so assume $D(x)>0$.
+The two sampling cubes give two estimates. First, using the same
+uniform vector $U$ in $[-1,1]^k$ couples $x+aD(x)U$ and $y+aD(y)U$
+at distance at most $(1+a)\Delta$, since $D$ is $1$-Lipschitz.
+Second,
+\[
+ \mathrm{TV}(\sigma_x,\sigma_y)
+ :=\sup_E|\sigma_x(E)-\sigma_y(E)|
+ \le\frac{k(1+a)\Delta}{aD(x)}.
+\]
+Indeed, for positive radii the common mass is the intersection volume
+divided by the volume of the larger cube. In each coordinate its
+interval loses at most $2(1+a)\Delta$ in the intersection.
+If $D(y)=0$ the right side is at least one.
+
+To combine the estimates, extend any real $1$-Lipschitz function $u$
+on $S$ to $B$ with the same constant and set $f=u\circ F$.
+We split $f\circ Q=f+(f\circ Q-f)$. The first estimate controls
+the change in the mean of the $K$-Lipschitz function $f$. For the
+rounding error use the second estimate, since \eqref{round} gives
+$|f\circ Q-f|\le Kb(1+a)D(x)$ on both cubes. Thus
+\begin{align*}
+ \left|\int u\,d(L_x-L_y)\right|
+ &\le K(1+a)\Delta+
+        2Kb(1+a)D(x)\,\mathrm{TV}(\sigma_x,\sigma_y)\\
+ &\le K(1+a)(1+4bk/a)\Delta\\
+ &=\frac{(1+\eta/8)(1+\eta/4)}{1-\eta/8}\Delta
+ \le(1+\eta)\Delta .
+\end{align*}
+The finite Kantorovich--Rubinstein duality formula, which takes the
+supremum over these $u$, proves the theorem.
+\end{proof}
+
+\section{Selecting the tests}\label{sec:tests}
+
+\subsection{A greedy construction}
+
+We work with the connected graph $G$ of Section~\ref{sec:graph}.
+The set $\Q_G$ is a compact polytope. Indeed, it is the projection
+of the pseudometrics $\rho$ on $V$ with $\|\rho\|_G\le1$.
+Every edge distance is then at most $1/c_e$, so all distances are
+bounded by $\sum_e 1/c_e$.
+
+Write $e_a$ for the singleton cut pseudometric on $A$, equal to one on
+pairs incident with $a$ and zero on all other pairs.
+Start $\T$ with $e_a/\Phi_G(e_a)$ for all $a\in A$.
+These tests separate the terminals and make $P(\T)$ bounded.
+
+At step $j$, stop if $P(\T)\subseteq(1+\eta)\D(G)$. Otherwise
+choose $y\in P(\T)\setminus(1+\eta)\D(G)$. Add to $\T$ a pseudometric
+$q^j$ that maximizes $\ip{y}{q}$ over $\Q_G$. Put
+\[
+ M_j=\ip{y}{q^j}>1+\eta,\qquad x^j=y/M_j.
+\]
+By construction $x^j\in P(\Q_G)=\D(G)$, and for each earlier added
+test $q^i$ we have
+\begin{equation}\label{pairs}
+ \ip{x^j}{q^j}=1,\qquad
+ \ip{x^j}{q^i}<(1+\eta)^{-1},\qquad
+ \ip{x^i}{q^j}\le1 \quad(i<j).
+\end{equation}
+Indeed, $y$ passes each earlier test, so $\ip{x^j}{q^i}\le1/M_j$.
+The reverse pairing is at most one because $x^i$ is routable.
+To bound the number of steps, we will encode each pair $(x^j,q^j)$
+by a unit vector. The dimension of the sphere depends on how many
+nonnegative generators we use to express the tests.
+
+\goodbreak
+\begin{lemma}\label{packing}
+Suppose a subcollection of the added tests lies in a cone generated
+by $s\ge1$ nonnegative vectors. Its cardinality is at most
+$(C/\sqrt\eta)^{s-1}$.
+\end{lemma}
+\begin{proof}
+Write $q^j=\sum_{\ell=1}^s\alpha^j_\ell r_\ell$ in this subcollection,
+where $\alpha^j_\ell\ge0$ and $r_\ell\ge0$. Define $u^j\in\R^s$ by
+\[
+ u^j_\ell=\sqrt{\alpha^j_\ell\ip{x^j}{r_\ell}}
+ \qquad(1\le\ell\le s).
+\]
+Then $\|u^j\|_2^2=\ip{x^j}{q^j}=1$. For $i<j$, regroup the factors
+and apply Cauchy--Schwarz to obtain
+\begin{align*}
+ \ip{u^i}{u^j}
+ &=\sum_\ell\sqrt{\alpha^j_\ell\ip{x^i}{r_\ell}}\,
+               \sqrt{\alpha^i_\ell\ip{x^j}{r_\ell}}\\
+ &\le\sqrt{\ip{x^i}{q^j}\ip{x^j}{q^i}}<(1+\eta)^{-1/2}.
+\end{align*}
+Thus the mutual Euclidean distances are at least $\sqrt{\eta/2}$.
+For $s=1$ there is at most one vector. Otherwise disjoint balls of
+radius $r=\sqrt{\eta/8}$ around the vectors lie in the shell of
+radii $1-r$ and $1+r$. Comparing volumes gives the bound
+\[
+ \frac{(1+r)^s-(1-r)^s}{r^s}
+ \le 2s\left(\frac{1+r}{r}\right)^{s-1}
+ \le (C/\sqrt\eta)^{s-1}.\qedhere
+\]
+\end{proof}
+
+With the $d$ standard coordinate vectors, the lemma proves termination
+after at most $(C/\sqrt\eta)^{d-1}$ additions. At that point
+$\D(G)\subseteq P(\T)\subseteq(1+\eta)\D(G)$, which already gives the
+existence of $H$ by Section~\ref{sec:graph}. The remaining argument
+improves the exponent by exploiting the initial cut tests.
+
+\subsection{Removing singleton cuts}
+
+Suppose $k\ge3$. Following the trimming operation of Turaev \cite{Turaev},
+put
+\[
+ l_a(q)=\tfrac12\min_{\substack{b,c\in A\setminus\{a\}\\b\ne c}}
+                  (q_{ab}+q_{ac}-q_{bc}).
+\]
+Call $q$ \emph{trimmed} if $l_a(q)=0$ for all $a$. In other words,
+every terminal lies between two others in some tight triangle.
+
+\begin{lemma}\label{trim}
+For $\ell=l_a(q)$ the function $q'=q-\ell e_a$ is a pseudometric and
+\[
+ \Phi_G(q)=\Phi_G(q')+\ell\Phi_G(e_a).
+\]
+\end{lemma}
+\begin{proof}
+Let $\rho$ minimize the cost of extending $q$.
+Collapse the closed ball of radius $\ell$ around $a$ to a point,
+allowing a shortcut through that point. Explicitly, set
+\[
+ h(u)=(\rho(a,u)-\ell)_+,\qquad
+ \rho'(u,v)=\min\{\rho(u,v),h(u)+h(v)\}.
+\]
+Start with the complete graph on $V$ with lengths $\rho$, and join a
+new point to each $u$ by an edge of length $h(u)$. Since $h$ is
+$1$-Lipschitz for $\rho$, no detour shortens these new edges. Thus
+$\rho'$ is the resulting shortest-path pseudometric on $V$. For every $b\ne a$ in $A$, the triangle inequality gives
+$\ell\le q_{ab}$. Thus $\rho'(a,b)=q_{ab}-\ell$. For distinct
+$b,c\ne a$ in $A$ we have $h(b)+h(c)=q_{ab}+q_{ac}-2\ell\ge q_{bc}$.
+Hence $\rho'$ extends $q'$.
+
+To account for the cost saved in the collapse, put
+$g(u)=(\ell-\rho(a,u))_+$. The pseudometric $|g(u)-g(v)|$ extends
+$\ell e_a$, and
+\[
+ \rho'(u,v)+|g(u)-g(v)|\le\rho(u,v).
+\]
+Indeed, inside the ball $\rho'$ vanishes and $g$ is $1$-Lipschitz.
+Outside the ball $g$ vanishes. If $\rho(a,u)\le\ell\le\rho(a,v)$, the
+left side is at most $\rho(a,v)-\rho(a,u)$.
+Summing over edges gives one inequality. Adding extensions of $q'$
+and $\ell e_a$ gives the other.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{tests}]
+The case $k=2$ follows from the $d$-coordinate bound, so take $k\ge3$.
+Each test $q=q^j$ added after initialization is trimmed.
+Indeed, $\Phi_G(q)=1$ by
+\eqref{pairs} and Lemma~\ref{dual}. If $\ell=l_a(q)>0$, then
+$\ip{x^j}{e_a}<\Phi_G(e_a)$ because $y$ passed the initial cut test
+and $M_j>1$. Lemmas~\ref{dual} and~\ref{trim} would give
+\[
+ 1=\ip{x^j}{q}
+ <\Phi_G(q-\ell e_a)+\ell\Phi_G(e_a)=1.
+\]
+
+For each $a$ choose a witnessing pair $b,c$ with $q_{ab}+q_{ac}-q_{bc}=0$.
+There are at most $k^{2k}$ choices of this system of equations.
+Its $k$ linear forms are independent, since their evaluations on the
+singleton cuts give twice the identity. Its solution space therefore
+has dimension $d-k$.
+
+Lemma~\ref{packing} requires nonnegative generators, which need
+not themselves be pseudometrics. Only $n\le3k$ coordinates occur
+in the system. On these coordinates
+cover the nonnegative solutions by cones as follows. Fix a nonzero
+nonnegative solution $r$ if one exists. From any solution $z\ge0$
+subtract
+\[
+ \left(\min_{i:r_i>0} z_i/r_i\right)r.
+\]
+The remainder is a nonnegative solution with some coordinate $i$
+zero where $r_i>0$. Recurse on each such coordinate face, fixing
+one vector at each step. Stop a branch when only the zero solution remains.
+The successive subtractions express $z$ as a nonnegative combination
+of the vectors on a branch. There are at most $n$ choices at each
+step and at most $n$ steps, hence at most $n^n$ branches. Along a branch the chosen vectors are independent,
+since each has a positive coordinate on which all later vectors vanish.
+
+Adjoin the unit vectors on the unused coordinates to each list.
+This covers the trimmed tests by at most $k^{2k}(3k)^{3k}$ cones, each
+generated by at most $d-k$ nonnegative vectors. The zero cone contains
+no added test. Summing Lemma~\ref{packing} over the other cones and
+including the initial cuts gives $|\T|\le C^{k^2}\eta^{-m/2}$.
+Here we used $k^{2k}(3k)^{3k}\le C^{k^2}$.
+\end{proof}
+
+\begin{remark}
+The exponent $(s-1)/2$ in Lemma~\ref{packing} is sharp if one uses
+only \eqref{pairs} and nonnegativity in $s$ coordinates. For fixed
+$s\ge2$, take a grid of spacing $2\sqrt\eta$ in
+$[0,1/(2\sqrt{s})]^{s-1}$ and lift each grid point $w$ to
+$u=(w,\sqrt{1-\|w\|_2^2})$. Setting $q^j=x^j=u^j$ gives
+\eqref{pairs}, since distinct vectors have scalar product at most
+$1-2\eta<(1+\eta)^{-1}$. The grid contains at least
+$c_s\eta^{-(s-1)/2}$ points. The example concerns abstract vectors
+and gives no lower bound on the size of $H$.
+\end{remark}
+
+\section{Rational input}\label{sec:algorithm}
+
+\begin{proof}[Proof of the algorithmic assertion of Theorem~\ref{main}]
+Use the greedy construction in Section~\ref{sec:tests}. Compute the
+initial cut costs by linear programming over pseudometrics on $V$.
+At each step enumerate the vertices of $P(\T)$ by solving systems of
+$d$ tight inequalities. To test each vertex $y$, maximize
+$\ip{y}{\rho|_{A\times A}}$ over pseudometrics with $\|\rho\|_G\le1$.
+If all maxima are at most $1+\eta$, convexity gives the stopping
+condition. Otherwise the maximizing extension gives the next test.
+Neither the cones nor the square roots in Lemma~\ref{packing} enter
+the algorithm.
+
+All these programs have polynomial-size descriptions using the triangle
+inequalities. Choose basic optimal solutions with deterministic tie
+breaking. The feasible polytope for the maximizations is fixed, so the
+determinant bound gives bit lengths polynomial in $L$ for the new tests,
+independently of the number of iterations. The same bound then holds
+for the vertices of $P(\T)$.
+
+\goodbreak
+\paragraph{Computing the vertex distributions.}
+For each test solve the extension problem and form the labels from
+Section~\ref{sec:graph}. Each annulus in the proof of
+Theorem~\ref{transport} is a difference of rational boxes, allowing
+an unbounded outer box.
+The extension of $F$ at $z$ before clipping is given in coordinate $i$ by
+\[
+ \min_{U:A_U\ne\varnothing}
+ \big((p_U)_i+K\dist(z,A_U)\big).
+\]
+The distance is the distance from $\norm{z-p_U}$ to the interval of
+radii. By \eqref{scale} one can list all candidate dyadic scales
+directly from the pairwise distances. The conditions $h/2<D(z)\le h$,
+the choice of $p$ and the grid roundings are finite Boolean combinations
+of rational box conditions. Subdividing each sampling cube at the box
+endpoints gives the probabilities by rational volumes. Point masses
+are handled directly.
+
+The dyadic exponents are obtained by comparisons of positive rational
+numbers with powers of two. Their magnitudes are bounded by the bit
+lengths of the endpoints of the intervals for $h$, so no enumeration
+across gaps of scales is required.
+
+\paragraph{Running time.}
+The numbers of tests, candidate vertices per iteration, grid cells
+per label and product states are bounded in terms of
+$k,\lceil1/\eps\rceil$ alone. Finite optimal couplings are rational
+linear programs. Each edge contribution uses a number of arithmetic
+operations bounded by the same parameters, and the bit length of a
+capacity sum is at most the sum of the summands' bit lengths plus a
+logarithmic term. Polynomial-time rational linear programming now
+gives the claimed running time.
+\end{proof}
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{FlowLift.simple\_sparsification}
+establishes the existence and size claims of Theorem~\ref{main}
+for simple output graphs. It allows disconnected inputs and
+zero-capacity edges. The Lean proof of Theorem~\ref{transport} chooses a
+measurable nearest point to $F(z)$ in $S$ and uses $F(Q(z))$ to bound
+the error. The formal proof of the first inclusion in~\eqref{target}
+uses differences of expected distances in place of optimal couplings.
+
+For rational data, Lean verifies several ingredients of the algorithm,
+including the finite vertex test, bit bounds for basic solutions and
+the existence of rational transport plans. The running time of the
+complete construction remains outside the formalization.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex (GPT-6) assisted with the mathematical arguments,
+the manuscript, the Lean formalization and the computational checks
+under the author's direction. No human has independently verified
+the proofs or the correspondence between the manuscript and the
+formal statements.
+
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

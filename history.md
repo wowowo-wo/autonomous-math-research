@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+Added [016 · Flow Sparsification by Finite Metric Transport](preprints/016-flow-transport/) as a GitHub preprint. Lean verifies existence, quality, the size bound and finite transport. The running-time guarantee is not formalized.
+
 Added ten [GitHub preprints](CONTENTS.md) numbered 006 through 015, with Lean sources, verification logs, computational checks and Japanese notes. No new DOI was assigned for these ten preprints. Human verification remains pending.
 
 Zenodo archived [003](https://doi.org/10.5281/zenodo.25698267), [004](https://doi.org/10.5281/zenodo.25698285), [005](https://doi.org/10.5281/zenodo.25698290) as separate preprints, version 0.1.0, from [this source revision](https://github.com/wowowo-wo/autonomous-math-research/tree/3044b86befd389bfd7057bb86bd6c9a4a8bc6da6). The public records and this catalogue link back to the release files.

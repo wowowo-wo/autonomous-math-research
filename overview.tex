@@ -100,8 +100,16 @@ An $n$ by $n$ board with $n\ge5$ can display exactly $2n-3$ different
 clues. The upper bound holds even without a zero, and the construction
 attains every clue from zero through $2n-4$.
 
+\section*{016 \quad Flow sparsification}
+A graph with $k$ terminals admits a model whose size depends
+only on $k$ and the error tolerance. It preserves every routable demand,
+and scaling any demand it routes by $1/(1+\varepsilon)$ makes that demand
+routable in the original graph. Lean verifies these guarantees and the size
+bound. The running-time bound for rational inputs is proved in the paper
+and remains outside the formalization.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015. Lean 4.36.0 checked the formal statements of 001--002 and 006--015.
+OpenAI Codex researched and wrote papers 006--015. Lean 4.36.0 checked the formal statements of 001--002 and 006--016.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}

@@ -1,0 +1,177 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+FlowAssemble
+'FlowLift.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowBound
+'FlowSelection.Run.length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSelection.exists_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSelection.exists_small_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowConnect
+'FlowLift.PM.glue_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.PM.glue_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.Graph.joined_glue_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.Graph.exists_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowConstruct
+FlowCube
+'FlowCube.laminar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.annuli_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.assigned_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.assigned_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.assigned_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.scale_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.scale_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.grid_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.extend_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.scale_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.coordinate_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.encode_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.distance_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.same_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.cube_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.local_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowCube.transport_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowDual
+'FlowLift.routes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowGreedy
+'FlowSelection.card_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSelection.Run.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSelection.exists_tests_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowKR
+'FlowLift.coupling_of_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowLift
+'FlowLift.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowMain
+'FlowLift.flow_sparsification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.rational_sparsification' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowOpt
+'FlowTrim.Network.budget_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.exists_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.terminalBall_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.exists_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.Graph.passes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.Graph.exists_violating_maximizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.Graph.exists_greedy_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowPacking
+'FlowPacking.greedy_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.code_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.shell_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.sphere_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.cone_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.Greedy.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.no_infinite_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.orthant_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.extended_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.Greedy.subspace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowPath
+'FlowLift.Graph.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowPositive
+'FlowLift.positive_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowProduct
+'FlowLift.product_quality' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowRound
+'FlowLift.Graph.round_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.Quality.of_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.Quality.rationalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowSelection
+'FlowSelection.exists_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSelection.step_if_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSelection.exists_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowSize
+'FlowSize.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSize.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowSmooth
+'FlowSmooth.avg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.avg_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.measurable_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.avg_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.smooth_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.extend_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.law_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.law_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.law_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.measurable_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowSmooth.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowTag
+'FlowLift.no_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowTransport
+'FlowLift.scaleSlots_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.gridRadius_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.stateCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.box_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.finite_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.finite_transport_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.stateBound_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowTriangles
+'FlowPacking.slack_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.cut_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.Greedy.system_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.Greedy.trimmed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowPacking.absorb_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowTrim
+'FlowTrim.collapse_pseudo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.collapse_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.collapse_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.depth_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.trimming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.maximizer_trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Trimmed.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.greedy_trimmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowTrim.Network.cut_pos_of_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowBits
+'FlowBits.determinant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.cramer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.integer_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.clear_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.clear_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.rational_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.small_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.Small.bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowBits.basic_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowLP
+'FlowLP.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLP.unit_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLP.greedy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowOptimum
+'FlowLP.rational_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLP.rational_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowProjection
+'FlowRational.project_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.rationalize_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.rational_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowRational
+'FlowRational.logFloor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.topIndex_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.width_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.candidates_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.candidates_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.candidates_bits' depends on axioms: [propext, Quot.sound]
+'FlowRational.rational_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.rational_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.rational_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowRational.rational_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowVertex
+'FlowVertex.extreme_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.compact_of_separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.vertex_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.violating_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.count_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.vertices_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.vertices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.solve_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowVertex.vertices_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowBasic
+'FlowLP.extreme_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLP.optimizer_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLP.dot_optimizer_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowBudget
+'FlowLP.matrix_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLP.bounded_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+FlowSimple
+'FlowLift.merge_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlowLift.simple_sparsification' depends on axioms: [propext, Classical.choice, Quot.sound]
+32 modules, 143 distinct axiom reports PASS

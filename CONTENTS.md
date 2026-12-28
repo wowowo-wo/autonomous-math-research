@@ -144,3 +144,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/014-timed-gates/paper.pd
 On an $n$ by $n$ board, each empty cell displays the number of mines in its row and column together. For every $n\ge5$ the largest possible number of distinct clues is $2n-3$. The upper bound holds even if zero is absent. A triangular construction realizes every value from $0$ to $2n-4$ and proves a conjecture of Bubbler.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/015-row-column-mines/paper.pdf) · [Lean](lean/AutonomousMath/RowColumnMines/) · [Checks](computational/015-row-column-mines/) · [日本語](research_notes/015-row-column-mines/) · [Citation](preprints/015-row-column-mines/CITATION.cff)
+
+## 016 · Graph algorithms and metric geometry
+
+[Flow Sparsification by Finite Metric Transport](preprints/016-flow-transport/)
+
+The graph preserves all simultaneously routable terminal demands up to a factor of $1+\varepsilon$. Its size depends only on the terminal count and the tolerance. Lean verifies the existence, quality and size assertions and the finite transport theorem. The deterministic running-time assertion is not formalized.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/016-flow-transport/paper.pdf) · [Lean](lean/AutonomousMath/FlowTransport/) · [Checks](computational/016-flow-transport/) · [日本語](research_notes/016-flow-transport/) · [Citation](preprints/016-flow-transport/CITATION.cff)

@@ -21,10 +21,11 @@
 | 013 · マインスイーパーの4と7 | [PDF](preprints/013-minesweeper/paper.pdf) | [解説](research_notes/013-minesweeper/) | [CITATION.cff](preprints/013-minesweeper/CITATION.cff) |
 | 014 · 砂山の時刻指定交差ゲート | [PDF](preprints/014-timed-gates/paper.pdf) | [解説](research_notes/014-timed-gates/) | [CITATION.cff](preprints/014-timed-gates/CITATION.cff) |
 | 015 · 行と列の地雷数 | [PDF](preprints/015-row-column-mines/paper.pdf) | [解説](research_notes/015-row-column-mines/) | [CITATION.cff](preprints/015-row-column-mines/CITATION.cff) |
+| 016 · フロー疎化 | [PDF](preprints/016-flow-transport/paper.pdf) | [解説](research_notes/016-flow-transport/) | [CITATION.cff](preprints/016-flow-transport/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜015 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜016 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -46,13 +47,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011 と 013 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜015 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜016 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜015 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜016 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -66,6 +67,7 @@ python verify.py 001 --lean /path/to/lean
 | [013](preprints/013-minesweeper/) | 無限格子上の有限な地雷集合、指定した表示の個数と最大値の違い、OEIS の添字と版を照合する。 |
 | [014](preprints/014-timed-gates/) | 入力は二実験に分かれる。時刻 0、非角の端点、横断する二辺全体の禁止時間、近傍番号を照合する。 |
 | [015](preprints/015-row-column-mines/) | 空白だけで行と列の地雷を数える条件、0 がない配置への上界の適用、最小サイズ 5 の作図を確認する。 |
+| [016](preprints/016-flow-transport/) | 単純路上の需要と距離による判定の対応を確認する。主定理の存在・品質・サイズ上界は形式化済み。第5節の計算時間は未形式化。 |
 
 ## 研究を追加・改訂する
 
