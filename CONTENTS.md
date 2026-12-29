@@ -264,3 +264,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/029-adaptive-reconstruct
 A bounded symmetric similarity with mean three-point defect H admits a hierarchical approximation with mean error at most 198√(bH), where b bounds the entries. This gives the exponent asked for by Yim. The estimates also control the number of clusters and apply to ultrametric and tree approximation of finite distances.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/030-average-hyperbolicity/paper.pdf) · [Lean](lean/AutonomousMath/MeanTree/) · [Checks](computational/030-average-hyperbolicity/) · [日本語](research_notes/030-average-hyperbolicity/) · [Citation](preprints/030-average-hyperbolicity/CITATION.cff)
+
+## 031 · Steiner forest costs
+
+[Estimating Steiner Forest Costs from Minimum Spanning Trees](preprints/031-steiner-forests/)
+
+Given the length of every demand and a minimum spanning tree on the endpoints of demands at least as long as each threshold, the greatest ratio of compatible optimal costs is of order log n / log log n. Even a perfect matching with a unique tree at each level can realize this uncertainty. The upper bound gives a nearly linear randomized estimator in the distance query model.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/031-steiner-forests/paper.pdf) · [Lean](lean/AutonomousMath/LevelTrees/) · [Checks](computational/031-steiner-forests/) · [日本語](research_notes/031-steiner-forests/) · [Citation](preprints/031-steiner-forests/CITATION.cff)

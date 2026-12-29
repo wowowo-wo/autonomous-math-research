@@ -1,0 +1,646 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Estimating Steiner Forest Costs from Minimum Spanning Trees}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{construction}[theorem]{Construction}
+\DeclareMathOperator{\OPT}{OPT}
+\DeclareMathOperator{\MST}{MST}
+\newcommand{\tO}{\widetilde O}
+\numberwithin{equation}{section}
+\title{Estimating Steiner Forest Costs\\from Minimum Spanning Trees}
+\author{Ryo Fukano}
+\date{Research note 031 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a finite metric space with prescribed demand pairs, let $X_a$ consist
+of the endpoints of demands of length at least $a$. Suppose we know
+the demands and their lengths, together with a minimum spanning tree
+on each nonempty $X_a$ for $a>0$. We are given both endpoints and
+the length of every tree edge. We prove that the worst ratio between two compatible
+Steiner forest optima on $n$ points is of order $\log n/\log\log n$.
+The lower bound holds for perfect matchings with a unique tree at
+every level. For the upper bound we select terminals at one threshold
+and cap distances at a larger threshold. With query access to the
+distance matrix, we obtain a randomized one-sided
+$O(\log k/\log\log k)$ estimate in nearly linear time in the number
+$k$ of demand pairs.
+\end{abstract}
+
+\section{Introduction}
+
+How much of the cost of a Steiner forest can we recover from minimum
+spanning trees on the terminals? A tree on all terminals can include
+expensive edges between groups with no demand between them.
+Mahabadi and Tarnawski \cite[\S4]{MT} estimate the cost using several
+trees. At a given scale they keep the endpoints of long demands and
+cap all distances at that scale. We ask what accuracy is possible if
+we know an uncapped minimum spanning tree at every scale.
+
+Let $(X,d)$ be a nonempty $n$-point metric space, with a list $\mathcal D$
+of $k$ pairs of points called \emph{demands}. Write $\OPT_d(\mathcal D)$
+for the minimum length of a forest on $X$ connecting the ends of each
+demand. All pairs are available as edges of length $d(x,y)$.
+We may use any point of $X$, including points that occur in no demand.
+Write
+\begin{equation}\label{eq:labels}
+ r_x=\max\bigl(\{d(x,y):\{x,y\}\in\mathcal D\}\cup\{0\}\bigr),
+ \qquad X_a=\{x\in X:r_x\ge a\}.
+\end{equation}
+
+\paragraph{What the trees determine.}
+The observations consist of the names of the points, the demands and
+their lengths, and one minimum spanning tree (MST) on each nonempty
+$X_a$ for $a>0$. We are given the two endpoints and the length of
+every tree edge. Two metrics are compatible with the same observations
+if the recorded lengths are correct and each recorded tree is minimum
+in both metrics. When there are ties, any common choice suffices.
+
+We also consider arbitrary given labels $r_x\ge0$, with the same sets
+$X_a$ and the same tree observations. Here the labels replace the
+demand list and its lengths. The objective is
+\begin{equation}\label{eq:potential}
+ P_d(r)=\min_F\left(\ell_d(F)+
+             \sum_{C\in\mathcal C(F)}\max_{x\in C}r_x\right),
+\end{equation}
+where $F$ ranges over all forests on $X$, $\ell_d$ denotes length,
+and $\mathcal C(F)$ is the set of components, including isolated
+vertices.
+For the labels in \eqref{eq:labels} and a feasible forest, the quantity
+being minimized is the length plus the sum of component widths used
+by Gro{\ss} et al.\ \cite[pp.~2, 4]{Gross}, taking the width
+to be zero for components with no demands. In \eqref{eq:potential}
+we allow forests that leave demands unsatisfied.
+
+For either objective define its \emph{uncertainty} at size $n$ as
+the supremum of the ratio of two positive values compatible with
+the same observations, over all such data on $n$ points.
+This is the relevant ratio for an estimate required to be an upper
+bound. On fixed data the smallest valid upper bound is the supremum
+of the compatible values. For either objective, if $D=\max_x r_x>0$,
+every compatible value lies in $[D,nD]$. Indeed, one must pay at least
+$D$, and one can buy all distinct demands after deleting cycles, or
+use the empty forest in \eqref{eq:potential}.
+
+\begin{theorem}\label{th:trees}
+For both $\OPT_d(\mathcal D)$ and $P_d(r)$, the uncertainty at
+size $n$ is
+\[
+                  \Theta\left(\frac{\log n}{\log\log n}\right)
+                  \qquad (n\longrightarrow\infty).
+\]
+For every sufficiently large even $n$, the lower bounds hold
+simultaneously for the same perfect matching, with labels given by
+\eqref{eq:labels} and a unique MST on every nonempty $X_a$ in
+each metric.
+\end{theorem}
+
+For a two-sided estimate within a factor $\alpha$ in either direction,
+the corresponding optimal factor is the square root of the uncertainty.
+Indeed, two compatible values can differ by at most $\alpha^2$ if both
+admit the same estimate. Conversely, one may take the geometric mean
+of the infimum and supremum on fixed data with positive objective.
+Theorem~\ref{th:trees} places no restriction on algorithms that can
+query other distances.
+
+For example, consider five points at mutual distance two, with
+demands from the first to each of the other four. Add a sixth point
+at distance one from all five, or at distance two from all five.
+It has label zero in either metric, so all the observations agree.
+In the first metric we can buy the star of length five. This is
+optimal since a tree using all six points needs five edges and
+one on the five terminals alone costs at least eight. In the
+second metric the optimum is eight. The matching examples in
+Theorem~\ref{th:trees} give an unbounded ratio even when every
+point has positive label.
+
+\paragraph{Estimation by distance queries.}
+In the distance matrix model of \cite{MRTV,MT}, the algorithm receives
+the demand list and can query $d(x,y)$ at unit cost. Its task is to
+estimate the optimum value. The trees in Theorem~\ref{th:trees} need
+not be supplied. We use the metric MST weight estimator of Czumaj
+and Sohler \cite{CS} on a small number of capped metrics.
+
+For $t\ge1$ let $p(t)$ be the least integer $p\ge2$ with $p^p\ge t$.
+We can obtain a one-sided estimate using $p(2k)$ capped metrics.
+
+\begin{theorem}\label{th:query}
+There is a randomized algorithm which, on an $n$-point metric with
+$k\ge1$ demands, uses $\tO(k)$ time and distance queries. With
+probability at least $1-(n+k)^{-10}$ its output $\widehat Z$ satisfies
+\[
+ \OPT_d(\mathcal D)\le\widehat Z\le (2p(2k)+4)\,\OPT_d(\mathcal D).
+\]
+For arbitrary given labels we can estimate $P_d(r)$ from above
+within a factor $2p(n)+4$ in $\tO(n)$ time and queries, with probability
+at least $1-(2n)^{-10}$.
+\end{theorem}
+
+In particular, as $k$ tends to infinity,
+$2p(2k)+4=(2+o(1))\log k/\log\log k$.
+
+Mahabadi, Roghani, Tarnawski and Vakilian
+\cite[Theorem~1.2 and \S2.1]{MRTV} obtained an $O(\log k)$
+estimate using $\tO(n^{3/2})$ distance queries via maximal independent
+sets. They also gave examples showing a logarithmic loss for their
+estimate. Faster algorithms for estimating the size of a random greedy
+maximal independent set were given by Kiss and Kooroshnezhad
+\cite[Theorem~1.1]{KK} and Mahabadi and Tarnawski
+\cite[Theorem~1.1]{MT}.
+
+Mahabadi and Tarnawski \cite[Theorem~1.3, \S\S4.2--4.5]{MT} gave
+a direct $\tO(k)$-time $O(\log k)$ estimate. After setting aside
+short demands, they use dyadic thresholds, cap distances at the
+threshold for selecting terminals and take the maximum of the
+resulting MST weights. They ask in \cite[\S5]{MT} whether one can
+improve the approximation factor in sublinear time, in particular
+to a constant. Theorem~\ref{th:query} improves the logarithmic
+factor. The constant-factor question remains open.
+
+\paragraph{Two thresholds.}
+We take a geometric sequence with ratio $p$. For each pair of
+successive thresholds $b$ and $b/p$, we select $X_{b/p}$ and
+cap distances at $b$. The capped MST weight plus $b$ is the minimum
+cost of a forest on $X_{b/p}$ paying $b$ per component. We sum these
+costs over the levels. In the union of the chosen forests, consider
+a component whose maximum label lies in $(b/p,b]$. We charge this
+maximum to a component at the level with cap $b$. Conversely, when
+comparing with an optimum forest, we pay for the edges of each tree
+at most twice per level. The total of the
+component payments for that tree is at most $p^2/(p-1)$ times its
+maximum label. We balance these costs by using $p$ levels of ratio $p$.
+
+For the lower bound we repeatedly replace one edge by two routes of
+the same length. In one graph the last edge of the second route is
+missing. In the other graph this edge is too heavy to enter any of
+the observed trees, but it lets a solution reuse the second route
+to serve demands at the next level. The two graphs agree on every
+demand length throughout the construction.
+
+\paragraph{Organization.}
+In Section~\ref{sec:upper} we prove the upper bound of
+Theorem~\ref{th:trees} by comparing the sum of capped tree weights
+with the two objectives. We then estimate this sum to prove
+Theorem~\ref{th:query}. In Section~\ref{sec:lower} we construct two
+metrics with the same observations and compare the costs of serving
+their demands.
+
+\paragraph{Conventions and notation.}
+All graphs are finite and undirected. We write $\MST(A,d)$ for the
+weight of a minimum spanning tree on a nonempty set $A$, with value
+zero for a singleton. We use natural logarithms. In the query model
+we count arithmetic operations and comparisons at unit cost, and
+$\tO$ suppresses factors polynomial in $\log(n+k+2)$.
+All numbered references to preprints use the versions listed in the
+bibliography.
+
+\section{Estimating the cost by capping distances}\label{sec:upper}
+
+We first compare the two objectives for demand labels. The comparison
+will let us use the same upper estimate and transfer the same lower
+examples to both objectives.
+
+\begin{lemma}\label{lem:width}
+For $r$ given by \eqref{eq:labels},
+\[
+                 \OPT_d(\mathcal D)\le P_d(r)\le 2\OPT_d(\mathcal D).
+\]
+\end{lemma}
+\begin{proof}
+If a demand of length $w$ joins distinct components of a forest, both
+maxima are at least $w$. Adding the demand edge increases the length
+by $w$ and decreases the sum of the maxima by at least $w$. Starting
+with a minimizer of \eqref{eq:potential} and repeating this operation,
+we obtain a feasible forest of length at most $P_d(r)$.
+
+In a feasible forest each component of positive maximum $m$ contains
+both ends of a demand of length $m$. Its length is therefore at least
+$m$. Applying this to an optimum forest gives the second inequality.
+\end{proof}
+
+The following identity permits a separate choice of the set of
+vertices and the cost per component. For $b>0$ write
+$d_b(x,y)=\min\{d(x,y),b\}$.
+
+\begin{lemma}\label{lem:cap}
+Let $T$ be an MST of a nonempty set $A$ for $d$. Then
+\begin{equation}\label{eq:cap}
+ b+\sum_{e\in T}\min\{d(e),b\}
+ =b+\MST(A,d_b)
+ =\min_F\bigl(\ell_d(F)+b|\mathcal C(F)|\bigr),
+\end{equation}
+where $F$ ranges over forests on $A$.
+\end{lemma}
+\begin{proof}
+For every edge $xy$ outside $T$, the edges on the tree path from
+$x$ to $y$ have length at most $d(x,y)$ by exchange. This inequality
+persists under capping. Thus $T$ remains minimum. Indeed, if a
+minimum tree for $d_b$ misses an edge of $T$, insert that edge
+and remove from the cycle an edge crossing the corresponding cut of
+$T$. The removed edge lies outside $T$ and costs at least as much.
+Repeating gives $T$.
+
+Deleting the $q$ edges of capped weight $b$ from $T$ leaves a forest
+with $q+1$ components. Its uncapped length plus $(q+1)b$ equals
+$b+\MST(A,d_b)$. Conversely, we can connect the components of any
+forest by paying at most $b$ per join in $d_b$.
+\end{proof}
+
+Let $N=|\{x:r_x>0\}|$ and $D=\max_x r_x$. If $D=0$ we return
+zero. Otherwise let $p\ge2$ be an integer with $p^p\ge N$.
+For $0\le i\le p$ put $b_i=D/p^i$. Define
+\begin{equation}\label{eq:estimate}
+ Q_i=b_i+\MST(X_{b_{i+1}},d_{b_i})\quad(0\le i<p),
+ \qquad Z=D+\sum_{i=0}^{p-1}Q_i.
+\end{equation}
+By Lemma~\ref{lem:cap}, $Z$ is determined by the observations.
+In fact, only the multisets of edge lengths in at most $p$ of the
+recorded trees are needed. We can discard the vertex names on the
+tree edges.
+
+\begin{proposition}\label{prop:estimate}
+For arbitrary nonnegative labels and $D>0$,
+\begin{equation}\label{eq:bounds}
+ P_d(r)\le Z\le(2p+1)P_d(r).
+\end{equation}
+For the labels in \eqref{eq:labels},
+\begin{equation}\label{eq:demand}
+ \OPT_d(\mathcal D)\le Z\le
+ \left(2p+1+\frac{p}{p-1}\right)\OPT_d(\mathcal D).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each $i$ take a minimizing forest in \eqref{eq:cap} on
+$X_{b_{i+1}}$ at cost $b_i$ per component. Take their union on $X$
+and remove cycles without changing the components. Its length is at
+most the sum of the forest lengths. For each component in the union
+with maximum label $m>b_p$, choose a vertex attaining $m$ and the
+unique $i$ such that $b_{i+1}<m\le b_i$. We charge $m$ to the
+component containing this vertex at level $i$. Distinct components of
+the union charge distinct components at any one level. The remaining
+maxima sum to at most $Nb_p\le D$. This proves $P_d(r)\le Z$.
+
+For the other direction, fix an optimal forest for \eqref{eq:potential}
+and one of its trees of length $\ell$ and maximum $m$. Whenever the
+tree meets $X_{b_{i+1}}$, the selected points of this tree can be
+connected at cost at most $2\ell$. Indeed, we can traverse the tree
+with every edge doubled and shortcut to the selected points in order
+of first visit. At each level the resulting paths over all trees
+form a forest on the selected set. We pay $b_i$ for the component
+from each tree that meets this set. For our fixed tree the total
+payment is at most
+\begin{equation}\label{eq:payments}
+ \sum_{\substack{0\le i<p\\ b_i\le pm}} b_i
+ \le \frac{pm}{1-1/p}=\frac{p^2}{p-1}m,
+\end{equation}
+since $m\ge b_{i+1}$ at every level it meets. Thus the contribution
+to $\sum_i Q_i$ is at most $2p\ell+2pm$, by Lemma~\ref{lem:cap}.
+As $D\le P_d(r)$, summing gives \eqref{eq:bounds}.
+
+For \eqref{eq:demand} we use an optimum Steiner forest instead.
+When $m>0$, we start at one end of a demand of length $m$ and finish
+at the other. Traversing the path between them once and all other
+edges twice costs at most $2\ell-m$. Taking the subsequence of
+selected points still gives this bound even if a walk endpoint is
+omitted. With \eqref{eq:payments}, the total cost per tree is at most
+\[
+ p(2\ell-m)+\frac{p^2}{p-1}m
+ =2p\ell+\frac{p}{p-1}m
+ \le\left(2p+\frac{p}{p-1}\right)\ell .
+\]
+A tree with $m=0$ contributes nothing. Since $D\le\OPT_d(\mathcal D)$,
+we have the upper bound in \eqref{eq:demand}. The lower bound follows
+from Lemma~\ref{lem:width} and \eqref{eq:bounds}.
+\end{proof}
+
+\paragraph{Choice of the ratio.}
+For the function $p(t)$ in Theorem~\ref{th:query}, as $t$ tends
+to infinity,
+\begin{equation}\label{eq:ratio}
+                  p(t)=(1+o(1))\frac{\log t}{\log\log t}.
+\end{equation}
+Indeed, for any fixed $c>0$, if $u=c\log t/\log\log t$ then
+$u\log u=(c+o(1))\log t$. Taking $c$ on either side of one
+gives \eqref{eq:ratio}. Since $N\le n$, we may use $p(n)$.
+For two metrics with common observations, $Z$ has the same value,
+so Proposition~\ref{prop:estimate} gives the upper bound in
+Theorem~\ref{th:trees}.
+
+\subsection{Estimating the capped weights by queries}
+
+To prove Theorem~\ref{th:query}, it suffices to estimate the $p$
+MST weights in \eqref{eq:estimate}. We can query each capped
+metric directly. In particular, we never need to construct the
+trees in the observations.
+
+\begin{proof}[Proof of Theorem~\ref{th:query}]
+For $k$ demands, we query their lengths, group equal endpoints, and
+compute the positive labels in \eqref{eq:labels}. This uses $k$
+queries and $O(k\log(k+1))$ time by sorting. The case $D=0$ is
+immediate. We take $p=p(2k)$ since $N\le 2k$. For arbitrary given
+labels we scan the $n$ entries and use $p=p(n)$.
+We can compute $p(t)$ by testing successive integers, with
+$O(p(t)^2)$ multiplications in total.
+
+We use the following guarantee of Czumaj and Sohler \cite{CS}, in
+the form stated in \cite[Theorem~4.1]{MT}. For a metric on $s$
+points with distance matrix access, its MST weight can be estimated
+to relative error $\epsilon$ with probability at least $3/4$ in
+$\tO(s\epsilon^{-O(1)})$ time and queries, for $0<\epsilon<1$.
+Each $d_b$ is a metric, since
+$\min\{u+v,b\}\le\min\{u,b\}+\min\{v,b\}$ for $u,v\ge0$.
+A query takes one original query followed by capping.
+
+Take $\epsilon=1/(4p+7)$ and write $W_i=\MST(X_{b_{i+1}},d_{b_i})$.
+Taking the median of $O(\log(n+k+2))$ independent estimates at each
+level gives, by a binomial tail bound and a union bound, simultaneous
+estimates $|\widehat W_i-W_i|\le\epsilon W_i$ except with probability
+at most $(n+k)^{-10}$. For arbitrary labels we put $k=n$ in this
+probability calculation. Singleton weights are zero. On the success
+event, replacing $W_i$ by $\widehat W_i$ in \eqref{eq:estimate}
+changes $Z$ by at most $\epsilon Z$. Thus our output satisfies
+\begin{equation}\label{eq:adjusted}
+ Z\le\widehat Z
+ =\frac{D+\sum_{i=0}^{p-1}(b_i+\widehat W_i)}{1-\epsilon}
+ \le \frac{1+\epsilon}{1-\epsilon} Z .
+\end{equation}
+In Proposition~\ref{prop:estimate} both upper factors are at most
+$2p+3$. Since
+\[
+           \frac{1+\epsilon}{1-\epsilon}(2p+3)=2p+4,
+\]
+we obtain the stated bounds. Their asymptotic forms follow from
+\eqref{eq:ratio}. Forming each selected set takes one scan of the
+positive labels. Since $p$ is logarithmic or smaller and each set has at most
+$N$ points, the total cost is $\tO(k)$ for the demand list and
+$\tO(n)$ for the given labels.
+\end{proof}
+
+\section{Two metrics with the same observed trees}\label{sec:lower}
+
+A single shortest path can serve demands at several levels.
+We construct two metrics with the same observed trees. In one
+metric we can reuse this path at each successive level, while in
+the other we must pay separately for each level. To keep the observations
+identical, we add new vertices in decreasing order of
+their labels. Each addition preserves the old distances in each
+metric. Thus the MST observed at an earlier level can be checked
+before any vertex of smaller label has been added.
+
+\subsection{Replacing a demand edge}
+
+We construct a weighted tree $T$ and a graph $G$ obtained by adding
+edges to $T$, with no additional vertices. Write $d_T,d_G$ for their
+shortest path metrics. The matching and the set of edges to be
+replaced are common to the two graphs. We call the latter edges
+\emph{active}. They always belong to $T$ and are themselves demands.
+
+\begin{construction}\label{con:arms}
+Fix an integer $h\ge4$ and put
+\[
+ B=h^2,\qquad A=B+2h-1,\qquad D_j=A^j\quad(0\le j\le h).
+\]
+Start both graphs with a single edge of length $D_h$. Its endpoints
+form a demand and the edge is active. For $j=h,h-1,\ldots,1$ we
+replace each of the $B^{h-j}$ active edges of length $D_j$ as follows.
+For one such edge $uv$, delete the edge but retain the demand.
+Use fresh vertices for each replacement and set
+\begin{equation}\label{eq:weights}
+ D=D_{j-1},\qquad e=D/B,\qquad g=(h+1)D,\qquad c=(2h-2)D.
+\end{equation}
+
+In both graphs join $u$ to $v$ by a path of $h$ edges of length $g$
+alternating with $h-1$ edges of length $D$, beginning and ending
+with length $g$. We call this path the direct route. Its $h-1$
+edges of length $D$ match the internal vertices in pairs. These
+pairs are demands.
+
+Also in both graphs, start a second path at $u$ whose edge lengths
+are $B$ repetitions of $e,D$. Denote its last vertex by $z$.
+The $B$ edges of length $D$ give demands on the $2B$ new vertices
+of this path. These and only these edges, over all replacements
+in the round, are active for the next round.
+
+In $G$ alone, add the edge $zv$ of length $c$. This completes the
+second route from $u$ to $v$.
+\end{construction}
+
+For example, when $h=4$ the direct route has lengths
+$5,1,5,1,5,1,5$ in units of $D$. The second route has sixteen
+repetitions of $1/16,1$ followed by a single edge of length $6$.
+Both routes have length $23$, and the edge of length $6$ is the
+unique heaviest edge on the cycle they form.
+
+In general the identities needed for the two routes are
+\begin{equation}\label{eq:equal}
+ hg+(h-1)D=B(e+D)+c=AD=D_j,\qquad
+ c-g=(h-3)D\ge1 .
+\end{equation}
+We use the equal lengths in \eqref{eq:equal} to preserve all old
+distances and the strict inequality to exclude the extra edge from
+every MST. These properties persist through later replacements.
+
+\begin{lemma}\label{lem:preserve}
+After each replacement the distances between old vertices are
+unchanged separately in $d_T$ and in $d_G$. On the current vertex
+set, $T$ is the unique MST for both metrics, with its given lengths.
+\end{lemma}
+\begin{proof}
+Any old path using $uv$ can use the direct route at the same cost.
+Conversely, the fresh vertices meet the old graph only at $u,v$.
+Every passage through the new edges from $u$ to $v$ costs at least
+$D_j$ by \eqref{eq:equal}. Replacing such passages by $uv$ and
+discarding excursions returning to their starting point proves
+distance preservation.
+
+The graph $T$ remains a tree since we replace a tree edge by a path
+and attach a second path at one end. We prove inductively that for
+every extra edge of $G$, all edges on its path in $T$ are strictly
+lighter. For a new extra edge this follows from \eqref{eq:weights}
+and \eqref{eq:equal}. For an old extra edge, its tree path either
+stays unchanged or uses the direct route in place of $uv$. All
+edges of the direct route are lighter than $uv$.
+
+Now fix a tree edge $f$ and the cut obtained by deleting it from $T$.
+An extra edge crossing this cut has $f$ on its tree path, so it is
+strictly heavier than $f$. Thus $f$ is the unique cheapest edge
+across this cut in either graph. The same holds in either metric
+on the complete graph. Indeed, any path crossing the cut uses $f$
+or a heavier edge, and all edge lengths are positive. Equality is
+possible only for the path consisting of $f$ alone. By exchange,
+every MST contains $f$, as required.
+\end{proof}
+
+Each newly matched pair therefore has distance $D_{j-1}$ in both
+metrics, and keeps that distance to the end. Every vertex occurs in
+exactly one pair. For each $j$, the final set $X_{D_j}$ is precisely
+the set present when all demands of length $D_j$ have been added
+and none of smaller length have been added. This includes the
+initial two vertices for $j=h$. By Lemma~\ref{lem:preserve},
+the final metrics restricted to $X_{D_j}$ are their respective
+metrics at that stage. The tree at that stage is their common
+unique MST. These are all the distinct nonempty sets $X_a$.
+
+\subsection{Costs of the two forests}
+
+The second route in $G$ serves the old demand and all the active
+demands created in its replacement. In $T$ the direct route is
+unavoidable for the old demand. The choice $B=h^2$ lets us repeat this saving $h$ times.
+The new active demands have total length $BD$ close to the old
+demand length $D_j$, while the new demands off the second route cost
+less than $D_j/h$. Indeed,
+\[
+  \frac{BD}{D_j}=\frac{h^2}{h^2+2h-1},
+  \qquad \frac{(h-1)D}{D_j}=\frac{h-1}{h^2+2h-1}.
+\]
+To sum over the replacements put
+\begin{equation}\label{eq:sum}
+ S_h=\sum_{j=1}^h B^{h-j}D_{j-1}
+     =\frac{A^h-B^h}{A-B}.
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+For the matching $\mathcal D$ of Construction~\ref{con:arms},
+\begin{align}
+ \OPT_{d_T}(\mathcal D)&=A^h+B S_h\ \ge (h+1)B^h,\label{eq:treecost}\\
+ \OPT_{d_G}(\mathcal D)&\le A^h+(h-1)S_h.\label{eq:sharecost}
+\end{align}
+\end{lemma}
+\begin{proof}
+In the tree metric the optimum is the length of the union of the
+unique tree paths for the demands. Indeed, expanding each purchased
+metric edge to its tree path gives a subgraph containing this union
+and costs no more in total. Conversely the union is feasible.
+
+Initially its length is $A^h$. Each active edge belongs to the union
+because it is a demand. In a replacement, the union for the old
+demands changes only by substituting the direct route for that edge,
+with no change in length. This already includes all new demands on
+the direct route. The other new demands add exactly $BD_{j-1}$,
+on the second path. Summing gives the equality in
+\eqref{eq:treecost}. Since $A\ge B$, every summand of $B S_h$ is
+at least $B^h$.
+
+In $G$, start by buying the initial edge. Whenever a purchased active
+edge is replaced, buy the second route in its place, at the same
+cost. All previously connected pairs remain connected and all new
+active edges are purchased. The only additional cost is
+$(h-1)D_{j-1}$ for the new demands on the direct route.
+This proves \eqref{eq:sharecost}, since the distance between the
+ends of a purchased graph edge is at most its length.
+\end{proof}
+
+\begin{example}\label{ex:four}
+At $h=4$, we have $A=23$, $B=16$, $S_4=30615$. There are
+$2+38(1+16+16^2+16^3)=166024$ vertices. By
+\eqref{eq:treecost} and \eqref{eq:sharecost}, the tree optimum is
+$769681$ and the second solution costs at most $371686$.
+Thus the ratio of the two optima exceeds two, even though every
+edge of every observed MST is specified uniquely in both metrics.
+\end{example}
+
+\subsection{All sufficiently large sizes}
+
+The number of vertices in Construction~\ref{con:arms} grows rapidly
+with $h$. We next fit any prescribed size while changing the cost of
+the second solution by less than one.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:trees}]
+The construction has
+\begin{equation}\label{eq:count}
+ n_h=2+2(B+h-1)\sum_{i=0}^{h-1}B^i
+ \le 4B^h\le (3h)^{3h}
+\end{equation}
+vertices, since each replacement adds $2(B+h-1)$ points and
+$B+h-1\le2(B-1)$. For an even $n\ge n_4$ take the largest $h$
+with $n_h\le n$. By \eqref{eq:count},
+\[
+            n<n_{h+1}\le (3(h+1))^{3(h+1)},\qquad
+            p(n)\le 3(h+1).
+\]
+
+Choose one of the active edges of length one. At each of
+$(n-n_h)/2$ steps, keep the chosen edge of length $H$ and attach
+a path of two edges of length $H/2$ at its first endpoint in both
+graphs. The two fresh vertices form a demand. Choose their edge
+for the next step. Old distances are unchanged. The new
+vertices appear together below all earlier labels, and the new edges
+are the only graph edges across their respective tree cuts. The
+argument of Lemma~\ref{lem:preserve} therefore still gives the same
+unique MST at every level. The tree optimum cannot decrease. In the
+second graph we can buy just the new pair edges at total cost less
+than one.
+
+Write $\OPT_T,\OPT_G$ for the resulting optima. By \eqref{eq:sum},
+$(h-1)S_h<A^h/2$ since $A-B=2h-1$. Consequently,
+\[
+ \OPT_G\le 2A^h\le 2(1+2/h)^h B^h\le 2\exp(2) B^h<16 B^h.
+\]
+By \eqref{eq:treecost} the ratio of the optima is at least
+$(h+1)/16$. Since $p(n)\le3(h+1)$, using Lemma~\ref{lem:width}
+we obtain, in particular,
+\begin{equation}\label{eq:gap}
+ \frac{\OPT_T}{\OPT_G}\ge\frac{p(n)}{60},
+ \qquad
+ \frac{P_{d_T}(r)}{P_{d_G}(r)}\ge\frac{p(n)}{120}.
+\end{equation}
+For odd $n$ take the construction on $n-1$ points. In each metric,
+add one point at a constant distance greater than the old diameter
+from every old point. This defines a metric. The point is in no
+demand and has label zero, so all observations on positive level
+sets are unchanged. Mapping it to any one old point and fixing the
+others does not increase distances. Projecting a feasible forest
+by this map and removing cycles shows that the Steiner forest
+optimum cannot decrease. Conversely, we may leave the new point
+isolated. The same projection preserves or decreases the cost in
+\eqref{eq:potential}, since components can merge and the new label
+is zero. Thus both optima are unchanged. The required orders now
+follow from \eqref{eq:ratio}.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The accompanying Lean development proves \eqref{eq:bounds},
+the demand estimate \eqref{eq:demand} with the upper factor rounded
+up to $2p+3$, and the asymptotic formula \eqref{eq:ratio}.
+It proves that the multisets of edge lengths at the selected levels
+suffice for these upper bounds.
+For every even $n\ge166024$, it constructs a perfect matching and
+two metrics with equal demand lengths, common unique weighted MSTs
+on every nonempty positive level set and the bounds \eqref{eq:gap}.
+It also verifies preservation of both optima and the tree observations
+upon adding a point of label zero as in the odd case.
+
+In the formal construction the tree distance is a sum over separating
+cuts. The augmented distance from $x$ to $y$ is the supremum of
+$|f(x)-f(y)|$ over real functions whose variation on each edge is
+at most its length. This equals the shortest path distance, by
+summing along a path for one inequality and taking the distance
+from $x$ for the other.
+
+For Theorem~\ref{th:query}, Lean verifies the deterministic error
+estimate \eqref{eq:adjusted} and the factor $2p+4$ conditional on all the relative error bounds.
+The sampling guarantee from \cite{CS}, its amplification and
+the running time lie outside the formalization. Independent exact computations include
+the full construction in Example~\ref{ex:four} and all metrics
+on at most four points with nonzero distances in $\{1,2,3\}$.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

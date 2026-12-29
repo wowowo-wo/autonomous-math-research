@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [031](preprints/031-steiner-forests/) on estimating Steiner forest costs from minimum spanning trees at several thresholds. The proofs give matching orders for the upper and lower bounds on uncertainty. This GitHub preprint has no DOI.
+
 Added [030](preprints/030-average-hyperbolicity/) on the sharp square root estimate for average hyperbolicity. The finite proofs include a bound on the size of the hierarchy and examples showing sharpness of the exponent. This GitHub preprint has no DOI.
 
 Added [029](preprints/029-adaptive-reconstruction/) on the query complexity of reconstructing a finite metric. The Lean proofs include restart rules, certificates, the realizing graphs for the lower bound and the reduction to a finite random tape. This GitHub preprint has no DOI.

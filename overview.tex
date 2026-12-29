@@ -245,8 +245,16 @@ representation, taken as an infimum, is at most $198\sqrt{bH}$.
 The exponent is sharp. A finite table can also be fitted using at
 most $2k$ classes with error at most $96b/(k+1)+102kH$.
 
+\section*{031 \quad Steiner forest costs}
+Suppose we know the lengths of all demands, and for each threshold
+a minimum spanning tree on the endpoints of demands at least that
+long. Among $n$-point metrics giving the same data, the largest
+ratio of positive optima has order $\log n/\log\log n$. Even unique
+trees with named edges allow this much uncertainty. Using only
+edge lengths at selected thresholds suffices for the upper bound.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--030. Lean 4.36.0 checked the formal statements of 001--002 and 006--030.
+OpenAI Codex researched and wrote papers 006--015 and 017--031. Lean 4.36.0 checked the formal statements of 001--002 and 006--031.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}
