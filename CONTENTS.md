@@ -240,3 +240,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/026-merge-ranks/paper.pd
 Single linkage on any one interval needs only a tree. A single graph serving every interval can require all pairs for exact recovery. The optimal worst-case size at fixed stretch above one is of order n log n log log n through stretch two, and n log n above two. The same transition holds for relations in interleaved linear presentations, with the square of the scale factor in place of the stretch.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/027-interval-linkage/paper.pdf) · [Lean](lean/AutonomousMath/IntervalLink/) · [Checks](computational/027-interval-linkage/) · [日本語](research_notes/027-interval-linkage/) · [Citation](preprints/027-interval-linkage/CITATION.cff)
+
+## 028 · Asymptotic dimension and colorings of shift graphs
+
+[Asymptotic Dimension and Colorings of Shift Graphs](preprints/028-shift-graphs/)
+
+A family of shift graphs with growing window lengths has asymptotic dimension at most one or infinite. The criterion uses ordinary colorings of the graphs of exact-length walks on the alphabet. For one scale, the iterated logarithm of the required palette is determined up to an additive constant independent of the alphabet and the window length.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/028-shift-graphs/paper.pdf) · [Lean](lean/AutonomousMath/ShiftGraphs/) · [Checks](computational/028-shift-graphs/) · [日本語](research_notes/028-shift-graphs/) · [Citation](preprints/028-shift-graphs/CITATION.cff)

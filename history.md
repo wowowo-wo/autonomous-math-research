@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [028](preprints/028-shift-graphs/) on the classification of shift graph families by exact walk lengths. The Lean proofs include two constructions of two-colorings and linear diameter control. This GitHub preprint has no DOI.
+
 Added [027](preprints/027-interval-linkage/) on a graph preserving single linkage on every interval. The Lean proofs include the lower bound at stretch two and the transfer to arbitrary linear presentations, using the interleaving argument of 020. This GitHub preprint has no DOI.
 
 Added [026](preprints/026-merge-ranks/) on recovery from selected merge times on all samples of one size. The partition criterion, optimal factor and explicit decoder are formalized. The paper describes the overlap with 022. This GitHub preprint has no DOI.

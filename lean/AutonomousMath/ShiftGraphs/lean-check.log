@@ -1,0 +1,120 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'ShiftGraphs.bands' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.one_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Stable.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Stable.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.small_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.sublinear_of_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Valid.drop' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Near.increase' does not depend on any axioms
+'ShiftGraphs.common_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.slide_to' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.at_each_scale' does not depend on any axioms
+'ShiftGraphs.tail_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.all_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.two_of_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Colors.diameter' does not depend on any axioms
+'ShiftGraphs.Colors.palette' does not depend on any axioms
+'ShiftGraphs.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.finite_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.core_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.same_string' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Greedy.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Greedy.tied' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Greedy.transfer' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Greedy.translated' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Greedy.latest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Greedy.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Levels.serial' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Levels.start_phase' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Levels.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Levels.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Levels.first_bad_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.color_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.color_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.sharpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.linear_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Proper.palette' does not depend on any axioms
+'ShiftGraphs.lower_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.upper_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.gap_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.palette_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.tower_strictMono' depends on axioms: [propext]
+'ShiftGraphs.tower_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.tower_ge' depends on axioms: [propext]
+'ShiftGraphs.le_tower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.le_tower_logstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.logstar_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.logstar_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.logstar_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.lsmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.lspow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.lsiterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Lower.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Lower.refine_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Lower.powersets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Lower.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Valid.congr' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Path.valid' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Path.disp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Path.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Path.change' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Path.trans' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Path.refl' does not depend on any axioms
+'ShiftGraphs.Path.rev' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Near.refl' does not depend on any axioms
+'ShiftGraphs.Near.symm' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Near.trans' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.phase_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Period.offset' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.phase_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.refine_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.extend_middle' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.repeated' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Track.refl' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Track.disp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Track.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Track.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.path_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.marked_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.two_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Marks.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Marks.last_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftGraphs.Marks.copy' depends on axioms: [propext, Quot.sound]
+'ShiftGraphs.Marks.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed ShiftGraphs.Band
+Replayed ShiftGraphs.Basic
+Replayed ShiftGraphs.Bit
+Replayed ShiftGraphs.Classification
+Replayed ShiftGraphs.Combine
+Replayed ShiftGraphs.Common
+Replayed ShiftGraphs.Family
+Replayed ShiftGraphs.Finite
+Replayed ShiftGraphs.Fixed
+Replayed ShiftGraphs.Greedy
+Replayed ShiftGraphs.Levels
+Replayed ShiftGraphs.Linear
+Replayed ShiftGraphs.Log
+Replayed ShiftGraphs.LogBasic
+Replayed ShiftGraphs.Lower
+Replayed ShiftGraphs.LowerPhase
+Replayed ShiftGraphs.LowerSets
+Replayed ShiftGraphs.LowerWords
+Replayed ShiftGraphs.Main
+Replayed ShiftGraphs.Paths
+Replayed ShiftGraphs.Phase
+Replayed ShiftGraphs.PhaseMove
+Replayed ShiftGraphs.Refine
+Replayed ShiftGraphs.Repeated
+Replayed ShiftGraphs.Track
+Replayed ShiftGraphs.Two
+Replayed ShiftGraphs.Weak
+27 modules with kernel replay, 91 axiom reports PASS

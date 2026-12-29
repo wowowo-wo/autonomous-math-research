@@ -1,0 +1,1066 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Asymptotic Dimension and Colorings of Shift Graphs}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\DeclareMathOperator{\asdim}{asdim}
+\newcommand{\ls}{\log^*}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\numberwithin{equation}{section}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\title{Asymptotic Dimension and Colorings\\of Shift Graphs}
+\author{Ryo Fukano}
+\date{Research note 028 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D$ be a nonempty finite digraph with positive in- and outdegrees.
+Its shift graph joins distinct windows of $n$ symbols that occur one
+step apart along a directed walk. Let $q$ be the least number of colors for which monochromatic
+components formed by jumps of length at most $r$ have diameter at most $C$.
+For $C\ge30r$ and $n>20(r+1)(C+r)$, we prove
+\[
+ \log^*q=\max_{1\le j\le r}
+ \left(\log^*\chi(D_j)-n/j\right)_+ + O_r(1),
+\]
+where $D_j$ joins distinct endpoints of directed walks of exactly $j$
+steps, $\log^*$ is the iterated binary logarithm and $x_+=\max(x,0)$.
+For sequences of shift graphs with growing windows, if some finite
+palette gives a uniform diameter bound at each scale, then two colors
+suffice at every scale. We also construct a connected locally finite
+graph with Property~A in which every finite coloring has monochromatic
+connected components of unbounded diameter.
+\end{abstract}
+
+\section{Introduction}
+
+A word of length $n$ tracing a directed walk can be shifted by dropping
+its first symbol and appending a legal successor. How many colors are
+needed if we allow successive words to have the same color, provided
+that the resulting monochromatic components have bounded diameter?
+We ask this also for jumps of up to $r$ shifts in either direction.
+
+Let $D$ be a nonempty finite digraph in which every vertex has a
+predecessor and a successor. Loops are allowed. The vertices of
+$X_n(D)$ are the words of length $n$ tracing walks in $D$.
+Two distinct words are adjacent if either can be shifted to the other
+in one step. Thus $X_n(D)$ is the underlying simple graph of the
+$(n-1)$-fold iterated arc graph of $D$ \cite{RTWZ,Sad}.
+For $j\ge1$ let $D_j$ be the simple undirected graph on the vertices
+of $D$ in which distinct vertices are adjacent if there is a directed
+walk of \emph{exactly} $j$ steps from one to the other, in either order.
+
+For a nonempty finite graph $X$, write $q(X,r,C)$ for the least number of colors
+such that every monochromatic $r$-component has diameter at most $C$.
+Two vertices are in the same such component if they are joined by a
+chain of vertices of one color with successive distances at most $r$.
+All distances, including those used to measure diameter, are taken in $X$.
+Thus $q-1$ is the two-parameter dimension of Dranishnikov and Sapir
+\cite[Definitions~1.1 and~1.2]{DS}, also discussed in
+\cite[Definition~2.1 and the ensuing discussion]{GMRS}.
+Equivalently we color the graph joining vertices at distance at most
+$r$ with a bound on weak diameter, measured here in the original metric
+\cite[Proposition~1.10]{Liu}. Clustered coloring at scale one bounds
+the number of vertices in each component \cite[\S1]{Wood}. These two
+bounds can differ greatly on graphs of unbounded degree.
+
+Write $\ls t$ for the number of successive binary logarithms needed to
+reach a value at most one, and $u_+=\max\{u,0\}$. Our first result
+compares the number of colors on the words with the chromatic numbers
+on the alphabet.
+
+\begin{theorem}\label{th:fixed}
+Let $r,C,n$ be positive integers with $C\ge30r$ and
+$n>20(r+1)(C+r)$. Then
+\[
+ \ls q(X_n(D),r,C)
+ =\max_{1\le j\le r}\left(\ls\chi(D_j)-\frac{n}{j}\right)_+
+ +O_r(1).
+\]
+The error is bounded independently of $D$, $n$ and $C$.
+\end{theorem}
+
+For instance, if $D$ has all possible arcs, including loops, on $a$ symbols,
+then $D_j$ is complete for every $j$. The estimate becomes
+$(\ls a-n/r)_++O_r(1)$. For other digraphs the chromatic numbers can
+differ greatly. We will construct bipartite shift graphs for which
+no fixed palette gives a uniform diameter bound at scale two as $n$ grows.
+
+\paragraph{From proper colorings to diameter bounds.}
+For loopless digraphs, Harner and Entringer \cite{EH} bounded the chromatic
+number after one arc graph operation in terms of the original chromatic
+number \cite[Theorem~1]{RTWZ}. For symmetric loopless digraphs,
+Rorabaugh, Tardif, Wehlau and Zaguia \cite[Theorem~3]{RTWZ} determined
+the chromatic number of every iterate from the original chromatic number
+using widths of iterated posets of ideals. These statements concern proper
+colorings. For a lower bound in Theorem~\ref{th:fixed}, we restrict
+attention to walks with strictly monotone symbols at every $j$th position.
+Inside a component of bounded diameter one can then distinguish forward
+shifts by $j$ positions using only $2j$ additional choices. We can
+therefore apply the usual power set argument for proper colorings
+\cite[Proposition~2.2]{Lin}.
+
+For the upper bound we use the color reduction method of Cole and
+Vishkin \cite{CV,GPS}, as in one-sided distributed coloring of paths
+\cite[\S1.2]{RS}. A comparison across a gap of $j$ symbols uses $j$
+more symbols of the window per round, which accounts for the term $n/j$.
+Allowing equal inputs is essential for walks that return to the same
+symbol. We arrange that equal colors across a short jump imply exact
+agreement of the two windows throughout a long middle interval.
+
+\paragraph{A criterion for a family.}
+For a sequence $(X_i)_i$ of finite graphs, $\asdim(X_i)_i\le d$ means
+that for every $r$ some $C$ satisfies $\sup_i q(X_i,r,C)\le d+1$.
+We can allow the palette size to depend on $r$ and still obtain a
+dimension bound for shift graphs.
+
+\begin{theorem}\label{th:class}
+Let $X_i=X_{n_i}(D(i))$ with $n_i\to\infty$. The following conditions
+are equivalent.
+\begin{enumerate}
+\item $\asdim(X_i)_i\le1$.
+\item For every $r$ there is a $C$ with $\sup_i q(X_i,r,C)<\infty$.
+\item For every $j\ge1$, $\ls\chi(D(i)_j)=o(n_i)$.
+\end{enumerate}
+Under these conditions $q(X_i,r,3274r)\le2$ for all sufficiently
+large $i$ at each fixed $r$.
+\end{theorem}
+
+Thus the asymptotic dimension is at most one or infinite. In the latter
+case there is already a single scale at which no finite palette suffices.
+For instance, if all outdegrees are at most $\Delta$, every induced
+subgraph of $D(i)_j$ has average degree at most $2\Delta^j$. Hence
+$\chi(D(i)_j)\le 2\Delta^j+1$ by greedy coloring, which gives (3).
+
+To obtain two colors from (3), we apply the construction for
+Theorem~\ref{th:fixed} to subwords slightly shorter than the window.
+We mark local minima of the resulting sequence of colors, keeping
+all ties. A nearby mark can move when the window shifts. If it moves
+by a short distance, the subwords at the two marks have the same color,
+so we still recover a common middle word. For the linear diameter bound
+we space the marks more regularly and treat words with a short period
+in the middle separately.
+
+A related dichotomy holds for graphs generated by a single acyclic
+Borel function. Greb\'ik and Higgins \cite[Theorem~1.2]{GH} prove
+that finite Borel asymptotic dimension then implies dimension one.
+They characterize this case by Borel sets meeting every forward orbit
+with arbitrarily prescribed minimum gaps between visits. Here a word
+may have many forward shifts, and the requirement on the colorings
+of the finite graphs is uniform control as $n_i$ grows.
+
+\paragraph{Local and global colorings.}
+Every family in Theorem~\ref{th:class} admits two colors with linear
+diameter control on balls of each fixed radius in all sufficiently late
+graphs, even when (3) fails. This is piecewise asymptotic dimension at
+most one in the sense of Sawicki \cite[Definition~6.2]{Saw}.
+By a theorem of Yamauchi \cite{Yam} in the form given by Sawicki
+\cite[Theorem~6.10]{Saw}, a family of bounded spaces with finite
+asymptotic dimension and piecewise asymptotic dimension at most one
+has asymptotic dimension at most one. Here we characterize finiteness by (2) and (3)
+and give a direct construction of the two colors.
+
+On a single connected graph we can combine the failure at scale one
+with explicit local estimates and finite sets that vary little on edges.
+
+\begin{theorem}\label{th:example}
+There is a connected locally finite graph $G$ with a vertex $o$ having
+the following properties.
+\begin{enumerate}
+\item For each integer $k\ge2$ there are sets $x\in A_x\subseteq B(x,4k)$
+with $|A_x|\ge k-1$ and $|A_x\triangle A_y|\le6$ on every edge $xy$.
+\item For each $R$ all $R$-balls centered sufficiently far from $o$ admit,
+for every positive integer $r$, a coloring by two colors with monochromatic
+$r$-components of diameter at most $26r$.
+\item For every finite coloring of $G$, the diameters of monochromatic
+connected components are unbounded.
+\end{enumerate}
+\end{theorem}
+
+An earlier example \cite[Theorem~1.5(3)]{Fukano} uses full shifts to
+obtain a space with finite balls and no finite palette at scale one.
+At length $n$ the argument there refines colors on increasing words
+using $n$ additional choices \cite[Lemma~6.2]{Fukano}. We use directed walks with
+large directed girth for Theorem~\ref{th:example}. For each fixed $C$,
+every $C$-ball in each sufficiently late graph of this construction
+is bipartite. If $q$ colors gave connected components of diameter
+at most $C$, we would have a proper coloring in $2q$ colors.
+This is the local chromatic bound used for $\rho$-controlled classes
+by Abrishami et al.\ \cite[discussion before Theorem~1.5]{Abr}.
+For a related obstruction involving Borel colorings of the shift on
+increasing infinite sequences, see Gao, Hu and Zou \cite[p.~2]{GHZ}.
+
+The sets in Theorem~\ref{th:example}(1) give Yu's Property~A \cite{Yu}
+using ordinary subsets of the graph. Part~(3) excludes straight finite
+decomposition complexity and hence finite decomposition complexity
+\cite[Definition~2.2 and Proposition~2.3]{DZ}. This particular obstruction
+requires unbounded geometry, since a uniform bound on the sizes of
+$r$-balls gives a finite proper coloring of the graph of jumps of length
+at most $r$. In bounded geometry, Deng and Tian \cite[Theorem~1.2]{DT}
+report that the first Grigorchuk group, which is amenable and has
+Property~A, lacks finite decomposition complexity. Their conclusion
+concerns the version in which the decomposition must respond to successive
+choices of scales. In the straight version all scales are given in advance.
+
+\paragraph{Organization.}
+In Section~\ref{sec:walks} we relate displacement to overlap of words
+and recall the power set argument. We use both in Section~\ref{sec:fixed}
+to prove Theorem~\ref{th:fixed}. Section~\ref{sec:class} proves the
+equivalence in Theorem~\ref{th:class}. In Section~\ref{sec:local}
+we prove the linear estimate and the bound on balls.
+In Section~\ref{sec:example} we construct the connected graph and
+prescribe the first scale of failure for a family.
+
+\paragraph{Conventions and notation.}
+Graphs have unit edges. We treat the connected components of a
+disconnected graph as separate metric spaces. Subsets carry the ambient
+distance. Balls are closed, and scales, window lengths and diameter
+bounds are positive integers. Unless otherwise specified, $D$ is finite,
+nonempty and has positive in- and outdegrees. Words are indexed from zero.
+When a reference includes an arXiv version, numerical locators refer to
+that version.
+
+\section{Displacement and common subwords}\label{sec:walks}
+
+The distance between two words can be small even when the intervening
+slides move in both directions. We first record what persists along
+such a path and how to bound distance using only the part that persists.
+
+\begin{definition}\label{def:windows}
+A window is a word $x=x_0\cdots x_{n-1}$ with $x_i\to x_{i+1}$ in $D$
+for $0\le i<n-1$. A forward slide sends $x$ to
+$x_1\cdots x_{n-1}y$ with $x_{n-1}\to y$. A slide is a forward slide
+or its reverse. Along a path of slides we keep an integer height,
+initially zero, increasing by one on a forward slide and decreasing by
+one on its reverse. The final height is the displacement.
+\end{definition}
+
+We choose a direction for each slide if there is ambiguity. A slide
+preserving a constant word is allowed and costs no graph distance.
+We use absolute positions along a path by placing a word of height $a$
+on the integer interval $[a,a+n-1]$. The offset of a subword in its
+window is its starting index within that window.
+
+\begin{lemma}\label{lem:common}
+Along a path of height span $h<n$ all windows agree on $n-h$
+consecutive absolute positions. Two windows containing the same subword
+of length $n-k$ at offsets $s,t$ with $0\le k<n$ are at distance
+at most $s+t+2k\le4k$.
+\end{lemma}
+\begin{proof}
+The intervals $[a,a+n-1]$ have $n-h$ positions in common, and a slide
+preserves every symbol in the overlap. For the distance bound choose a
+fixed extension of the common subword by $k$ symbols to its left.
+In each window we slide forward until the subword comes first, then back
+$k$ times to this extension. The degree conditions on $D$ ensure that
+all the slides exist.
+\end{proof}
+
+The middle subword estimate for symmetric digraphs and full shifts in
+\cite[Lemma~3.2]{Fukano} is closely related. We first apply Lemma~\ref{lem:common}
+to a path that starts and ends at a word $x$.
+If the path has length at most $\ell<n$ and displacement $d\ne0$,
+then
+\begin{equation}\label{eq:closed}
+ x_s=x_{s+d}\quad\text{for at least $n-\ell$ consecutive indices $s$.}
+\end{equation}
+Indeed, compare the two copies of $x$ at common absolute positions.
+In particular this is impossible if $D$ has no directed closed walk
+of positive length at most $\ell$.
+
+When short closed paths have displacement zero, we can use height to
+color a ball. The paths used to measure its distances may leave the ball.
+
+\begin{lemma}\label{lem:bands}
+If every path of at most $2R+r$ slides closing at $x$ has displacement
+zero and $n>3r$, then $B(x,R)$ admits two colors with monochromatic
+$r$-components of diameter at most $12r$.
+\end{lemma}
+\begin{proof}
+Give each vertex the height obtained along a shortest path from $x$.
+For any two vertices in the ball at distance at most $r$, the displacement
+along any shortest path between them equals their height difference.
+Indeed, close this path using the two chosen paths.
+Color consecutive bands of $r+1$ integer heights alternately. Distinct
+bands of one color are more than $r$ apart. A monochromatic $r$-chain
+therefore stays in one band. After joining each successive pair by a
+shortest path, the height span is at most $r+2r$. Apply
+Lemma~\ref{lem:common}.
+\end{proof}
+
+For comparison with proper colorings, we record the consequence of
+the arc graph bound of Harner and Entringer \cite{EH} needed here
+\cite[Theorem~1(i)]{RTWZ}. We spell out its iteration for walks in
+which some words may have no extension. See also
+\cite[Proposition~2.2]{Lin}, \cite[Lemma~6]{RS} and the acyclic case
+in \cite[Corollary~6]{Sad}.
+
+\begin{lemma}\label{lem:delete}
+Suppose words of length $p\ge1$ tracing walks in a nonempty finite
+loopless digraph $F$ have $q\ge1$ colors separating every pair related
+by one forward slide. Then $\ls\chi(F_1)\le p-1+\ls q$.
+Here vertices without predecessors or successors are allowed.
+\end{lemma}
+\begin{proof}
+For $p>1$ color each word of length $p-1$ by the set of colors of
+its right extensions by one symbol. If $u,v$ occur successively,
+the extension of $u$ along this walk has a color absent from the set
+for $v$, since every extension of $v$ follows it by one slide.
+This also covers the empty set of extensions. Iterating down to length
+one gives a proper coloring of $F_1$ with at most $p-1$ applications
+of $t\mapsto 2^t$ to $q$.
+\end{proof}
+
+\section{The cost of a bounded component diameter}\label{sec:fixed}
+
+We now prove Theorem~\ref{th:fixed}. A repeated symbol at a short gap can
+prevent a consistent choice of height even on a small ball.
+For the lower estimate we select walks on which the symbols at regular
+intervals are strictly monotone.
+For the upper estimate we detect the repetition by retaining a special color
+for equal inputs.
+
+\subsection{Monotone subsequences}
+
+To compare a gap of $j$ positions with a single forward slide, we
+sample a walk at multiples of $j$. We need only the following two
+types of sampled walks.
+
+Fix $1\le j\le r$.
+Order the alphabet and split the directed relation of walks of length $j$
+between distinct symbols into its increasing and decreasing parts.
+Let $F$ be either of these two digraphs, retaining all symbols as vertices.
+A loop in the relation plays no role because $D_j$ is simple.
+For each arrow of $F$ choose a witnessing walk in $D$ of length $j$.
+Set
+\[
+ p=1+\left\lceil\frac{n-1}{j}\right\rceil .
+\]
+To each word of length $p$ in $F$ associate the initial $n$ symbols of the
+concatenated witnesses.
+In this image word the symbols at indices divisible by $j$ are strictly monotone.
+A pair of successive words in $F$ comes from one word of length $p+1$.
+In the concatenation of its witnesses the two image words start at
+offsets $0$ and $j$. Thus the second is obtained from the first by
+$j$ forward slides even when the last witness was truncated.
+
+The following fact allows us to distinguish these slides inside a bounded
+monochromatic component.
+\begin{lemma}\label{lem:monotone}
+Under the hypotheses of Theorem~\ref{th:fixed}, every path of at most $2C+j$
+slides closing at an image word has displacement zero.
+\end{lemma}
+\begin{proof}
+Otherwise write $d\ne0$ for the displacement.
+By \eqref{eq:closed}, the image word $x$ satisfies $x_s=x_{s+d}$ throughout
+an interval of at least $n-2C-j$ consecutive indices $s$.
+Since $|d|\le2C+j$, $j\le r$ and $n>20(r+1)(C+r)$,
+\[
+ n-2C-j>j(2C+j)+2j\ge j|d|+2j.
+\]
+Thus we can choose a multiple $s$ of $j$ with $s,s+d,\ldots,s+(j-1)d$ in the interval.
+Then $x_s=x_{s+jd}$, contradicting strict monotonicity.
+\end{proof}
+
+Let $q=q(X_n(D),r,C)$ and fix a coloring realizing it.
+In each monochromatic $r$-component meeting the image, choose an image word as root.
+Refine the colors on the image by the displacement modulo $2j$ along a
+chosen shortest path from the root. The path may leave the component
+but has length at most $C$ by the ambient diameter bound.
+Two image words related by $j$ forward slides are at distance at most
+$j\le r$. Their original colors differ or they lie in one component.
+In the latter case we close the slides with two chosen paths.
+By Lemma~\ref{lem:monotone} the refinement differs by $j$ modulo $2j$.
+Thus the induced coloring on the words of length $p$ in $F$ separates every
+forward slide.
+Lemma~\ref{lem:delete} gives
+\[
+ \ls\chi(F_1)\le p-1+\ls(2jq).
+\]
+The two colorings for the increasing and decreasing parts together color
+$D_j$ properly.
+A product of a fixed number of positive integers has iterated logarithm at
+most the largest of their iterated logarithms plus a constant depending only
+on the number of factors.
+Indeed $u^a\le2^u$ for all sufficiently large $u$ at fixed $a$.
+Since $p-1\le n/j+1$, we obtain
+\[
+ \ls\chi(D_j)\le n/j+\ls q+O_r(1).
+\]
+Taking the maximum over $j$ and using $\ls q\ge0$ proves the lower
+estimate in Theorem~\ref{th:fixed}.
+
+\subsection{Reduction along arithmetic progressions}
+
+For the reverse estimate we use the first differing bit of two colors \cite{CV,GPS,RS}.
+The treatment of equal inputs will let us use the same rule on all walks,
+even constant ones.
+
+\begin{construction}\label{con:bit}
+For a fixed $j$ label the symbols of a word by a proper coloring of $D_j$
+with $P$ colors.
+In each round let $P'$ be the current palette size. Encode the labels
+by distinct binary strings of common length $\lceil\log_2 P'\rceil$
+and compare each label to the one $j$ positions to its right.
+If the strings differ, the output is the pair consisting of the first
+differing index and the bit of the left string at that index.
+If they agree, the output is a separate symbol. This also defines
+the rule for $P'=1$.
+Use the same encoding across all words.
+After each round omit positions at which the comparison is unavailable.
+\end{construction}
+
+Each round requires $j$ additional symbols of context on the right.
+For $P_h$ the size of the palette after $h$ rounds, we have
+$P_0=P$ and $P_{h+1}\le1+2\lceil\log_2 P_h\rceil$.
+Let $T_0=1$ and $T_{a+1}=2^{T_a}$. If $a\ge4$ and $P_h\le T_a^2$,
+then
+\[
+ P_{h+1}\le 1+4T_{a-1}\le T_{a-1}^2 .
+\]
+Once the palette has size at most $T_3^2=256$, it stays below this
+bound. Starting with $P\le T_{\ls P}$ and using $T_a^2\le T_{a+1}$
+for $a\ge3$, we obtain
+\begin{equation}\label{eq:rounds}
+ P_h\le T_{\max\{3,\ls P-h\}}^2,\qquad
+ \ls P_h\le(\ls P-h)_++4 .
+\end{equation}
+
+We will use the following implication of equality at two positions.
+Two outputs $j$ apart can agree only if both are the separate symbol.
+Indeed, identical first differing indices would give opposite bits there.
+Hence equality after $h$ rounds at positions $s,s+j$ implies equality of all
+$h+2$ initial labels on
+\[
+ s,s+j,\ldots,s+(h+1)j
+\]
+by induction. For the induction step both adjacent comparisons
+in the last round must have equal inputs, so three consecutive
+labels from the preceding round agree. Apply the induction hypothesis
+to each overlapping pair.
+Consecutive symbols along this progression are either identical or adjacent in $D_j$.
+They must therefore all be identical.
+
+A displacement of size $j$ compares labels in each residue class
+modulo $j$. We include all these labels for every possible gap.
+
+\begin{construction}\label{con:tuple}
+For each $1\le j\le r$ use Construction~\ref{con:bit} with $P=\chi(D_j)$ for
+\[
+ h_j=\left\lfloor\frac{n-1-4r}{j}\right\rfloor
+\]
+rounds.
+Read the $j$ final labels at positions $r,\ldots,r+j-1$.
+The color of the word is the tuple of these lists for $1\le j\le r$.
+\end{construction}
+
+The iterated logarithm of the product of the palette sizes is at most
+\[
+ \max_{1\le j\le r}\left(\ls\chi(D_j)-n/j\right)_++O_r(1)
+\]
+by \eqref{eq:rounds}, since $h_j=n/j+O_r(1)$ and the tuple has
+$r(r+1)/2$ entries. The next lemma explains the use of all $j$
+residue classes for gap $j$.
+
+\begin{lemma}\label{lem:repeat}
+If $x,y$ have the same color in Construction~\ref{con:tuple} and are
+joined by at most $r$ slides, then
+\[
+ x_i=y_i\qquad(5r\le i<n-5r).
+\]
+If the displacement is $d\ne0$, both words have period $|d|$ on
+this interval, meaning that symbols at any two positions in it at
+distance $|d|$ agree.
+\end{lemma}
+\begin{proof}
+For displacement zero the assertion follows from persistence of the
+middle positions. Otherwise reverse the path if necessary and put
+$j=d>0$. Then $y_i=x_{i+j}$ throughout the stated interval.
+We will show that $x_i=x_{i+j}$ there.
+
+The $j$ labels read at gap $j$ in $y$ depend only on the entries
+from $r$ through $r+j-1+j h_j$. They persist in absolute coordinates
+along the path. Indeed, even after translating by $j$ the last
+index satisfies
+\[
+ r+2j-1+j h_j\le n-2-r.
+\]
+Thus equality of the two lists compares the final labels of $x$
+at $s$ and $s+j$ for each $s=r,\ldots,r+j-1$.
+By the equality criterion following Construction~\ref{con:bit},
+the symbols of
+$x$ at $s,s+j,\ldots,s+(h_j+1)j$ all agree. These progressions
+represent every residue class, and
+\[
+ s+j h_j\ \ge\ r+n-1-4r-(j-1)\ \ge\ n-4r .
+\]
+Consequently $x_i=x_{i+j}=y_i$ for $5r\le i<n-5r$.
+The two words agree on this interval, so both have period $j$ there.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:fixed}]
+Along any monochromatic $r$-chain the subword of length $n-10r$
+at offset $5r$ stays fixed by Lemma~\ref{lem:repeat}.
+The endpoints of the chain are at distance at most $5r+5r+20r=30r$ by
+Lemma~\ref{lem:common}. Thus the product coloring gives the required
+upper estimate.
+\end{proof}
+
+\section{From finite palettes to two colors}\label{sec:class}
+
+At a fixed gap $k$, Theorem~\ref{th:fixed} by itself only gives
+an upper bound of $n_i/k+O_k(1)$ on $\ls\chi(D(i)_k)$ under
+Theorem~\ref{th:class}(2). We obtain a sublinear bound by coloring
+at a larger multiple of $k$. For the converse we use the remaining
+space in each window to choose positions consistently.
+
+\begin{proof}[Theorem~\ref{th:class}, $(1)\Rightarrow(2)\Rightarrow(3)$]
+\par\noindent\textbf{$(1)\Rightarrow(2)$.}
+By definition two colors suffice at every scale.
+
+\par\noindent\textbf{$(2)\Rightarrow(3)$.}
+Fix $k\ge1$ and an arbitrary positive integer $s$. We use only one
+multiple of $k$, namely $j=k(2s)$. Apply (2) at scale $j$, increasing
+the diameter bound to at least $30j$ if necessary. For all sufficiently
+large $i$, Theorem~\ref{th:fixed} gives
+\[
+ \ls\chi(D(i)_j)\le \frac{n_i}{2ks}+O_{k,s}(1),
+\]
+where the constant may depend on the family.
+
+We claim that
+\[
+ \chi(D(i)_k)\le (2s)^2\chi(D(i)_j).
+\]
+Order the alphabet and take an optimal proper coloring of $D(i)_j$. Within
+each color consider strictly increasing sequences of symbols where
+each step follows a directed walk of length $k$ in $D(i)$. Such a
+sequence has fewer than $2s$ steps. Otherwise the first $2s$ walks
+concatenate to a directed walk of length $j$ with distinct endpoints
+of the same color. The same bound holds for decreasing sequences.
+
+At each symbol record the maximum numbers of steps in increasing and
+decreasing sequences starting there. For a directed walk of length $k$
+joining distinct symbols of one color, one of these two numbers strictly
+decreases from start to end. Indeed, prepend the walk to a maximizing
+sequence in the appropriate order. Thus the refinement is proper on
+$D(i)_k$, proving the claim. Taking iterated logarithms gives
+\[
+ \ls\chi(D(i)_k)\le\frac{n_i}{2ks}+O_{k,s}(1)
+ \le\frac{n_i}{s}
+\]
+for all sufficiently large $i$. Since $s$ was arbitrary, (3) follows.
+\end{proof}
+
+\subsection{Local minima on a sequence of subwords}
+
+We now assume (3) and fix $r$. Here and in Section~\ref{sec:local}
+we use the conclusion of Lemma~\ref{lem:repeat} on shorter windows.
+It is useful to make the order of the choices explicit.
+
+\begin{construction}\label{con:sub}
+Fix $b\ge r$. For each fixed $H$ we apply Construction~\ref{con:tuple}
+at scale $b$ to windows of length $p=n_i-2H$. There is a bound $K=K(b)$
+on the palette size valid for all sufficiently large $i$, where only the
+starting index may depend on $H$. Indeed for each $j\le b$,
+\[
+ \ls\chi(D(i)_j)=o(n_i), \qquad
+ \left\lfloor\frac{p-1-4b}{j}\right\rfloor=n_i/j+O_{b,H}(1).
+\]
+Hence by \eqref{eq:rounds} each coordinate eventually has at most
+$256$ possible labels. This permits $K=256^{b(b+1)/2}$ independently
+of $H$. We now take
+\[
+ H=100b(K+1),\qquad p=n_i-2H.
+\]
+With $n=n_i$ sufficiently large, label the offsets $0,\ldots,2H$
+of a window $x$ by the colors in $\{1,\ldots,K\}$ of the corresponding
+length-$p$ subwords.
+\end{construction}
+
+Two observations will be used for both colorings. First, on a jump
+of length at most $r$ the labels at offsets in $[r,2H-r]$ persist
+in absolute coordinates. Indeed the entire corresponding subwords
+persist along a shortest interpolation. Second, if offsets in one
+window have equal labels and positive difference $j\le b$, then the
+subwords are joined by $j$ forward slides. By Lemma~\ref{lem:repeat}
+they agree on $[5b,p-1-5b]$ in their own coordinates and have
+period $j$ there.
+
+\begin{proof}[Theorem~\ref{th:class}, $(3)\Rightarrow(1)$]
+Use Construction~\ref{con:sub} with $b=4r$. Mark an offset when
+its label is a minimum among the offsets at distance at most $b$
+from it. We keep all ties. Every offset is within $Kb$ of a mark,
+since from an unmarked offset we can move by at most $b$ to a
+strictly smaller label, at most $K-1$ times. Starting at $H-Kb$,
+we find a mark in $[H-2Kb,H]$.
+
+In each window select the rightmost mark at or before $H+r$.
+Color the window red if the selected offset is at least $H-r$ and
+blue otherwise. For each jump of length at most $r$ we compare the
+marks in absolute coordinates along a shortest interpolation.
+The centers, meaning the two copies of offset $H$, differ by at
+most $r$. Both selected marks and their $b$-neighborhoods lie in
+the interval $[r,2H-r]$ of each window, since $H>2Kb+b+2r$.
+Thus both selections are marks in both windows. Suppose now that
+the two windows have the same color.
+
+\par\noindent\textbf{Blue.}
+Each selected mark lies to the left of both centers, so each was
+eligible in both windows. By the rightmost choice the two marks
+coincide in absolute coordinates. The corresponding length-$p$
+subwords agree.
+
+\par\noindent\textbf{Red.}
+The two marks are at distance at most $3r\le b$. Each has label
+at most that of the other, so the labels agree. If the marks are
+distinct, apply the second observation after Construction~\ref{con:sub}
+to their offsets in the first window, using persistence of both
+subwords. If they coincide, the whole subword persists.
+
+In either color the subword of length $p-10b$ starting $5b$ positions
+after the selected mark is the same throughout a monochromatic
+$r$-chain. By Lemma~\ref{lem:common} the diameter of the chain is at most
+$4(2H+10b)$. At scale $r$ we can enlarge this bound to cover the
+finitely many early graphs. This proves the equivalence.
+\end{proof}
+
+\section{Linear control and colorings of balls}\label{sec:local}
+
+The bound $4(2H+10b)$ depends on the palette size in
+Construction~\ref{con:sub}. To bound the diameter by an absolute
+multiple of $r$, we place marks at distances between $b+1$ and
+$2b+1$. Ties at short distances interfere with this construction
+only on words that have a short period throughout their middle.
+
+\subsection{Spacing the marks}
+
+Assume Theorem~\ref{th:class}(3) and use Construction~\ref{con:sub}
+with $b=4r$ as before. Put $M=2H+6b$.
+Call a window periodic in the middle if the string at positions
+$[M,n-1-M]$ has some period at most $b$. In every other window
+the labels at positive gaps at most $b$ are distinct. Indeed, for
+each length-$p$ subword the interval $[5b,p-1-5b]$ in its own
+coordinates contains this middle of the window. A repeated label
+would therefore give a period by Lemma~\ref{lem:repeat}.
+
+Outside the periodic set we choose new marks. In order of increasing
+label, mark every position with that label having no previously marked
+position within distance $b$. Positions treated simultaneously are
+more than $b$ apart. Every position ends within $b$ of a mark, and
+distinct marks are more than $b$ apart. By induction on the label,
+the decision at an offset depends only on labels within distance
+$bK$. More precisely, for label $a$ it suffices to know labels
+within distance $ba$, since any earlier decision needed is at distance
+at most $b$ and depends only on labels within distance $b(a-1)$.
+We use the marks near $H$ so that all these neighborhoods lie inside
+the interval of offsets.
+
+\begin{lemma}\label{lem:marks}
+Outside the periodic set select the rightmost mark at or before $H+r$.
+Color the window red if this mark is at or after $H-r$ and blue
+otherwise. All monochromatic $r$-components in this subset have
+diameter at most $40r$.
+\end{lemma}
+\begin{proof}
+Write $a(x)$ for the selected offset of a window $x$. Since $H+r-b$
+is within $b$ of a mark,
+\[
+ H+r-2b\le a(x)\le H+r.
+\]
+For a jump of at most $r$ from $x$ to $y$, let $d$ be the displacement
+of a shortest interpolation. Both selected positions are marks in both
+windows in absolute coordinates. Indeed $H>2b+2r+bK$, so their
+$bK$-neighborhoods lie in $[r,2H-r]$ in both windows, where the
+labels persist.
+
+If both windows are blue, each selected mark lies to the left of
+both centers. Thus both marks are eligible in both windows and
+coincide by the rightmost choice. If both are red, their
+distance is at most $3r<b$, so they coincide by the spacing of the marks.
+In either case $a(x)=a(y)+d$. Thus
+\[
+ t(x)=a(x)-(H+r-2b)
+ \quad\text{satisfies}\quad
+ 0\le t(x)\le 2b,\qquad t(x)=t(y)+d .
+\]
+The subword of $x$ starting at $t(x)+r$ and of length $n-2r-2b$
+lies in $[r,n-1-r]$. It therefore persists along the interpolation
+and starts at $t(y)+r$ in $y$. Throughout a monochromatic $r$-chain
+we have the same subword. By Lemma~\ref{lem:common} the diameter is
+at most $4(2r+2b)=40r$.
+\end{proof}
+
+\subsection{Tracking the ends of a periodic interval}
+
+A window in the periodic set may agree with its periodic extension
+much farther than the prescribed middle interval. If a discrepancy
+is far enough from the end, its position records the displacement
+of a short jump. We use both ends, since the information at one end
+may be lost during a jump.
+
+For integers $M\ge0$ and $b\ge1$, let $Z(M,b)$ consist of windows
+whose restriction to $[M,n-1-M]$ has a period at most $b$. We will
+use the next estimate with $b\le s$ for Theorem~\ref{th:class} and
+with $b=8s$ for balls.
+
+\begin{lemma}\label{lem:phase}
+Suppose $n>2M+4s+b^2$ and $n>18s+b$. Then $Z(M,b)$ admits two
+colors at scale $s$ with diameter bound $4(18s+b)$. In particular
+the bound is at most $76s$ if $b\le s$.
+\end{lemma}
+\begin{proof}
+For $x\in Z(M,b)$ let $z_x$ be the periodic extension of its middle
+interval to $\Z$, of period at most $b$. This sequence is unique.
+Indeed the product of the periods of two candidate extensions is
+a common period of length at most $b^2$, and they agree on more than
+$b^2$ consecutive positions. Write $L(x)$ and $R(x)$ for the lengths
+of the margins outside the maximal interval of agreement with $z_x$
+containing $[M,n-1-M]$. Thus $0\le L(x),R(x)\le M$ and
+\[
+ x_i=z_x(i)\qquad(L(x)\le i<n-R(x)).
+\]
+If $L(x)>0$ there is a discrepancy at $L(x)-1$, and if $R(x)>0$
+there is one at $n-R(x)$.
+
+\par\noindent\textbf{One jump.}
+For a jump from $x$ to $y$ of length at most $s$ let $d$ be the
+displacement of a shortest interpolation, where $x,y\in Z(M,b)$. Then
+\begin{equation}\label{eq:translate}
+ z_y(i)=z_x(i+d)\qquad(i\in\Z).
+\end{equation}
+Indeed, for $M+2s\le i<n-M-2s$ the two positions $i$ in $y$
+and $i+d$ in $x$ lie in the respective middle intervals and
+represent one persistent absolute position. This proves equality
+on more than $b^2$ consecutive positions, hence everywhere.
+
+The margins satisfy
+\begin{equation}\label{eq:move}
+\begin{aligned}
+ L(y)&=L(x)-d &&\text{if }\max\{L(x),L(y)\}>s,\\
+ R(y)&=R(x)+d &&\text{if }\max\{R(x),R(y)\}>s.
+\end{aligned}
+\end{equation}
+For example, suppose $L(x)>s$. The discrepancy at $L(x)-1$ and
+all positions from there to the common middle persist. By
+\eqref{eq:translate} the discrepancy reappears at $L(x)-1-d$ in
+$y$, followed by agreement up to the middle. Thus $L(y)=L(x)-d$.
+For $L(y)>s$ reverse the jump. The same argument on the right
+uses the discrepancy at $n-R(x)$ or $n-R(y)$. Each margin therefore
+changes by at most $s$, even if both of its values are at most $s$.
+
+\par\noindent\textbf{Variation along a chain.}
+Put $F=L-R$ and $T=L+R$. Color the consecutive bands of $2s+1$
+integer values of $F$ alternately. The change in $F$ at a jump is
+at most $2s$, so a monochromatic $s$-chain stays in one band.
+Let $x_0$ be its first term and $x$ any term. Then
+\[
+ |F(x)-F(x_0)|\le 2s .
+\]
+We claim that either $T(x)=T(x_0)$ or
+\begin{equation}\label{eq:sum}
+ T(x_0),T(x)\le |F(x_0)|+4s .
+\end{equation}
+Indeed, whenever $T$ changes at a jump, at least one of the two
+equalities in \eqref{eq:move} fails. At each endpoint $y$ of such
+a jump we have $\min\{L(y),R(y)\}\le s$, and hence
+\[
+ T(y)=|F(y)|+2\min\{L(y),R(y)\}\le |F(x_0)|+4s.
+\]
+Apply this at the start of the first and the end of the last jump
+where $T$ changes between $x_0$ and $x$.
+
+Since $T(x)\ge |F(x)|\ge |F(x_0)|-2s$ and $T(x_0)\ge|F(x_0)|$,
+we have $|T(x)-T(x_0)|\le6s$ in either case. Taking half the sum
+and half the difference of $T$ and $F$ gives
+\begin{equation}\label{eq:span}
+ |L(x)-L(x_0)|\le4s,\qquad |R(x)-R(x_0)|\le4s .
+\end{equation}
+
+\par\noindent\textbf{Case 1. One initial margin exceeds $5s$.}
+That margin stays greater than $s$ by \eqref{eq:span}, so its
+change records the displacement, up to sign, on every jump by
+\eqref{eq:move}. Summing along any initial segment of the chain gives displacement
+of absolute value at most $4s$ by \eqref{eq:span}. Including the
+interpolations, all heights lie in $[-5s,5s]$. The subword of
+length $n-10s$ at offset $5s$ in $x_0$ therefore persists throughout
+the path, giving diameter at most $40s$ by Lemma~\ref{lem:common}.
+
+\par\noindent\textbf{Case 2. Both initial margins are at most $5s$.}
+By \eqref{eq:span} all margins are at most $9s$. Each term agrees
+on $[9s,n-1-9s]$ with a translate of $z_{x_0}$ by
+\eqref{eq:translate}. For any pair of terms we can match these
+translates by increasing the starting offset $9s$ in one term by
+less than $b$. This gives a common subword of length $n-18s-b$.
+Lemma~\ref{lem:common} gives the asserted bound.
+\end{proof}
+
+\begin{proof}[Linear estimate in Theorem~\ref{th:class}]
+With $b=4r$ and $M=2H+6b$, use Lemma~\ref{lem:marks} outside
+$Z(M,b)$ and Lemma~\ref{lem:phase} on $Z(M,b)$ at scale $s=42r$,
+using the same two colors. For example, $n>4H+1000r+b^2$
+suffices for both length hypotheses in Lemma~\ref{lem:phase}
+and for $p>20b$.
+
+In a monochromatic $r$-chain, consecutive visits to $Z(M,b)$
+are at distance at most $40r+2r=s$, by Lemma~\ref{lem:marks}
+on the intervening terms if there are any. Thus the visits form
+a monochromatic $s$-chain of diameter at most $76s$. Every other
+term lies within $41r$ of a visit if there is one. The resulting
+diameter bound is
+\[
+ 76\cdot42r+82r=3274r .
+\]
+Chains with no visits already have diameter at most $40r$.
+\end{proof}
+
+\subsection{Two colors on balls}
+
+For a ball of fixed radius, short closed paths at the center
+determine which coloring to use. If one has nonzero displacement,
+the middle of the center word has a period that may be much larger
+than the scale of the coloring. In that case we can color the phases
+of a periodic sequence directly.
+
+\begin{corollary}\label{cor:local}
+For every $R$ and all sufficiently large $n$, every $R$-ball in
+every $X_n(D)$ admits, at each scale $r$, two colors with diameter
+bound $104r$.
+\end{corollary}
+\begin{proof}
+For $r>R$ one color suffices, so we may take $r\le R$.
+Use Lemma~\ref{lem:bands} unless there is a closed path at the center
+of length at most $2R+r$ and nonzero displacement $d$. In that
+case \eqref{eq:closed} gives a periodic interval in the center word
+with period $|d|$ and at most $2R+r$ positions omitted at either end.
+Extend the interval periodically to a sequence $u$ on $\Z$ of least
+positive period $P\le2R+r$. Every word in the ball agrees on
+$[M,n-1-M]$ with a translate of $u$, where $M=4(R+r)$, by persistence
+along paths of length at most $R$.
+
+If $P\le8r$, the ball lies in $Z(M,8r)$. Lemma~\ref{lem:phase}
+with $s=r$ gives the bound $4(18r+8r)=104r$ for all sufficiently
+large $n$. Suppose then that $P>8r$. Every word $x$ within distance
+$r$ of the ball has a unique phase $\alpha\in\Z/P\Z$ such that
+\[
+ x_i=u_{i+\alpha}\qquad(M+r\le i<n-M-r).
+\]
+Existence follows by persistence, and uniqueness follows because
+the displayed interval contains at least $P$ consecutive positions
+for large $n$. Along a forward slide in this neighborhood the phase
+increases by one, since the overlap still contains $P$ positions.
+
+Partition the circle of phases into an even number of consecutive
+bands with sizes between $r+1$ and $3r$. Indeed, let $a$ be the
+largest even integer with $a(r+1)\le P$. Then $a\ge4$ and
+$P/a<(1+2/a)(r+1)\le3r$, so we may distribute the phases as evenly
+as possible among $a$ bands. Alternate colors. The intervening bands
+have size greater than $r$, so a monochromatic $r$-chain stays in
+one band. Lifting that band to an interval in $\Z$, the displacement
+on each shortest interpolation equals the difference of the lifted
+phases, since the complementary arc exceeds $r$. The height span is
+at most $5r$, giving diameter at most $20r$ by Lemma~\ref{lem:common}.
+\end{proof}
+
+\section{Failure at scale one on a connected graph}\label{sec:example}
+
+We now build the graph of Theorem~\ref{th:example}. We first use
+overlap of words to construct sets for Property~A. Passing to digraphs
+of large directed girth allows us to discard the multiplicities in
+these sets and to use height on balls.
+
+We use the finite sets of Yu \cite{Yu} in the convention of
+Bell, Moran and Nag\'orko \cite[\S2.1]{BMN}, taking closed balls
+throughout.
+For every $R$ and $\epsilon>0$ the sets $A_x\subseteq B(x,S)\times\N$ must be
+finite, contain $(x,1)$ and satisfy
+\[
+ |A_x\triangle A_y|<\epsilon |A_x\cap A_y|\qquad(d(x,y)\le R)
+\]
+for a common $S$.
+
+\begin{construction}\label{con:sets}
+For $k<n$ choose a left extension of each word of length $n-k$ by $k$ symbols.
+From a word $x$ form the multiset of the extensions of its $k+1$ consecutive
+subwords of length $n-k$.
+For each extension $z$ of multiplicity $m$ use the pairs $(z,2),\ldots,(z,m+1)$.
+Adjoin $(x,1)$.
+\end{construction}
+
+The support radius in Construction~\ref{con:sets} is at most $2k$ by the
+proof of Lemma~\ref{lem:common}.
+Adjacent windows share at least $k$ entries counted with multiplicities, so
+their sets have symmetric difference at most four.
+Along a path of at most $R$ edges the symmetric difference is
+at most $4R$, and the intersection has size at least $k+2-4R$.
+Hence $k$ sufficiently large in terms of $R,\epsilon$ suffices.
+In a sequence with $n_i\to\infty$, the finitely many exceptions $n_i\le k$
+can use their whole connected component with tag one.
+
+For the connected graph we choose the alphabet so that local heights
+are well defined while the chromatic numbers of the shift graphs grow
+without bound.
+
+For $n\ge2$ let the integer $N$ exceed the result of applying $t\mapsto2^t$
+to $n$ a total of $n-1$ times.
+On $\mathbb Z/(2nN+1)\mathbb Z$ let $D$ have increments $1,\ldots,N$.
+The directed girth exceeds $2n$, since a nonempty sum of at most $2n$
+increments is positive and at most $2nN$. The symbols $1,\ldots,N$
+induce a transitive tournament.
+If $X_n(D)$ admitted a proper coloring in $n$ colors,
+the proof of Lemma~\ref{lem:delete} would give a proper coloring
+of $D_1$ in fewer than $N$ colors. Hence $\chi(X_n(D))>n$.
+The diameter is at most $3n$, since at most $2n$ increments suffice to reach
+the first symbol of a target word from the last symbol of a given word.
+
+\begin{proof}[Proof of Theorem~\ref{th:example}]
+Identify one vertex $a_n$ of each of these graphs with the vertex at distance
+$n^2$ from the initial vertex $o$ of a ray.
+The result is connected and locally finite.
+Distances within each attached graph are unchanged.
+
+\par\noindent\textbf{(1)}
+At each ray vertex use the $k$ consecutive ray vertices starting there, with tag three.
+On attached graphs with $n\le k$ use the same list as at the attachment.
+For $n>k$ put $j=\min(k,d(x,a_n))$.
+In the attachment list replace the first $j$ entries by the extensions in
+Construction~\ref{con:sets} at offsets $0,\ldots,j-1$, with tag two.
+They are distinct since a repeated subword would give a directed return of
+length at most $k$.
+All entries are within $4k$ of $x$. For $n\le k$ this follows from
+$3n+k\le4k$. For $n>k$ the extensions are within $2k$ of $x$,
+and a ray entry remains only if $d(x,a_n)<k$.
+
+On an edge of an attached graph with $n>k$ the two values of $j$ differ by at most one.
+Under a slide the two initial offset intervals translate relative to each other by one.
+Their symmetric difference has size at most three, and the ray portions
+differ by at most one entry.
+Ray edges cost just two entries, and edges in smaller graphs cost none.
+We now forget the tags and adjoin the center $x$ to each set.
+Forgetting tags cannot increase symmetric differences and loses at most one
+entry at the attachment.
+Adjoining the vertices costs at most two further entries on each edge.
+Thus each set has at least $k-1$ entries, and the symmetric difference
+on any edge has size at most $3+1+2=6$.
+
+\par\noindent\textbf{(2)}
+It suffices to consider $r\le R$, since a ball has diameter at most $2R$.
+Far enough from $o$, the ball meets at most one attached graph, of index
+$n>3R$ if present.
+The portion in the attached graph lies in an $R$-ball there, centered
+at the attachment if the original center is on the ray.
+Since $2R+r\le3R<n$, every path of at most $2R+r$ slides closing
+at that center has zero displacement by \eqref{eq:closed} and the
+directed girth bound. Use Lemma~\ref{lem:bands} in the graph and
+alternating bands of $r+1$ vertices on the ray.
+When both parts occur, match their colors at the attachment.
+In a monochromatic chain crossing between the parts, each subchain in either
+part next to a crossing contains a point within $r$ of the attachment.
+Consequently every point of the chain lies within $12r+r$ of the
+attachment, giving the bound $26r$.
+
+\par\noindent\textbf{(3)}
+Suppose $q$ colors suffice with component diameters at most $C$.
+For $n>2C+1$, every $C$-ball in the attached graph is bipartite.
+Indeed, by \eqref{eq:closed} and the directed girth bound, adjacent
+vertices have heights differing by one in the proof of
+Lemma~\ref{lem:bands} with $R=C$ and $r=1$. Color by height parity.
+Each monochromatic connected component of the restricted coloring
+is contained in such a ball.
+Refining by two colors in each component therefore gives a proper
+coloring of $X_n(D)$ with at most $2q$ colors. This contradicts
+$\chi(X_n(D))>n$ once $n>2q$.
+\end{proof}
+
+For vertices at distance at most $R$, the sets in Theorem~\ref{th:example}
+have symmetric difference at most $6R$ and intersection of size at least
+$k-1-6R$.
+Taking $k$ sufficiently large and giving every entry tag one
+proves Property~A.
+
+For straight finite decomposition complexity
+\cite[Definition~2.2]{DZ}, \cite[\S2.1]{BMN}, take any increasing
+sequence of scales $1<R_1<R_2<\cdots$. At stage $i$ each piece is
+covered by two families of subpieces, each family having its distinct
+members at distance greater than $R_i$ from one another.
+If a finite number of stages ended in uniformly bounded pieces, assign
+each point a binary record of choices leading to such a piece.
+Adjacent points with the same record must belong to the same piece at each
+stage because distinct pieces within one choice are separated.
+Coloring by these finitely many records gives uniformly bounded
+monochromatic connected components, contrary to
+Theorem~\ref{th:example}(3).
+
+\paragraph{The first scale at which every finite palette fails.}
+The example also shows why one must take account of every exact walk
+length in Theorem~\ref{th:fixed}. Fix an integer $L\ge1$. For each $n$
+replace every directed edge of the cyclic digraph just constructed by
+a directed path of length $L$, with disjoint sets of new internal
+vertices. Denote this digraph by $D(n)$ and consider the family
+$X_n(D(n))$.
+
+Each directed step increases the position on the subdivided edge
+by one modulo $L$, with phase zero at all original vertices.
+For $r<L$ color each window by the phase of its first symbol.
+A jump of length at most $r$ between windows of one color has
+displacement divisible by $L$ and hence zero. A monochromatic
+$r$-chain with shortest interpolations has height span at most $2r$,
+so its diameter is at most $8r$ for $n>2r$ by Lemma~\ref{lem:common}.
+The finitely many early graphs can be covered by increasing the bound.
+
+At scale $L$, the graph $D(n)_L$ contains a clique of size $N$ on
+the original vertices. Since $\ls N\ge n-1+\ls n$, we have
+\[
+ \ls\chi(D(n)_L)-n/L\ \ge\ n(1-1/L)-1+\ls n\ \longrightarrow\ \infty .
+\]
+For any fixed diameter bound, enlarged to at least $30L$ if necessary,
+Theorem~\ref{th:fixed} excludes every bounded palette at scale $L$.
+For $L=2$ the phase itself is a proper two-coloring of the shift graphs.
+
+\paragraph{A layered example.}
+A simpler family realizes the same choice of first scale.
+Write $T_0=1$ and $T_{a+1}=2^{T_a}$. Use the alphabet
+$(\Z/L\Z)\times\{1,\dots,T_{2n}\}$. Each symbol has arcs to
+all symbols of the next layer, advancing the first coordinate by one.
+When $j<L$, the layer properly colors $D_j$. Thus for each $r<L$
+Theorem~\ref{th:fixed} gives a bounded palette with diameter
+bound $30r$ on all sufficiently long windows.
+On the other hand $D_L$ contains the complete graph on any layer,
+and $\ls T_{2n}-n/L\ge n$. At scale $L$, given any palette and
+any diameter bound, all sufficiently long windows fail the test.
+This construction works even at $L=1$.
+
+\paragraph{Verification and scope.}
+The accompanying Lean development proves Theorems~\ref{th:fixed}
+and~\ref{th:class}, including the linear estimate. For the first
+theorem it replaces $n/j$ by its integer part and proves explicit
+errors $10r+20$ below and $10r^2+30$ above. The iterated logarithm is
+the least tower height covering a given number. For the second
+theorem the sublinear condition asks, for every fixed $j$ and
+positive integer $s$, for a proper coloring of $D(i)_j$ in at most
+$T_{\lfloor n_i/s\rfloor}$ colors for all sufficiently large $i$.
+The code also proves the assertion for the layered example.
+The bound for balls in Corollary~\ref{cor:local} and the connected
+graph in Theorem~\ref{th:example} have written proofs only.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}
