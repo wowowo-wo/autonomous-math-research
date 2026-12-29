@@ -1,0 +1,1274 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Signed Word Equations and Attainment of Fractional Graph Ranks at Four}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cost}{c_d}
+\title{Signed Word Equations and Attainment of Fractional Graph Ranks at Four}
+\author{Ryo Fukano}
+\date{Research note 018 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a graph on 274 vertices with minimum fitting rank
+$4d+1$ at block size $d$ over every field of characteristic different
+from two and also when minimized over all fields. The least ambient
+dimension for real or complex orthogonal representations of the
+complement by $d$-planes is again $4d+1$. Thus the normalized excess
+over four is exactly $1/d$ at every size.
+We encode each finite system of word equations $W=\pm I$ in a graph.
+Over a field $K$ of characteristic different from two the minimum rank
+is $4d$ for systems solvable in $\GL_d(K)$ and $4d+1$ otherwise.
+For orthogonal representations use $\mathrm O(d)$ or $\mathrm U(d)$.
+The attaining sizes for these systems, with zero adjoined, realize
+exactly the additive submonoids closed under binomial coefficients
+with odd lower index. Attainment of four is undecidable even for
+connected 5-regular complements uniformly bi-Lipschitz equivalent
+to finite integer intervals.
+\end{abstract}
+
+
+\section{Introduction}
+The fractional Haemers bound is an upper bound on the Shannon capacity
+of a graph. Blasiak~\cite[Definition~2.2.1]{Blasiak} introduced a
+fractional version of minrank over finite fields. In the formulation
+of Bukh and Cox~\cite{BC}, one replaces
+the entries of a fitting matrix by square blocks and divides the rank
+by the block size. Bukh and Cox asked whether the resulting infimum is
+always attained. A related question for the projective rank of
+Man\v{c}inska and Roberson~\cite{MR} concerns the least ambient dimension
+needed to represent the vertices by subspaces of a common dimension.
+
+We use the following conventions for comparing these quantities on a
+finite simple graph $G$ and its complement $H=\overline G$.
+For a positive integer $d$, let $h_d(G,K)$ be the minimum rank of a
+block matrix $M$ over a field $K$, indexed by the vertices of $G$, with
+$d\times d$ blocks satisfying
+\[
+ M_{vv}=I_d,\qquad M_{uv}=M_{vu}=0\quad (uv\in E(H)).
+\]
+There is no symmetry condition on $M$. For $F=\R$ or $\C$, let
+$p_d(H,F)$ be the least $n$ for which one can assign a $d$-dimensional
+subspace of $F^n$ to each vertex of $H$, with orthogonal subspaces on
+each edge. The fractional Haemers bound of $G$ over $K$ and the
+projective rank of $H$ over $F$ are respectively
+\[
+ \inf_{d\ge1}\frac{h_d(G,K)}d,\qquad
+ \inf_{d\ge1}\frac{p_d(H,F)}d .
+\]
+
+We seek a common unattained value for both projective ranks, the
+fractional Haemers bounds over every field of characteristic different
+from two, and the infimum of the fractional Haemers bounds over all
+fields, including those of characteristic two.
+For irrational values, Ganz~\cite[Theorems~1.1 and~1.2]{Independent}
+gives such examples with excess $O(\log(2d)/d)$ in the normalized
+ratios. Ganz~\cite[Corollary~12.5]{Ranks} also gives examples with a
+rational common value.
+For a rational value $a/b$, any strictly larger ratio $n/d$ differs
+from $a/b$ by at least $1/(bd)$. Ganz~\cite[\S16, p.~51]{Ranks} asks whether
+there exists such a simultaneous example with loss of order $1/d$
+along an infinite sequence of ranks. Our example has common value
+four and the smallest possible positive loss $1/d$ at every size.
+
+\begin{theorem}\label{thm:small}
+There is a graph $G$ on $274$ vertices with independence number four
+such that for every $d\ge1$ and every field $K$ of characteristic
+different from two,
+\[
+ h_d(G,K)=\inf_{L\ {\rm field}}h_d(G,L)
+ =p_d(\overline G,\R)=p_d(\overline G,\C)=4d+1.
+\]
+\end{theorem}
+
+For fitting matrices alone, Ganz~\cite[Theorem~12.2]{Arithmetic}
+gives undirected graphs with prescribed greatest common divisors of
+the attaining sizes in each characteristic, subject to arithmetic and
+computability conditions. Taking rate four and all these divisors zero
+gives $4d<h_d(G,K)\le 4d+C$ with $C$ independent of $d$ and $K$.
+In Theorem~\ref{thm:small} the excess is exactly one for the indicated
+fields and for both orthogonal models.
+
+More generally, we can prescribe when the extra dimension is necessary
+by a system of group equations. A \emph{signed word system} $S$ is a
+finite list of equations $W=\epsilon I$, where $\epsilon\in\{1,-1\}$
+and $W$ is a word in finitely many variables and their inverses.
+The empty word has value $I$. A solution in a matrix group assigns a
+group element to each variable so that all equations hold.
+We pair each minimum $\cost(G)$ with a group $\Gamma_d$ as follows.
+\begin{equation}\label{models}
+\begin{array}{c|c}
+ \cost(G)&\Gamma_d\\ \hline
+ h_d(G,K),\quad\operatorname{char} K\ne2 &\GL_d(K)\\
+ p_d(\overline G,\R)&\mathrm O(d)\\
+ p_d(\overline G,\C)&\mathrm U(d)
+\end{array}
+\end{equation}
+
+\begin{theorem}\label{thm:general}
+From a signed word system $S$ one can construct a finite simple graph
+$G$ of independence number four such that in every row of
+\eqref{models} and for every $d\ge1$,
+\[
+ \cost(G)=
+ \begin{cases}
+ 4d &\text{if $S$ has a solution in $\Gamma_d$,}\\
+ 4d+1 &\text{otherwise.}
+ \end{cases}
+\]
+For every field $L$ of characteristic two, $h_d(G,L)\ge 14d/3$.
+The number of vertices is $O(1+\sum_{W=\epsilon I\ \mathrm{in}\ S}
+(1+|W|))$, where $|W|$ counts letters.
+\end{theorem}
+
+For each graph $G$ constructed in Theorem~\ref{thm:general},
+$\inf_{d\ge1}\cost(G)/d=4$ in each row of \eqref{models}.
+For instance, the equation $YX Y^{-1}X^{-1}=-I$ gives attainment
+precisely at even sizes in each row. Taking determinants excludes odd
+sizes, and in dimension two a diagonal sign change and the interchange
+of the coordinates anticommute. One can take direct sums of these
+pairs. For Theorem~\ref{thm:small} we use the empty word with sign $-1$
+and give the graph explicitly.
+
+Can we decide whether any size attains four when the value of the
+infimum is given? We show that the answer is negative even with
+strong restrictions on the graph of missing edges. For this question
+include among the minima in \eqref{models} also
+$\inf_{L\ {\rm field}}h_d(G,L)$, allowing a different field at each size.
+
+\begin{theorem}\label{thm:decide}
+There is a computable family of graphs $G$ for which each of these
+minima belongs to $\{4d,4d+1\}$ at every positive size $d$.
+Exactly one of the following alternatives holds for each graph, and
+no algorithm distinguishes them.
+\begin{enumerate}
+\item Every minimum equals $4d+1$ at every size.
+\item Every minimum equals $4d+1$ at every odd size. There is a
+common threshold beyond which every minimum equals $4d$ at every even size.
+\end{enumerate}
+In this family $H=\overline G$ is connected and regular of degree five.
+One can supply a partition of $H$ into consecutive nonempty connected
+layers of uniformly bounded size, with edges only within or between
+successive layers. One can also supply a uniformly bi-Lipschitz
+bijection from $H$
+with its graph metric onto $\{1,\ldots,|V(H)|\}$ with the usual distance.
+\end{theorem}
+
+In particular, deciding attainment even over the single field
+$\mathbb F_3$ would distinguish the alternatives. So would deciding
+whether one size works simultaneously for all the minima.
+
+For fitting matrices over $\mathbb F_3$, undecidability at value three
+already follows from Nunley~\cite[Theorems~1 and~4]{Spectra}. Given a
+program, enumerate the prime $3$ if the program halts and no primes
+otherwise. The undirected graph in \cite[Theorem~4]{Spectra} attains
+three over $\mathbb F_3$ exactly when $3$ is enumerated. Adding one
+isolated vertex to $G$ increases the fitting rank by $d$, since this
+vertex contributes a separate identity block. This gives undecidability
+at four, but the new vertex is adjacent to every other vertex in $H$.
+
+For directed index coding, Ganz~\cite[\S\S1, 4]{Coding} gives instances
+with optimal linear length $3d$ or $3d+1$ over finite fields.
+We adapt the centralizer argument of \cite[Lemma~4.1]{Coding} to
+invertible isometries. In an undirected graph each missing edge
+requires both cross blocks to vanish. To meet both conditions we use
+the parity square from \cite[\S11]{Ranks} to represent an isomorphism
+between two summands of a space of dimension $4d$. Four such
+isomorphisms around a cycle can be tested for product $I$ by a single
+vertex. We arrange that each unsuccessful test needs only one more
+dimension and that all these vertices can use the same dimension.
+
+To obtain Theorem~\ref{thm:decide} we encode a word in a fixed
+finitely presented group by three conjugates of commutators.
+A finite quotient in which the word has nonidentity image supplies signed permutation
+solutions at all sufficiently large even sizes. Since only the word
+varies, we can evaluate it one letter at a time using a bounded number
+of matrices at each step. We then split the vertices according to the
+order of these steps.
+
+Which sets of sizes can attain four in Theorem~\ref{thm:general}?
+For directed index coding, Ganz~\cite[Theorem~5.1]{Coding} describes arbitrary
+additive submonoids of the nonnegative integers as sets of attaining
+sizes with zero adjoined. We characterize the sets arising from the signed
+word systems of Theorem~\ref{thm:general}. A model $M$ means a row of \eqref{models}
+with the field fixed. We call the row for $h_d(G,K)$ the algebraic
+model over $K$.
+For a nonempty collection $\mathcal C$ of models write $D_{\mathcal C}$
+for the positive sizes $d$ at which all its minima equal $4d$.
+Representations may be chosen independently. In contrast, attainment
+in the infimum over fields requires just one field at that size.
+
+Write $\langle E\rangle$ for the set of finite sums of elements of
+$E$, including the empty sum.
+
+\begin{theorem}\label{thm:class}
+Let $G$ be a graph obtained in Theorem~\ref{thm:general}.
+For every nonempty collection $\mathcal C$, the set $N=\{0\}\cup D_{\mathcal C}$
+is an additive submonoid of $\mathbb Z_{\ge0}$ satisfying
+\begin{equation}\label{bin}
+ d\in N,\quad 1\le k\le d,\quad k\text{ odd}
+ \quad\Longrightarrow\quad \binom dk\in N .
+\end{equation}
+Conversely, for each such monoid $N$ there is one graph from that
+construction with $\{0\}\cup D_{\mathcal C}=N$ for every nonempty
+$\mathcal C$. The same sizes attain four in the infimum over fields
+for this graph.
+
+For any finite list of positive integers $d_1,\ldots,d_s$, the least
+additive submonoid containing the list and satisfying \eqref{bin} is
+\begin{equation}\label{gen}
+ \left\langle\left\{\binom{d_i}{k}:1\le i\le s,\quad
+ 1\le k\le d_i,\quad k\text{ odd}\right\}\right\rangle .
+\end{equation}
+\end{theorem}
+
+Thus it suffices to take odd exterior powers of the solution matrices
+once and then form direct sums. For instance, attainment at size six requires attainment at
+size $\binom63=20$, and we can realize precisely the positive sums of
+sixes and twenties.
+
+The restriction to signed word systems matters.
+In the companion paper~\cite[Theorem~1.2]{Multi} we realize every nonzero additive
+submonoid of $\mathbb Z_{\ge0}$ at rate four, even when we require the
+same attaining sizes for multicolorings, both orthogonal models and
+fitting matrices over every field. For example, the multiples of three
+occur there, whereas \eqref{bin} would give $\binom33=1$.
+The present construction also realizes $\{0\}$, which is impossible
+for multicolorings since the fractional chromatic number of a finite
+graph is attained~\cite{HRS}.
+
+For signed word systems, condition~\eqref{bin} also determines the
+possible eventual periods.
+
+\begin{theorem}\label{thm:period}
+For each graph constructed in Theorem~\ref{thm:general}, either no
+model attains four or some size attains four in every model. In the
+latter case, for every nonempty $\mathcal C$ the set $D_{\mathcal C}$
+consists of the positive multiples of $2^{a_{\mathcal C}}$ with at most
+finitely many omissions, for some integer $a_{\mathcal C}\ge0$.
+Writing $a_M=a_{\{M\}}$, we have
+\[
+ a_{\mathcal C}=\max_{M\in\mathcal C} a_M
+\]
+if $\mathcal C$ is finite or contains the algebraic models over
+$\mathbb Q$ and over $\mathbb F_p$ for every odd prime $p$.
+\end{theorem}
+
+Every power of two occurs without omissions. We give a bound, sharp
+for twice an odd prime, on the sizes guaranteed by one attaining size
+and show that one finite field suffices for all sufficiently large
+sizes attainable in some model. On the other hand, even
+with eventual period two there need not be a computable bound in the
+graph order on the first attaining size, as we show in
+Section~\ref{sec:layers}.
+
+\par\noindent\textbf{Organization.}
+In Section~\ref{sec:square} we establish the properties of the parity
+square, including the bound in characteristic two.
+In Section~\ref{sec:cycle} we use the cycle to encode products and
+compare words. In Section~\ref{sec:words} we choose the equations
+that give the uniform upper bound and prove Theorems~\ref{thm:small}
+and~\ref{thm:general}. Section~\ref{sec:finite} gives the reduction
+from finite quotients. In Section~\ref{sec:layers} we impose the
+geometric restrictions and prove Theorem~\ref{thm:decide}.
+Section~\ref{sec:class} uses commuting involutions to prove
+Theorem~\ref{thm:class}. In Section~\ref{sec:period} we combine this
+classification with reduction to finite fields to prove
+Theorem~\ref{thm:period} and the quantitative bound.
+
+\par\noindent\textbf{Conventions and notation.}
+We construct $H$ by specifying its edges and take $G=\overline H$.
+We use column vectors, so that $YX$ acts first by $X$.
+The identity on a space of understood dimension is denoted by $I$.
+We use the usual Euclidean or Hermitian inner product, linear in the
+second argument.
+
+\section{Isomorphisms from a parity square}\label{sec:square}
+To treat the three rows of \eqref{models} together, we describe both
+the column and row spaces associated with a vertex. At dimension $4d$
+the spaces for a clique of size four give coordinates in which we
+will represent isomorphisms.
+
+\begin{definition}\label{def:planes}
+In the algebraic model over a field $K$, a representation of $H$ in
+$V=K^n$ assigns to each vertex $v$ two $d$-planes
+$P_v\subset V$ and $L_v\subset V^*$ such that evaluation pairs
+$L_v$ and $P_v$ perfectly, and
+\[
+ L_u(P_v)=L_v(P_u)=0\qquad(uv\in E(H)).
+\]
+In the orthogonal model over $\R$ or $\C$ we require in addition that
+$L_v=\{\langle x,\cdot\rangle:x\in P_v\}$.
+\end{definition}
+
+The least $n$ in the algebraic model is $h_d(G,K)$, also in
+characteristic two. Indeed, in a factorization $M=RU$ through $K^n$
+the block rows $R_v$ and block columns $U_v$ satisfy $R_vU_v=I_d$.
+Their rows and columns span $L_v$ and $P_v$, respectively. Conversely,
+by choosing dual bases for each such pair we obtain a fitting matrix
+$RU$ of rank at most $n$. This is the factorization in
+\cite{BC} and \cite[Lemma~8.1]{Ranks} in terms of paired spaces.
+In the orthogonal model the least $n$ is $p_d(H,K)$.
+
+Write $E_v=U_vR_v$ for the projection onto $P_v$ along the common
+kernel of $L_v$. On edges $E_uE_v=E_vE_u=0$. Thus the sum over
+a clique of size $k$ is a projection of rank $kd$.
+For $k=4$ and $n=4d$ the sum is $I$, and the four $P_v$ form a
+direct sum decomposition with the $L_v$ as its dual summands.
+In the orthogonal model this decomposition is orthogonal.
+
+We use the Peres--Mermin square~\cite{Peres,Mermin} with the signs
+of \cite[Proposition~11.1]{Ranks}. The signs are labels even when
+the field has characteristic two.
+
+\begin{construction}\label{con:square}
+Begin with a clique of four vertices called axes. For an ordered pair
+of distinct axes $s,t$ take a $3\times3$ array. For each row and
+each column form a clique on the four triples of signs with product
+$+$, except that the last column uses product $-$. A triple gives
+one sign at each cell of its row or column in order.
+Join a row vertex to a column vertex if their signs differ at the
+common cell.
+
+Identify the first row with the axes, placing $s,t$ at the triples
+with first two signs $(+,+),(-,+)$, respectively. Use the other two
+axes in either fixed order for the remaining triples. All $20$ other
+vertices are new. In the second column mark the vertices
+\[
+ u=(+,+,+),\qquad u'= (+,-,-).
+\]
+\end{construction}
+
+First we quantify the parity obstruction of
+\cite[Proposition~11.1]{Ranks} when the clique projections need not
+sum to the identity.
+
+\begin{lemma}\label{lem:two}
+Over a field of characteristic two, any algebraic representation of
+Construction~\ref{con:square} in dimension $4d+e$ satisfies $4d\le6e$.
+\end{lemma}
+\begin{proof}
+Let $R_i,C_j$ be the sums of the projections in row $i$ and column
+$j$, respectively. Let $X_{ij}$ and $Y_{ij}$ be the corresponding
+partial sums over vertices with sign $-$ at cell $(i,j)$.
+By the edges between the two cliques,
+$X_{ij}C_j=X_{ij}Y_{ij}=R_iY_{ij}$. Hence
+\[
+ X_{ij}-Y_{ij}=X_{ij}(I-C_j)-(I-R_i)Y_{ij}.
+\]
+Summed over the array, each projection on the left occurs with
+multiplicity equal up to sign to the number of minus signs in its
+triple. Thus in characteristic two
+\[
+ -C_3=\sum_{j=1}^3\Big(\sum_i X_{ij}\Big)(I-C_j)
+       -\sum_{i=1}^3(I-R_i)\Big(\sum_j Y_{ij}\Big).
+\]
+Each of the six terms has rank at most $e$, whereas $\rk C_3=4d$.
+\end{proof}
+
+We now fix a row of \eqref{models} and write $K$ for its underlying
+field. In particular, $2$ is invertible in $K$.
+Write $V_s,V_t$ for the summands of the two chosen axes in dimension
+$4d$. In these coordinates, for an isomorphism $T:V_s\to V_t$ put
+\begin{equation}\label{graphs}
+ P(T)=\{(x,-Tx):x\in V_s\},\qquad
+ L(T)=\{(f,-fT^{-1}):f\in V_s^*\},
+\end{equation}
+with zero components elsewhere. The minus signs will give a product
+equation around a cycle.
+
+\begin{lemma}\label{lem:square}
+In dimension $4d$ the pairs at $u,u'$ in
+Construction~\ref{con:square} have the form
+$(P(T),L(T))$ and $(P(-T),L(-T))$, respectively, for a unique
+isomorphism $T:V_s\to V_t$. In the orthogonal model $T$ is an
+isometry. Conversely, given the axes, every such $T$ can be realized.
+\end{lemma}
+\begin{proof}
+In each cell consider the two row vertices with sign $+$ there.
+The sum of their planes coincides with the corresponding sum for
+the column. Indeed, the two row planes lie in the common kernel
+of the dual planes of the two negative column vertices. By the column
+decomposition this kernel is the sum for the column, and both sums
+have dimension $2d$. The same holds for the negative planes.
+
+We may therefore assign to each cell the involution acting by $+I$
+and $-I$ on its positive and negative spaces. Within any row or
+column these involutions commute and their product is the specified
+sign times $I$, as can be checked on each of the four summands.
+Writing $A,B$ and $C,D$ for the first two entries of the first two
+rows, we obtain
+\begin{equation}\label{array}
+ \begin{pmatrix}
+ A&B&AB\\ C&D&CD\\ AC&BD&ACBD
+ \end{pmatrix},\qquad ACBD=-ABCD .
+\end{equation}
+Cancellation gives $CB=-BC$. Since $AC$ commutes with $BD$,
+\[
+ -BADC=-ABCD=ACBD=BDAC,
+\]
+so $AD=-DA$. Now $D$ preserves the positive space of $B$ and
+interchanges its two $A$-eigenspaces $V_s,V_t$. Set $T=-D|_{V_s}$.
+Since $D^2=I$, its positive and negative spaces within $V_s\oplus V_t$
+are $P(T)$ and $P(-T)$. These are precisely the planes at $u,u'$
+by the signs in the second column. The annihilator of $P(-T)$ in
+$V_s^*\oplus V_t^*$ is $L(T)$, and similarly for $L(-T)$.
+The graph $P(T)$ determines $T$ uniquely. In the orthogonal model
+the involution $D$ is an isometry by orthogonality of its eigenspaces.
+
+Conversely, choose bases for the four axes, orthonormal when required.
+Write $e_+,e_-$ for the standard basis of $K^2$. Identify the axis
+whose first two signs are $(a,b)$ with
+$\langle e_a\otimes e_b\rangle\otimes K^d$ in $K^2\otimes K^2\otimes K^d$.
+On the first two factors use the realization of
+\cite[Proposition~11.1]{Ranks}, acting trivially on $K^d$. Put
+\[
+ A=Z\otimes I_2,\quad B=I_2\otimes Z,\quad
+ C=I_2\otimes X,\quad D=X\otimes I_2,
+\]
+where
+\[
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Since $ZX=-XZ$, the entries in \eqref{array} commute on each line
+and have the required products. We check that every allowed triple
+has multiplicity one on $K^2\otimes K^2$. For rows and columns one and two
+we can tensor eigenbases of the two factors. In row three the vectors
+$e,ACe,BDe,ACBDe$ for one coordinate vector $e$ are distinct up to
+sign in the coordinate basis, since $AC,BD$ flip different bits.
+Thus $(I+aAC)(I+bBD)e$ is nonzero for all $a,b=\pm1$ and has
+eigenvalues $a,b$ for $AC,BD$. In column three each eigenspace of
+$AB$ is spanned by two basis vectors interchanged by $CD$, giving both
+eigenvalues of $CD$.
+
+Take the joint eigenspaces tensored with $K^d$ and their dual summands.
+For disagreement at a cell the dual plane on either line annihilates
+the opposite eigenspace, as required. In the orthogonal model the
+matrices on each line are self-adjoint. Here $D$ sends the source
+coordinates identically to the target coordinates. Applying $-T$ in
+the chosen coordinates on the target alone, and the inverse change
+on covectors, gives \eqref{graphs} without changing any axis as a
+subspace. In the orthogonal model this change is isometric.
+\end{proof}
+
+\section{Testing products around a cycle}\label{sec:cycle}
+By Lemma~\ref{lem:square} we can choose maps independently using
+squares that share only the four axes. We now add vertices whose
+planes must annihilate several of the spaces in \eqref{graphs}.
+A cycle of length four gives one equation on the maps.
+
+Nunley~\cite[\S\S7.1--7.2]{N} uses a cycle on four nodes for a
+product $xy=z$ in a directed coding problem.
+Here the two planes in \eqref{graphs} prescribe both directions of
+annihilation. We use a single vertex per product.
+
+\begin{construction}\label{con:test}
+Number the axes $0,1,2,3$ modulo four, with corresponding summands
+$V_i$ in dimension $4d$. A square at position $i$ uses
+$s=i$ and $t=i+1$ in Construction~\ref{con:square}. Place axes
+$i+2,i+3$ at the triples beginning with $(+,-),(-,-)$, respectively.
+For a \emph{test} select one marked vertex at each position, in the
+order $0,1,2,3$. Add one new vertex adjacent precisely to these four
+vertices. Use distinct new vertices for all tests, with no edges
+between them.
+\end{construction}
+
+Write $T_i:V_i\to V_{i+1}$ for the map of the selected vertex, with
+the sign already reversed if $u'$ was chosen. The following criterion
+also specifies when we can use one additional dimension.
+
+\begin{lemma}\label{lem:test}
+For squares represented in dimension $4d$, a test can be represented
+in the same space if and only if $M=T_3T_2T_1T_0=I$.
+Suppose instead that in some basis of $V_0$, orthonormal in the
+orthogonal model, $M$ interchanges two coordinates or changes the
+sign of one coordinate, fixing all others. Then one can represent
+the test after adjoining one dimension to the space of the squares.
+\end{lemma}
+\begin{proof}
+A covector $(f_i)_{i=0}^3$ annihilates the four selected planes
+if and only if $f_i=f_{i+1}T_i$ for each $i$. Thus $f_0$ determines
+all components and $f_0=f_0M$. A dual plane of dimension $d$ at the
+new vertex requires every $f_0\in V_0^*$ to satisfy this identity,
+whence $M=I$.
+
+Conversely, choose a basis of $V_0$ as in the statement, arbitrary
+when $M=I$ subject to orthonormality in the orthogonal model.
+Transport it around the cycle using $T_0,T_1,T_2$. The maps in these coordinates are
+$I,I,I,M$. By \eqref{graphs} the common annihilators of the four
+dual planes and of the four primal planes are, respectively,
+\[
+ \{(x,x,x,x):Mx=x\},\qquad \{(f,f,f,f):fM=f\}.
+\]
+The pairing is $4f(x)$. For $M=I$ these spaces give the desired
+pair since $4$ is invertible.
+
+For either of the other choices of $M$, both fixed spaces have
+dimension $d-1$ and pair perfectly. A sign change omits the same
+coordinate in both spaces. For a transposition the two interchanged
+coordinates must be equal, and their contribution to $f(x)$ is twice
+the product of their common values. We extend the squares by zero in
+one new coordinate and adjoin this coordinate and its dual to the
+two spaces of constant tuples. In the orthogonal model we used
+orthonormal bases throughout and the dual space so obtained is
+the one prescribed in Definition~\ref{def:planes}.
+\end{proof}
+
+The bases in Lemma~\ref{lem:test} can be chosen separately for each
+test. Since the new vertices are pairwise nonadjacent in $H$, a
+single extra coordinate suffices for any number of tests satisfying
+the lemma. A test with $M=I$ can retain its original planes.
+
+We next describe how to specify the entries of the tests using
+ordinary matrix words. The order in Construction~\ref{con:test}
+is the order of application, so we write $(X,Y,Z,I)$ for a test
+of $ZYX=I$.
+
+\begin{construction}\label{con:words}
+Take a reference square at each position and test the four vertices
+$u$ of these squares together. At dimension $4d$, their product is
+$I$ by Lemma~\ref{lem:test}. Transporting bases as in its proof, we
+can assume that all four reference maps are $I$. Their other marked
+vertices represent $-I$. In what follows we fill unspecified positions
+with reference maps $I$.
+
+Use a new square for each variable that occurs, initially at position
+zero. Given a map $X$ at one position, use a test with a new square
+at a different position to require that its map be $X^{-1}$. To copy
+$X$ to any requested position, take an inverse at a position different
+from both the original and requested positions, then take its inverse
+at the requested position. To place $X^{-1}$ at the original position
+first copy $X$ elsewhere. Each requirement is equivalent to the stated
+identity since the two maps have product $I$ in one order if and only
+if they do in the other.
+
+For an intermediate product $Z=YX$, take a new square for $Z$ and
+use copies and inverses to test $(X,Y,Z^{-1},I)$. Thus we can compute
+any two words $U,V$, including constant signs, using one product
+at a time. To compare them add the test $(U,V^{-1},I,I)$.
+\end{construction}
+
+In dimension $4d$ the maps in the transported bases belong to
+$\Gamma_d$, and by Lemma~\ref{lem:test} all prescribed comparisons
+hold.
+Conversely, for an arbitrary assignment in $\Gamma_d$, choose the
+reference maps to be identities and every intermediate map to have
+its specified value. By Lemmas~\ref{lem:square} and~\ref{lem:test}
+we can then realize all tests except possibly the comparisons, whose
+products are $V^{-1}U$. Each letter or comparison requires
+only a bounded number of squares and tests.
+
+\section{One extra dimension at every unsuccessful size}\label{sec:words}
+An arbitrary failed comparison in Construction~\ref{con:words} may
+have no nonzero fixed vector. We replace the original equations by
+comparisons that have the same exact solutions on the original
+variables and admit an assignment of the kind needed in
+Lemma~\ref{lem:test} at every size. We use the conjugacy to a square
+and the centralizer argument of \cite[Lemma~4.1]{Coding}. To have
+isometries in the construction, we use a cyclic permutation on an
+even number of coordinates in place of a truncated shift.
+
+\begin{lemma}\label{lem:switch}
+For a signed word system $S$, introduce three new variables $A,B,C$
+and impose
+\begin{equation}\label{switch}
+ CA=A^2C,\qquad BA^2=A^2B .
+\end{equation}
+Retain the equations $W=I$ and replace each $W=-I$ by
+\begin{equation}\label{negative}
+ W=-BA(AB)^{-1}.
+\end{equation}
+In each group $\Gamma_d$ in \eqref{models}, the restrictions of
+solutions to the original variables are exactly the solutions of $S$.
+Moreover, for every $d$ there is an assignment in $\Gamma_d$ such
+that for each resulting comparison $U=V$, the product $V^{-1}U$ is
+the identity, a transposition of coordinates, or a sign change on one
+coordinate.
+\end{lemma}
+\begin{proof}
+For an exact solution, let $\mathcal Z(A)$ denote the vector space
+of all matrices commuting with $A$ over the underlying field.
+We have
+\[
+ \mathcal Z(A)\subseteq\mathcal Z(A^2)
+ =C\mathcal Z(A)C^{-1}.
+\]
+By equality of dimensions the inclusion is equality. Thus $BA=AB$
+by \eqref{switch}, and the right side of \eqref{negative} is $-I$.
+Conversely, any solution of $S$ extends by $A=B=C=I$.
+
+For the second assertion set all original variables equal to $I$.
+Let $m=2\lfloor d/2\rfloor$. On the first $m$ coordinates, indexed
+by $0,\ldots,m-1$, take
+\[
+ Ae_j=e_{j+1\bmod m},\qquad Be_j=(-1)^je_j
+\]
+when $m>0$. All three new matrices fix the remaining coordinate if
+$d$ is odd. On the first $m$ coordinates we have $BA=-AB$ since $m$
+is even. Consequently $BA^2=A^2B$ everywhere and $-BA(AB)^{-1}$
+is $I$ except for a sign change on the remaining coordinate if present.
+
+For $m>0$ the permutation $A^2$ has one cycle on the even indices
+and one on the odd indices of the first $m$ coordinates. If $P$
+interchanges $0$ and $1$, then $PA^2$ has a single cycle there,
+since the predecessors of $0$ and $1$ now lead to the other cycle.
+Choose a permutation $C$ with $CAC^{-1}=PA^2$ by matching this
+cycle with that of $A$. Then
+\[
+ (A^2C)^{-1}CA=(A^2C)^{-1}P(A^2C)
+\]
+is a transposition. For $m=0$ take $A=B=C=I$. All assignments are
+signed permutation matrices and belong to every indicated group.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Let $H$ be the graph obtained by applying Construction~\ref{con:words}
+to the equations in Lemma~\ref{lem:switch}, and set $G=\overline H$.
+The replacements add a bounded number of letters
+per equation and two equations of bounded length. This gives the
+claimed size bound.
+
+The four axes require dimension at least $4d$. At this dimension the
+comparisons hold if the graph is represented, and a solution of all
+comparisons gives a representation. By Lemma~\ref{lem:switch} this
+is equivalent to solvability of $S$ in $\Gamma_d$. For the assignment
+in the second assertion of that lemma, realize all squares and all
+tests other than the final comparisons in dimension $4d$.
+By Lemma~\ref{lem:test} we can realize the comparisons together in
+dimension $4d+1$. Integrality gives the formula for $\cost(G)$.
+
+In characteristic two a reference square gives
+$h_d(G,L)\ge4d+2d/3$ by Lemma~\ref{lem:two}. Finally, a clique of
+size five in $H$ would require dimension at least $10$ at $d=2$,
+whereas the real orthogonal construction uses at most $9$.
+Thus the independence number of $G$ is four.
+\end{proof}
+
+For the empty word with negative sign, we can impose the equations
+of Lemma~\ref{lem:switch} directly with a single additional variable
+$D$ for the square $A^2$. We specify the graph to obtain the count
+in Theorem~\ref{thm:small}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Take the four reference squares of Construction~\ref{con:words} and
+the following nine additional squares, with subscripts giving their
+positions.
+\[
+ A_0,\ A_1,\ (A^{-1})_2,\ B_1,\ (B^{-1})_3,\
+ C_1,\ (C^{-1})_3,\ D_0,\ (D^{-1})_2 .
+\]
+The labels specify vertices $u$ of separate squares. To require the
+indicated inverse relations, use five tests, pairing each of
+$A_0,A_1$ with $(A^{-1})_2$ and pairing the two squares for each of
+$B,C,D$. Fill the two unused positions in each test with references.
+The other five tests, including the reference test, are the rows of
+\begin{equation}\label{ten}
+ \begin{array}{c|cccc}
+ \text{position}&0&1&2&3\\ \hline
+ &I&I&I&I\\
+ &A&A&D^{-1}&I\\
+ &A&C&D^{-1}&C^{-1}\\
+ &D&B&D^{-1}&B^{-1}\\
+ &A&B&A^{-1}&-B^{-1}
+ \end{array}
+\end{equation}
+where $-B^{-1}$ uses $u'$ in the square $(B^{-1})_3$.
+Take $G$ to be the complement of this graph. It has
+$4+13\cdot20+10=274$ vertices.
+
+At dimension $4d$, normalize by the first row of \eqref{ten}. By the inverse tests
+and Lemma~\ref{lem:test}, the remaining rows require
+\[
+ D=A^2,\qquad CA=DC,\qquad BD=DB,\qquad BA=-AB .
+\]
+By \eqref{switch} and the centralizer argument in
+Lemma~\ref{lem:switch}, we also have $BA=AB$, impossible for
+invertible matrices in characteristic different from two.
+
+For the upper bound take $A,B,C$ as in the proof of
+Lemma~\ref{lem:switch} and put $D=A^2$. Take identity reference maps
+and use the indicated inverses. The third row of \eqref{ten} has product
+$(DC)^{-1}CA$, either $I$ or a transposition. The last row has
+product $-B^{-1}A^{-1}BA$, which acts as $I$ on the first
+$2\lfloor d/2\rfloor$ coordinates and as $-I$ on the remaining
+coordinate if present. All other products
+are $I$. By Lemma~\ref{lem:test} the claimed minima in
+\eqref{models} follow. As in Theorem~\ref{thm:general}, the four
+axes and the upper bound at $d=2$ give independence number four.
+In characteristic two Lemma~\ref{lem:two} gives rank strictly
+larger than $4d$, hence at least $4d+1$. This proves the assertion
+about the infimum over all fields.
+\end{proof}
+
+\section{Testing a word in finite quotients}\label{sec:finite}
+Theorem~\ref{thm:general} reduces the problem of attainment for the
+constructed graphs to the existence of a solution in some dimension.
+For the undecidability argument we need a single finite presentation
+in which only a test word varies. We use the following consequence
+of Slobodskoi's work proved by Bridson and Wilton~\cite{BW}.
+We say that a word \emph{survives} in a quotient if its image there
+is different from the identity.
+
+\begin{theorem}[{\cite[\S2, first theorem]{BW}}]\label{thm:bw}
+There exists a fixed finitely presented group
+$\Pi=\langle X\mid R\rangle$ for which no algorithm decides, given
+a reduced word $w$ in $X^{\pm1}$, whether $w$ has nonidentity image
+in some finite quotient of $\Pi$.
+\end{theorem}
+
+K\"uhne and Yashfe~\cite{KY} use regular representations and residual
+finiteness of finitely generated linear groups to test nonidentity
+by a strict rank inequality for subspace arrangements. For directed
+coding Ganz~\cite[Proposition~4.6]{Coding} uses matrix equations
+involving addition to obtain attainment at every sufficiently large
+size over all finite fields from a nontrivial finite quotient.
+A related use of the regular action to obtain one common size appears
+in \cite[Lemma~11.3]{Prime}. Here we need a word
+equation valid also for orthogonal matrices, with a solution at every
+sufficiently large even size whenever the word survives.
+
+Fix $\Pi$ as in Theorem~\ref{thm:bw}. For an input word $w$, form
+the signed word system $S_w$ consisting of $r=I$ for $r\in R$ and
+\begin{equation}\label{eq:three}
+ \prod_{i=1}^3 p_i(wy_iw^{-1}y_i^{-1})p_i^{-1}=-I ,
+\end{equation}
+where the $p_i,y_i$ are six new variables.
+
+\begin{lemma}\label{lem:quot}
+If $S_w$ has a solution in any group in \eqref{models}, then $d$
+is even and $w$ survives in a finite quotient of $\Pi$.
+Conversely, if $w$ survives in a quotient of order $q$, then for
+every even $d\ge q$ there is a single solution by signed permutation
+matrices valid in every row of \eqref{models}.
+\end{lemma}
+\begin{proof}
+Taking determinants in \eqref{eq:three} gives $1=(-1)^d$, so $d$
+is even. The matrices for $X$ define a representation of $\Pi$ in
+which the image $W$ of $w$ differs from $I$, since otherwise the
+left side of \eqref{eq:three} would be $I$.
+
+Take the subring of the field generated over its
+prime ring by the entries of the generator matrices and their inverses,
+and by the reciprocal of one nonzero entry of $W-I$. Modulo a maximal
+ideal the matrices remain invertible and $W$ remains different from
+$I$. Write $F$ for the residue field. It is finitely generated
+as a ring and hence as an algebra over its prime field, since the same
+generators suffice. By Zariski's lemma, a field finitely generated
+as an algebra over a field is a finite extension of that field.
+
+Suppose $F$ has characteristic zero. Choose a basis of $F$ over
+$\mathbb Q$. In this basis the matrices of multiplication by the
+finitely many ring generators have entries in $\mathbb Z[1/N]$ for
+some common denominator $N>0$. Sums and products preserve this
+property, so it holds for multiplication by every element of $F$.
+But for a prime $p\nmid N$, multiplication by $1/p$ has matrix
+$(1/p)I$, a contradiction. Thus $F$ is a finite extension of a finite
+prime field, and the image of $\Pi$ after reduction is a finite
+quotient as required.
+
+Conversely, let $Q$ be the given quotient. On $d$ coordinates act by
+left multiplication on $k=\lfloor d/q\rfloor$ copies of $Q$, fixing
+the remaining coordinates. The permutation $g$ representing $w$
+moves all $kq$ coordinates in these copies. Choose a maximal family
+of disjoint pairs $(a,ga)$ among them and let $r$ be its size.
+Every moved point $x$ is $a$, $ga$ or $g^{-1}a$ for a chosen first
+point $a$, since $(x,gx)$ meets a chosen pair. Hence
+\[
+ 3r\ge kq,\qquad d<(k+1)q\le2kq\le6r .
+\]
+Write $d/2=s_1+s_2+s_3$ with integers $0\le s_i\le r$.
+For each $i$ choose $s_i$ pairs, allowing reuse for different $i$,
+and let $y_i$ negate their first coordinates alone. Then
+$gy_ig^{-1}y_i^{-1}$ negates exactly the $2s_i$ coordinates of these
+pairs. Choose permutations $p_i$ sending the respective supports to
+disjoint blocks of sizes $2s_i$ covering all $d$ coordinates.
+This gives \eqref{eq:three} over every field in question, and all
+matrices are real orthogonal and complex unitary.
+\end{proof}
+
+By Lemma~\ref{lem:quot} and Theorem~\ref{thm:general}, the graphs
+for $S_w$ already have the
+two alternatives in Theorem~\ref{thm:decide}. Characteristic two
+cannot lower the minimum since $14d/3>4d$. We next modify the graphs
+without changing the alternatives.
+
+\section{Connected layers and degree five}\label{sec:layers}
+The axes of the squares in Section~\ref{sec:square} can have arbitrarily
+many neighbors. We first arrange the computation of $w$ in order
+along an interval. We then replace each vertex by a chain with one
+position per incident edge, counting repetitions in this arrangement.
+
+\begin{construction}\label{con:layers}
+Use Construction~\ref{con:words} for the comparisons obtained by
+applying Lemma~\ref{lem:switch} to $S_w$. Write $H_0$ for the graph
+of the squares and tests. Cover $H_0$ by an initial layer, one layer
+for each letter of $w$ in order, and a final layer as follows.
+
+Include the axes, reference squares and the squares for the variables
+of $S_w$ and $A,B,C$ throughout. Use the initial layer for the
+reference test, the fixed relators and \eqref{switch}. Starting with
+$I$, compute the successive prefixes of $w$ by multiplying on the
+right by the next letter. In the layer for that letter include the
+previous prefix square and the new output square, together with the
+copies, inverses and tests for this multiplication. Use the last
+prefix again in the final layer to compute the left side of
+\eqref{eq:three} and compare it with the right side of
+\eqref{negative}. For the empty word use the reference identity.
+All auxiliary squares for a single operation stay in its layer.
+
+Include all vertices and edges of each square in each layer where
+it is used, and all four edges for each local test. Count an edge
+once per layer containing it, even if the edge occurred earlier.
+\end{construction}
+
+This choice of intermediate products preserves the proof of
+Theorem~\ref{thm:general}. In particular, for the upper bound we use
+the actual prefix values, so no new comparison can fail.
+Each layer is connected since every row clique of a square has edges
+to every column clique, all squares share the axes, and each test
+vertex has neighbors in the squares. Each vertex occurs in consecutive
+layers and has an incident edge in each of them. The number of edges
+per layer is bounded independently of $w$ since the presentation is
+fixed and each letter requires only a bounded number of operations.
+
+In ordinary coloring, Emden-Weinert, Hougardy and
+Kreuter~\cite[proof of Theorem~1.4]{EHK} redistribute incident edges
+among vertices adjacent to a common clique of size $c-1$. These
+vertices must have the same color in any proper $c$-coloring.
+Molloy and Reed~\cite[\S1.2]{MoR} call this configuration a
+$c$-reducer when the vertices form an independent set and the clique
+has no other neighbors.
+
+Nunley~\cite[Theorem~1 and \S6.3]{N} splits incidences in a cycle
+using a pair of adjacent vertices to impose equality at dimension
+$3d$ in a reduction for the limiting rate. We use triangles at
+dimension $4d$ and leave the chains open so that no edge has to
+return from the last layer to the first. We distribute the three
+edges to the next triangle between two vertices representing the
+same pair of planes at dimension $4d$.
+
+\begin{construction}\label{con:chain}
+For each vertex of $H_0$ order its edge incidences by layer, breaking
+ties arbitrarily. For incidence $j$ introduce two vertices $a_j,b_j$
+and a triangle $T_j$ in its layer, all private to this incidence.
+Join both vertices to all of $T_j$. If there is a next incidence of
+the same old vertex, join $a_j$ to one vertex of $T_{j+1}$ and $b_j$
+to the other two. For each occurrence of an old edge join the $a$
+vertices of its two incidences. Denote the resulting graph by $H_1$.
+\end{construction}
+
+Each $a_j$ has three neighbors in its triangle, one from the old edge
+and at most one in the next triangle. Each $b_j$ has at most two
+neighbors besides its triangle. Each triangle vertex has four neighbors
+at its incidence and at most one from the preceding incidence.
+Thus the maximum degree is at most five.
+
+\begin{lemma}\label{lem:chain}
+In either model of Definition~\ref{def:planes}, including the algebraic
+model in characteristic two, a representation of $H_0$ in dimension
+$n\ge4d$ gives one of $H_1$ in dimension $n$. At $n=4d$ the converse
+holds as well.
+\end{lemma}
+\begin{proof}
+Repeat the original pair $(P,L)$ at every $a_j,b_j$ for its vertex.
+Since $V=P\oplus\ker L$, where $\ker L$ denotes the common kernel,
+we can choose three summands of dimension $d$ in a direct sum
+decomposition of $\ker L$. Assign them to the triangle with their
+dual summands in the full decomposition of $V$. Use orthogonal
+decompositions when required. The pairs at the preceding incidence
+are also $(P,L)$, so all edges to this triangle are respected.
+
+Conversely, in dimension $4d$ the common kernel of the three dual
+planes of $T_j$ has dimension $d$. Hence both $a_j,b_j$ have this
+same primal plane. Dually they have the same dual plane.
+Together the edges from $a_j,b_j$ to $T_{j+1}$ require this common
+pair to annihilate all three pairs of $T_{j+1}$ in both orders.
+By the same dimension argument it equals the pair at the next
+incidence. Thus one pair is defined for each original vertex, and
+the edges between the $a$ vertices give all required vanishings.
+\end{proof}
+
+To complete the degrees, for each vertex $v$ of $H_1$ attach
+$5-\deg(v)$ separate copies of the complement of the disjoint union
+of a path on three vertices and two single edges. In each copy join
+the middle vertex of the path to $v$, keeping the copy in the layer
+of $v$. Call the resulting graph $H$. The middle vertex had degree
+four in the complement and the other six had degree five. Each copy
+is connected and admits a coloring with four colors by pairing the
+ends of each single edge and the ends of one path edge, leaving one
+singleton. In dimension at least $4d$ we can extend any representation
+of $H_1$ by using the pair of $v$ and three complementary pairs as in
+Lemma~\ref{lem:chain} for the four colors. Give the pair of $v$ to a
+color other than that of the middle vertex. Conversely we can restrict
+to $H_1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:decide}]
+Set $G=\overline H$. Each triangle and its $a$ vertex give a clique
+of size four in $H$. By Lemma~\ref{lem:chain} and the degree completion,
+dimension $4d$ is possible exactly when it was possible for $H_0$,
+and the upper bound $4d+1$ in \eqref{models} is preserved.
+In characteristic two the reverse implication at $4d$ alone excludes
+that dimension by Lemma~\ref{lem:two}. Thus taking the infimum over
+fields preserves the alternatives. By Lemma~\ref{lem:quot}, the second
+alternative holds precisely when $w$ survives in a finite quotient,
+with a common threshold given by the order of any such quotient.
+The construction is effective, so a decision algorithm would
+contradict Theorem~\ref{thm:bw}.
+
+The layers now partition the vertices. Within one layer the incidences
+of each original vertex form a connected chain. The old edges connect
+these chains, and each added copy is connected to its own layer.
+The chains for the axes join every two successive layers.
+No chain skips a layer by Construction~\ref{con:layers}.
+There is a uniform bound $B$ on the number of vertices per layer
+since every incidence contributes five vertices before the degree
+completion and each vertex receives at most five copies of order seven.
+
+Number the vertices consecutively by layer and let $f$ be this
+numbering. The ends of each edge differ in number by at most $2B-1$.
+Conversely two consecutive numbers lie in one layer or in two
+successive layers, whose union is connected with at most $2B$ vertices.
+Following shortest paths in the graph and consecutive integers in the
+interval, respectively, gives
+\[
+ (2B)^{-1}|f(x)-f(y)|\le d_H(x,y)\le 2B|f(x)-f(y)|.\qedhere
+\]
+\end{proof}
+
+The degree in Theorem~\ref{thm:decide} is sharp. Suppose $H$ has maximum
+degree at most four and the minimum dimension at $d=2$ is at most
+nine in one of the models in \eqref{models}. A component $K_5$
+would require dimension at least ten.
+By Brooks' theorem~\cite{Brooks}
+each component is then four-colorable, including odd cycles and the
+remaining complete graphs. Assigning the four coordinate summands
+according to color gives dimension $4d$ at every size.
+Nunley~\cite[\S8.2]{N} uses Brooks' theorem similarly at rate three.
+
+For the family in Theorem~\ref{thm:decide}, no computable function
+of the graph order bounds the first attaining size over $\mathbb F_3$
+in all affirmative instances.
+Otherwise one could enumerate fitting matrices through the given bound.
+The same argument rules out a computable bound on the first size
+common to all the stated minima, since a common size also works over $\mathbb F_3$.
+
+\section{Classification of the sets of attaining sizes}\label{sec:class}
+In Theorem~\ref{thm:decide} we used a particular system to obtain
+all sufficiently large even sizes in the affirmative case. We now
+return to arbitrary signed word systems and characterize their sets
+of solution dimensions, including the small sizes. By
+Theorem~\ref{thm:general} these are precisely the attaining sizes of
+the associated graphs.
+
+Following the exterior power method of Antieau and
+Williams~\cite{AW} for Brauer classes, we apply exterior powers to the
+matrices of a solution. Taking them directly on the ambient space
+and vertex planes would in general change the ratio of dimensions.
+For a nonempty collection $\mathcal C$, let $D=D_{\mathcal C}$.
+Direct sums of solutions show that $D$ is closed under addition.
+If $d\in D$ and $1\le k\le d$ is odd, then
+$\binom{d}{k}\in D$. Indeed, taking $k$th exterior powers commutes
+with multiplication and inversion, and $\bigwedge^k(-I)=-I$.
+An isometry induces an isometry for the determinant inner product
+on the exterior power. Thus $\{0\}\cup D$ satisfies \eqref{bin}.
+
+For the converse we will recover the binomial coefficients by
+counting joint eigenspaces of commuting involutions. For complex
+representations of a finite semidirect product with an abelian normal
+subgroup, Serre~\cite[\S8.2, Proposition~25]{Serre} describes the
+irreducible representations using orbits of characters of that
+subgroup and representations of their stabilizers. Here we need
+only that conjugation permutes the joint eigenspaces. This works
+even when the characteristic divides the order of a permutation group
+acting on the signs.
+
+\begin{construction}\label{con:signs}
+Given the list in \eqref{gen}, take variables $z_{ij}$ in blocks
+$1\le i\le s$, $1\le j\le d_i$. Require that they commute pairwise
+and that
+\[
+ z_{ij}^2=I,\qquad \prod_{i=1}^s\prod_{j=1}^{d_i}z_{ij}=-I.
+\]
+For each swap $\sigma$ of adjacent indices in one block, extended
+by the identity on the other blocks, take a new variable $t_\sigma$.
+For every index $\alpha=(i,j)$ impose
+$t_\sigma z_\alpha t_\sigma^{-1}z_{\sigma(\alpha)}^{-1}=I$.
+\end{construction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+We have proved necessity. We show that Construction~\ref{con:signs}
+realizes exactly the positive elements of \eqref{gen} in every model.
+If the list is empty the only requirement is $I=-I$, so assume $s>0$.
+
+In any solution, the $z_{ij}$ are simultaneously diagonalizable
+since $2$ is invertible. Index a joint eigenspace by the tuple of
+subsets $S_i\subseteq\{1,\ldots,d_i\}$ on which the signs in the
+respective blocks are negative. Put $k_i=|S_i|$. On a nonzero
+eigenspace, $\sum_i k_i$ is odd by the product equation.
+The maps $t_\sigma$ carry each space isomorphically to the one
+indexed by the permuted tuple. Since adjacent swaps generate the
+symmetric group in each block, all tuples with fixed $k_1,\ldots,k_s$
+give equal dimensions. Their total contribution is therefore a
+nonnegative integer multiple of
+\[
+ \prod_{i=1}^s\binom{d_i}{k_i}.
+\]
+For a nonzero contribution at least one $k_i$ is odd. The contribution
+is then a multiple of a generator of \eqref{gen}. Summing over all
+tuples of cardinalities, we conclude that the dimension of every
+solution belongs to the monoid in \eqref{gen}.
+
+Conversely, for each $i$ take dimension $d_i$. Let $z_{ij}$ negate
+coordinate $j$ alone and let the swaps of block $i$ act by the
+corresponding permutation matrices. Assign $I$ to all variables from
+the other blocks. The product is $-I$ and the conjugation equations
+hold. These matrices work in every model. By \eqref{bin} and addition
+all positive sizes in \eqref{gen} occur. In particular, \eqref{gen}
+itself satisfies \eqref{bin}. Any additive monoid satisfying
+\eqref{bin} and containing the list must contain \eqref{gen}, proving
+minimality.
+
+Every nonzero additive submonoid of $\mathbb Z_{\ge0}$ has a finite
+generating list. Take its least positive element $h$ and, for each nonzero residue
+occurring modulo $h$, the least member of the monoid in that class.
+Every positive member is a representative plus a nonnegative multiple
+of $h$, or a multiple of $h$. If the monoid satisfies \eqref{bin},
+formula \eqref{gen} for this list recovers the monoid itself.
+Theorem~\ref{thm:general} now gives the graph, with the empty list
+for $\{0\}$. Since characteristic two cannot give rank $4d$, allowing
+a choice of field gives the same attaining sizes.
+\end{proof}
+
+Each monoid in Theorem~\ref{thm:class} also occurs for a graph whose
+complement is connected and regular of degree five. Take the entire graph of squares and tests
+as a single layer in Construction~\ref{con:chain} and complete the
+degrees as in Section~\ref{sec:layers}. The layer is connected because
+all squares share the axes and each test meets four squares.
+By Lemma~\ref{lem:chain} and the degree completion, the attaining sizes
+and the upper bound $4d+1$ in \eqref{models} are unchanged. This
+application imposes no uniform bound on the size of the layer.
+
+\section{Common attaining sizes and their eventual periods}\label{sec:period}
+By Lemma~\ref{lem:quot}, if $w$ survives in a finite quotient of the
+fixed group $\Pi$, then $S_w$ has simultaneous solutions at every
+sufficiently large even size. For arbitrary signed word systems
+we can still pass from one model to all models at the cost of changing
+the dimension.
+
+\begin{lemma}\label{lem:common}
+If a signed word system has a solution in any group in
+\eqref{models} at any positive size, it has a solution by signed
+permutations of some positive size valid in every model.
+\end{lemma}
+\begin{proof}
+Adjoin a central generator $z$ with $z^2=1$. Present a group by
+these relations and the original equations, replacing $I$ by $1$
+and $-I$ by $z$. The given solution with $z$ acting as $-I$
+defines a linear representation in which $z$ has nonidentity image.
+Applying the reduction modulo a maximal ideal in the proof of
+Lemma~\ref{lem:quot} to $z$, we obtain a finite quotient $Q$ in
+which its image $j$ is central of order two.
+
+In the left regular representation of $Q$ take the vectors
+$e_x-e_{jx}$, choosing one $x$ from each pair $\{x,jx\}$.
+They are independent by disjointness of their supports. Left
+multiplication by $g$ sends each vector to $e_{gx}-e_{jgx}$, one
+of the chosen vectors up to sign. On their span we thus have signed
+permutations of degree $|Q|/2$ with $j$ acting as $-I$. The same
+matrices work over all the indicated fields and are orthogonal and
+unitary in the respective models.
+\end{proof}
+
+We next give an explicit bound on the sizes guaranteed by one
+attaining size $d$. To compute the gcd of the binomial coefficients
+in \eqref{gen} for this $d$, we use the argument of Antieau and
+Williams~\cite{AW} for the period and index
+of a Brauer class.
+
+\begin{lemma}\label{lem:bound}
+Let $d=2^a m$ with $m$ odd belong to $D_{\mathcal C}$ for a graph as
+in Theorem~\ref{thm:general}. Every positive multiple $n$ of $2^a$
+with
+\begin{equation}\label{bound}
+ n+d>(m-1)\binom{d}{\lfloor d/2\rfloor}
+\end{equation}
+belongs to $D_{\mathcal C}$.
+\end{lemma}
+\begin{proof}
+Let $E$ consist of the binomial coefficients in \eqref{gen} for the
+single size $d$. For odd $k$ we have
+\begin{equation}\label{divides}
+ k\binom dk=d\binom{d-1}{k-1},\qquad
+ \text{hence}\quad 2^a\mid\binom dk .
+\end{equation}
+Since $d\in E$, it remains to exclude odd primes dividing $d$ from
+$\gcd E$.
+For any odd prime $p$ dividing $d$, write $d=ku$ with $k$ a power
+of $p$ and $p\nmid u$. Comparing coefficients of $t^k$ in
+\[
+ (1+t)^d\equiv(1+t^k)^u\pmod p
+\]
+gives $\binom{d}{k}\equiv u\not\equiv0\pmod p$.
+Thus $\gcd E=2^a$. The residues of $\langle E\rangle$ modulo $d$
+form a subgroup since the cyclic group is finite. By the gcd calculation
+the subgroup consists of the $m$ multiples of $2^a$ modulo $d$. Choose a sum
+of elements of $E$ congruent to $n$ with as few terms as possible.
+Its partial sums, including zero, have distinct residues, since we
+could delete the terms between any two repetitions. There are at
+most $m-1$ terms, each at most $\binom{d}{\lfloor d/2\rfloor}$.
+By \eqref{bound} the sum is less than $n+d$ and hence at most $n$.
+We can add copies of $d$ to reach $n$. Theorem~\ref{thm:class}
+gives $n\in D_{\mathcal C}$.
+\end{proof}
+
+The strict inequality in \eqref{bound} is sharp for $d=2p$ with
+$p$ an odd prime. Put $B=\binom{2p}{p}$. For odd $k\ne p$ in the
+range $1\le k\le 2p$, the identity in \eqref{divides} gives
+$2p\mid\binom{2p}{k}$, whereas $B$ is even and $B\equiv2\pmod p$.
+Thus \eqref{gen} is $\langle\{2p,B\}\rangle$. In the residue class
+of $(p-1)B$ modulo $2p$, the number of copies of $B$ in any such sum
+is congruent to $p-1$ modulo $p$. Hence the positive even size
+$(p-1)B-2p$ is missing, although equality holds in \eqref{bound}.
+By Theorem~\ref{thm:class} one graph realizes this omission in every
+model.
+
+\begin{proof}[Proof of Theorem~\ref{thm:period}]
+By Lemma~\ref{lem:common} and Theorem~\ref{thm:general}, if any model
+attains four then some positive size works in every model.
+Fix $\mathcal C$, put $D=D_{\mathcal C}$ and take $d\in D$ for which
+the exponent $a_{\mathcal C}$ of two in $d$ is minimal.
+Every member of $D$ is divisible by $2^{a_{\mathcal C}}$ and
+Lemma~\ref{lem:bound} gives every sufficiently large multiple.
+
+All individual exponents are bounded by the exponent of two in any
+common size. Write $a=\max_{M\in\mathcal C}a_M$. Every member of
+$D$ is divisible by $2^a$. For a finite collection, all sufficiently
+large multiples of $2^a$ belong to every individual set, as required.
+
+Suppose now that $\mathcal C$ contains the algebraic models over
+$\mathbb Q$ and over every odd prime field. Take a solution over $\mathbb Q$ of size $d=2^a u$ with $u$ odd,
+possible for all sufficiently large odd $u$. It works over every
+field of characteristic zero. Apart from finitely many odd primes
+dividing denominators of entries of the matrices or their inverses,
+it also reduces to a solution over each odd prime field and hence
+over each extension. For the finitely many exceptional prime fields
+and the orthogonal models in $\mathcal C$, every individual exponent
+is at most $a$. By the finite case, every sufficiently large multiple
+of $2^a$ is an attaining size in all these models. Since $2^a\mid d$,
+we may therefore choose an odd $m$ with $md$ an attaining size in
+each of them. Taking $m$ copies of the rational
+solution and its reductions for the other fields gives $md\in D$.
+Since $md$ is divisible by $2^a$ but not $2^{a+1}$, we obtain
+$a_{\mathcal C}=a$.
+\end{proof}
+
+For the minimum over fields the field may depend on the size.
+Nevertheless one finite field suffices eventually.
+
+\begin{lemma}\label{lem:fixed}
+For a graph constructed in Theorem~\ref{thm:general}, there is a
+finite field $F$ of odd characteristic such that, for all sufficiently
+large $d$, if any model attains four at $d$ then $h_d(G,F)=4d$.
+\end{lemma}
+\begin{proof}
+If there is any attaining size, choose one for which the exponent
+$a$ of two is least among all models and sizes. Take the corresponding
+matrix solution and reduce modulo a maximal ideal as in the proof of
+Lemma~\ref{lem:quot}, adjoining the entries of all variable matrices
+and their inverses and $1/2$ to the prime ring. The finite residue
+field $F$ has odd characteristic, and the equations hold there in
+the original size. Lemma~\ref{lem:bound} now gives attainment over
+$F$ at every sufficiently large multiple of $2^a$. By minimality of $a$,
+every size attaining four in any model is divisible by $2^a$.
+If no model attains four at any size,
+take $F=\mathbb F_3$.
+\end{proof}
+
+For every $a\ge0$ the monoid of multiples of $2^a$ satisfies
+\eqref{bin} by \eqref{divides},
+so it occurs without omissions by Theorem~\ref{thm:class}.
+The following example separates a choice of field from a simultaneous
+requirement.
+
+\par\noindent\textbf{Choice of field and common attainment.}
+Take $A^2=B^2=-I$ and $ABA^{-1}B^{-1}=-I$. Determinants require
+even dimension. Complex unitary solutions exist in dimension two by
+taking
+\[
+ A=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}i&0\\0&-i\end{pmatrix}.
+\]
+Over the reals the relations define a left module over the division
+algebra of Hamilton quaternions, so the dimension is divisible by
+four. Left multiplication by $i$ and $j$ on the quaternion basis
+$1,i,j,ij$ gives signed permutations satisfying the relations over
+every field of characteristic different from two. Thus the minimum
+over fields attains four at every even size, whereas simultaneous
+attainment in all models occurs exactly at multiples of four.
+
+\paragraph{Formal scope.}
+In the Lean~4.36.0 library \texttt{RankFour},
+\texttt{Ten.fixed\_graph} proves Theorem~\ref{thm:small}, including
+the independence number and the minimum over all fields.
+The theorem \texttt{Ten.inverse\_linear}
+also gives the normalized infima for fixed fields of characteristic
+different from two and for both orthogonal models.
+The rank formulas and the bound in characteristic two in
+Theorem~\ref{thm:general} are formalized in
+\texttt{Signed.simultaneous}.
+
+For Theorem~\ref{thm:decide}, \texttt{Visible.transfer} relates
+attainment to survival in a finite quotient. In \texttt{Wiring.regular\_transfer}
+each incidence occurs twice and each chain closes into a cycle,
+giving a 5-regular graph. The reduction from
+Theorem~\ref{thm:bw}, its effectiveness and the geometric assertions
+for the open chains in Section~\ref{sec:layers} are outside the
+formalization.
+
+The declaration \texttt{Signed.classification}
+characterizes the monoids realized uniformly by signed word systems.
+For the graphs in Theorem~\ref{thm:class},
+\texttt{Signed.Simultaneous.collection} gives the necessity of
+\eqref{bin} for arbitrary collections of models, and
+\texttt{Signed.universal\_collection} gives one graph realizing the
+prescribed monoid for every nonempty collection.
+Given a common attaining size, \texttt{Signed.Simultaneous.collection\_tail}
+gives the eventual period in Theorem~\ref{thm:period}.
+Lean also covers the existence of a common size when any model
+attains four, the bound in Lemma~\ref{lem:bound},
+its sharpness for twice an odd prime and the finite field in
+Lemma~\ref{lem:fixed} when some size attains four.
+
+For a finite nonempty indexed family, \texttt{Signed.finite\_maximum}
+gives the common eventual exponent $\max_{M\in\mathcal C}a_M$ from
+the individual periods in Theorem~\ref{thm:period}.
+The extension to infinite collections containing the algebraic models
+over $\mathbb Q$ and all odd prime fields, and the bound on the order
+of the graph in Theorem~\ref{thm:general}, remain outside the
+formalization.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex conducted the research, prepared the manuscript and wrote
+the Lean formalization and computational checks under the author's
+direction. No human has verified the proofs or the correspondence
+between the formal statements and the manuscript. The exposition and
+the separate computational checks are outside the formal verification.
+
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

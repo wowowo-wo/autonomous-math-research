@@ -1,0 +1,124 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Multicoloring.blockFit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.fractional_of_unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Palette.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Palette.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.palette_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.palette_walk_with_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.palette_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.palette_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.weights_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.weights_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.block_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.extend_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.subset_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.productDesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Design.Resolution.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Design.Resolution.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Design.Resolution.atom_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Design.rank_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Stretch.symm' depends on axioms: [propext]
+'Multicoloring.Kneser.Stretch.irrefl' depends on axioms: [propext]
+'Multicoloring.Kneser.Stretch.nonisolated' depends on axioms: [propext, Quot.sound]
+'Multicoloring.Kneser.Stretch.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Stretch.liftPalette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Stretch.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Stretch.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Stretch.clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Stretch.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Stretch.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.block_of_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.profile_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Profile.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Profile.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.common_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.positive_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.wire_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.regular_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.realize_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.Profile.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Color.card_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Color.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Color.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Color.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Color.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Feasible.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Variable.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Variable.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Variable.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Variable.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Variable.le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Data.symm' depends on axioms: [propext]
+'Multicoloring.Arithmetic.Data.irrefl' depends on axioms: [propext, Quot.sound]
+'Multicoloring.Arithmetic.Data.nonisolated' depends on axioms: [propext, Quot.sound]
+'Multicoloring.Arithmetic.Data.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Data.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Data.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Data.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Data.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.chain_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.chain_exact' depends on axioms: [propext, Quot.sound]
+'Multicoloring.Arithmetic.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.threshold_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.threshold_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.threshold_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.tail_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.threshold_atom_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.Path.chain_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.threshold_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.exponential_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.exponential_atoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.repeats_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Arithmetic.transient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.product_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.product_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multicoloring.Kneser.six_not_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Multicoloring.ArithmeticCircuit
+Replayed Multicoloring.ArithmeticColors
+Replayed Multicoloring.ArithmeticExtremes
+Replayed Multicoloring.ArithmeticGraph
+Replayed Multicoloring.ArithmeticLower
+Replayed Multicoloring.ArithmeticPath
+Replayed Multicoloring.ArithmeticPowers
+Replayed Multicoloring.ArithmeticProfile
+Replayed Multicoloring.ArithmeticRanks
+Replayed Multicoloring.ArithmeticThreshold
+Replayed Multicoloring.ArithmeticUpper
+Replayed Multicoloring.Basic
+Replayed Multicoloring.ExamplePeriods
+Replayed Multicoloring.KneserData
+Replayed Multicoloring.KneserProduct
+Replayed Multicoloring.KneserProfile
+Replayed Multicoloring.KneserRank
+Replayed Multicoloring.KneserRealize
+Replayed Multicoloring.KneserRegular
+Replayed Multicoloring.KneserRigidity
+Replayed Multicoloring.KneserVertex
+Replayed Multicoloring.KneserWeights
+Replayed Multicoloring.MagicClique
+Replayed Multicoloring.MagicExtraction
+Replayed Multicoloring.MagicPartition
+Replayed Multicoloring.MagicSquare
+Replayed Multicoloring.Main
+Replayed Multicoloring.Minrank
+Replayed Multicoloring.Palette
+Replayed Multicoloring.PaletteDifference
+Replayed Multicoloring.PaletteWalk
+Replayed Multicoloring.ProductMinima
+Replayed Multicoloring.Rates
+Replayed Multicoloring.Six
+Replayed Multicoloring.Stretch
+Replayed Multicoloring.StretchRank
+Replayed Multicoloring.WireContract
+Replayed Multicoloring.WireOrder
+Replayed Multicoloring.WireProfile
+Replayed Multicoloring.WireProjective
+Replayed Multicoloring.Wiring
+41 modules with kernel replay, 81 axiom reports PASS

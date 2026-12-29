@@ -129,3 +129,35 @@ Each entry links to the declaration and to its preprint.
 - [`FlowLP.bounded_response`](AutonomousMath/FlowTransport/FlowBudget.lean#L85)
 
 [Build log](AutonomousMath/FlowTransport/lean-check.log) · Only standard Lean axioms. The running-time guarantee in Section 5 is not formalized.
+
+## [017 · Prescribing the Sizes of Optimal Multicolorings and Graph Representations](../preprints/017-multicoloring/)
+
+- [`Multicoloring.Kneser.classification`](AutonomousMath/Multicoloring/Multicoloring/PaletteDifference.lean#L78)
+- [`Multicoloring.Kneser.Profile.sizes`](AutonomousMath/Multicoloring/Multicoloring/KneserProfile.lean#L44)
+- [`Multicoloring.Kneser.product_minima`](AutonomousMath/Multicoloring/Multicoloring/ProductMinima.lean#L25)
+- [`Multicoloring.Kneser.realize_regular`](AutonomousMath/Multicoloring/Multicoloring/KneserRegular.lean#L74)
+- [`Multicoloring.Kneser.six_not_twenty`](AutonomousMath/Multicoloring/Multicoloring/Six.lean#L7)
+- [`Multicoloring.Arithmetic.realization`](AutonomousMath/Multicoloring/Multicoloring/ArithmeticProfile.lean#L25)
+- [`Multicoloring.Arithmetic.exponential_period`](AutonomousMath/Multicoloring/Multicoloring/ArithmeticExtremes.lean#L37)
+- [`Multicoloring.Arithmetic.exponential_atoms`](AutonomousMath/Multicoloring/Multicoloring/ArithmeticExtremes.lean#L42)
+- [`Multicoloring.Arithmetic.periods`](AutonomousMath/Multicoloring/Multicoloring/ExamplePeriods.lean#L47)
+- [`Multicoloring.Arithmetic.transient`](AutonomousMath/Multicoloring/Multicoloring/ExamplePeriods.lean#L60)
+
+[Kernel replay and axiom reports](AutonomousMath/Multicoloring/lean-check.log) · [Formal scope](AutonomousMath/Multicoloring/)
+
+## [018 · Signed Word Equations and Attainment of Fractional Graph Ranks at Four](../preprints/018-rank-four/)
+
+- [`RankFour.Ten.fixed_graph`](AutonomousMath/RankFour/RankFour/FixedGraph.lean#L15)
+- [`RankFour.Ten.inverse_linear`](AutonomousMath/RankFour/RankFour/TenSimultaneous.lean#L45)
+- [`RankFour.Signed.simultaneous`](AutonomousMath/RankFour/RankFour/SimultaneousRank.lean#L83)
+- [`RankFour.Signed.classification`](AutonomousMath/RankFour/RankFour/OrbitClass.lean#L71)
+- [`RankFour.Signed.Simultaneous.collection`](AutonomousMath/RankFour/RankFour/Collections.lean#L46)
+- [`RankFour.Signed.universal_collection`](AutonomousMath/RankFour/RankFour/Collections.lean#L61)
+- [`RankFour.Signed.Simultaneous.collection_tail`](AutonomousMath/RankFour/RankFour/Collections.lean#L83)
+- [`RankFour.Signed.finite_maximum`](AutonomousMath/RankFour/RankFour/Collections.lean#L102)
+- [`RankFour.Signed.Simultaneous.six_twenty`](AutonomousMath/RankFour/RankFour/Collections.lean#L93)
+- [`RankFour.Signed.regular_realization`](AutonomousMath/RankFour/RankFour/RegularProfiles.lean#L25)
+- [`RankFour.Signed.Simultaneous.finite_field_tail`](AutonomousMath/RankFour/RankFour/FieldTail.lean#L55)
+- [`RankFour.Visible.transfer`](AutonomousMath/RankFour/RankFour/VisibleProfile.lean#L67)
+
+[Kernel replay and axiom reports](AutonomousMath/RankFour/lean-check.log) · [Formal scope](AutonomousMath/RankFour/)

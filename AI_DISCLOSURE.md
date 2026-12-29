@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–016. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–018. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -19,3 +19,12 @@ The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006,
 ## Preprint 016
 
 Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.
+
+## Preprints 017 and 018
+
+Ryo Fukano directed the research. OpenAI Codex developed the mathematical arguments, wrote the papers, formalized the results and implemented the checks. The papers identify related work, including prior results on coloring and fitting ranks. No independent human assessment of the proofs, correspondence, novelty or priority is recorded.
+
+* [017](lean/AutonomousMath/Multicoloring/) verifies the simultaneous cost formula and explicit period and onset examples. The general graph size, regularity and geometry guarantees and the bounded-treewidth upper bounds have written proofs.
+* [018](lean/AutonomousMath/RankFour/) verifies the 274-vertex example and the attainment classification for graphs encoding signed word equations. The effective undecidability argument, the geometry of the connected construction and the infinite-family maximum formula have written proofs.
+
+The logs record a clean build, standard-axiom audits of selected declarations and kernel replay of each module. The independent finite checks do not certify the infinite families.

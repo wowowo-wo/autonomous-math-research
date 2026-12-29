@@ -1,0 +1,205 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'RankFour.blockFit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.fractional_of_unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.FourCycle.product_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.FourCycle.fits_of_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.FourCycle.product_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Magic.Square.antiAD' depends on axioms: [propext]
+'RankFour.Magic.Square.antiBC' depends on axioms: [propext]
+'RankFour.Magic.Square.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Magic.ArrayFit.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Magic.ArrayFit.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Magic.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Magic.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Magic.orthogonal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Magic.lower_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.symm' depends on axioms: [propext]
+'RankFour.CycleGraph.Data.irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.card_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.cell_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.glue_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.independent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.independence_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.fit_with_spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.at_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.lower_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.not_four_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.projective_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.projective_extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.CycleGraph.Data.projective_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.card_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.inverse_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.all_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.projective_nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.shiftWitness_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.shiftWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.amplify_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.finite_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Gates.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Gates.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.compile_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.compile_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.rank_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.unitary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.projective_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.projective_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.finite_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.specialize_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.finite_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.disjoint_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.packed_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.detected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.any_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.all_of_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Visible.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Solvable.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.UnitarySolvable.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Solvable.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.UnitarySolvable.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.odd_choose_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.dyadic_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.dyadic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Solvable.dyadic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.UnitarySolvable.dyadic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.uniform_dyadic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.odd_choose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.uniform_dyadic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.make_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Pairs.sign' depends on axioms: [propext, Quot.sound]
+'RankFour.Signed.Pairs.rep_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.SomeField.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.FiniteSigns.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.common_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.mem_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.joint_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.joint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.orbit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.orbit_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.orbit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Orbit.check_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Orbit.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Orbit.generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Orbit.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Orbit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Orbit.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Orbit.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.unitary_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.regular_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.twice_prime_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.twice_prime_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.regular_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.SomeField.least_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.finite_field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.finite_field_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.symm' depends on axioms: [propext, Quot.sound]
+'RankFour.Wiring.irrefl' depends on axioms: [propext, Quot.sound]
+'RankFour.Wiring.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.exists_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.block_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.block_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.ortho_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.ortho_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.regular_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Wiring.simultaneous_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Ten.fixed_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.universal_collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.collection_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.Simultaneous.six_twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankFour.Signed.finite_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed RankFour.Basic
+Replayed RankFour.Collections
+Replayed RankFour.CommonSigns
+Replayed RankFour.CycleAssembly
+Replayed RankFour.CycleData
+Replayed RankFour.CycleExtraction
+Replayed RankFour.CycleGlue
+Replayed RankFour.CycleGraph
+Replayed RankFour.CycleProfile
+Replayed RankFour.CycleRank
+Replayed RankFour.CycleWitness
+Replayed RankFour.Dyadic
+Replayed RankFour.DyadicBound
+Replayed RankFour.DyadicSharp
+Replayed RankFour.Exact
+Replayed RankFour.FieldTail
+Replayed RankFour.FiniteModel
+Replayed RankFour.FiniteReduction
+Replayed RankFour.FixedGraph
+Replayed RankFour.FourCycle
+Replayed RankFour.JointSigns
+Replayed RankFour.MagicBasis
+Replayed RankFour.MagicClique
+Replayed RankFour.MagicExtraction
+Replayed RankFour.MagicOrthogonal
+Replayed RankFour.MagicPartition
+Replayed RankFour.MagicSquare
+Replayed RankFour.MagicTwo
+Replayed RankFour.MagicUpper
+Replayed RankFour.Main
+Replayed RankFour.Minrank
+Replayed RankFour.OrbitClass
+Replayed RankFour.OrbitLower
+Replayed RankFour.OrbitSum
+Replayed RankFour.OrbitSystem
+Replayed RankFour.OrbitWitness
+Replayed RankFour.PackedAction
+Replayed RankFour.ProjectiveLower
+Replayed RankFour.ProjectiveUpper
+Replayed RankFour.Rates
+Replayed RankFour.RegularProfiles
+Replayed RankFour.RegularSigns
+Replayed RankFour.SignedCompile
+Replayed RankFour.SignedDyadic
+Replayed RankFour.SignedExterior
+Replayed RankFour.SignedGates
+Replayed RankFour.SignedPerm
+Replayed RankFour.SignedProducts
+Replayed RankFour.SignedRank
+Replayed RankFour.SignedShift
+Replayed RankFour.SignedSum
+Replayed RankFour.SignedSystem
+Replayed RankFour.SignedWords
+Replayed RankFour.SimultaneousRank
+Replayed RankFour.TenData
+Replayed RankFour.TenGraph
+Replayed RankFour.TenSimultaneous
+Replayed RankFour.TenSystem
+Replayed RankFour.UnitaryWords
+Replayed RankFour.VisibleFlips
+Replayed RankFour.VisibleProfile
+Replayed RankFour.VisibleWord
+Replayed RankFour.WireContract
+Replayed RankFour.WireLift
+Replayed RankFour.WireOrder
+Replayed RankFour.WireProfile
+Replayed RankFour.WireProjective
+Replayed RankFour.Wiring
+68 modules with kernel replay, 135 axiom reports PASS

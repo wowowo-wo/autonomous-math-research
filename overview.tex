@@ -3,7 +3,7 @@
 \hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
 \title{Autonomous Mathematical Research}
 \author{Ryo Fukano}
-\date{Updated 28 December 2026}
+\date{Updated 29 December 2026}
 \begin{document}
 \maketitle
 \section*{001 \quad Quiet patterns on square boards}
@@ -108,8 +108,28 @@ routable in the original graph. Lean verifies these guarantees and the size
 bound. The running-time bound for rational inputs is proved in the paper
 and remains outside the formalization.
 
+\section*{017 \quad Optimal multicolorings and graph representations}
+Fix an integer $r\ge3$. Which sizes $d$ allow a graph to be colored
+with $rd$ colors when each vertex needs $d$ colors? Every nonzero
+additive submonoid of the nonnegative integers occurs. The same graph
+has exactly the same costs for orthogonal subspaces and for fitting
+matrices of its complement over every field. At every other size each
+cost is $rd+1$. Lean verifies this formula and examples with exponentially
+long periods or transients. The general size, geometry and treewidth
+bounds have written proofs.
+
+\section*{018 \quad Fractional graph ranks at four}
+A graph on 274 vertices has minimum fitting rank $4d+1$ at every
+positive block size $d$ over every field of characteristic other than
+two. Minimizing over fields or using orthogonal representations of the
+complement gives the same answer. Lean also verifies the classification
+for graphs encoding signed word equations. In that construction,
+attainment at six forces attainment at $\binom63=20$. Paper 017 gives
+a 5-regular conflict graph where this implication fails. The effective
+undecidability reduction and its geometric restrictions have written proofs.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015. Lean 4.36.0 checked the formal statements of 001--002 and 006--016.
+OpenAI Codex researched and wrote papers 006--015 and 017--018. Lean 4.36.0 checked the formal statements of 001--002 and 006--018.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}

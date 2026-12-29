@@ -52,7 +52,8 @@ srcDir = "AutonomousMath/RowColumnMines"
 roots = ["R015Super"]
 
 # Independent Lean 4.36.0 Mathlib targets use nested lakefile.toml files in
-# AutonomousMath/GridTriangles, AutonomousMath/Minesweeper and AutonomousMath/FlowTransport.
+# AutonomousMath/GridTriangles, AutonomousMath/Minesweeper, AutonomousMath/FlowTransport,
+# AutonomousMath/Multicoloring and AutonomousMath/RankFour.
 
 # Independent Lean 4.33.1 Lake targets with pinned mathlib manifests.
 # Build from AutonomousMath/MarkovTest, AutonomousMath/PlanarLocal or

@@ -1,0 +1,1106 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,
+  pdftitle={Prescribing the Sizes of Optimal Multicolorings and Graph Representations},
+  pdfauthor={Ryo Fukano}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\KG}{\mathrm{KG}}
+\title{Prescribing the Sizes of Optimal Multicolorings and Graph Representations}
+\author{Ryo Fukano}
+\date{Research note 017 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $r\ge3$ be an integer and let $M$ be a nonzero additive
+submonoid of the nonnegative integers. We construct a connected
+regular graph $H$ on which three minima agree for every positive
+integer $d$. They are the number $\chi_d(H)$ of colors needed
+for a $d$-fold coloring,
+the ambient dimension for real or complex $d$-planes orthogonal
+along edges, and the rank of a block fitting matrix of the
+complement over any field. Their common value is $rd$ for $d\in M$
+and $rd+1$ otherwise. For fixed $r$, the bandwidth is bounded
+and the order grows at most linearly in the total bit length of
+the generators. For graphs of bounded treewidth, we prove sharp
+exponential bounds in the graph order on the least eventual period
+of $\chi_d(H)-d\chi_f(H)$ and the onset of periodicity, where
+$\chi_f(H)$ is the fractional chromatic number.
+\end{abstract}
+
+\section{Introduction}
+A $d$-fold coloring of a graph assigns a set of $d$ colors to each
+vertex so that adjacent vertices receive disjoint sets.
+Write $\chi_d(H)$ for the smallest number of colors needed for such
+a coloring of $H$. The fractional chromatic number is
+\[
+ \chi_f(H)=\inf_{d\ge1}\frac{\chi_d(H)}d .
+\]
+Hilton, Rado and Scott~\cite{HRS} proved that for finite graphs
+the infimum is attained and $\chi_d(H)-d\chi_f(H)$ is eventually
+periodic (see also Johnson~\cite[\S2.2]{Johnson}).
+Fisher~\cite{Fisher} studied how large the least attaining $d$
+can be compared with the order of the graph.
+
+For $r=\chi_f(H)$ put
+\begin{equation}\label{eq:monoid}
+ M_r(H)=\{0\}\cup\{d\ge1:\chi_d(H)=rd\}.
+\end{equation}
+By using disjoint palettes we see that $M_r(H)$ is closed under
+addition.
+For each integer $r\ge3$, Li~\cite[Theorem~5.1]{Li} realizes every
+nonzero additive submonoid $M$ of $\N=\{0,1,\ldots\}$ as $M_r(H)$,
+with $\chi_d(H)=rd+1$ at every positive $d\notin M$.
+Indeed, for fixed ordinary chromatic number $c$, Li's formula
+at integer $r$ gives the least possible values
+\[
+ \chi_d(H)=\max\{rd+\mathbf{1}_{d\notin M},\,c+2(d-1)\}.
+\]
+We take the smallest admissible $c$, equal to $r$ if $1\in M$
+and $r+1$ otherwise. Then $c+2(d-1)\le rd$ for $d\ge2$.
+
+\subsection{Simultaneous attainment}
+In a coloring with $n$ colors we can replace each color set by the
+span of the corresponding coordinate vectors in dimension $n$.
+Can we realize the same sequence of minima when arbitrary subspaces
+are allowed, on one graph of bounded degree and small order?
+We consider two ways of replacing color sets by subspaces.
+
+\begin{definition}\label{def:cost}
+For $F=\R$ or $\C$, let $p_d(H,F)$ be the least $n$ for which the
+vertices of $H$ can be assigned $d$-dimensional subspaces of $F^n$
+that are orthogonal on edges, with the standard inner product.
+For any field $K$, let $h_d(\overline H,K)$ be the minimum rank over
+$K$ of a matrix $D$ indexed by the vertices of $H$ in $d\times d$
+blocks with
+\[
+ D_{vv}=I_d,\qquad D_{uv}=D_{vu}=0\quad(uv\in E(H)).
+\]
+We impose no symmetry condition on $D$.
+\end{definition}
+
+In the notation of Man\v{c}inska and
+Roberson~\cite[Section~6]{MR}, the projective rank is
+$\inf_{d\ge1}p_d(H,\C)/d$.
+The infimum of $h_d(\overline H,K)/d$ is the fractional Haemers
+bound of $\overline H$ over $K$ in the formulation of Bukh and
+Cox~\cite{BC}. For finite fields see also the fractional minrank
+of Blasiak~\cite[Definition~2.2.1]{Blasiak}.
+For $F=\R$ or $\C$, we have
+\begin{equation}\label{eq:chain}
+ h_d(\overline H,F)\le p_d(H,F)\le\chi_d(H).
+\end{equation}
+Indeed, the Gram matrix of orthonormal bases of the subspaces
+satisfies Definition~\ref{def:cost}. Using the coordinate vectors
+of a coloring and their duals gives
+$h_d(\overline H,K)\le\chi_d(H)$ over every field.
+
+We realize Li's coloring sequence simultaneously for all the
+quantities in \eqref{eq:chain} and for fitting rank over every field.
+The degree and bandwidth depend only on $r$. The bound on the order
+applies to any generating list.
+Every nonzero additive submonoid of $\N$ has a finite such list.
+It suffices to take its least positive element $m$ and the least
+element in each nonzero residue class modulo $m$ that it meets.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $r\ge3$. Let $k_1,\ldots,k_s$ be a nonempty list
+of positive integers and put
+\[
+ M=\sum_{i=1}^s k_i\N,\qquad
+ L=\sum_{i=1}^s\lceil\log_2(1+k_i)\rceil .
+\]
+There is a connected simple graph $H$, regular of degree
+$r-1+\lceil\sqrt r\rceil$, with $O_r(L)$ vertices, such that
+for every $d\ge1$ and every field $K$,
+\begin{equation}\label{eq:main}
+ \chi_d(H)=p_d(H,\R)=p_d(H,\C)=h_d(\overline H,K)
+ =\begin{cases}
+ rd & d\in M,\\
+ rd+1 & d\notin M .
+ \end{cases}
+\end{equation}
+One can order the vertices as $v_1,\ldots,v_N$ so that for a
+constant $C_r$ depending only on $r$,
+\begin{equation}\label{eq:metric}
+ C_r^{-1}|i-j|\le \operatorname{dist}_H(v_i,v_j)\le C_r|i-j|
+ \qquad(1\le i,j\le N).
+\end{equation}
+\end{theorem}
+
+For instance, for $M=4\N+6\N$ all four quantities require one
+extra unit at $d=2$ and at every odd $d$. They attain $rd$ at
+every other positive size. The restriction $M\ne\{0\}$ is
+necessary already for coloring. If $\chi_d(H)=rd+1$ for every
+$d$, the infimum $r$ would never be attained.
+
+The degree in Theorem~\ref{thm:main} is best possible for $r=3,4$
+and $M\ne\N$. Indeed, $\chi_1(H)=r+1$, and a clique of order
+$r+1$ would preclude every positive attaining size.
+By Brooks' theorem~\cite{Brooks}, a connected graph of maximum
+degree at most $r$ with no such clique is $r$-colorable for $r\ge3$.
+
+\subsection{Minimal generators and periodicity}
+By \eqref{eq:metric}, adjacent vertices in our graphs have indices
+differing by at most $C_r$. Thus the bandwidth is bounded and
+the graphs have bounded treewidth. Conversely, on graphs of bounded
+treewidth there is a restriction on the sizes of individual generators.
+Call a positive element of an additive monoid \emph{irreducible} if
+it is not a sum of two positive elements of the monoid. These elements
+form the unique minimal generating set, by induction on the element.
+
+\begin{theorem}\label{thm:tree}
+For each integer $w\ge0$ there is a constant $A_w$ with the following
+property. Suppose that $H$ has $n\ge1$ vertices and treewidth
+at most $w$. Put $r=\chi_f(H)$ and $g=\gcd M_r(H)$.
+Every irreducible element of $M_r(H)$ is at most $2^{A_wn}$.
+In fact there are at most $\min(M_r(H)\setminus\{0\})$ such elements.
+The sequence
+\[
+ e_d=\chi_d(H)-rd
+\]
+has least eventual period $g$, and $e_{d+g}=e_d$ whenever
+$d\ge 2^{A_wn}$.
+
+For each fixed integer $r\ge3$ and integer $h\ge1$, both
+\[
+ M=\{0\}\cup\{d\ge 2^h\}\qquad\text{and}\qquad M=2^h\N
+\]
+can be realized in \eqref{eq:main} and \eqref{eq:metric} by
+connected regular graphs of the degree in Theorem~\ref{thm:main}
+on $O_r(h)$ vertices.
+\end{theorem}
+
+In the first example there are $2^h$ irreducible elements and
+$e_d$ is periodic only from $d=2^h$ onward. The second has least eventual period
+$2^h$. Thus the exponential order of the bounds is sharp even at
+fixed integer fractional chromatic number and bounded bandwidth.
+
+\subsection{Related work and ideas of the proofs}
+When $\chi_f(H)$ varies with the graph, exponential examples
+for the first attaining size and least eventual period already
+follow from the tower graphs of Bonamy, Hylasov\'a, Kaiser and
+Sereni~\cite[Definitions~2 and~4, Theorem~5]{BHKS}. For $k\ge3$
+their graph $G_{k,2}$ has $2k+2$ vertices and
+\[
+ \chi_f(G_{k,2})=3+\frac{1}{F_1+\cdots+F_k},
+\]
+where $F_1=F_2=1$ and $F_{i+2}=F_{i+1}+F_i$.
+Ordering the levels consecutively gives bandwidth at most five,
+since each has at most two vertices and edges span at most two
+levels. Every attaining size and every eventual period must be
+divisible by $F_1+\cdots+F_k$, by integrality of the color counts.
+In Theorem~\ref{thm:tree} we obtain exponential examples with
+$\chi_f(H)$ fixed and integral, where this divisibility argument
+gives no restriction.
+
+In directed linear index coding, Ganz~\cite[Theorem~5.1]{Coding}
+states a realization of every additive monoid, including $\{0\}$,
+at lengths $3d$ and $3d+1$ over all finite fields with graph size
+$O(L+1)$. The construction uses successive doublings of ranks
+and inverse maps between images to test equality of ranks.
+The prescriptions in Ganz~\cite[Theorem~16.1]{Prime} can also
+depend on the characteristic.
+
+For undirected index coding at rate three,
+Ganz~\cite[Theorem~A]{Arithmetic} characterizes the functions of
+the characteristic that occur as the gcd of the attaining sizes
+over every field. The realizing graphs have at most four interfering
+messages per receiver. Ganz~\cite[Corollary~18.4 and
+Proposition~18.5]{Arithmetic} also realizes any nonzero additive
+monoid of sizes over prime fields up to a common scale, and
+removes this scale under a factorization hypothesis on the generators.
+In this convention the interference graph is $H$, so the fitting
+matrix is for $\overline H$. At $r=3$, Theorem~\ref{thm:main} gives
+degree four and realizes every nonzero $M$ at the original sizes
+over all fields, with the same cost for multicoloring.
+For a simultaneous prescription of projective rank and fractional
+Haemers bounds, with characteristic two treated separately,
+see Ganz~\cite{Ranks}.
+
+We use the binary calculation of ranks in~\cite{Coding}.
+To perform it with undirected edges, we decompose the ambient
+space using a clique. On three summands we represent an integer
+by the common rank of three idempotents. An additional vertex can
+compare the ranks of two idempotents without requiring one image to
+contain the other. In a coloring we can choose the two subsets of
+prescribed sizes independently. In particular, to double a number
+we can use disjoint sets of equal size. Rounding down the
+intermediate values in a binary calculation leaves an error of at
+most one at each addition. The vertices that need an extra color
+are independent, so one color suffices for all additions.
+
+We also give a different proof of the realization in
+\eqref{eq:main} using direct products of Kneser graphs.
+At the clique lower bound we classify all the idempotents arising
+from block fitting matrices on these products. They are diagonal
+in a common basis over the original field. In particular the
+attaining sizes are already prescribed on the product.
+We then modify the graph to control the costs at the other sizes.
+
+\par\noindent\textbf{Organization.}
+In Section~\ref{sec:rank} we realize comparisons and additions by
+edges. In Section~\ref{sec:binary} we use these operations to
+construct the graphs and prove Theorem~\ref{thm:main}.
+In Section~\ref{sec:tree} we prove Theorem~\ref{thm:tree} by counting
+color classes on the bags of a tree decomposition.
+Section~\ref{sec:product} on Kneser graphs uses only the initial
+linear algebra of Section~\ref{sec:rank}.
+
+\par\noindent\textbf{Conventions and notation.}
+Graphs are finite, simple and undirected. Distances count edges
+of shortest paths. The size $d$ is a positive integer. We use
+$K$ for an arbitrary field and $I$ for an identity operator.
+Idempotents need not be self-adjoint. The notation $u\sim v$
+means that $u$ and $v$ are adjacent.
+
+\section{Comparing and adding ranks by edges}\label{sec:rank}
+To prove \eqref{eq:main} we only need a lower bound for fitting
+rank and an upper bound for multicoloring. We first translate the
+lower bound into a question about idempotents, using the matrix
+factorization of Bukh and Cox~\cite{BC}. The idempotent form also
+appears in Ganz~\cite{Ranks}.
+
+\begin{lemma}\label{lem:fit}
+For any graph $H$, the minimum $h_d(\overline H,K)$ is the least
+dimension of a vector space $V$ over $K$ with rank-$d$ idempotents
+$P_v$ satisfying
+\begin{equation}\label{eq:edge}
+ P_uP_v=P_vP_u=0\qquad(u\sim v).
+\end{equation}
+An $r$-clique implies $\dim V\ge rd$. At equality the idempotents
+on each $r$-clique sum to $I$.
+\end{lemma}
+\begin{proof}
+Factor a fitting matrix of rank $n$ through $V=K^n$, writing its
+blocks as $D_{uv}=Y_uX_v$ with $X_v:K^d\to V$ and $Y_u:V\to K^d$.
+Since $Y_vX_v=I_d$, the maps $P_v=X_vY_v$ are idempotents of rank
+$d$, and \eqref{eq:edge} holds. Conversely, choose isomorphisms
+$X_v:K^d\to\im P_v$ and put $Y_v=X_v^{-1}P_v$. Then $Y_uX_v$
+are the blocks of a fitting matrix of rank at most $\dim V$.
+On a clique the images form a direct sum, since applying $P_v$
+to a relation gives its component at $v$. When the images span
+$V$, the sum of the idempotents acts as the identity on $V$.
+\end{proof}
+
+For $r=2$, the idempotents on the ends of each edge are complementary
+in dimension $2d$. On an odd cycle we would have $P_v=I-P_v$,
+which is impossible on $\im P_v$ in any characteristic. Thus for a
+graph with an edge, attainment of $2d$ even once for fitting rank
+implies bipartiteness and attainment in every size in all three
+models. For the stronger lower bound $2+1/k$ on the ratio of
+fitting rank to $d$ in the presence of an odd cycle of length
+$2k+1$, see Ganz~\cite[Proposition~3.3]{Arithmetic}.
+
+Fix an integer $r\ge3$ for the following constructions.
+We start the construction with a clique of vertices
+$e_0,\ldots,e_{r-1}$. In dimension $rd$ we have
+\[
+ V=\bigoplus_{j=0}^{r-1} E_j,\qquad E_j=\im P_{e_j}.
+\]
+To restrict a vertex to a set of indices $J$, we join it to all
+$e_j$ with $j\notin J$. By \eqref{eq:edge}, the block rows and
+columns of its idempotent outside $J$ vanish.
+For the colorings, we give $e_j$ the palette $\{j\}\times[d]$,
+where $[d]=\{1,\ldots,d\}$. We sometimes use one color $*$ outside
+all these palettes.
+
+\subsection{Representing a number}
+We will use a separate collection of vertices for each integer
+variable between $0$ and $d$. The edges within this collection
+allow us to read the same rank on three different summands of $V$.
+
+\begin{construction}\label{con:var}
+For a variable $A$, take six vertices $Q_{ij}(A)$, one for each
+ordered pair of distinct indices in $\{0,1,2\}$. Restrict each
+$Q_{ij}(A)$ to $\{i,j\}$. Join $Q_{01}(A),Q_{12}(A),Q_{20}(A)$
+in a triangle, and join each of the three vertices to $Q_{ji}(A)$
+with the reversed indices.
+\end{construction}
+
+Write $I_j$ for the identity of $E_j$. We use the same notation for
+a vertex $Q_{ij}(A)$ and its idempotent when writing blocks.
+
+\begin{lemma}\label{lem:var}
+In dimension $rd$, there are idempotents $A_j$ on $E_j$ for
+$j=0,1,2$ of a common rank $a$ such that, on $E_i\oplus E_j$,
+\begin{equation}\label{eq:variable}
+ Q_{ij}(A)=(I_i-A_i)\oplus A_j .
+\end{equation}
+For any $S_A\subseteq[d]$ of cardinality $a$, a $d$-fold coloring
+of Construction~\ref{con:var} is given by
+\begin{equation}\label{eq:palette}
+ Q_{ij}(A)\longmapsto
+ \big(\{i\}\times([d]\setminus S_A)\big)\cup
+ \big(\{j\}\times S_A\big).
+\end{equation}
+The additional edge $Q_{01}(A)\sim e_0$ requires $a=d$ and is
+satisfied in \eqref{eq:palette} for $S_A=[d]$.
+\end{lemma}
+\begin{proof}
+The triangle together with $e_3,\ldots,e_{r-1}$ is an $r$-clique.
+In the sum of its idempotents each off-diagonal block can occur in
+at most one term. Since the sum is $I$, all such blocks vanish.
+Let $A_j$ be the block on $E_j$ of the triangle vertex whose
+second index is $j$. The other triangle vertex meeting $E_j$ has
+block $I_j-A_j$. This proves \eqref{eq:variable} on the triangle.
+Each reversed pair together with the $r-2$ remaining clique vertices
+is another $r$-clique, giving \eqref{eq:variable} on the reverse
+vertices. Now
+\[
+ d=d-\rk A_i+\rk A_j
+\]
+for each pair. The colors in \eqref{eq:palette} are disjoint on
+each edge because the two sets on any shared index are complementary.
+The additional edge requires $I_0-A_0=0$, and the corresponding
+set of colors on index zero is empty when $S_A=[d]$.
+\end{proof}
+
+We refer to $a$ as the value of $A$. For a coloring of the form
+\eqref{eq:palette}, this means $a=|S_A|$. It will be important that
+two variables of the same value may use different subsets of $[d]$.
+
+\begin{lemma}\label{lem:compare}
+Add a vertex restricted to $\{0,1\}$ adjacent to $Q_{02}(A)$ and
+$Q_{21}(B)$. In dimension $rd$ we have $a\ge b$. Conversely,
+whenever $a\ge b$, any choices in \eqref{eq:palette} for $A$ and
+$B$ extend to the added vertex without using $*$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:edge} and \eqref{eq:variable}, the new image lies in
+$\im A_0\oplus\ker B_1$. Thus $d\le a+d-b$. For the coloring
+we may choose any $d$ of the $a+d-b$ positions in $S_A$ on
+index zero and outside $S_B$ on index one.
+\end{proof}
+
+\subsection{An addition with one color to spare}
+By applying Lemma~\ref{lem:compare} in both directions, we can
+require equality of two values. To impose an equation $a+b=c$,
+we take three fresh variables $A,B,C$ as in
+Construction~\ref{con:var} and require their values to equal the
+respective arguments of the equation by these comparisons.
+In particular, doubling uses two distinct variables of the same
+value. The following edges concern only the three fresh variables
+and a new vertex.
+
+\begin{construction}\label{con:add}
+Add the edges
+\begin{equation}\label{eq:three}
+ Q_{20}(A)\sim Q_{01}(C),\qquad
+ Q_{20}(B)\sim Q_{01}(C),\qquad
+ Q_{10}(A)\sim Q_{20}(B).
+\end{equation}
+Add a vertex $P$ restricted to $\{0,1,2\}$ adjacent to
+$Q_{02}(A),Q_{01}(C),Q_{20}(B)$.
+\end{construction}
+
+The edges in \eqref{eq:three} force $a+b\le c$. The vertex $P$
+forces $c\le a+b$ and is the only vertex that may need the extra
+color.
+
+\begin{lemma}\label{lem:add}
+In dimension $rd$, Construction~\ref{con:add} requires $a+b=c$.
+A coloring of the variables representing the arguments as in
+\eqref{eq:palette} extends over the construction and its comparisons
+when $c=a+b$, and also when $c=a+b+1$ if $*$ is available.
+\end{lemma}
+\begin{proof}
+Each pair in \eqref{eq:three} shares only index zero.
+Thus
+\[
+ (I_0-C_0)A_0=(I_0-C_0)B_0=0,\qquad A_0B_0=0.
+\]
+We have $\im A_0\oplus\im B_0\subseteq\im C_0$, hence $a+b\le c$.
+Write $P$ also for its idempotent. Consider the block on $E_0$
+of $Q_{02}(A)$, on $E_1$ of $Q_{01}(C)$ and on $E_2$ of
+$Q_{20}(B)$. By \eqref{eq:edge},
+\[
+ \im P\subseteq \im A_0\oplus\ker C_1\oplus\im B_2.
+\]
+Consequently $d\le a+d-c+b$.
+
+For the converse choose disjoint $S_A,S_B\subseteq S_C$ of the
+prescribed sizes. These choices satisfy \eqref{eq:three}, and
+the comparisons extend by Lemma~\ref{lem:compare}. At $P$ use
+\[
+ \big(\{0\}\times S_A\big)\cup
+ \big(\{1\}\times([d]\setminus S_C)\big)\cup
+ \big(\{2\}\times S_B\big).
+\]
+At indices $0,1,2$ the forbidden sets are respectively
+\[
+ S_A^c\cup S_C^c\cup S_B,\qquad S_C,\qquad S_A\cup S_B^c,
+\]
+with complements in $[d]$. Thus all $d-(c-a-b)$ chosen positions
+are allowed, and we add
+$*$ exactly when $c=a+b+1$.
+\end{proof}
+
+\section{Binary expansions and regular graphs}\label{sec:binary}
+We now use the additions of Section~\ref{sec:rank} to express
+membership in $M$ with $O(L)$ equations. The order in which we
+evaluate the sums will also give the ordering in \eqref{eq:metric}.
+
+\subsection{Multiplication by a generator}
+The binary calculation is the one in
+Ganz~\cite[proof of Theorem~5.1]{Coding}. We specify the variables
+because we will use the same graph with both exact and rounded
+values.
+
+\begin{construction}\label{con:binary}
+For $i=1,\ldots,s$ introduce a variable of value $x_i$.
+To compute $k_ix_i$, begin with $x_i$ for the leading binary digit
+of $k_i$. For each subsequent digit, double the current value by
+an addition. If the digit is one, add $x_i$ to this double.
+Use a new variable for the output of each addition.
+Keep the first product as a partial sum, and add each subsequent
+product to the partial sum as soon as it is obtained.
+Require the last sum to have value $d$ by Lemma~\ref{lem:var}.
+Use the same clique $e_0,\ldots,e_{r-1}$ throughout, and implement
+each addition by Construction~\ref{con:add} with its comparisons.
+\end{construction}
+
+For $k_1=5$ the variables represent the formal multiples
+$x_1,2x_1,4x_1,5x_1$. At $d=3$ their rounded values are
+$0,1,2,3$ respectively. The first and last additions each
+need the extra color.
+
+\begin{proposition}\label{prop:binary}
+The graph in Construction~\ref{con:binary} satisfies \eqref{eq:main}.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:fit} we need dimension at least $rd$.
+In dimension $rd$, Lemmas~\ref{lem:var}--\ref{lem:add} imply
+\[
+ d=\sum_{i=1}^s k_ix_i,\qquad x_i\in\N.
+\]
+Conversely, if $d\in M$, choose such a sum. Every intermediate
+value is at most $d$, and we may use \eqref{eq:palette} with
+arbitrary sets of the prescribed sizes on the variables of the
+calculation. By Lemma~\ref{lem:add} we can extend over each
+addition with $rd$ colors.
+
+For an arbitrary $d$, take $k=k_1$. To the variable representing
+the formal multiple $j x_1$, assign $\lfloor jd/k\rfloor$.
+Do this also for intermediate doubles.
+The first product then has value $d$. Give all subsequent
+products and their intermediate variables value zero and all
+partial sums value $d$. Since
+\[
+ \lfloor u+v\rfloor-\lfloor u\rfloor-\lfloor v\rfloor
+ \in\{0,1\},
+\]
+each addition satisfies one of the two coloring hypotheses in
+Lemma~\ref{lem:add}. No two vertices $P$ used for different
+additions are adjacent, so the same $*$ suffices throughout.
+Together with \eqref{eq:chain} and $h_d(\overline H,K)\le\chi_d(H)$
+over every field $K$, these bounds prove \eqref{eq:main}.
+\end{proof}
+
+\subsection{A regular graph with an ordering by layers}
+Some vertices in Construction~\ref{con:binary}, including the
+initial clique vertices, can have arbitrarily large degree.
+For ordinary $r$-coloring, Emden-Weinert, Hougardy and
+Kreuter~\cite[proof of Theorem~1.4]{EHK} obtained the maximum
+degree bound $r-1+\lceil\sqrt r\rceil$ by distributing edges among
+common neighbors of an $(r-1)$-clique. Molloy and
+Reed~\cite[\S1.2]{MoR} call the resulting configuration an
+$r$-reducer. In the setting of graph representations,
+Nunley~\cite[\S6.3]{N} splits the incidences of a vertex around
+a cycle using a private edge with three common neighbors at
+$r=3$. We order the incidences linearly and allow an edge from
+the preceding group of common neighbors to each clique vertex.
+This preserves the degree bound and lets us keep consecutive
+incidences in the same or adjacent layers.
+
+We first describe the input to this modification. A graph is
+given as a union of connected subgraphs $H_1,\ldots,H_q$, called
+layers, each containing at least one edge. A vertex occurs in
+consecutive layers, and a specified vertex occurs in every layer. Edges may be repeated
+in different layers. Let $b$ bound the number of edges of each
+layer.
+
+\begin{lemma}\label{lem:split}
+Suppose that a graph $H$ given in this way satisfies
+\eqref{eq:main}. There is a connected
+$\Delta$-regular graph $H'$ satisfying \eqref{eq:main} for the
+same $M$, where $\Delta=r-1+\lceil\sqrt r\rceil$.
+Its vertices partition into $q$ nonempty connected layers of
+size at most $B=B(r,b)$, with edges only within layers or between
+consecutive layers. Its vertices admit an ordering satisfying
+\eqref{eq:metric} with constant $2B$.
+\end{lemma}
+\begin{proof}
+We first split the incidences, then complete the degrees within
+each layer.
+
+\par\noindent\textbf{Step 1. Splitting the incidences.}
+Put $t=\lceil\sqrt r\rceil$. For each vertex $v$ list all its
+incidences with edges in order of layer, counting repetitions.
+For the specified vertex insert one extra occurrence in every
+layer. Assign no old edge to this occurrence. For each occurrence take a separate
+$(r-1)$-clique and $t$ further vertices, called terminals,
+adjacent to the whole clique. Replace each old edge occurrence
+by the edge between the first terminals at its two ends.
+
+For each occurrence except the last in a list, join its terminals
+to the next clique in that list by one edge to each of the $r-1$
+clique vertices. Use at most $t-1$ such edges from the first
+terminal and at most $t$ from each of the others. This is possible
+since $t^2-1\ge r-1$. The terminal degrees are at most $r-1+t$
+and the clique degrees at most $r-2+t+1$. We have a simple graph
+since each edge occurrence uses its own pair of first terminals.
+
+At dimension $rd$, all terminals of an occurrence have the same
+idempotent by Lemma~\ref{lem:fit}, namely $I$ minus the sum on
+its clique. Let $P,Q$ be these common idempotents at two
+consecutive occurrences. By the edges to the next clique,
+\[
+ P(I-Q)=(I-Q)P=0.
+\]
+Hence $PQ=QP=P$. We have $\im P\subseteq\im Q$ and the ranks
+are equal, so $PQ=Q$ and $P=Q$. Thus a representation in
+dimension $rd$ gives one on $H$. A smaller dimension is impossible
+by the new $r$-cliques. Conversely, any $d$-fold coloring of $H$
+with at least $rd$ colors extends by using the old sets on all
+corresponding terminals and disjoint $d$-sets of remaining colors
+on each clique.
+
+The occurrences of a vertex in any one layer form a connected
+subgraph. By connectedness of the old layer the whole new layer
+is connected. Each list meets an interval of layers without gaps,
+and the specified list joins every two successive layers.
+
+\par\noindent\textbf{Step 2. Completing the degrees.}
+Take two copies of the split graph. For each vertex $v$ of
+the split graph and each unit of $\Delta-\deg(v)$, take a new
+copy of $K_{\Delta,\Delta}$ with one edge removed. Join its two
+deficient vertices to the two copies of $v$, one to each.
+All degrees are now $\Delta$. We keep every attachment in the
+layer of $v$. In every layer the first terminal of the extra
+occurrence had degree at most $\Delta-1$, so the doubled layer
+is connected.
+
+We can restrict any representation to one split copy. For the
+upper bound color the two copies identically, and use two disjoint
+$d$-sets avoiding the colors at $v$ on the two sides of its
+attachment. There are enough colors since $r\ge3$.
+Thus \eqref{eq:main} holds on $H'$.
+
+There were at most $2b+1$ occurrences per layer before doubling.
+Since every attachment has $2\Delta$ vertices, the final layer
+sizes are bounded by a constant $B=B(r,b)$. Order the vertices
+by layer, breaking ties arbitrarily. The indices at the ends of
+an edge differ by at most $2B-1$. Conversely, two consecutive
+vertices in this order lie in a connected subgraph on at most
+$2B$ vertices formed by one or two layers. Applying the triangle
+inequality along shortest paths and along the ordering gives
+\eqref{eq:metric}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use one layer for each input, each addition and the final test
+in Construction~\ref{con:binary}. Include the fixed clique in
+every layer. Include the vertices and edges of
+Construction~\ref{con:var} for each variable from its introduction
+through its last use, repeating them in each intervening layer.
+The copies and comparisons internal to an addition occur only
+in its layer.
+
+During a multiplication we retain only the accumulated sum, the
+current input, the current multiple and the new output, besides
+the vertices internal to one operation. Thus the number of edges
+per layer is bounded in terms of $r$. Each $Q_{ij}$ is adjacent
+to at least one fixed clique vertex, and every comparison vertex
+and every $P$ has a neighbor among the $Q_{ij}$. Hence each
+layer is connected. The clique vertex $e_0$ occurs throughout.
+Since each digit requires at most two additions, there are
+$O(L)$ layers. The conclusion follows from
+Proposition~\ref{prop:binary} and Lemma~\ref{lem:split}.
+\end{proof}
+
+\section{Optimal multicolorings on graphs of bounded treewidth}\label{sec:tree}
+The order estimate of Theorem~\ref{thm:main} is useful for a short
+list of generators. The minimal list itself can be exponentially
+long. We bound every entry and the start of periodicity by
+decomposing an optimal multicoloring into colorings of smaller
+sizes. We then construct graphs with exponentially many generators.
+
+\subsection{Counting restrictions of independent sets}
+Recall that a tree decomposition of $H$ consists of a tree $T$
+with bags $B_u\subseteq V(H)$ for $u\in V(T)$. Each edge of $H$
+lies in some bag, and the nodes whose bags contain a given vertex
+form a nonempty connected subtree. The treewidth is the minimum
+of $\max_u |B_u|-1$ over such decompositions.
+In particular, taking unions of consecutive layers in
+Lemma~\ref{lem:split} as bags on a path gives treewidth at most
+$2B-1$ (take the whole layer if there is only one).
+
+We use the local consistency equations for assignments on bags,
+as in the extended formulation of Kolman and
+Kouteck\'y~\cite[\S\S2.2--2.3]{KK}. Here an assignment is an
+independent set, and we must keep track of integer multiplicities
+at a given size $d$.
+
+For each $u$ write $\mathcal I_u$ for the independent subsets
+of $B_u$, including the empty set. Fix a node $u(v)$ with
+$v\in B_{u(v)}$ for each vertex $v$. For a real parameter $z\ge0$
+consider nonnegative real variables $y_{u,S}$ for $S\in\mathcal I_u$
+satisfying
+\begin{align}
+ \sum_{\substack{S\in\mathcal I_u\\ S\cap J=U}} y_{u,S}
+ &=\sum_{\substack{S\in\mathcal I_{u'}\\ S\cap J=U}} y_{u',S}
+ &&(uu'\in E(T),\ J=B_u\cap B_{u'},\ U\subseteq J),\label{eq:agree}\\
+ \sum_{\substack{S\in\mathcal I_{u(v)}\\ v\in S}} y_{u(v),S}
+ &=z &&(v\in V(H)).\label{eq:cover}
+\end{align}
+Summing \eqref{eq:agree} over $U$ shows that the total
+$\tau(y)=\sum_{S\in\mathcal I_u}y_{u,S}$ is the same in every bag.
+
+\begin{lemma}\label{lem:bags}
+A $d$-fold coloring with a palette of size $m$ exists if and only
+if \eqref{eq:agree}--\eqref{eq:cover} have a nonnegative integer
+solution with $z=d$ and $\tau(y)=m$.
+\end{lemma}
+\begin{proof}
+Given a coloring, let $y_{u,S}$ count colors used on precisely
+$S$ within $B_u$. For the converse, at a root of the tree distribute
+the $m$ colors among the independent subsets according to the given
+counts. Proceed from parent to child. For each subset $U$ of the
+intersection of the two bags, the colors whose restriction to
+the intersection is $U$ can be distributed among the child's sets
+restricting to $U$ by \eqref{eq:agree}. Thus a vertex has the same
+color set in all bags containing it. Its size is $d$ by
+\eqref{eq:cover}, and adjacent vertices have disjoint color sets
+because they occur together in a bag.
+\end{proof}
+
+\subsection{Denominators and periodicity}
+We first bound the denominators of the vertices of the polyhedron
+given by \eqref{eq:agree}--\eqref{eq:cover} at $z=1$. For the
+periodicity bound we need vertices that need not minimize the total
+number of colors.
+
+Let $H$ have $n\ge1$ vertices and treewidth at most an integer
+$w\ge0$. Take a tree decomposition of width at most $w$ with
+the fewest bags. There are at most $n$ bags. Indeed, no bag is contained
+in an adjacent bag, since we could contract the corresponding
+edge. After rooting the tree, each bag thus contains a vertex
+appearing there for the first time, and these vertices are distinct.
+Put
+\begin{equation}\label{eq:det}
+ N=\sum_u|\mathcal I_u|\le n2^{w+1},\qquad
+ D=\left\lfloor 2^{(n-1)2^w+nw/2}\right\rfloor.
+\end{equation}
+Write $P$ for the polyhedron of nonnegative real solutions at $z=1$.
+
+\begin{lemma}\label{lem:denom}
+Every vertex $y$ of $P$ has $qy\in\N^N$ for some integer $1\le q\le D$.
+Moreover, the minimum of $\tau$ on $P$ is $\chi_f(H)$, and
+$\mu=\min(M_r(H)\setminus\{0\})\le D$ for $r=\chi_f(H)$.
+\end{lemma}
+\begin{proof}
+At a vertex the columns of the equations indexed by positive
+entries are independent, since otherwise we could perturb in
+both directions in their kernel. Choose an invertible square
+submatrix on these columns and let $q$ be its absolute determinant.
+By Cramer's rule $qy$ is integral.
+
+We bound the product of the row norms in Hadamard's inequality.
+Each of the $n$ rows of \eqref{eq:cover} has at most $2^w$ ones.
+For a tree edge with $|J|=j$, each of the $2^j$ rows of
+\eqref{eq:agree} has at most $2^{w+2-j}$ nonzero entries, each
+$1$ or $-1$. Since $j\le w$ by minimality of the decomposition,
+the contribution of this edge to $\log_2 q$ is at most
+\[
+ 2^j(w+2-j)/2\le 2^w .
+\]
+Since there are at most $n-1$ edges, we obtain
+$\log_2 q\le(n-1)2^w+nw/2$, as required.
+
+Every $d$-fold coloring gives a point of $P$ by dividing its
+counts by $d$. Conversely, $\tau$ attains its minimum at some
+vertex $y$ since the sublevel sets are bounded by
+$0\le y_{u,S}\le\tau(y)$. By Lemma~\ref{lem:bags}, $qy$ gives
+a $q$-fold coloring with $q\tau(y)$ colors. This proves both
+assertions about the minimum.
+\end{proof}
+
+Li~\cite[proof of Lemma~4.1]{Li} uses Dickson's lemma on the
+multiplicities of independent sets to decompose colorings of a fixed
+nonbipartite graph into colorings from a finite list.
+Using the bag counts, we obtain a bound on the sizes needed for
+an optimal coloring. We may change the color sets while keeping
+the palette size fixed.
+
+\begin{lemma}\label{lem:decompose}
+For each $d\ge1$ one can write $d=b+\sum_{i=1}^l q_i$, where
+$0\le b<ND$, $1\le q_i\le D$ and
+\[
+ \chi_d(H)=\chi_b(H)+\sum_{i=1}^l\chi_{q_i}(H),
+\]
+with $\chi_0(H)=0$.
+\end{lemma}
+\begin{proof}
+Take the integral counts $x$ of an optimal $d$-fold coloring.
+Some bag $u$ has $x_{u,\varnothing}=0$. Otherwise we could
+subtract one from the empty set count in every bag, preserving
+both sets of equations. By Lemma~\ref{lem:bags} we would
+have a coloring with one fewer color.
+
+The face of $P$ with $y_{u,\varnothing}=0$ is bounded. Indeed,
+the sum of the counts of sets containing $v$ is one in every
+bag containing $v$, by \eqref{eq:agree} and connectedness of
+these bags. Thus $\tau(y)\le |B_u|$ on the face.
+Since $x/d$ belongs to this face, by Carath\'eodory's theorem
+we have
+\[
+ x=\sum_{j=1}^a\lambda_j y_j,\qquad
+ \lambda_j\ge0,\qquad\sum_j\lambda_j=d,
+\]
+where the $y_j$ are vertices of $P$ and $a\le N$ since the face
+lies in a coordinate hyperplane. Choose $m_j\le D$ with $m_jy_j$
+integral by Lemma~\ref{lem:denom}. Subtract
+$\lfloor\lambda_j/m_j\rfloor$ copies of $m_jy_j$ for each $j$.
+The remainder is integral and nonnegative with parameter
+\[
+ b=\sum_j(\lambda_j-m_j\lfloor\lambda_j/m_j\rfloor)<ND.
+\]
+If $b=0$ the remainder is zero. By Lemma~\ref{lem:bags} the
+subtracted vectors and the remainder give colorings whose
+palette sizes sum to $\chi_d(H)$. Each must be optimal since
+we can combine them on disjoint palettes. Take the $q_i$ to be
+the sizes $m_j$ with the indicated multiplicities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+We use Lemma~\ref{lem:decompose} to bound the irreducible elements
+and the start of periodicity, then give the examples.
+
+\par\noindent\textbf{Step 1. The upper bounds.}
+If $d>ND$ and $e_d=0$, then every positive summand in
+Lemma~\ref{lem:decompose} has zero excess, since the excesses
+are nonnegative and add to $e_d$. There are at least two such
+summands, so $d$ is reducible. Moreover, there are at most
+$\mu$ irreducible elements, where $\mu$ is the least positive
+element of $M_r(H)$. Indeed, the larger of two positive elements
+in one residue class modulo $\mu$ is the smaller plus a positive
+multiple of $\mu$.
+
+Now suppose $d\ge (N+\mu-1)D$. Then $l\ge\mu$ since
+$d=b+\sum_iq_i<ND+lD$. Among the first $\mu+1$
+partial sums of the $q_i$, including zero, two coincide modulo
+$\mu$. The intervening terms sum to $a\mu$ for some $a\ge1$.
+They use at least $ra\mu$ colors. Replace their colorings by
+$a-1$ copies of an optimal $\mu$-fold coloring. This gives
+\[
+ \chi_{d-\mu}(H)\le \chi_d(H)-r\mu .
+\]
+The reverse inequality follows by adding one $\mu$-fold coloring.
+Thus $e_d$ is periodic modulo $\mu$ from $(N+\mu-1)D$ onward.
+For any $q\in M_r(H)$ we have $e_{d+q}\le e_d$. On the periodic
+tail addition of $q$ permutes the residues modulo $\mu$, so this
+inequality is equality. The residues of these $q$ generate the
+subgroup of multiples of $g$ modulo $\mu$. Hence $g$ is a period
+on the same tail. Conversely, for any eventual period $p$, take
+a sufficiently large multiple $d$ of $\mu$. Both $d$ and $d+p$
+belong to $M_r(H)$, so $g$ divides $p$. Lemma~\ref{lem:denom}
+gives $\mu\le D$. By \eqref{eq:det}, both $ND$ and $(N+\mu-1)D$
+are at most $2^{A_wn}$ for a constant depending only on $w$.
+
+\par\noindent\textbf{Step 2. Exponentially many generators.}
+Set $k=2^h$. In place of the list of products in
+Construction~\ref{con:binary}, use $h$ doublings and impose
+\[
+ z=kx,\qquad z+y=d,\qquad y\le z.
+\]
+For the nonnegative integer variables $x,y,z$, impose $z+y=d$
+by applying Lemma~\ref{lem:var} to the output of the addition
+and impose $y\le z$ by Lemma~\ref{lem:compare}. At equality in the
+clique bound we must have $z>0$, so $d\ge k$. For $d\ge k$, take
+$x=\lfloor d/k\rfloor$ and $y=d-kx<k\le z$. This gives a
+coloring with $rd$ colors. For $d<k$ use the rounded doubles
+$\lfloor 2^j d/k\rfloor$ for $0\le j\le h$ and $y=0$.
+Now $z=d$ and the last sum is exact. As in
+Proposition~\ref{prop:binary}, $rd+1$ colors suffice.
+The inequality needs just one further layer in the construction
+of Theorem~\ref{thm:main}, retaining $y$ and $z$ through that
+layer. Lemma~\ref{lem:split} gives the stated graph of order
+$O_r(h)$. The irreducible elements of its monoid are precisely
+$k,k+1,\ldots,2k-1$, since each $d\ge2k$ is $k+(d-k)$.
+For $M=k\N$ apply Theorem~\ref{thm:main} to the single generator $k$.
+\end{proof}
+
+\section{Equality on products of Kneser graphs}\label{sec:product}
+The constructions in Sections~\ref{sec:rank} and~\ref{sec:binary}
+use only the ranks of selected blocks of idempotents.
+We now give a family on which the entire system of idempotents
+can be determined at equality. We will use it for a second
+construction of graphs satisfying \eqref{eq:main}, without the
+order bound.
+
+\subsection{Common eigenspaces}
+The Kneser graph $\KG(n,k)$ has the $k$-subsets of an $n$-element
+set as vertices, with disjointness as adjacency.
+Stahl~\cite{Stahl} studied the multichromatic numbers of these
+graphs. Golovnev and Haviv~\cite[Theorem~1.6]{GH} proved, for
+example, that
+\[
+ p_d(\KG(n,2),\R)=\chi_d(\KG(n,2))
+ =\lceil d/2\rceil(n-4)+2d\qquad(n\ge4).
+\]
+We consider the sizes at which the clique bound is attained,
+allowing products with different subset sizes.
+
+\begin{definition}\label{def:product}
+Let $\Omega$ be the disjoint union of sets $\Omega_1,\ldots,\Omega_s$
+with $|\Omega_i|=rk_i$, where $s,k_1,\ldots,k_s$ are positive
+integers and $r\ge3$ is an integer. Put
+\[
+ \mathcal S=\{S\subseteq\Omega:|S\cap\Omega_i|=k_i
+                    \text{ for every }i\}.
+\]
+The graph $G$ on $\mathcal S$ in which disjoint sets are adjacent
+is the direct product of the graphs $\KG(rk_i,k_i)$.
+\end{definition}
+
+In the coloring problem, the extremal independent sets in $G$
+are known. Frankl's bound~\cite[Theorem~1]{Frankl} on intersecting families
+in a direct product gives independence ratio $1/r$.
+By Geng, Wang and Zhang~\cite{GWZ} (see also
+\cite[Theorem~2.7]{XKG}), each maximum independent set is pulled
+back from a factor. By the equality case of the
+Erd\H{o}s--Ko--Rado theorem~\cite{EKR,HM}, since $rk_i>2k_i$,
+it consists of all $S$ containing a fixed label $a\in\Omega$.
+In a $d$-fold coloring with $rd$ colors, each color class has
+to be maximum by counting incidences. Thus each color corresponds
+to one label. Li~\cite[Lemma~5.2]{Li} classifies the colorings
+attaining the fractional chromatic number for products of
+$\KG(n_i,k_i)$ with $n_i>2k_i>0$. In our setting, the multiplicity
+of a label is constant within each $\Omega_i$, so the attainable
+sizes are exactly the sums $\sum_i k_iw_i$ with $w_i\in\N$.
+
+For general fitting matrices there is no given basis playing the
+role of the colors. We show that the same incidence patterns
+describe a direct sum decomposition. Besides vanishing products on edges, we require that
+the idempotents sum to $I$ on partitions of $\Omega$ into members
+of $\mathcal S$. Such partitions are exactly the $r$-cliques, and
+any disjoint pair in $\mathcal S$ extends to one by partitioning
+the unused elements separately in each $\Omega_i$.
+
+\begin{theorem}\label{thm:rigid}
+Let $V$ be a vector space over any field $K$. Suppose that
+idempotents $P_S$ on $V$, indexed by $\mathcal S$ in
+Definition~\ref{def:product}, satisfy
+\[
+ P_SP_T=0\quad(S\cap T=\varnothing),\qquad
+ \sum_{S\in\mathcal P}P_S=I
+ \quad\text{for every partition $\mathcal P\subseteq\mathcal S$
+ of $\Omega$}.
+\]
+There is a unique decomposition $V=\bigoplus_{a\in\Omega}V_a$
+such that
+\begin{equation}\label{eq:joint}
+ P_S|_{V_a}=
+ \begin{cases} I|_{V_a}& a\in S,\\ 0&a\notin S.\end{cases}
+\end{equation}
+If all $P_S$ have the same finite rank $d$, then
+$\dim V_a=w_i$ is constant on each $\Omega_i$ and
+$d=\sum_i k_iw_i$. If the $P_S$ are orthogonal projections over
+$\R$ or $\C$, the decomposition is orthogonal.
+\end{theorem}
+
+The proof uses intersections with one fixed vertex. Intersections
+of size one also occur in the dimension estimates of Golovnev
+and Haviv~\cite[proof of Lemma~2.2]{GH}. Here we first obtain
+additivity on all subsets of that vertex.
+
+\begin{proof}
+Fix $T\in\mathcal S$ and $x\in\im P_T$. We first decompose $x$
+and then show that its summands satisfy \eqref{eq:joint}.
+
+\par\noindent\textbf{Step 1. Additivity on subsets of $T$.}
+For $J\subseteq T$, choose $S\in\mathcal S$ with $S\cap T=J$
+by filling each part from outside $T$. We claim that
+\[
+ f(J)=P_Sx
+\]
+is independent of the choice. Given two choices $S,S'$, take
+$U\in\mathcal S$ disjoint from both with $U\cap T=T\setminus J$.
+Indeed, if $j=|J\cap\Omega_i|$, we need $j$ elements outside
+$T\cup S\cup S'$ in $\Omega_i$, and at least
+\[
+ rk_i-k_i-2(k_i-j)=(r-3)k_i+2j
+\]
+are available. In a partition extending $S,U$, every other member
+is disjoint from $T$ and hence its idempotent vanishes on $x$.
+The same holds for a partition extending $S',U$. Therefore
+$P_Sx=x-P_Ux=P_{S'}x$.
+
+For disjoint $J,L\subseteq T$, choose disjoint representatives
+$S,U$ meeting $T$ in $J,L$, respectively. There are at least
+$2k_i$ elements outside $T$ in each part. Repartition $S\cup U$
+into $S',U'\in\mathcal S$ so that $S'$ contains $J\cup L$.
+This is possible since $J\cup L\subseteq T$. The pairs admit
+the same completion to a partition, so
+\[
+ P_S+P_U=P_{S'}+P_{U'}.
+\]
+Since $U'\cap T=\varnothing$, we have $f(J)+f(L)=f(J\cup L)$.
+In particular,
+\begin{equation}\label{eq:sum}
+ x=f(T)=\sum_{a\in T} f(\{a\}).
+\end{equation}
+
+\par\noindent\textbf{Step 2. The common eigenspaces.}
+Let $V_a$ be the space of vectors on which all $P_R$ act as in
+\eqref{eq:joint}. For $a\in T$ and $R$ avoiding $a$, we can
+choose a representative $S$ of $\{a\}$ disjoint from $R$ by
+filling from outside $T\cup R$, where each part has at least
+$k_i$ elements left. Hence $P_R f(\{a\})=0$. If $R$ contains $a$,
+every other member of a partition containing $R$ avoids $a$,
+so $P_R f(\{a\})=f(\{a\})$. We conclude that $f(\{a\})\in V_a$.
+
+By \eqref{eq:sum} and a partition of $\Omega$, the $V_a$ span
+$V$. For any two distinct labels $a,b$ there is a vertex containing
+$a$ and avoiding $b$. In a relation $\sum_b x_b=0$ with $x_b\in V_b$,
+fix $a$ and apply one such idempotent for each $b\ne a$ in
+succession. Only $x_a$ remains, so $x_a=0$. This proves directness
+without assuming commutativity. The same separation shows that
+in any decomposition satisfying \eqref{eq:joint} each summand
+must be the full indicated common eigenspace. For orthogonal
+projections, the eigenspaces for distinct labels are orthogonal
+by the same choice of a separating vertex.
+
+Finally $\im P_S=\bigoplus_{a\in S}V_a$. If all ranks are $d$,
+replace $a\in S$ by $b\notin S$ from the same part. Comparing
+the ranks before and after gives $\dim V_a=\dim V_b$.
+Counting dimensions in the integers gives
+$d=\sum_i k_iw_i$ in every characteristic.
+\end{proof}
+
+At dimension $rd$, Lemma~\ref{lem:fit} supplies precisely the
+partition identities needed in Theorem~\ref{thm:rigid}.
+
+\begin{corollary}\label{cor:product}
+On $G$ in Definition~\ref{def:product}, each quantity in
+\eqref{eq:main} equals $rd$ exactly when $d\in\sum_i k_i\N$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:rigid} gives necessity for every field, and
+\eqref{eq:chain} gives necessity for the subspace and coloring
+problems. For sufficiency, the sets $S\cap\Omega_i$ give a
+$k_i$-fold coloring with $rk_i$ colors. Take $w_i$ disjoint
+copies of these palettes when $d=\sum_i k_iw_i$.
+\end{proof}
+
+\subsection{Interpolating between disjoint color sets}
+For sizes outside the monoid, a product can require more than
+one extra color. For instance, setting $d=1$ and $n=8$ in
+the formula of Golovnev and Haviv~\cite[Theorem~1.6]{GH} gives
+$\chi_1(\KG(8,2))=(8-4)+2=6$, whereas $r=4$.
+We finish by giving a modification that works for any graph
+with a clique and one attaining size. As in the incidence
+construction of Nunley~\cite[Section~6.3]{N}, we use a common
+clique to impose equality on neighboring positions. With one
+extra color we can change a single color at each step.
+
+\begin{proposition}\label{prop:interpolate}
+Let $r\ge3$ be an integer. Let $G$ contain an $r$-clique and admit an $m$-fold coloring
+with $rm$ colors for some $m\ge1$. There exists a graph $H$
+containing an $r$-clique with $\chi_d(H)\le rd+1$ for every $d$.
+For each of the minima in \eqref{eq:main} separately, the sizes
+attaining $rd$ are the same for $G$ and $H$.
+\end{proposition}
+\begin{proof}
+Replace each vertex $v$ by vertices $v_0,\ldots,v_m$.
+For each $j=1,\ldots,m$ add a private $(r-1)$-clique adjacent
+to both $v_{j-1}$ and $v_j$. For every edge $uv$ of $G$, add
+$u_0v_m$ and $v_0u_m$.
+
+In dimension $rd$ the two idempotents at consecutive positions
+are equal, since each is the complement of the sum on the
+common clique. In a coloring with $rd$ colors the two color
+sets likewise coincide. Thus we recover a representation or
+coloring of $G$. Conversely, repeat the old assignment at all
+positions of a vertex. For its private cliques, partition the
+remaining colors into $r-1$ sets of size $d$, or decompose the
+kernel of its idempotent into $r-1$ subspaces of dimension $d$
+and use the corresponding projections, extended by zero on the
+image. For orthogonal projections take an orthogonal decomposition.
+This proves preservation of the attaining sizes.
+
+For $0<b<m$, use the same sequence of $b$-sets at every vertex
+of $G$, starting with $\{1,\ldots,b\}$ and replacing $j$ by
+$b+j$ at step $j$ for $1\le j\le b$. Keep the set constant
+afterwards. The two extreme sets are disjoint. Consecutive
+sets have union of size at most $b+1$, leaving at least
+$(r-1)b$ of the $rb+1$ colors available for each private clique.
+For $d=qm+b$ with $0\le b<m$, use $q$ copies of the exact
+$m$-fold coloring and, if $b>0$, this $b$-fold coloring on a
+disjoint palette.
+\end{proof}
+
+Applying Proposition~\ref{prop:interpolate} to
+Corollary~\ref{cor:product} with $m=k_1$ gives \eqref{eq:main}.
+The common eigenspace decomposition concerns the original product.
+In the modified graph, one can choose decompositions of the same
+kernel independently at different steps.
+
+\paragraph{Formal scope.}
+The Lean 4.36.0 library \texttt{Multicoloring} contains a proof
+of the classification in terms of \eqref{eq:main}.
+In \texttt{Kneser.classification} the graph is finite, simple
+and undirected, and the choice of graph precedes the choice of field.
+The proof uses the product and interpolation of
+Section~\ref{sec:product}. It formalizes the decomposition of each
+image into independent common eigenspaces and the resulting rank
+calculation. For the product itself, \texttt{Kneser.product\_minima}
+gives the criterion of Corollary~\ref{cor:product} for each minimum
+separately.
+
+For $r=4$ a separate construction gives a $5$-regular graph.
+In the example \texttt{Kneser.six\_not\_twenty}, the bound $4d$
+is attained in all three models exactly when $6$ divides $d$.
+In particular, a $6$-fold coloring uses just $24$ colors, whereas
+$h_{20}(\overline H,\mathbb Q)>80$.
+
+For $r=3$ the library also contains a proof by addition of ranks.
+The theorems \texttt{Arithmetic.periods} and
+\texttt{Arithmetic.transient} give the exact periods and onset
+for two families of bounded pathwidth before regularization.
+In both variants, the vertices for each variable include three
+additional vertices indexed by the pairs $(i,i)$. In the second
+family the condition $y\le z$ is written as $y+b=z$ with $b\ge0$.
+The general order, degree, connectivity and distance assertions
+of Theorem~\ref{thm:main} and the upper bounds for bounded
+treewidth in Theorem~\ref{thm:tree} have written proofs and
+remain outside the formalization.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out the mathematical exploration, proof
+development, formalization, computational checks and writing under
+the author's direction. No human has verified the results or the
+correspondence between the formal statements and the manuscript.
+The exposition and the separate computational checks are outside
+the formal verification.
+
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

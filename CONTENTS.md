@@ -152,3 +152,19 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/015-row-column-mines/pap
 The graph preserves all simultaneously routable terminal demands up to a factor of $1+\varepsilon$. Its size depends only on the terminal count and the tolerance. Lean verifies the existence, quality and size assertions and the finite transport theorem. The deterministic running-time assertion is not formalized.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/016-flow-transport/paper.pdf) · [Lean](lean/AutonomousMath/FlowTransport/) · [Checks](computational/016-flow-transport/) · [日本語](research_notes/016-flow-transport/) · [Citation](preprints/016-flow-transport/CITATION.cff)
+
+## 017 · Graph coloring and linear algebra
+
+[Prescribing the Sizes of Optimal Multicolorings and Graph Representations](preprints/017-multicoloring/)
+
+One graph realizes any prescribed nonzero additive submonoid of the nonnegative integers as the sizes attaining the optimum, with zero adjoined. For each integer rate $r\ge3$, multicoloring, orthogonal representations and fitting matrices over every field have the same minimum at each size. Lean verifies the common cost formula and examples with exponentially long periods or transients. The general size and geometry bounds and the treewidth upper bounds are proved in the paper.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/017-multicoloring/paper.pdf) · [Lean](lean/AutonomousMath/Multicoloring/) · [Checks](computational/017-multicoloring/) · [日本語](research_notes/017-multicoloring/) · [Citation](preprints/017-multicoloring/CITATION.cff)
+
+## 018 · Graph representations and group theory
+
+[Signed Word Equations and Attainment of Fractional Graph Ranks at Four](preprints/018-rank-four/)
+
+A graph on 274 vertices with independence number four has minimum fitting rank $4d+1$ over every field of characteristic different from two at each positive block size $d$. Minimization over fields and real or complex orthogonal representations of the complement give the same value. Lean verifies this example and classifies common attaining sizes for the signed word construction. The effective undecidability reduction and its geometric restrictions are proved in the paper.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/018-rank-four/paper.pdf) · [Lean](lean/AutonomousMath/RankFour/) · [Checks](computational/018-rank-four/) · [日本語](research_notes/018-rank-four/) · [Citation](preprints/018-rank-four/CITATION.cff)
