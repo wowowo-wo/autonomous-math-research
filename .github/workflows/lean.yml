@@ -30,6 +30,7 @@ jobs:
           - {result: "018", version: "4.36.0", flag: "--lean", mathlib: RankFour}
           - {result: "019", version: "4.36.0", flag: "--lean", mathlib: DimensionGrowth}
           - {result: "020", version: "4.36.0", flag: "--lean", mathlib: ComponentCosts}
+          - {result: "021", version: "4.36.0", flag: "--lean", mathlib: HellyGap}
     steps:
       - uses: actions/checkout@v4
         with:

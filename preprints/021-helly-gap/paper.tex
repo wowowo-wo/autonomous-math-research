@@ -1,0 +1,1252 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Equal Radii and the Helly Gap of a Graph}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\numberwithin{equation}{section}
+\title{Equal Radii and the Helly Gap of a Graph}
+\author{Ryo Fukano}
+\date{Research note 021 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Helly gap of a finite connected graph is the least integer
+we must add to all radii in any pairwise intersecting family of
+integer-radius balls to obtain a common vertex. Suppose that adding one
+suffices whenever the radii are equal. We prove that among such
+graphs on at most $n$ vertices the largest Helly gap has order
+$\log n$, even for planar bipartite graphs of maximum degree at
+most four. This answers the equal-radius questions of Dragan and
+Guarnera and of Chalopin, Chepoi, Dragan, Ducoffe, and Vax\`es
+in the negative. If adding one must also suffice for triples of
+arbitrary radii, the order becomes $\log\log n$ for general graphs.
+Testing families in which all but one radius agree determines
+the Helly gap within a factor of five.
+\end{abstract}
+
+\section{Introduction}
+A graph is Helly if every pairwise intersecting family of balls has a
+common vertex. Dragan, Ducoffe, and Guarnera
+\cite[Corollary~1]{DDG} proved that it suffices to test families
+in which all radii are equal. Suppose instead that we can guarantee
+a common vertex only after adding one to the common radius. How
+much must we add when the radii may differ?
+
+Let $G$ be a finite connected graph with the shortest path metric on
+vertices and unit edge lengths. Its Helly gap $\alpha(G)$, introduced
+by Dragan and Guarnera \cite{DG}, is the least nonnegative integer $h$
+such that every family of pairwise intersecting balls of integer radii
+has a common vertex after adding $h$ to each radius.
+Write $\beta(G)$ for the corresponding minimum when all the radii in
+the family are equal. For a nonempty set $S$ of vertices put
+$\rad_G S=\min_{v\in V(G)}\max_{x\in S}d(v,x)$. Then
+\begin{equation}\label{beta}
+ \beta(G)=\max_{\varnothing\ne S\subseteq V(G)}
+ \left(\rad_G S-\ceil{\diam S/2}\right).
+\end{equation}
+Indeed, $\ceil{\diam S/2}$ is the least common integer radius for
+pairwise intersection of balls centered at the points of $S$.
+
+We always have $\beta(G)\le\alpha(G)$, with equality when
+$\beta(G)=0$ by \cite[Corollary~1]{DDG}. Dragan and Guarnera
+\cite[Section~7]{DG} asked whether equality holds for all graphs.
+Their proposed formula uses
+$\floor{(2\rad_G S-\diam S)/2}$, which equals the difference
+in \eqref{beta}. Chalopin, Chepoi, Dragan, Ducoffe, and Vax\`es
+\cite[Section~8.2, Question~8.11]{CCDDV} asked the equivalent
+question for families of balls. They also considered the bound
+$\alpha(G)=O(\beta(G))$.
+
+We prove that $\alpha(G)$ can be arbitrarily large even when
+$\beta(G)=1$. More precisely, we determine the largest possible
+gap up to constant factors in terms of the diameter and the
+equal-radius bound.
+
+\begin{theorem}\label{main}
+For integers $D\ge2$ and $a\ge1$,
+\[
+ \max\{\alpha(G):\diam G\le D,\ \beta(G)\le a\}
+ \asymp a\log(1+D/a)
+\]
+with absolute comparison constants. The same estimate holds if one
+restricts the maximum to planar bipartite graphs of maximum degree at most four.
+\end{theorem}
+
+Our examples for large $D/a$ have $O(D^2)$ vertices, and three balls
+already require an enlargement of order $a\log(1+D/a)$.
+In particular, the largest gap on graphs of at most $n$ vertices
+with $\beta(G)\le1$ has order $\log n$. Indeed, we have
+$\diam G<n$ for the upper bound, and we can use $D$ proportional
+to $\sqrt n$ for the lower bound.
+What happens if we also test triples with arbitrary radii?
+Write $\tau(G)$ for the least enlargement that works for all such
+pairwise intersecting triples of integer radii.
+
+\begin{theorem}\label{size}
+For integers $n\ge4$ and $a\ge1$,
+\[
+ \max\{\alpha(G):|V(G)|\le n,\ \beta(G),\tau(G)\le a\}
+ \asymp a\log(1+\log(1+n/a))
+\]
+with absolute comparison constants.
+\end{theorem}
+
+For fixed $a$ this is of order $\log\log n$. For the upper bound
+we combine three vertices that satisfy a fixed smallest ball up
+to a given error. With an additional error of at most $3a$, the
+new vertex satisfies every constraint met by at least two of the
+three vertices. We prove a more general estimate in terms of
+the Vapnik--Chervonenkis (VC) dimensions of the ball system and its
+dual. In particular, for fixed $a$ the gap is bounded independently
+of $n$ in any class excluding a fixed minor.
+
+For a bound independent of the graph and the number of balls we
+allow a single exceptional radius. More precisely,
+let $h(G)$ be the least enlargement that works for every pairwise
+intersecting family in which all but at most one radius agree. We prove
+\begin{equation}\label{introtest}
+ h(G)\le\alpha(G)\le5h(G).
+\end{equation}
+In a graph, we can express $h(G)$ in terms of the distance from
+each vertex to the approximate centers of each set
+(Corollary~\ref{location}). We also prove a version of
+\eqref{introtest} with factor six for real radii in metric spaces,
+assuming that distances between centers are at most the sums of
+the corresponding radii.
+
+To prove \eqref{introtest}, we start at the center of a smallest ball.
+For each pair of balls we find a common approximate solution near
+this center. For each original ball we then impose equal-radius
+constraints at all the points chosen for pairs involving it, with
+one additional constraint at its original center. The resulting
+solutions lie close enough to one another that we can apply the
+equal-radius test.
+
+For radii in $[s,M]$ with $s>0$, the required enlargement is
+\[
+ O((\beta(G)+1)\log(1+M/s)).
+\]
+For families with one exceptional radius, we repeatedly halve
+the ratio of the larger radius to the smaller, increasing the
+error by $O(\beta(G)+1)$ at each step. For arbitrary families
+we arrange that the radii in the final tests with one exception
+lie between $s/8$ and $2M$.
+
+For the lower bound we delete grid edges along selected diagonals of
+a triangular part of the square lattice. The distance formula has a
+term that counts the selected diagonals between two heights. When the
+height doubles, at most $a$ additional diagonals are counted.
+This controls the radius of every vertex set in \eqref{beta}.
+Two balls of the same large radius and one small ball require
+enlargement proportional to the total number of marked diagonals.
+These graphs are isometric subgraphs of Cartesian products of
+three paths. For $\beta(G)=1$ they give examples requiring
+enlargement at least $\log_2\diam G-O(\log\log\diam G)$.
+
+The exceptional radius in \eqref{introtest} must be allowed to be
+either smaller or larger than the common radius. The planar examples
+satisfy the equal-radius bound even with one larger ball. Conversely,
+for every fixed $m$ we give graphs of unbounded Helly gap in
+which error one suffices with one smaller ball and also for all
+families of at most $m$ balls (Corollary~\ref{bounded}).
+
+\paragraph{Organization.}
+Section~\ref{reduction} proves \eqref{introtest} and the criterion
+using approximate centers. Section~\ref{upper} proves the bound in
+terms of the ratio of radii and the upper bound in Theorem~\ref{main}.
+Section~\ref{lower} gives the planar examples and proves the lower
+bound. Section~\ref{many} proves the upper bound in
+Theorem~\ref{size}. Section~\ref{construction} gives the matching
+examples and shows why the exceptional radius may have to be larger.
+
+\paragraph{Conventions and notation.}
+Unless otherwise specified, graphs are finite, simple, and connected,
+and families are finite and nonempty. We write $B(x,r)$ for the
+closed ball of radius $r\ge0$ about $x$. The graph parameters
+$\alpha,\beta,\tau,h$ use integer radii and errors. In the proofs
+we also allow real radii. A family $(x_i,r_i)$ is
+\emph{compatible} if $d(x_i,x_j)\le r_i+r_j$ for all $i,j$.
+For integer radii in a graph this is equivalent to pairwise intersection.
+A solution with error $e$ is a point $p$ with
+$d(p,x_i)\le r_i+e$ for every $i$. We use $\log$ for the natural
+logarithm. The notation $\asymp$ means bounds in both directions
+up to positive absolute constants. Numbered references to
+\cite{BT,DDG,DG,MY} use the arXiv versions listed in the bibliography.
+
+\section{One exceptional radius}\label{reduction}
+To prove \eqref{introtest}, we first work with an arbitrary nonempty
+metric space $X$ and nonnegative real radii. The argument in this
+setting requires only compatibility. In graphs we improve the
+constant by using shortest paths.
+
+\begin{theorem}\label{exceptional}
+Let $h\ge0$. Suppose that every finite compatible family in $X$
+in which all but at most one radius agree has a solution with
+error $h$. Then every finite compatible family has a solution with
+error $6h$. In a graph, with integer radii and integer $h$
+throughout, error $5h$ suffices.
+
+If the hypothesis in $X$ holds for arbitrary families, then every
+compatible family, finite or infinite, has a solution with any
+error greater than $6h$.
+\end{theorem}
+
+We first reduce triples of arbitrary radii to triples with two equal
+radii. In graphs we can choose a point on a shortest path in the
+first step.
+
+\begin{lemma}\label{three}
+Under the hypotheses of Theorem~\ref{exceptional}, compatible triples
+have solutions with error $3h$ in the metric case and $2h$ in the
+integer graph case.
+\end{lemma}
+\begin{proof}
+Let the centers be $p,q,z$ with radii $a\le b\le c$.
+If $c<b+h$, increasing $b$ to $c$ and using the hypothesis gives
+error at most $2h$. Suppose $c\ge b+h$.
+Choose $v$ with
+\[
+ d(q,v)\le b-a+h,\qquad d(z,v)\le c+a+h
+\]
+by applying the hypothesis to two balls. The balls with centers
+$p,v,z$ and radii
+\[
+ a+b+2h,\quad a+b+2h,\quad c-b-h
+\]
+are compatible since $d(p,v)\le 2b+h$. A solution $y$ with error $h$
+satisfies
+\[
+ d(y,z)\le c-b,\quad d(y,p)\le a+b+3h,\quad
+ d(y,q)\le 2b+4h .
+\]
+Now use $p,q,y$ with radii $a+h,b+2h,b+2h$. These balls are
+compatible, and a solution with error $h$ solves the original triple
+with error $3h$.
+
+For integer radii in a graph, take $v$ on a shortest path with
+$d(q,v)\le b-a$ and $d(z,v)\le c+a$.
+Use $a+b+h$ for the first two radii at $p,v$, keeping $c-b-h$ at $z$.
+Then $d(y,p)\le a+b+2h$ and $d(y,q)\le2b+2h$, so the last step
+works with radii $a+h,b+h,b+h$.
+\end{proof}
+
+We now use solutions of triples to construct one family for each
+index $i$. The only exceptional radius in this family is at $x_i$.
+Let $\mathcal B=(x_i,r_i)_{i\in I}$ be compatible, with $I$ possibly
+infinite.
+
+\begin{lemma}\label{reduce}
+Let $w$ solve $\mathcal B$ with error $\lambda$. Suppose that for
+each pair $i,j$ the balls at $w,x_i,x_j$ of radii $\lambda,r_i,r_j$
+have a solution $p_{ij}=p_{ji}$ with error $e$.
+Take $u_i\ge\max(0,r_i-\lambda)$. Suppose that for each $i$ the family
+\begin{equation}\label{row}
+ (x_i,u_i),\qquad (p_{ij},\lambda+e)\quad(j\ne i)
+\end{equation}
+can be solved with error $h'$, and that compatible equal-radius
+families indexed by $I$ can be solved with error $h_0$.
+If the supremum below is finite, then $\mathcal B$ has a solution
+with error
+\[
+ e+2h'+h_0+\sup_i(u_i+\lambda-r_i).
+\]
+\end{lemma}
+\begin{proof}
+The family \eqref{row} is compatible. All its balls at $p_{ij}$
+contain $w$, and $d(x_i,p_{ij})\le r_i+e\le u_i+\lambda+e$.
+Choose a solution $y_i$ with error $h'$. Both $y_i$ and $y_j$ are
+within $\lambda+e+h'$ of the same point $p_{ij}$.
+Thus there is a point $y$ at distance at most
+$\lambda+e+h'+h_0$ from every $y_i$. Since
+$d(y_i,x_i)\le u_i+h'$, this gives the asserted error.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exceptional}]
+Each center $x_k$ solves the family with error $r_k$ by
+compatibility. Put $t=\inf_i r_i$, choose $\epsilon>0$,
+and take $w=x_k$ with $r_k\le t+\epsilon$. For a finite family
+we may take $\epsilon=0$.
+
+In Lemma~\ref{reduce} put $\lambda=t+\epsilon$ and $u_i=r_i-t$.
+The triples at $w,x_i,x_j$ are compatible, so we may take $e=3h$
+by Lemma~\ref{three}. The hypothesis gives $h'=h_0=h$ for
+\eqref{row} and the final equal-radius family. Since
+$u_i+\lambda-r_i=\epsilon$ for each $i$, the resulting error is
+$6h+\epsilon$. For integer radii in a graph we take $\epsilon=0$
+and $e=2h$ to obtain $5h$.
+\end{proof}
+
+For graphs, using the three errors separately in
+Lemma~\ref{reduce} gives
+\begin{equation}\label{separate}
+ \alpha(G)\le \tau(G)+2h(G)+\beta(G).
+\end{equation}
+Indeed, we may take $e=\tau(G)$, $h'=h(G)$, and $h_0=\beta(G)$.
+By Lemma~\ref{three}, $\tau(G)\le2h(G)$, and we always have
+$\beta(G)\le h(G)$.
+
+For infinite families the strict inequality in
+Theorem~\ref{exceptional} matters even for $h=0$. In the open
+interval $(0,1)$, the closed intervals in $\mathbb R$ associated
+with any compatible family have a common point in $[0,1]$.
+If all but one radius agree and the common radius is positive,
+the infimum of the right endpoints is positive and the supremum
+of the left endpoints is less than one. Hence a common point can
+be chosen in $(0,1)$. A ball of radius zero already specifies a
+common point. Yet the balls in $(0,1)$ with centers $1/n$ and
+radii $1/n$ for $n\ge2$ form a compatible family with empty
+intersection.
+
+There is an equivalent formulation in terms of the location of centers.
+For a nonempty vertex set $S$ write $e_S(v)=\max_{u\in S}d(v,u)$ and
+$R_S=\rad_G S$. Dragan and Guarnera \cite[Theorem~5]{DG} show that if
+$\alpha(G)\le h$, then
+\begin{equation}\label{dg}
+ d(v,\{u:e_S(u)\le R_S+h\})\le e_S(v)-R_S+h .
+\end{equation}
+We give a converse using this inequality together with the bound
+on $R_S$ in \eqref{beta}. Put $D_S=\ceil{\diam S/2}$ and
+$C_S(h)=\{v:e_S(v)\le D_S+h\}$.
+We take the distance to the empty set to be infinite.
+
+\begin{corollary}\label{location}
+For a finite connected graph let $h$ be the least nonnegative integer
+such that for every nonempty vertex set $S$ and vertex $v$,
+\begin{equation}\label{ecc}
+ d(v,C_S(h))\le e_S(v)-D_S+h .
+\end{equation}
+Then $h=h(G)$ and $h\le\alpha(G)\le5h$.
+\end{corollary}
+\begin{proof}
+Since $D_S\le R_S\le e_S(v)$, we may take balls of radius $D_S$
+at all vertices of $S$ and one ball of radius $e_S(v)-D_S$ at $v$.
+These balls are compatible. They have a common vertex after
+enlargement by $h$ if and only if \eqref{ecc} holds.
+Conversely, suppose the common radius is $r\ge D_S$ and the radius
+at $v$ is $s$ with $s+r\ge e_S(v)$. Choose a point of $C_S(h)$ as in
+\eqref{ecc} and move it toward $v$ by $r-D_S$ steps, stopping at $v$
+if necessary. The new vertex is within $r+h$ of every point of $S$
+and its distance to $v$ is at most
+$\max(0,e_S(v)-r+h)\le s+h$.
+Theorem~\ref{exceptional} proves the corollary.
+\end{proof}
+
+In particular, if $\beta(G)\le b$ and \eqref{dg} holds for every
+$S,v$ with error $h$, then $\alpha(G)\le5(b+h)$.
+Indeed, $D_S\le R_S\le D_S+b$, so \eqref{ecc} holds with $b+h$.
+
+\section{The ratio of the radii}\label{upper}
+We return to finite connected graphs. Theorem~\ref{exceptional}
+compares uniform bounds over all radii. To control a fixed family
+we keep track of the ratios used in Lemma~\ref{reduce}.
+Put $C=\beta(G)+1$. By \eqref{beta}, a set of diameter at most $2r$
+has a center of radius at most $r+C$. To move a vertex $p$ within
+distance $s\ge0$ of $x$ along a shortest path takes at most
+$\max(0,d(p,x)-s)+1$ steps.
+
+\begin{lemma}\label{exception}
+Suppose all balls in a compatible family have radius $b>0$ except
+one of radius $a>0$ at $z$. There is a solution with error at most
+\[
+ K C\bigl(1+|\log(a/b)|\bigr)
+\]
+for an absolute constant $K$.
+\end{lemma}
+\begin{proof}
+A singleton has error zero. Let $x_i$ denote the centers of the
+remaining balls, all of radius $b$, and assume that at least one
+such ball is present.
+
+\noindent\textbf{Case 1.} $b\le a\le3b$.
+All centers, including $z$, have pairwise distances at most $a+b$.
+Choose a vertex within $(a+b)/2+C$ of every center. Move it toward
+$z$ until the new vertex $u$ satisfies $d(u,z)\le a-b$.
+This takes at most $(3b-a)/2+2C$ steps, so $d(u,x_i)\le2b+3C$
+for every $i$. The set consisting of $u$ and the $x_i$ therefore
+has diameter at most $2b+3C$. By \eqref{beta} its radius is at
+most $b+3C$. A center of this set is within $a+3C$ of $z$.
+
+\noindent\textbf{Case 2.} $a>3b$.
+If $b\le2C$, any $x_i$ gives error at most $2C$.
+Otherwise choose $u$ within $(a+b)/2+C$ of all centers and
+replace $(z,a)$ by $(u,(a-b)/2+C)$. The new family is compatible
+since $d(u,x_i)\le b+(a-b)/2+C$. A solution with error $E$
+for this family is within $a+2C+E$ of $z$.
+The new exceptional radius lies between $b$ and $a/2$, so we
+reach Case~1 after at most $\ceil{\log_2(a/b)}$ repetitions.
+
+\noindent\textbf{Case 3.} $a<b$.
+Choose a vertex $c$ within $b+C$ of all given centers.
+For every $x_i$ use the triple
+\[
+ (x_i,b/2+C),\qquad (c,b/2+C),\qquad (z,a+b/2+C).
+\]
+These balls are compatible and the last radius is at most three times
+the first. By Case~1 there is a vertex $y_i$ within $b/2+4C$ of $x_i$ and
+$c$, and within $a+b/2+4C$ of $z$. Thus the balls
+$(y_i,b/2+4C)$ and $(z,a+4C)$ are compatible.
+Indeed, the balls at the $y_i$ contain $c$. A solution with error
+$E$ for the new family is within $b+8C+E$ of every $x_i$ and
+within $a+4C+E$ of $z$.
+The new ratio of ordinary to exceptional radius is
+$(b/2+4C)/(a+4C)$. While $b\ge2a$ it is at most $b/(2a)$.
+When $a<b<2a$ the next exceptional radius is between the new ordinary
+radius and twice that radius. Case~1 then applies. Thus we use
+Case~3 at most $\ceil{\log_2(b/a)}$ times.
+\end{proof}
+
+In Lemma~\ref{three} the radius $c-b-h$ can be arbitrarily small
+even when the original radii are comparable. We modify the choice
+of auxiliary radii when $c<3b$.
+
+\begin{lemma}\label{triple}
+For compatible triples with radii $0<a\le b\le c$ there is a solution
+with error $O(C\log(1+c/a))$.
+\end{lemma}
+\begin{proof}
+Let the centers be $p,q,z$ in order. If $b\le C$, the vertex $p$
+gives error at most $a\le C$. Suppose $b>C$.
+
+\noindent\textbf{Case 1.} $c\ge3b$.
+Choose $v$ on a shortest path from $q$ to $z$ with
+$d(q,v)\le b-a$ and $d(z,v)\le c+a+1$.
+At $p,v,z$ take radii $a+b+1,a+b+1,c-b$.
+They are compatible since $d(p,v)\le 2b$. The ratio of largest
+to smallest of the three new radii
+is at most $3c/a$. Lemma~\ref{exception} gives a solution $y$ with
+error $E=O(C\log(1+c/a))$. Then
+\[
+ d(y,p)\le a+b+1+E,\quad d(y,q)\le2b+1+E,\quad
+ d(y,z)\le c-b+E.
+\]
+The balls at $p,q,y$ of radii $a+1+E,b+1+E,b+1+E$ are compatible.
+A second use of Lemma~\ref{exception} gives the result, since
+$(b+1+E)/(a+1+E)\le b/a$ and $d(y,z)\le c-b+E$.
+
+\noindent\textbf{Case 2.} $c<3b$.
+Put $t=(c-b)/2$. At $p,q,z$ take the radii
+$a+t,b+t,c-t$. The latter two agree, and compatibility holds.
+By Lemma~\ref{exception} there is a solution with error
+$E=O(C\log(1+c/a))$. We can move this vertex into $B(z,c-b)$
+in at most $b-t+E+1$ steps. The new vertex $u$ is at distance at most
+$a+b+2E+1$ from $p$ and at most $2b+2E+1$ from $q$.
+Use Lemma~\ref{exception} at $p,q,u$ with radii $a+2E+1,b+2E+1,b+2E+1$.
+The bound follows since $d(u,z)\le c-b$.
+\end{proof}
+
+We can now compare the error for any family of balls with the error
+for equal radii. The ratio matters even for families with two different
+radii, as the examples in Section~\ref{lower} show.
+
+\begin{theorem}\label{ratio}
+Let $0<a\le M$. A finite compatible family with radii in $[a,M]$
+in a finite connected graph has a solution with error at most
+\[
+ K'(\beta(G)+1)\log(1+M/a)
+\]
+for an absolute constant $K'$.
+\end{theorem}
+\begin{proof}
+We may increase $a$ to the minimum radius. The center of a ball
+of radius $a$ gives error at most $a$. Let $t\le a$ be the least
+error and choose a solution $w$ with this error. In Lemma~\ref{reduce} take
+$\lambda=\max(t,a/2)$. By Lemma~\ref{triple} the triples have solutions
+with error $e=O(C\log(1+M/a))$. If $e\ge\lambda$ we are done.
+Otherwise put
+\[
+ u_i=\max(r_i-\lambda,\lambda/4).
+\]
+All radii in \eqref{row} lie between $a/8$ and $2M$, so
+Lemma~\ref{exception} gives $h'=O(C\log(1+M/a))$.
+When $\lambda=a/2$, we have $u_i=r_i-\lambda$.
+When $\lambda=t$, the excess $u_i+\lambda-r_i$ is at most $t/4$.
+Lemma~\ref{reduce} now gives $t\le e+2h'+C+t/4$.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+Discard balls of radius at least $D$. If none remain, any vertex
+works. If the least remaining radius is at most $a$, its center
+gives error at most $\min(a,D)\le 2a\log(1+D/a)$.
+Otherwise use Theorem~\ref{ratio} with $M=D$ and $\beta(G)+1\le2a$.
+\end{proof}
+
+\section{Planar graphs with a logarithmic gap}\label{lower}
+To prove the lower bound in Theorem~\ref{main}, we delete edges
+from a triangular region of the square grid. We compute distances
+in the resulting graph to check \eqref{beta} for all vertex sets
+and then exhibit three balls requiring a large enlargement.
+
+For integers $a,k\ge1$ let $L=4a\cdot2^k-1$. Mark the levels
+\[
+ d_{h,j}=2^h(6a+2j)-2
+ \qquad (0\le h<k,\ 1\le j\le a).
+\]
+Let $F(y)$ be twice the number of marked levels at most $y$, for
+integers $y\ge0$. These levels occur in $k$ disjoint groups of size
+$a$. They are never consecutive, the first equals $6a$, and the last
+equals $L-1$. In particular $T=F(L)=2ak$.
+Use the integer coordinates $x=u-v$ and $y=u+v$ on the grid triangle
+$u,v\ge0$, $u+v\le L$. Thus $|x|\le y$ and $x\equiv y\pmod 2$.
+For each vertex put $z=x+F(y)$. The graph $G_{a,k}$ keeps precisely
+the grid edges with $|\Delta z|\le1$. Equivalently, at a level
+$y$ with $F(y)>F(y-1)$ we delete the edges entering that level
+by increasing $u$. The graph is planar and bipartite with maximum
+degree at most four.
+
+\begin{lemma}\label{metric}
+The graph $G_{a,k}$ is connected and its vertex distance is
+\[
+ d(P,Q)=\max\{|x_P-x_Q|,|y_P-y_Q|,|z_P-z_Q|\}.
+\]
+\end{lemma}
+\begin{proof}
+Each edge changes every coordinate by at most one. Suppose
+$y_P\le y_Q$, and put $n=y_Q-y_P$ and $f=F(y_Q)-F(y_P)$.
+In $n$ upward steps one can achieve every $x$ displacement of the
+correct parity in $[-n,n-f]$. Indeed, exactly $f/2$ steps require
+$\Delta x=-1$, while all other steps allow both signs. The constraint
+$|x|\le y$ is preserved on ascent.
+
+At any fixed level two vertices whose $x$ coordinates differ by two
+can be joined in two steps. Use the intermediate $x$ coordinate on
+an adjacent level of the same $F$ value. Such a level exists since
+the jumps are not consecutive and $F(L-1)=F(L)$. The intermediate
+coordinate has absolute value at most $y-1$ if the level is lower.
+Thus, writing $w=x_Q-x_P$, we may first ascend with displacement
+nearest to $w$ and finish at level $y_Q$ in exactly
+$\dist(w,[-n,n-f])$ more steps. The length is
+\[
+ n+\dist(w,[-n,n-f])=\max\{n,-w,w+f\},
+\]
+as required.
+\end{proof}
+
+These graphs are also isometric subgraphs of the Cartesian product of
+three paths. Indeed, put $g=F/2$ and send $(u,v)$ to
+$(u,g(u+v),v-g(u+v))$. For a pair of vertices ordered by height,
+write $s=\Delta u$, $t=\Delta v$, and $q=\Delta g$. Then
+$0\le q\le s+t$ and
+\[
+ |s|+q+|t-q|=\max\{|s|+|t|,|s-t+2q|\}.
+\]
+For $t\ge q$ the left side equals $|s|+|t|$, and for $t<q$ it
+equals $s-t+2q$ since then $s>0$. In both cases the other term is
+no larger. Lemma~\ref{metric} now gives the isometry.
+
+The equal-radius bound uses the inequalities
+\begin{equation}\label{growth}
+ F(2m+1)\le F(m)+2a,\qquad F(m+1)-F(m)\in\{0,2\}
+\end{equation}
+for nonnegative integers. The first follows from
+$d_{h+1,j}=2d_{h,j}+2$, so at most one level per $j$ occurs in
+$(m,2m+1]$. We will use this bound even when one radius is
+larger than all the others.
+
+\begin{proposition}\label{equal}
+We have $\beta(G_{a,k})=a$. Error $a$ also suffices for compatible
+families of integer radii in which at most one radius exceeds the minimum.
+\end{proposition}
+\begin{proof}
+Take such a family with centers $(x_i,y_i,z_i)$ and radii $r_i$,
+and put $r=\min_i r_i$. For $w=x,y,z$ put
+$l_w=\max_i(w_i-r_i)$ and $u_w=\min_i(w_i+r_i)$, so $l_w\le u_w$.
+Let $Y=\min(L,u_y)$. Since $l_y\le L$, we have
+$l_y\le Y\le u_y$. At height $Y$ we first seek an integer $x$
+in all three intervals
+\begin{equation}\label{box}
+ [-Y,Y],\quad[l_x-a,u_x+a],\quad
+ [l_z-F(Y)-a,u_z-F(Y)+a].
+\end{equation}
+They intersect if they intersect pairwise.
+
+At an index $p$ with $u_y=y_p+r_p$ we have
+$l_x\le x_p+r_p\le u_y$ and $u_x\ge x_p-r_p\ge-u_y$.
+Since $|x_i|\le L$, the first two intervals intersect.
+Similarly $l_z\le z_p+r_p\le u_y+F(u_y)$ and $l_z\le L+F(L)$.
+We also have $u_z\ge-Y+F(Y)$. Indeed, for $y_i\ge Y$ use
+$y_i-Y\le r_i$ and $F(y_i)\ge F(Y)$. For $y_i<Y$ use
+$F(Y)-F(y_i)\le2(Y-y_i)\le r_i+Y-y_i$.
+This gives intersection of the first and third intervals.
+
+For the last two intervals take $i,j$ with $l_z=z_i-r_i$ and
+$u_x=x_j+r_j$. Compatibility in $x$ and $z$ gives
+\[
+ l_z-u_x\le\min\{F(y_i),F(y_j)\}.
+\]
+If $i\ne j$, at least one of their radii equals $r$. The corresponding
+height is at most $2Y$. Indeed, this is immediate if $Y=L$, and
+otherwise the height is at most $Y+r$ with $r\le u_y=Y$.
+By \eqref{growth}, $l_z-u_x\le F(Y)+2a$. If $i=j$, then
+$l_z-u_x=F(y_i)-2r_i\le F(Y)$.
+
+For the other direction take $i,j$ with $u_z=z_i+r_i$ and
+$l_x=x_j-r_j$, and put $M=\max(y_i,y_j)$. Both $x_j-x_i$ and
+$z_j-z_i$ are at most $r_i+r_j$, hence
+\[
+ u_z-l_x=z_i-x_j+r_i+r_j\ge F(M).
+\]
+If $Y\le 2M+1$, then \eqref{growth} gives $F(Y)\le u_z-l_x+2a$.
+Otherwise $r_i\ge Y-y_i$ and $r_j\ge Y-y_j$.
+Since $F(M)-F(y_i)\le2(M-y_i)$, we have
+\[
+ \begin{aligned}
+ u_z-l_x&\ge F(y_i)+2Y-2y_i-2y_j\\
+         &\ge F(M)+2(Y-2M).
+ \end{aligned}
+\]
+By \eqref{growth},
+$F(Y)\le F(M)+2a+2(Y-2M-1)\le u_z-l_x+2a$.
+
+We finally impose the parity condition. The intersection in
+\eqref{box} has integer endpoints, so choose an integer $x$ in it.
+If $x\not\equiv Y\pmod2$, then $|x|\le Y-1$. As in the proof of
+Lemma~\ref{metric}, there is an adjacent height $Y'$ with
+$F(Y')=F(Y)$. We still have $|x|\le Y'$ and
+$|Y'-y_i|\le r_i+1$. Thus, using height $Y'$ if the parity was
+wrong and $Y$ otherwise, we obtain a vertex satisfying every ball
+with error $a$ by Lemma~\ref{metric}.
+
+For the reverse bound the vertices
+\[
+ (4a,8a-2,6a),\quad (-4a,8a-2,-2a),\quad (0,0,0)
+\]
+have diameter $8a$, since $F(8a-2)=2a$.
+A center of radius $5a-1$ would have $x\le a-1$, $z\ge a+1$,
+and $y\le5a-1$. This contradicts $F(y)=0$ for $y<6a$.
+\end{proof}
+
+We now use two vertices on the top side and the bottom corner. The large balls
+bound $z-x$ from below, while the small ball bounds $y$ from above.
+
+\begin{proposition}\label{lowerprop}
+There are three pairwise intersecting balls of $G_{a,k}$ that
+require enlargement by at least
+\[
+ a(k-\floor{\log_2 k})\ge a(\log_2(1+R)-2),
+\]
+where $R$ is the ratio of largest to smallest radius in this triple.
+\end{proposition}
+\begin{proof}
+Use the centers and radii
+\[
+\begin{array}{c|c}
+ (x,y,z)&\text{radius}\\ \hline
+ (L-2ak,L,L)&L-ak\\
+ (-L,L,-L+T)&L-ak\\
+ (0,0,0)&ak .
+\end{array}
+\]
+The first center is a vertex since $2ak<L$ and $F(L)=2ak$.
+The three distances are $2(L-ak),L,L$, exactly the pairwise sums
+of the radii.
+A solution with error $h$ would satisfy
+\[
+ z\ge ak-h,\qquad x\le-ak+h,\qquad y\le ak+h .
+\]
+Hence $2ak\le2h+F(y)$. If $h<ak$, then $y<2ak$.
+A marked level $d_{\ell,j}\le 2ak$ must satisfy
+\[
+ 2^\ell(6a+2)\le2ak+2\le k(3a+1).
+\]
+Hence $2^{\ell+1}\le k$. At most $\floor{\log_2 k}$ groups of
+marked levels contribute to $F(y)$, so
+$F(y)\le2a\floor{\log_2 k}$. We obtain
+$h\ge a(k-\floor{\log_2 k})$, which also holds if $h\ge ak$.
+Finally $1+R=L/(ak)<4\cdot2^k/k$.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+The marked levels are even and $L$ is odd. Hence $F(L)-F(y)\le L-y$,
+so $-L+F(L)\le z\le L+F(L)$. By Lemma~\ref{metric}, the diameter is
+$2L$, attained by the top corners. The graph has
+$(L+1)(L+2)/2$ vertices.
+If $D/a$ is sufficiently large, take
+$k=\floor{\log_2(D/(10a))}$. Then $\diam G_{a,k}\le D$ and
+Proposition~\ref{lowerprop} gives a lower bound of order
+$a\log(1+D/a)$ in the stated class.
+
+For bounded $D/a$, take the cycle of length $4\ell$ where
+$\ell=\min(a,\floor{D/2})$. Its diameter and radius are $2\ell$, so
+$\beta\ge \ell$. Every compatible family can be solved with error $\ell$,
+using the center of a ball of radius at most $\ell$ if there is one
+and any vertex otherwise. Thus $\alpha=\beta=\ell\asymp\min(a,D)$, which is of order
+$a\log(1+D/a)$ when $D/a$ is bounded.
+\end{proof}
+
+With $a=1$ one can also take the infinite triangle, allowing every
+$h\ge0$ in the marking rule. Each truncation at $L=4\cdot2^k-1$
+is isometric by Lemma~\ref{metric}. In a compatible family with
+common integer radius $r$ and at most one larger radius, all centers
+of balls of radius $r$ lie within $2r$ of any one of them. By local
+finiteness there are only finitely many distinct centers. Thus all
+centers lie in a finite truncation and error one still suffices.
+The small ball at the origin
+in Proposition~\ref{lowerprop} confines any solution with error less
+than $k$ to height less than $2k$, so the same lower bound holds.
+This gives a single planar graph of maximum degree four with
+unbounded Helly gap.
+
+\section{The number of balls and the number of vertices}\label{many}
+The enlargement required by the three balls in
+Proposition~\ref{lowerprop} grows without bound as $k\to\infty$.
+We now assume that all triples can be solved with
+bounded error. We show how this changes the order of the gap as
+a function of the size of the graph. All radii and errors in this
+section are nonnegative integers. Let $T=\tau(G)$ and $J=\beta(G)$.
+
+Fix a ball $(x_0,b)$ of minimum radius in a compatible family
+$(x_i,r_i)$. We will repeatedly use the following observation.
+
+\noindent\textbf{Claim.}
+Let $p_1,p_2,p_3$ solve this constraint with error
+$\delta$. Let $I$ consist of the indices $i$ for which at least
+two of $p_1,p_2,p_3$ solve $(x_i,r_i)$ with error $\delta$.
+There is a vertex solving every constraint in $I$ with
+error $\delta+2T+J$.
+
+Indeed, for $i\in I$ choose two
+such vertices $p_j,p_l$. The triple
+\[
+ (x_i,r_i-b),\qquad (p_j,b+\delta),\qquad(p_l,b+\delta)
+\]
+is compatible. Choose a solution $y_i$ with error $T$.
+For any two indices in $I$ the corresponding pairs of vertices
+have an index in common. Thus the $y_i$ have diameter at most
+$2(b+\delta+T)$. By the definition of $J$, some vertex is within
+$b+\delta+T+J$ of all the $y_i$. For this vertex $y$ we have
+\[
+ d(y,x_i)\le b+\delta+T+J+r_i-b+T
+           = r_i+\delta+2T+J
+ \qquad(i\in I).
+\]
+This includes the constraint at $x_0$, since $0\in I$.
+
+We first use the claim to combine three solutions to smaller families.
+For the corresponding Boolean constructions see Kozachinskiy and
+Podolskii \cite[proofs of Lemmas~16 and~17]{KP}.
+
+\begin{proposition}\label{count}
+Any compatible family of $m\ge3$ balls in $G$ has a solution with
+error at most
+\[
+ T+(2T+J)\ceil{\log_{3/2}(m-1)} .
+\]
+\end{proposition}
+\begin{proof}
+For $m=3$ use the definition of $T$. For $m\ge4$ choose a smallest
+ball as above and partition the remaining $m-1$ indices into three
+groups of sizes differing by at most one. Omitting each group in turn
+gives three families of size at most $1+\ceil{2(m-1)/3}$. Every
+constraint occurs at least twice and the smallest ball occurs three
+times. The claim bounds the additional error by $2T+J$.
+Since $\ceil{2(m-1)/3}-2\le 2(m-3)/3$, after $j$ iterations
+each remaining family has at most $3+(2/3)^j(m-3)$ members.
+For $j=\ceil{\log_{3/2}(m-1)}$ this is less than four.
+\end{proof}
+
+In order to pass from a bound on the number of constraints to a
+bound on the number of vertices, we will use the sampling and
+minimax argument of Moran and Yehudayoff \cite[Section~3]{MY}
+for compression of VC classes. The majority of a collection of solutions need not
+itself be a vertex. For each majority of three we can choose an
+actual vertex by increasing the error by $2T+J$.
+
+Recall that a family of sets shatters a set $S$ if all subsets of
+$S$ occur as intersections with members of the family. Its VC
+dimension is the maximum size of a shattered set. The dual system
+has the members of the family as its ground set, and for each point
+it has the set of members containing that point.
+We use the approximation theorem of Vapnik and Chervonenkis
+\cite{VC} in the quantitative form stated by Moran and Yehudayoff
+\cite[Theorem~2.1]{MY}. Let $\mu$ be a probability measure on
+the ground set of a finite set system of VC dimension at most $d$.
+There is a nonempty sample of at most $C(d+1)$ points, allowing
+repetitions, whose empirical measure differs from $\mu$ by at
+most $1/8$ on every member. Here $C\ge3$ is absolute. We apply this result
+twice, once to a distribution on constraints and once to a
+distribution on vertices.
+
+\begin{theorem}\label{vc}
+If the system of balls of a finite connected graph $G$ and its dual have
+VC dimension at most $d$, then
+\[
+ \alpha(G)\le C'(2\tau(G)+\beta(G))\log(2+d)
+\]
+for an absolute constant $C'$.
+\end{theorem}
+\begin{proof}
+We prove a bound for a single compatible family with a smallest
+ball $(x_0,b)$. Put $q=\ceil{C(d+1)}$ and
+\[
+ \delta=T+(2T+J)\ceil{\log_{3/2}q} .
+\]
+By Proposition~\ref{count}, any list of $q$ constraints together
+with $(x_0,b)$ has a solution with error $\delta$. Repeating
+constraints gives the same conclusion for shorter lists.
+For each vertex $p$ let $S_p$ be the set of indices $i$ satisfying
+$d(p,x_i)\le r_i+\delta$. We only need the VC bound for the sets
+$S_p$ and their dual. These are restrictions of the dual ball system
+and the ball system, allowing repeated indices. Repetition cannot
+increase the VC dimension, since two identical copies cannot be
+distinguished in a shattered set.
+
+For any probability distribution $\mu$ on the constraints, apply
+the approximation theorem to the sets $S_p$. Some $p$ solves both
+the sample and the smallest ball with error $\delta$. Thus
+$0\in S_p$ and $\mu(S_p)\ge7/8$.
+Consequently there is a probability distribution on the vertices $p$ with
+$0\in S_p$ under which each index belongs to $S_p$ with probability
+at least $7/8$. Indeed, if the convex hull of the indicator vectors
+of these $S_p$ missed the closed orthant with all coordinates at
+least $7/8$, a strictly separating linear functional would have
+nonnegative coefficients after choosing its sign. Normalizing their
+sum to one would contradict the bound for $\mu$.
+
+Apply the approximation theorem to this distribution and the dual of
+the system of the $S_p$. There is a list of at most $q$ vertices,
+all solving the smallest ball and at least three quarters solving
+each fixed constraint with error $\delta$.
+Take a ternary tree of depth $s$ and sample its leaves independently
+from the uniform distribution on this list. At each internal node
+use the claim at the start of Section~\ref{many}. The smallest
+constraint is preserved throughout, with an additional error
+of $2T+J$ per level.
+
+For each index $i$ mark a leaf if its vertex fails constraint $i$
+at error $\delta$. Mark a parent if at least two of its children
+are marked. Inductively, the vertex at any unmarked node $j$ levels
+above the leaves satisfies $i$ with error $\delta+j(2T+J)$.
+The marks depend only on which entries of the list fail the
+constraint, so there are at most $2^q$ patterns to consider.
+
+As in the ternary version of Valiant's construction
+\cite{Val}, \cite[proof of Lemma~17]{KP}, marks in disjoint
+subtrees are independent for a fixed pattern. If each child is
+marked with probability at most $p$, the parent is marked with
+probability at most $3p^2$. Starting with $1/4$ at the leaves
+gives the bound $(3/4)^{2^s}/3$ at the root. For
+$s=\ceil{\log_2 q}+2$ we have
+\[
+ 2^q(3/4)^{2^s}/3\le \bigl(2(3/4)^4\bigr)^q/3<1.
+\]
+Thus some choice of leaves gives a solution with error
+$\delta+s(2T+J)=O((2T+J)\log(2+d))$.
+\end{proof}
+
+The same proof applies if we use a subset of vertices for the
+initial solutions and allow additional error in reaching that subset.
+This gives the dependence on $n/a$.
+
+\begin{proof}[Upper bound in Theorem~\ref{size}]
+Write $v=|V(G)|$. For $v\le4a$ use $\alpha(G)\le v-1$ and
+$\log(1+\log(1+x))\asymp x$ on $0<x\le4$.
+Otherwise let $P$ be a maximal set of vertices with mutual distances
+greater than $a$. Its cardinality $N$ is at most $2v/a$, since
+the balls about its vertices of radius $\floor{a/2}$ are disjoint
+and each contains at least $a/2$ vertices.
+Every vertex is within $a$ of $P$. Assign each center of the given
+family to such a vertex of $P$, retaining a constraint of minimum
+radius in each nonempty class. Solving the retained constraints
+with error $h$ solves the original ones with error $h+2a$.
+
+In the proof of Theorem~\ref{vc} use just the retained constraints
+and consider $S_p$ for $p\in P$, increasing $\delta$ by $a$.
+Any sample together with the smallest retained ball still has a
+solution at this error in $P$, by moving to a nearest vertex of $P$.
+The two set systems each have at most $N$ members, so both VC
+dimensions are at most $\log_2 N$. The internal vertices of the tree
+may range over all of $G$. Thus the total error is at most
+$3a+C'(2T+J)\log(2+\log_2 N)$, proving the upper bound.
+\end{proof}
+
+For graphs excluding a fixed minor both VC dimensions are uniformly
+bounded. In particular, for planar graphs
+$\alpha(G)\asymp \tau(G)+\beta(G)$, so a large gap with bounded
+$\beta(G)$ always occurs already on three balls up to constant factors.
+
+\begin{corollary}\label{minor}
+For $p\ge3$, every connected $K_p$-minor-free graph $G$ satisfies
+\[
+ \alpha(G)\le C''(\tau(G)+\beta(G))\log p .
+\]
+\end{corollary}
+\begin{proof}
+By Chepoi, Estellon, and Vax\`es \cite[Remark~1]{CEV},
+the VC dimension of balls in a $K_p$-minor-free graph is at most
+$p-1$. Bousquet and Thomass\'e \cite[Theorem~4]{BT} proved the
+same bound for sets on which every pair occurs as the intersection
+with a ball. The dual bound also follows from the generalized
+distance VC dimension estimate of Karczmarz and Zheng \cite{KZ}
+by \cite[Corollary~8 and Theorem~9]{Z}. For unweighted graphs
+we give a direct reduction.
+
+Suppose $B(x_i,r_i)$, $1\le i\le m$, are
+shattered in the dual system. Choose an integer $R>\max_i r_i$
+and add a pendant path of length $R-r_i$ at each $x_i$, with new
+endpoint $y_i$. This preserves exclusion of $K_p$, since a leaf
+can be removed from any model of a clique minor of order at least
+three. For every old vertex $v$ we have
+$d(v,y_i)\le R$ precisely when $v\in B(x_i,r_i)$. Thus the $y_i$
+are shattered by balls in the enlarged graph. Applying the same
+bound gives $m\le p-1$. Now use Theorem~\ref{vc}.
+\end{proof}
+
+A bound on the maximum degree also suffices. The argument uses
+only a ball about a vertex minimizing the error, even if the graph
+has very large diameter.
+
+\begin{corollary}\label{degree}
+Among finite connected graphs of maximum degree at most $\Delta$
+with $\tau(G),\beta(G)\le1$, the largest Helly gap has order
+$\log\log\Delta$ as $\Delta\to\infty$.
+\end{corollary}
+\begin{proof}
+Let $t\ge1$ be the least error of a compatible family, and take a solution
+$w$ with this error. Every radius is at least $t$. For each
+$v\in B(w,2t-1)$ choose a constraint that $v$ fails with error $t-1$.
+These constraints together with $(w,t)$ are compatible, still require
+error $t$, and have $(w,t)$ as a smallest ball. Indeed, any solution
+with error $t-1$ would be in $B(w,2t-1)$ by the added constraint.
+
+In the proof of Theorem~\ref{vc} use $P=B(w,2t)$ for the initial
+solutions, taking $d=\ceil{\log_2(|P|+1)}$, since both systems have
+at most $|P|+1$ members. If $\delta\ge t$, this already bounds $t$.
+Otherwise a solution with error $\delta$ for a sample including
+$(w,t)$ belongs to $P$. The same proof therefore gives
+\[
+ t\le C_1\log(2+\log(|P|+1))
+ \le C_2\log(2+t\log(\Delta+2))
+\]
+with absolute constants, using $|P|\le(\Delta+2)^{2t+1}$.
+Since $C_2\log t\le t/2+O(1)$, this gives the upper bound.
+Theorem~\ref{size} with $a=1$ and $n=\Delta+1$ gives the lower bound.
+\end{proof}
+
+\section{Graphs with small error on triples}\label{construction}
+For the lower bound in Theorem~\ref{size}, we need graphs with
+a large Helly gap in which every compatible triple has a solution
+with small error. The examples below also show that the dependence
+on $m$ in Proposition~\ref{count} has the correct order. Whereas
+Proposition~\ref{equal} allows one larger radius, here we allow one
+smaller radius. As in Section~\ref{many}, radii and errors are integers.
+
+\begin{theorem}\label{manyballs}
+For each even integer $k\ge2$ there is a finite connected graph $G_k$
+with the following properties. Error two suffices for every compatible
+family with at most one radius smaller than the maximum. An arbitrary
+compatible family of $m$ balls has a solution with error at most
+$1+\ceil{(\log_2 m)/2}$. There is a compatible family of $2^k+1$
+balls with one larger exceptional radius requiring error $k/2$.
+The gaps of $G_k$ satisfy
+\[
+ k/2\le h(G_k)\le\alpha(G_k)\le k/2+1.
+\]
+\end{theorem}
+
+\begin{proof}
+We impose an upper bound on a sum of exponentials that depends on
+an extra coordinate $t$. Increasing $t$ allows us to solve families
+of equal radii. A single large ball can prevent this increase.
+
+Let $N=2^k$ and $L=kN$. For integers
+$-L\le t\le2k$ and $-L\le x\le k$ put
+\[
+ M(t)=2+(2k-t)/k,\qquad A(t)=2^tM(t),\qquad
+ \phi(x)=2^x-2^{-L}.
+\]
+The function $A$ is increasing since $M(t)\ge2$ and
+$M(t+1)=M(t)-1/k$ for $t<2k$.
+Take the graph on the integer points
+\begin{equation}\label{budget}
+ -L\le t\le2k,\quad x\in[-L,k]^N,\quad
+ \sum_{i=1}^N\phi(x_i)\le A(t),
+\end{equation}
+joining distinct vertices when every coordinate changes by at most one.
+We first estimate distances, then prove the upper and lower bounds.
+
+\textbf{Step 1. The graph distance exceeds the ambient distance by
+at most one.}
+Write $p=(t_p,x^p)$ and $q=(t_q,x^q)$ and let $D$ be their distance
+in the maximum metric. At integer times $s$ between zero and $D+1$,
+put $d=D+1-s$ and take
+\[
+ t=\min(2k,t_p+s,t_q+d),\qquad
+ x_i=\max(-L,x_i^p-s,x_i^q-d).
+\]
+At $s=0$ and $s=D+1$ we obtain $p$ and $q$, respectively.
+Each coordinate changes by at most one per step. It remains to
+check \eqref{budget}. If $t=2k$, this follows from
+$N2^k\le A(2k)$. At interior times with $t<2k$, suppose by
+symmetry that $t=t_p+s$.
+Since $\phi(\max(-L,x-r))\le2^{-r}\phi(x)$ for nonnegative integers $r$,
+the sum in \eqref{budget} is at most $2^{-s}A(t_p)+2^{-d}A(t_q)$.
+The first term is at most $A(t)/2$ by monotonicity. If $t_q\le t$,
+so is the second. Otherwise $t_q\le t_p+D=t+d-1$ and $M(t_q)\le M(t)$,
+giving the same estimate. Omitting repetitions yields a walk of
+length at most $D+1$. Every walk has length at least $D$ since
+each edge changes each coordinate by at most one.
+
+\textbf{Step 2. Upper bounds for compatible families.}
+For a compatible family of $m$ balls at $(t_j,x^j)$ of radii $r_j$ put
+\[
+ U=\min(2k,\min_j(t_j+r_j)),\qquad
+ v_i=\max(-L,\max_j(x_i^j-r_j)).
+\]
+The intervals for each coordinate intersect pairwise by
+compatibility. Hence $(U,v)$ satisfies the constraints in the
+maximum metric, although it may violate \eqref{budget}.
+Put $r=\ceil{(\log_2 m)/2}$. If some radius is at most $r$, its
+center suffices. Otherwise we seek a vertex with coordinates
+\[
+ \min(2k,U+r),\qquad \max(-L,v_i-r)\quad(1\le i\le N).
+\]
+If $U+r\ge2k$, then \eqref{budget} holds since $N2^k\le A(2k)$.
+For $U+r<2k$ we have
+\[
+ 2^{-r_j} A(t_j)\le 2^{-r} A(U+r).
+\]
+Indeed, use monotonicity for $t_j\le U+r$ and
+$t_j-r_j\le U$ with $M(t_j)\le M(U+r)$ otherwise.
+Summing bounds over all centers, we obtain
+\[
+ \sum_i\phi(v_i)
+ \le\sum_j\sum_i\phi(\max(-L,x_i^j-r_j))
+ \le\sum_j2^{-r_j}A(t_j)\le m2^{-r}A(U+r).
+\]
+After decreasing the coordinates, the sum is at most
+$m4^{-r}A(U+r)\le A(U+r)$. By Step~1 the graph error is at most
+$r+1$.
+
+We can also take $r=k/2$ regardless of $m$. Indeed, for each $i$
+with $v_i>-L$ we need only one index attaining $v_i=x_i^j-r_j$
+in the sum over centers. Thus at most $N$ centers suffice in that
+sum, and $N4^{-k/2}=1$. This proves $\alpha(G_k)\le k/2+1$.
+
+If at most one radius is below the maximum, we can take $r=1$
+regardless of $m$. The case $U=2k$ is immediate. Suppose $U<2k$
+and take an index $p$ with $U=t_p+b$, where $b=r_p$.
+For $b<2k-U$ we have $v_i\le x_i^p+b$ and
+$M(t_p)=M(U)+b/k\le2M(U+1)-1$. Since $N2^{-L}\le A(-L)$,
+\[
+ \sum_i\phi(v_i)\le 2^b(A(t_p)+N2^{-L})
+ \le 2\cdot2^U M(t_p)\le 2A(U+1).
+\]
+For $b\ge2k-U$, each $v_i$ attained at a center with
+$r_j\ge2k-U$ satisfies $v_i\le k-(2k-U)$. These coordinates
+contribute at most $N2^{k-(2k-U)}=2^U$ in total. Since
+$\max_j r_j\ge b$, at most one center has $r_j<2k-U$.
+Its contribution is at most $2^{-r_j}A(t_j)\le A(U)$, by the
+same estimate as before with $r=0$. Again the total is at most
+$2A(U+1)$. Decreasing the coordinates by one, down to $-L$,
+at least halves this sum. Step~1 now gives error two.
+
+\textbf{Step 3. A family requiring enlargement by $k/2$.}
+Use the $N$ vertices $(k,k e_i)$ with radius $k/2$ and the vertex
+$(-L,-L\mathbf 1)$ with radius $L+k/2$. Here $e_i$ are the standard
+coordinate vectors and $\mathbf 1$ has every entry one.
+The distance between distinct upper vertices is $k$. At height $k$
+vary the two differing coordinates linearly along the segment between
+them. The sum in \eqref{budget} is at most $3N=A(k)$.
+From the bottom vertex to the $i$th upper vertex use the path
+$x_i=t$, $x_j=\max(-L,t-k)$ for $j\ne i$ and $-L\le t\le k$.
+Its sum is at most $2\cdot2^t\le A(t)$. This gives distance $L+k$.
+The balls are therefore compatible.
+
+A solution with error at most $k/2-1$ would have $t\le k-1$
+and all $x_i\ge1$. But then
+\[
+ \sum_i\phi(x_i)\ge N(2-2^{-L})>N(3+1/k)/2=A(k-1).
+\]
+The center of any smallest ball gives error $k/2$. Since the
+family has only one larger radius, $h(G_k)\ge k/2$.
+\end{proof}
+
+\begin{proof}[Lower bound in Theorem~\ref{size}]
+Let $G_k$ denote the example in Theorem~\ref{manyballs}, and join
+vertices at distance one or two to form a graph $H_k$ on the same
+vertices. Since $d_{H_k}=\ceil{d_{G_k}/2}$, doubling the radii of
+any compatible family in $H_k$ gives a compatible family in $G_k$.
+Theorem~\ref{manyballs} gives error two in $G_k$ for triples and
+for families with at most one smaller radius. Thus
+$\beta(H_k),\tau(H_k)\le1$, and error one also suffices with one
+smaller radius. In fact the bound for $m=4$ gives the same
+conclusion for four arbitrary radii. Conversely, divide the radii of the family in
+Step~3 by two and round up. This gives a compatible family in
+$H_k$. A solution with error $h$ in $H_k$ has error at most
+$2h+1$ for the original family in $G_k$. Hence
+\[
+ \alpha(H_k)\ge k/4-1/2 .
+\]
+
+For $a=1,2$ use $H_k$ itself. For $a\ge3$ replace each edge of $H_k$
+by a path of length $\ell=\floor{a/3}$. Distances between old vertices
+are multiplied by $\ell$. Given a compatible family in the subdivision,
+move each center to an old vertex at distance at most $\ell/2$ and
+use radii $\ceil{(r_i+\ell/2)/\ell}$ in $H_k$. Compatibility is preserved,
+as is equality of any two radii. For equal radii or at most three
+balls there is a solution with error one in $H_k$.
+Its error in the subdivision is at most
+\[
+ \ell/2+\ell\bigl((r_i+\ell/2)/\ell+2\bigr)-r_i=3\ell\le a
+\]
+for each $i$. Conversely, use any compatible family on the old vertices
+with radii multiplied by $\ell$. Moving a solution to a nearest old
+vertex gives a lower bound $\ell(\alpha(H_k)-1/2)$ for the new gap.
+
+The number of vertices in $G_k$ is at most
+$(L+2k+1)^{N+1}$, where $N=2^k$ and $L=kN$. Since $H_k$ has at
+most $|V(G_k)|^2$ edges, all the graphs just constructed have
+at most $a\exp(C k2^k)$ vertices for an absolute constant $C$.
+For $n/a$ sufficiently large choose the largest even $k$ with $C k2^k\le\log(n/a)$. Then
+$k\asymp\log\log(n/a)$ and the gap is bounded below by a constant
+times $ak$. For bounded $n/a$, use the cycle of length $4\ell$ with
+$\ell=\min(a,\floor{n/4})$. As in the proof of Theorem~\ref{main},
+all three gaps are at most $\ell$ and $\alpha=\ell\asymp\min(a,n)$.
+\end{proof}
+
+We can give an explicit lower bound for $a=1$. Put
+$b=\floor{\log_2\log_2 n}$ and suppose that $b\ge8$.
+Choose $k=4\floor{b/8}$, so that $2k\le b$.
+Since $k\ge4$, we have $L+2k+1\le2^{2k}$ and $4k\le2^k$. Thus
+\[
+ \log_2 |V(H_k)|\le 2k(2^k+1)\le 2^{2k}\le\log_2 n.
+\]
+As $k/4$ is an integer, $\alpha(H_k)\ge k/4-1/2$ implies
+$\alpha(H_k)\ge\floor{b/8}$.
+
+The logarithmic dependence on $d$ in Theorem~\ref{vc} is also
+necessary. In $H_k$ the number of distinct balls is at most
+$|V(H_k)|^2$, since every ball can be written with integer
+radius between zero and the diameter. Hence both VC
+dimensions are $O(\log |V(H_k)|)=O(k2^k)$, whereas
+$\alpha(H_k)\ge k/4-1/2$ and $\beta(H_k),\tau(H_k)\le1$.
+
+To test larger families, we use higher powers of $G_k$ in place
+of its square.
+
+\begin{corollary}\label{bounded}
+For every integer $s\ge1$ there are finite connected graphs of
+arbitrarily large Helly gap in which error one suffices for every
+compatible family of at most $4^s$ balls and every compatible
+family with at most one radius smaller than the maximum.
+\end{corollary}
+\begin{proof}
+Put $p=s+1$ and join vertices of $G_k$ at distances from $1$ to
+$p$ to form its $p$th power $G_k^p$. Distances in $G_k^p$ are
+the original distances divided by $p$ and rounded up. Multiplying
+the radii of a compatible family in $G_k^p$ by $p$ therefore
+gives a compatible family in $G_k$. For $m\le4^s$ balls,
+Theorem~\ref{manyballs} gives error at most
+$1+\ceil{(\log_2 m)/2}\le p$. With at most one smaller radius
+the error is at most $2\le p$. In either case the same vertex
+gives error one in $G_k^p$.
+
+Conversely, divide all radii of a compatible family in $G_k$ by
+$p$ and round up. A solution with error $h$ in $G_k^p$ gives
+error at most $ph+p-1$ in $G_k$. Hence
+\[
+ \alpha(G_k^p)\ge \floor{\alpha(G_k)/p}\ge\floor{k/(2p)}.
+ \qedhere
+\]
+\end{proof}
+
+\section*{Formalization}
+The Lean~4 library \texttt{HellyGap} uses integer radii for graphs.
+The declaration \texttt{equal\_gap\_formula} gives \eqref{beta},
+and \texttt{helly\_gap\_zero\_iff} gives the characterization in
+\cite[Corollary~1]{DDG}. See \texttt{helly\_gap\_bounds} for
+\eqref{introtest} and \texttt{four\_gaps} for \eqref{separate}.
+For Corollary~\ref{location}, \texttt{center\_iff\_exception}
+gives the equivalence and \texttt{radius\_criterion\_converse}
+gives the bound $5(b+h)$ that follows the corollary.
+
+In metric spaces, \texttt{RealRadii.finite} and
+\texttt{RealRadii.arbitrary} give the bounds in
+Theorem~\ref{exceptional} for finite and arbitrary families
+with real radii. For integer radii in $[a,2^m a]$, Lean gives the explicit error
+bound $(84m+140)(\beta(G)+1)$ in Theorem~\ref{ratio}. See
+\texttt{radius\_ratio} and \texttt{ratioError\_le}. The upper
+bound in Theorem~\ref{main} follows from the estimate in
+\texttt{helly\_gap\_diameter}. The argument in Section~\ref{upper}
+also applies to real radii.
+
+For $G_{1,k}$ the formalization includes the distance formula,
+the diameter, bipartiteness, and a degree bound of four. Planarity
+follows from the verified injection taking edges to unit edges
+of the square grid. For Proposition~\ref{equal} see
+\texttt{graph\_equalGap} and \texttt{large\_exception}. The proofs
+of \texttt{triple\_bounds} and \texttt{graph\_hellyGap\_ge} give
+the obstruction in Proposition~\ref{lowerprop} for $a=1$.
+The namespace \texttt{InfiniteTriangle} includes the bounds for
+the infinite graph. For general $a$ the Lean proof uses a
+uniform subdivision of $G_{1,k}$ for large $D/a$ and a cycle
+otherwise. Write $j(s)=\lfloor\log_2 s\rfloor$ for $s\ge1$,
+with $j(0)=0$, and put
+\[
+ S=\min\{D,a(1+j(\lfloor D/a\rfloor))\}.
+\]
+The declarations \texttt{Planar.upper} and \texttt{Planar.lower}
+bound the maximum in Theorem~\ref{main} between $S/10$ and $448S$.
+For $D\ge1024a$ the lower bound holds for the triple gap as well.
+The direct construction of $G_{a,k}$ for $a>1$ and the isometry
+into a product of paths have proofs in Section~\ref{lower}.
+
+The declaration \texttt{count\_bound} gives Proposition~\ref{count}
+with error $T+j(2T+J)$ whenever $(m-3)2^j<3^j$.
+For the upper bounds in Theorem~\ref{size} and
+Corollary~\ref{degree}, the proofs of \texttt{helly\_gap\_double\_log}
+and \texttt{helly\_gap\_degree} use integer weights on constraints
+and the operation in \texttt{Majority.combine}. The declaration
+\texttt{helly\_gap\_size\_cutoff} also includes the bound
+$\alpha(G)\le |V(G)|-1$ needed when $|V(G)|<a$.
+The VC dimension argument in Theorem~\ref{vc} and the minor exclusion bound in
+Corollary~\ref{minor} are outside the formalization.
+
+For Theorem~\ref{manyballs}, the namespace \texttt{Many} uses
+coordinates shifted by $L$ and multiplies the inequality in
+\eqref{budget} by $k2^L$ to work with natural numbers. The declarations
+\texttt{few\_log} and \texttt{smaller} give the upper bounds, and
+\texttt{hard} gives the family requiring error $k/2$.
+See \texttt{gaps} for the bounds on $\alpha(G_k)$.
+For $a=1$ and $b=\floor{\log_2\log_2 n}\ge8$, the declaration
+\texttt{lower\_order} gives the lower bound $\floor{b/8}$ in
+graphs on at most $n$ vertices.
+For Corollary~\ref{bounded} see \texttt{bounded\_size\_fails}
+and the estimate for graph powers in \texttt{power\_gap}.
+For all $n\ge4$ and $a\ge1$, put
+$U=\min\{n,a(1+j(j(\lfloor n/a\rfloor)))\}$.
+The declarations \texttt{order\_examples} and \texttt{order\_upper}
+bound the maximum in Theorem~\ref{size} between $U/170$ and $26U$.
+The rounding estimates for both constructions use the integer
+part of $\ell/2$ when moving a center to an original vertex.
+The comparisons with natural logarithms are also formalized.
+See \texttt{Planar.lower\_log} and \texttt{Planar.upper\_log}
+for the constants $1/20$ and $1792$ in Theorem~\ref{main},
+and \texttt{order\_lower\_log} and \texttt{order\_upper\_log}
+for $1/680$ and $832$ in Theorem~\ref{size}.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out the mathematical exploration, proof
+development, formalization, computational checks and writing
+under the author's direction. No human has verified the results
+or the correspondence between the formal statements and the
+manuscript. The exposition and separate computational checks
+are outside the formal verification.
+
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [021](preprints/021-helly-gap/) on the Helly gap of a graph. The two extremal bounds, the test with one exceptional radius and the examples now have Lean proofs and independent finite checks. This GitHub preprint has no DOI.
+
 Consolidated manuscript navigation in [preprints/](preprints/). The two original results use the repository verifier with IDs `001` and `002`.
 
 Added [020](preprints/020-component-costs/) on the cost of approximating component persistence modules. Lean checks the metric dichotomy, matrix realization, common-rate attainment and fixed-size comparison criteria. The limiting comparison by characteristic is proved in the paper. This GitHub preprint has no DOI.

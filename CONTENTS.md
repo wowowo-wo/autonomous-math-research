@@ -184,3 +184,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/019-dimension-growth/pap
 The permitted distances determine whether the minimum number of relations is always linear in the number of copies, independently of the field. In the other case even three-distance ultrametrics realize arbitrary systems of matrix equations. Lean checks this dichotomy, attainment at a common rate and comparisons at prescribed sizes, including the ultrapower criterion. The characterization of comparisons in the limit by field characteristic has a written proof.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/020-component-costs/paper.pdf) · [Lean](lean/AutonomousMath/ComponentCosts/) · [Checks](computational/020-component-costs/) · [日本語](research_notes/020-component-costs/) · [Citation](preprints/020-component-costs/CITATION.cff)
+
+## 021 · Ball intersections in graphs
+
+[Equal Radii and the Helly Gap of a Graph](preprints/021-helly-gap/)
+
+A unit enlargement for equal radii allows a Helly gap of order $\log n$ on at most $n$ vertices, even for bipartite subgraphs of the square grid. Requiring the unit bound also for all triples reduces the extremal order to $\log\log n$ on general graphs. Tests with one exceptional radius recover the gap within a factor of five.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/021-helly-gap/paper.pdf) · [Lean](lean/AutonomousMath/HellyGap/) · [Checks](computational/021-helly-gap/) · [日本語](research_notes/021-helly-gap/) · [Citation](preprints/021-helly-gap/CITATION.cff)
