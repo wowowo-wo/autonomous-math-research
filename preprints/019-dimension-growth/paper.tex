@@ -1,0 +1,859 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,
+  pdftitle={Colored and Uncolored Dimension Growth on Graphs of Maximum Degree Three},
+  pdfauthor={Ryo Fukano}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\asdim}{asdim}
+\newcommand{\N}{\mathbb N}
+\numberwithin{equation}{section}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\title{Colored and Uncolored Dimension Growth\\on Graphs of Maximum Degree Three}
+\author{Ryo Fukano}
+\date{Research note 019 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Asymptotic dimension can be defined by coloring points or by bounding
+the multiplicity of a cover with a prescribed Lebesgue number.
+We construct a connected graph of maximum degree three on which the
+two dimension functions have different growth, answering a question
+of Dranishnikov and Sapir for metric spaces. Given any nondecreasing
+function tending to infinity, we can arrange that it eventually bounds
+both functions. We also determine the exact scale factor for general
+metric spaces. If a uniformly bounded cover has multiplicity at most
+$N$ and every closed ball of radius $\lceil N/2\rceil r$ lies in a
+member, then $N$ colors suffice for uniformly bounded monochromatic
+$r$-components. At any smaller factor even a finite palette can fail.
+We answer two questions of Dydak on covers by disjoint families.
+\end{abstract}
+
+\section{Introduction}
+
+The covering and coloring definitions of asymptotic dimension give the
+same dimension when the bound is independent of scale
+\cite{BD}. When the bound depends on the scale, passing from a cover
+to a coloring may require increasing the scale by a factor that depends
+on the multiplicity. Dranishnikov and Sapir \cite[Question~1.5 in the preprint]{DS} asked whether
+the two dimension functions nevertheless have the same growth.
+We give a negative answer for metric spaces, even among connected
+graphs of maximum degree three.
+
+We recall the functions of Dranishnikov \cite{D} and Dranishnikov
+and Sapir \cite{DS}. A cover is uniformly bounded if the diameters
+of its members have a common finite bound. Its multiplicity is at
+most $N$ if each point belongs to at most $N$ members.
+An $r$-component of a subset is an equivalence class under chains
+in the subset with successive distances at most $r$.
+
+\begin{definition}[{\cite{D,DS,GMRS}}]\label{def:growth}
+For a metric space $X$ and $r>0$ define the following three numbers,
+where $n$ ranges over the nonnegative integers. We use the value
+infinity when no finite bound exists.
+\begin{enumerate}
+\item $d_X(r)$ is the least $n$ such that $X$ admits a coloring in
+$n+1$ colors with uniformly bounded monochromatic $r$-components.
+\item $\ad_X(r)$ is the least $n$ such that there is a uniformly
+bounded cover of multiplicity at most $n+1$ in which every closed
+$r$-ball is contained in a member.
+\item $u_X(r)$ is the least $n$ such that there is a uniformly bounded
+cover for which every closed $r$-ball meets at most $n+1$ members.
+\end{enumerate}
+\end{definition}
+
+The third formulation is also discussed by Greb\'ik, Marks, Rozho\v n
+and Shinko \cite{GMRS} in connection with the question in \cite{DS}.
+We have
+\begin{equation}\label{eq:compare}
+ \ad_X(r)\le u_X(r)\le d_X(2r).
+\end{equation}
+Indeed, for the first inequality replace each member $A$ by the union
+of the closed $r$-balls centered in $A$. For the second use the
+monochromatic $2r$-components.
+Conversely, $u_X(r)\le\ad_X(2r)$ by replacing each cover member
+by the set of centers whose closed $r$-balls lie in that member.
+
+Every nonempty set of diameter at most $r$ lies in a closed $r$-ball,
+and such a ball has diameter at most $2r$. Thus the ball and diameter
+conventions for Lebesgue numbers differ by at most a factor of two in
+the scale. We use Definition~\ref{def:growth} for all exact scale estimates.
+
+For nondecreasing functions $f,g$ the comparison in \cite{DS} asks for
+constants $a,c>0$ such that $f(at)\ge g(t)-c$ and $g(at)\ge f(t)-c$
+for every $t>0$. Our first result separates the functions even if one
+also allows a multiplicative constant in the values.
+
+\begin{theorem}\label{thm:graph}
+Let $g:(0,\infty)\to(0,\infty)$ be nondecreasing with
+$g(t)\to\infty$, and let $F:\N\to\N$ be arbitrary.
+There is a connected graph $X$ of maximum degree three such that
+$d_X(t)\le g(t)$ for all sufficiently large $t$ and
+\begin{equation}\label{eq:ratio}
+ \limsup_{t\to\infty}\frac{d_X(t)}{1+u_X(at)}=\infty
+ \qquad\text{for every }a>0.
+\end{equation}
+Moreover, there are scales $t_k\to\infty$ and integers $N_k>9$
+tending to infinity such that
+\begin{equation}\label{eq:lower}
+ 1+u_X\big((N_k-9)t_k/2\big)\le N_k,\qquad
+ 1+d_X(t_k)>F(N_k).
+\end{equation}
+Both conclusions hold with $\ad_X$ in place of $u_X$.
+\end{theorem}
+
+All three functions are finite at every scale by bounded degree.
+In view of \eqref{eq:compare} they can all be bounded eventually by
+the prescribed $g$, by applying the theorem with $g(t/2)$.
+Theorem~\ref{thm:graph} does not settle the question for finitely
+generated groups.
+
+We next determine how far one must increase the scale in a cover
+condition to guarantee a coloring with as many colors as the multiplicity bound.
+For comparison, Licht \cite{Licht} gives quantitative conversions
+between covers of controlled multiplicity and disjoint families in
+the study of Assouad--Nagata dimension. Here we assume a cover at
+a single scale.
+In the class of all metric spaces the exact factor is $\lceil N/2\rceil$.
+By \eqref{eq:lower} even for graphs of maximum degree three the
+leading coefficient $1/2$ cannot be decreased.
+
+\begin{theorem}\label{thm:gap}
+Let $N\ge1$ be an integer and $h=\lceil N/2\rceil$.
+\begin{enumerate}
+\item For every metric space $X$ and $r>0$,
+\[
+ 1+\ad_X(hr)\le N\quad\Longrightarrow\quad
+ 1+d_X(r)\le N.
+\]
+\item There is a metric space $X$ with finite balls such that
+$1+u_X(s)\le N$ for all $0<s<h$ and $d_X(1)=\infty$.
+\end{enumerate}
+\end{theorem}
+
+A related threshold is classical for proper colorings.
+Erd\H os, F\"uredi, Hajnal, Komj\'ath, R\"odl and Seress
+\cite[Theorems~4.1 and 4.2]{EFHKRS} considered proper colorings
+using at most $N$ colors on each ball of radius $k$.
+For $N\le2k$ the chromatic number is bounded in terms of $k$,
+whereas for $N=2k+1$ it can be arbitrarily large.
+See also Golowich \cite{Gol} for the connection with compression
+under uncertain priors.
+The upper bound in Theorem~\ref{thm:gap} follows by the elementary
+directed path argument for acyclic orientations in the
+Gallai--Hasse--Roy--Vitaver theorem \cite{Gallai}.
+We give a local version and determine the exact number of rounds
+needed to reduce a proper coloring under the ball condition.
+For the metric lower bound one must rule out colorings even when
+monochromatic components may have arbitrarily large uniformly
+bounded diameter.
+
+For the lower bounds we use shift graphs of walks, as in the iterated line graph construction
+\cite{Sad}. In a walk of $n$ vertices the central $n-2h$ vertices
+are still present, with a possible change of position, after $h$ shifts.
+This gives a cover of small multiplicity. To make the coloring number
+large we start with finite graphs of large chromatic number whose
+bounded balls are eventually bipartite. The shift graphs still require
+many colors if the initial chromatic number is sufficiently large.
+We take the initial graphs from finer and finer nets of a sphere,
+joining nearly antipodal points. At large scales the metrics in one
+fixed dimension can all be compared with rescaled real projective space.
+This gives a common bound on the number of colors at every scale for
+each fixed dimension. It allows us to separate the scales at which
+the two functions increase.
+
+The same shift construction applies to a question about the existence
+of a finite bound at one scale. A family is $r$-disjoint if points in
+distinct members have distance greater than $r$.
+A cover by $m$ such families with a common diameter bound is equivalent
+to a coloring in $m$ colors with uniformly bounded monochromatic
+$r$-components. Indeed, one can choose a family covering each point
+as its color, or take the monochromatic components as cover members.
+
+\begin{definition}[{\cite[Definitions~3.1 and 3.6, Proposition~3.2]{Dydak}}]
+A metric space is \emph{large-scale finitistic} if $\ad_X(r)<\infty$
+for every $r>0$. It is \emph{large-scale weakly paracompact} if for
+every $r>0$ there is a uniformly bounded cover such that each $r$-ball
+meets only finitely many members.
+\end{definition}
+
+Dydak \cite[Problems~3.5 and 3.7]{Dydak} asked whether at each
+scale one can use countably many disjoint families in the weakly
+paracompact case and finitely many in the finitistic case.
+We determine a sharp density bound for the first question.
+For an infinite cardinal $\kappa$ put
+$\beth_0(\kappa)=\kappa$, $\beth_{j+1}(\kappa)=2^{\beth_j(\kappa)}$
+and $\beth_\omega(\kappa)=\sup_{j<\omega}\beth_j(\kappa)$.
+The density of a space is the least cardinality of a dense subset.
+
+\begin{theorem}\label{thm:card}
+Let $\kappa$ be an infinite cardinal.
+\begin{enumerate}
+\item Every large-scale weakly paracompact metric space of density
+less than $\beth_\omega(\kappa)$ admits, for each $r>0$, a uniformly
+bounded cover by at most $\kappa$ many $r$-disjoint families.
+\item There is a uniformly discrete space of density $\beth_\omega(\kappa)$
+with $u_X(t)\le 2\lfloor t\rfloor$ for all $t>0$ which has no such cover
+at $r=1$.
+\item There is a metric space with finite balls and
+$u_X(t)\le 2\lfloor t\rfloor$ for every $t>0$ but $d_X(1)=\infty$.
+\end{enumerate}
+\end{theorem}
+
+In particular both questions have negative answers. The cardinal bound
+comes from repeatedly encoding each label by a finite list of coordinates
+that distinguish it from the other labels visible nearby.
+In fact the example in Theorem~\ref{thm:card}(3) satisfies
+$\ad_X(t)=u_X(t)=2\lfloor t\rfloor$ for every $t>0$.
+Indeed, for $k=\lfloor t\rfloor\ge1$, an inequality $\ad_X(t)<2k$
+would give $d_X(1)<\infty$ by Theorem~\ref{thm:gap}(1) with $N=2k$.
+Since the metric is integer valued, $d_X(t)=0$ for $0<t<1$.
+For $t\ge1$, monotonicity gives $d_X(t)=\infty$.
+
+\paragraph{Organization.}
+In Section~\ref{sec:upper} we construct the coloring for
+Theorem~\ref{thm:gap}(1).
+Section~\ref{sec:windows} gives the estimates for shifts and the
+lower bound for local color reduction.
+In Section~\ref{sec:base} we construct the finite graphs that provide
+the coloring obstruction. Section~\ref{sec:degree} reduces their degrees
+after taking shifts and proves Theorem~\ref{thm:graph}.
+Section~\ref{sec:card} uses only the shift estimates and proves
+Theorems~\ref{thm:card} and~\ref{thm:gap}(2).
+
+\paragraph{Conventions and notation.}
+Graphs are simple and undirected, with the path metric on vertices
+in each connected component. A walk may repeat vertices.
+Balls are closed. We put $E_0(q)=q$ and $E_{j+1}(q)=2^{E_j(q)}$
+for a cardinal $q$. We use the axiom of choice.
+
+\section{From a cover to a coloring}\label{sec:upper}
+
+We use paths along which the labels of vertices increase strictly.
+Coloring by the maximum length of such a path ending at a vertex
+is enough for the metric statement. We count paths in both directions
+to reduce the radius needed to compute the color.
+
+\begin{lemma}\label{lem:local}
+Let $N\ge1$ and $q=\lfloor N/2\rfloor$. Suppose a graph has a proper
+coloring by totally ordered labels, with at most $N$ labels on each
+ball of radius $\lceil N/2\rceil$. Then it has a proper coloring
+in $N$ colors computable from the labeled $q$-ball at each vertex.
+\end{lemma}
+
+\begin{proof}
+Orient each edge from the smaller label to the larger.
+There is no directed path of $N$ edges, since its $N+1$ labels
+would be distinct and all its vertices would lie within distance
+$\lceil N/2\rceil$ of a middle vertex.
+
+At $x$ let $L(x)$ and $R(x)$ be the maximum lengths of directed paths
+ending and starting at $x$, respectively, each truncated at $q$.
+Color $x$ by
+\[
+ \begin{cases}
+ (-,L(x))&\text{if }L(x)<q,\\
+ (+,R(x))&\text{if }L(x)=q\text{ and }R(x)<q,\\
+ 0&\text{if }L(x)=R(x)=q.
+ \end{cases}
+\]
+The last case occurs only for odd $N$, since the two paths
+concatenate to a directed path of length $2q$.
+For an edge $x\to y$ we have
+\[
+ L(y)\ge\min\{q,L(x)+1\},\qquad
+ R(x)\ge\min\{q,R(y)+1\}.
+\]
+Thus the endpoints cannot have the same color of either of the first
+two kinds. If both have color zero there is a directed path of length
+$2q+1$ through this edge, again impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}\textup{(1)}]
+Order the members of a uniformly bounded cover of multiplicity at
+most $N$ with every closed $hr$-ball contained in a member.
+For each $x$ choose a label $U(x)$ with $B_{hr}(x)\subseteq U(x)$.
+Join $x$ and $y$ if $d(x,y)\le r$ and $U(x)\ne U(y)$.
+Every label on the graph ball of radius $h$ about $x$ contains $x$,
+so there are at most $N$ such labels. In the coloring given by
+Lemma~\ref{lem:local}, $U(x)$ is constant on each monochromatic
+$r$-component. Thus even the diameter bound of the cover is preserved.
+\end{proof}
+
+\section{Covers and colorings of walks}\label{sec:windows}
+
+We will use shifts in two settings. In the first, successive entries of
+a word have to be adjacent in a graph. In the second, all words on an
+alphabet are allowed.
+
+\begin{construction}\label{con:shift}
+For a connected graph $D$ with at least two vertices, let $W_n(D)$
+have as vertices the walks $(v_1,\ldots,v_n)$ in $D$.
+Two distinct walks are adjacent if they are the first and last
+$n$ entries of a walk of $n+1$ vertices. In particular $W_1(D)=D$.
+In the forward direction we call this operation a shift.
+For an alphabet $\Gamma$, let $W_n[\Gamma]$ be defined in the same way
+on all words of length $n$ on $\Gamma$.
+\end{construction}
+
+Both graphs are connected. In $W_n(D)$ write $p(x)$ for the first
+vertex of the walk $x$. We have
+\begin{equation}\label{eq:walkdist}
+ d_D(p(x),p(y))\le d_{W_n(D)}(x,y)
+ \le d_D(p(x),p(y))+2(n-1).
+\end{equation}
+The first inequality follows because $p$ is a graph homomorphism.
+For the second, continue $x$ by a shortest path from its last entry
+to $p(y)$, then by the remaining entries of $y$.
+In $W_n[\Gamma]$ one can append all of $y$ in $n$ steps.
+A shift leaving a word unchanged may simply be omitted.
+
+The following cover estimate is independent of the number of possible
+extensions of a walk.
+
+\begin{lemma}\label{lem:middle}
+If $h\ge0$ is an integer and $2h<n$, the partition of either graph
+in Construction~\ref{con:shift} by the word in positions
+$h+1,\ldots,n-h$ has diameter bound $4h$. Every $h$-ball meets at most
+$2h+1$ parts.
+\end{lemma}
+
+\begin{proof}
+For words $a u b$ and $c u d$ with $|a|=|b|=|c|=|d|=h$,
+shift forward $h$ times to remove $a$ and then backward $h$ times
+to insert $c$. The appended entries used in the first $h$ steps are
+discarded, leaving $c u b$. Reversing the direction of this procedure
+replaces $b$ by $d$ in another $2h$ steps.
+All temporary extensions exist since every vertex of $D$ has a neighbor.
+
+Tracing the middle word at the end of a path of at most $h$ shifts
+back along that path, none of its entries leaves the window. Its starting
+position in the initial word is one of $1,\ldots,2h+1$.
+This proves the multiplicity bound.
+\end{proof}
+
+For colorings we use the classical power set argument for shift graphs
+\cite{Sad}. We include its cardinal form to handle infinite alphabets.
+
+\begin{lemma}\label{lem:power}
+If $W_n(D)$ admits a proper coloring in $q$ colors then
+$\chi(D)\le E_{n-1}(q)$. If the strictly increasing words of length $n$
+on a well-ordered alphabet $\Gamma$ admit a proper coloring in $q$
+colors for the induced shift graph, then $|\Gamma|\le E_{n-1}(q)$.
+\end{lemma}
+
+\begin{proof}
+For $n>1$ color each word of length $n-1$ by the set of colors of its
+extensions by one letter on the right. Orient each adjacent pair
+of shorter words as the prefix and suffix of an allowed word of
+length $n$. For increasing words with $n=2$ this means ordering the
+two letters from smaller to larger. The color of the combined word
+belongs to the set of the first and not to that of the second. Indeed, every extension
+of the second is adjacent to the combined word. In the walk case
+there are no loops in $D$, and in the other case the words increase
+strictly. Iteration gives the result since the graph at length one is
+$D$ or the complete graph on $\Gamma$, respectively.
+\end{proof}
+
+We can now show that the radius in Lemma~\ref{lem:local} is optimal.
+We use the deterministic LOCAL model \cite{Lin}, with synchronous
+rounds, unbounded messages and computation, and distinct vertex
+identifiers from $\{1,\ldots,n\}$ on an $n$-vertex graph.
+Initially each vertex knows its own identifier, input label and
+incident ports, and may know $n$ and $N$. Neighboring identifiers
+and labels are learned through communication.
+The input labels may be arbitrary positive integers, and the output
+palette is fixed in advance. We adapt the cycle argument of
+Linial \cite{Lin} by repeating a short sequence of input labels.
+
+\begin{proposition}\label{prop:rounds}
+Fix $N\ge2$ and put $q=\lfloor N/2\rfloor$.
+Under the assumptions of Lemma~\ref{lem:local}, $q$ rounds suffice
+to produce a proper coloring in $N$ colors. Even on consistently
+oriented cycles, $q-1$ rounds do not suffice for any fixed finite
+number of output colors.
+\end{proposition}
+
+\begin{proof}
+In $q$ rounds each vertex can collect the labels on all walks of
+length at most $q$ starting there, which suffices in Lemma~\ref{lem:local}.
+Suppose a rule with $c$ output colors works in $q-1$ rounds.
+Take a multiple $n$ of $2q$ larger than both $4q$ and $E_{2q-2}(c)$.
+On a cycle of length $n$, repeat a block of $2q$ distinct labels.
+This input satisfies the ball condition even globally.
+
+For a strictly increasing word of length $2q-1$ on $\{1,\ldots,n\}$,
+use its letters as both the labels and the identifiers on consecutive
+vertices of the cycle. Take the output at the middle vertex as the
+color of the word. This is well defined since the output depends only
+on these data and the common orientation and size of the cycle.
+Every increasing word of length $2q$ can occur as a whole block
+with the same identifiers as labels on this block and the remaining
+identifiers assigned arbitrarily elsewhere.
+Its prefix and suffix therefore have different colors. This contradicts
+Lemma~\ref{lem:power} for words of length $2q-1$.
+\end{proof}
+
+\section{Finite graphs from antipodal points}\label{sec:base}
+
+We need large chromatic number at a prescribed window length.
+We also need all the graphs used at that length to admit colorings
+with a common finite number of colors at every scale.
+We obtain both properties from the geometry of a fixed sphere.
+
+\begin{construction}\label{con:sphere}
+Give $S^m\subseteq\mathbb R^{m+1}$ its angular distance $\theta$.
+For $j\ge1$ put $\delta=1/(10j)$ and take a maximal
+$\delta$-separated set $Z_j$ in $S^m$.
+The graph $D_j$ has vertex set $Z_j$ and edges
+\[
+ x\sim y\quad\Longleftrightarrow\quad \theta(x,-y)\le 3\delta .
+\]
+\end{construction}
+
+These are finite Borsuk graphs. We use the antipodal covering
+argument as in Kahle and Martinez-Figueroa \cite{KM}.
+For the distance between the corresponding points of real projective
+space we write
+\[
+ b(x,y)=\min\{\theta(x,y),\theta(x,-y)\}.
+\]
+
+\begin{lemma}\label{lem:sphere}
+For fixed $m\ge1$ the graphs $D_j$ are connected and have a common
+degree bound. We have $\chi(D_j)\ge m+2$, and every odd closed
+walk in $D_j$ has length at least $\pi/(3\delta)$. Moreover,
+\begin{equation}\label{eq:metric}
+ b(x,y)\le3\delta\,d_{D_j}(x,y),\qquad
+ d_{D_j}(x,y)\le b(x,y)/\delta+2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The neighbors of $x$ lie in a Euclidean ball of radius $3\delta$
+about $-x$, and distinct net points have Euclidean distance at least
+$2\delta/\pi$. Packing Euclidean balls of radius $\delta/\pi$ gives
+a bound depending only on $m$.
+
+In a proper coloring, take the union of closed spherical $\delta$-balls
+around the vertices in each color class. These closed sets cover $S^m$
+by maximality. None contains an antipodal pair, since the two centers
+would then satisfy $\theta(x,-y)\le 2\delta$.
+By the Lyusternik--Shnirelman--Borsuk theorem, every closed cover of
+$S^m$ by $m+1$ sets has a member containing an antipodal pair.
+Thus at least $m+2$ colors are needed.
+
+Along a walk $(x_0,\ldots,x_l)$ the points $(-1)^i x_i$ have
+successive angular distances at most $3\delta$. This proves the odd
+walk estimate and the first inequality in \eqref{eq:metric}.
+Conversely, choose a positive integer $l\le b(x,y)/\delta+2$
+with $l\ge b(x,y)/\delta$ and with parity such that
+$\theta(x,(-1)^l y)=b(x,y)$.
+Divide a shortest spherical arc from $x$ to $(-1)^l y$ into $l$
+equal pieces, allowing the constant arc. For the successive division
+points $z_i$, choose $x_i\in Z_j$ within $\delta$ of $(-1)^i z_i$,
+using $x_0=x$ and $x_l=y$. Then $\theta(x_i,-x_{i+1})\le3\delta$.
+Thus we have the required walk and in particular connectivity.
+\end{proof}
+
+We next record the two coloring estimates for $W_n(D_j)$.
+Here $n$ and $m$ are fixed as $j$ tends to infinity.
+
+\begin{proposition}\label{prop:family}
+Let $M,n\ge1$ be integers and take $m>E_{n-1}(2M)$.
+Write $H_j=W_n(D_j)$ for the graphs from Construction~\ref{con:sphere}.
+\begin{enumerate}
+\item There is no coloring of the $H_j$ in $M$ colors with a common
+diameter bound on monochromatic $1$-components.
+\item There is a finite $C=C(m)$ such that for each $s>0$ the
+graphs $H_j$ admit colorings in $C$ colors with a common diameter
+bound on monochromatic $s$-components.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\noindent\textup{(1)}
+By Lemmas~\ref{lem:power} and~\ref{lem:sphere},
+$\chi(H_j)>2M$. Suppose we can color every $H_j$ in $M$ colors
+with a common diameter bound $B$ on monochromatic $1$-components. The image under $p$ of each monochromatic
+component lies in a $B$-ball in $D_j$ by \eqref{eq:walkdist}.
+For large $j$ every such ball is bipartite. Indeed an edge within
+one parity class of distances from its center would give an odd
+closed walk of length at most $2B+1$.
+Pulling back the two colors from the ball in each component gives
+a proper coloring of $H_j$ in at most $2M$ colors, a contradiction.
+
+\noindent\textup{(2)}
+Let $N=(m+1)^2$ and view matrices as elements of $\mathbb R^N$
+with the Euclidean norm. Define
+$F_j(x)=xx^{\mathsf T}/\delta$ on $Z_j$.
+Since $0\le b(x,y)\le\pi/2$,
+\[
+ \|F_j(x)-F_j(y)\|=\sqrt2\,\sin b(x,y)/\delta.
+\]
+It follows from \eqref{eq:metric} and \eqref{eq:walkdist} that for
+$v,w\in H_j$,
+\begin{align*}
+ \|F_j(p(v))-F_j(p(w))\|&\le 3\sqrt2\,d_{H_j}(v,w),\\
+ d_{H_j}(v,w)&\le 2n+\frac{\pi}{2\sqrt2}
+                      \|F_j(p(v))-F_j(p(w))\|.
+\end{align*}
+Partition $\mathbb R^N$ into half-open cubes of side $5s$ on the
+standard grid. Color each cube by the parities of its $N$ grid
+coordinates. Distinct cubes of the same color are at distance at
+least $5s$. Thus under the pulled back coloring every monochromatic
+$s$-component maps into one cube. The second estimate gives a common
+diameter bound. We can take $C=2^N$.
+\end{proof}
+
+\section{Separating the growth functions on graphs of maximum degree three}\label{sec:degree}
+
+We now place the families of Proposition~\ref{prop:family} at different
+scales. The degrees in each family are bounded since
+$\deg H_j\le 2\max\deg D_j$, but these bounds increase with $m$.
+To obtain one graph of maximum degree three, we replace each vertex
+by a path and separate these paths by long edges.
+
+\begin{construction}\label{con:degree}
+Let $H$ be a finite connected graph of maximum degree at most $P$,
+where $1\le P\le L$ are integers and $24$ divides $L$.
+For each vertex $v$ take a path $P_v$ of length $P$.
+Assign a distinct vertex of $P_v$ to each incident edge.
+For $vw\in E(H)$ join the two assigned vertices by a new path
+of length $L$, with all its interior vertices new.
+Denote the resulting graph by $Y(H,P,L)$.
+Choose one endpoint $a_v$ of $P_v$ for each $v$.
+\end{construction}
+
+The map $\pi:Y(H,P,L)\to H$ collapses each $P_v$ to $v$ and sends
+the interior points of each joining path to the label of its nearer
+endpoint, breaking ties arbitrarily. We have
+\begin{align}
+ d_H(\pi x,\pi y)&\le d_Y(x,y)/L+2,\label{eq:project}\\
+ d_Y(x,y)&\le 3L(d_H(\pi x,\pi y)+1).\label{eq:lift}
+\end{align}
+Indeed a path between distinct vertex paths has to traverse a
+joining path of length $L$ for each step in $H$.
+Moving $x$ and $y$ to their respective vertex paths costs at most
+$L$ in total. Conversely, following a shortest path of $l$ edges
+in $H$ costs at most $lL$ on joining paths and $(l+1)L$ inside
+vertex paths. In particular $d_Y(a_v,a_w)\le L+2P$ for adjacent $v,w$.
+
+The estimates for the smallest scales must be uniform as $L$ increases.
+We give them separately.
+
+\begin{lemma}\label{lem:trees}
+For $0<t<L/8$ the graph $Y(H,P,L)$ admits a coloring in four colors
+with monochromatic $t$-components of diameter at most $4(t+1)$.
+\end{lemma}
+
+\begin{proof}
+Take each $P_v$ together with the first $L/3$ edges of every joining
+path incident to it. These trees are at pairwise distances at least
+$L/3$. The remaining middle paths are at pairwise distances at least
+$2L/3$. Within any one of these pieces, distances at most $t$ are
+realized by paths in the piece. A shortcut leaving a tree would have
+to cross the middle third of a joining path, and one leaving a middle
+path would have to reach a vertex path.
+
+Use two colors on the trees and a separate two on the middle paths.
+Root each piece and color the bands of depths
+$[lq,(l+1)q)$ alternately, where $q=\lfloor t\rfloor+1$.
+A monochromatic $t$-component stays in one band. Two vertices in this
+band at distance at most $t$ have the same ancestor at depth
+$\max\{0,lq-\lfloor t\rfloor\}$. This ancestor is common to the
+whole component, proving the diameter bound.
+\end{proof}
+
+We can now choose the chromatic numbers before choosing the lengths
+of the joining paths.
+
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+At stage $k\ge1$ suppose the constants $C_i$ in
+Proposition~\ref{prop:family} have been chosen for $i<k$. Set
+\[
+ b_k=\max\big(\{k\}\cup\{C_i:i<k\}\big),\qquad
+ n_k=N_k=2b_k+9.
+\]
+Choose integers $M_k\ge\max\{kN_k,F(N_k)\}$ and $m_k>E_{n_k-1}(2M_k)$.
+Apply Proposition~\ref{prop:family} with these parameters,
+obtaining graphs $H_{k,j}$ and a bound $C_k$.
+Recursively choose $L_k>L_{k-1}$, starting with $L_0=0$, divisible
+by $24b_k$ and so large that $P_k=L_k/(2b_k)$ bounds the degrees
+of all $H_{k,j}$ and
+\[
+ g(L_k/8)\ge 2+\max\{4,C_1,\ldots,C_k\}.
+\]
+This is possible by divergence of $g$. Write
+$Y_{k,j}=Y(H_{k,j},P_k,L_k)$.
+
+Construct $X$ from a ray by attaching each $Y_{k,j}$ to a different
+vertex of the ray by one additional edge. Use an endpoint of a vertex
+path for this attachment. The maximum degree is at most three, and
+the inclusion of each $Y_{k,j}$ is isometric.
+
+First we bound $d_X(t)$. For each $i$ with $L_i\le8t$ pull back a
+coloring of $H_{i,j}$ at scale $t/L_i+2$ from
+Proposition~\ref{prop:family}(2). By \eqref{eq:project} and
+\eqref{eq:lift} this uses $C_i$ colors with a diameter bound independent
+of $j$. There are only finitely many such $i$. On all other pieces use
+Lemma~\ref{lem:trees}. To combine these colorings, use two additional
+colors on the ray and the points within $t$ of it. Project these points
+to the ray by sending each attached graph to its attachment vertex
+on the ray. This projection is nonexpanding. Color the ray in alternating
+intervals of $\lfloor t\rfloor+1$ vertices and pull back the colors.
+The resulting components have diameter at most $3t$. Points in
+different attached graphs outside this neighborhood are farther apart
+than $t$. Thus we need at most
+\[
+ 2+\max\big(\{4\}\cup\{C_i:L_i\le8t\}\big)
+\]
+colors. For $t\ge L_1/8$ this number is at most $g(t)$.
+
+For the opposite estimate set $t_k=L_k+2P_k$. A coloring in $M_k$ colors
+at scale $t_k$ with uniform component diameter bound $D$ restricts
+to the points $a_v$ in each $Y_{k,j}$. Adjacent $v,w$ give points
+at distance at most $t_k$. Thus the induced coloring on $H_{k,j}$
+has monochromatic $1$-components of diameter at most $D/L_k+2$,
+contrary to Proposition~\ref{prop:family}(1). Consequently
+$d_X(t_k)\ge M_k$.
+
+Finally we estimate $u_X(s)$ for $s=b_kt_k=(b_k+1)L_k$. We partition the attached
+graphs as follows.
+\begin{itemize}
+\item For $i<k$, use the monochromatic $2s$-components of a coloring
+in $C_i$ colors as above. Each $s$-ball meets at most $C_i$ parts.
+\item For $i\ge k$ with $L_i>16s$, use the monochromatic $2s$-components
+from Lemma~\ref{lem:trees}. Each $s$-ball meets at most four parts.
+\item For the remaining $i\ge k$, let $h=\lfloor s/L_i+2\rfloor$.
+Then $h\le b_k+3$ and $2h<n_i$ since $b_i\ge b_k$. Pull back the partition of
+Lemma~\ref{lem:middle}. By \eqref{eq:project}, each $s$-ball meets
+at most $2h+1\le N_k-2$ parts. By \eqref{eq:lift} their diameters
+are at most $3L_i(4h+1)$.
+\end{itemize}
+The diameter bounds are uniform since only finitely many stages
+satisfy $L_i\le16s$. Restrict these partitions to points farther
+than $s$ from the ray. Any $s$-ball meets the restricted parts of
+at most one attached graph. Cover the remaining neighborhood by
+pulling back consecutive intervals of $\lfloor 2s\rfloor+1$ vertices
+of the ray. Every $s$-ball meets at most two such parts, of diameter
+at most $4s$. Since $C_i\le b_k$ for $i<k$, we obtain
+$1+u_X(b_kt_k)\le N_k$. This proves \eqref{eq:lower}.
+For any fixed $a>0$ and all integers $k\ge a$,
+\[
+ \frac{d_X(t_k)}{1+u_X(at_k)}
+ \ge \frac{M_k}{N_k}\ge k.
+\]
+Now apply \eqref{eq:compare} to finish the proof.
+\end{proof}
+
+\section{How many disjoint families are needed?}\label{sec:card}
+
+In the proof of Theorem~\ref{thm:graph} the chromatic numbers at a
+single scale had to remain finite. For the two questions of Dydak
+\cite{Dydak} we can use all words on a sufficiently large alphabet.
+We first show how to reduce the number of labels when the density
+of the space is small.
+
+\begin{lemma}\label{lem:reduce}
+Let $\mu$ be an infinite cardinal and $s\ge 2r>0$.
+Suppose a map $c:X\to A$ has $|A|\le2^\mu$ and takes only finitely
+many values on each $s$-ball. There is a map $c'$ with at most $\mu$
+values, taking only finitely many values on each $(s-r)$-ball,
+such that
+\[
+ d(x,y)\le r,\quad c'(x)=c'(y)\quad\Longrightarrow\quad c(x)=c(y).
+\]
+\end{lemma}
+
+\begin{proof}
+Regard $A$ as a subset of $\{0,1\}^\mu$. For each finite $F\subseteq A$
+fix a finite set $J(F)$ of coordinates distinguishing the elements
+of $F$, choosing one coordinate for every pair of distinct elements.
+Write $F_x=c(B_r(x))$ and set
+\[
+ c'(x)=(J(F_x),c(x)|_{J(F_x)}).
+\]
+There are at most $\mu$ such pairs. If $d(x,y)\le r$ then $c(y)\in F_x$,
+so equality of the pairs implies $c(x)=c(y)$.
+If $y\in B_{s-r}(x)$ then $F_y\subseteq c(B_s(x))$.
+Only finitely many sets $F_y$ and thus only finitely many values of
+$c'(y)$ can occur there.
+\end{proof}
+
+For the lower bounds we need to pass from monochromatic components
+to a proper coloring. In a full shift graph there are short odd
+cycles. We instead use the order of the alphabet.
+
+\begin{lemma}\label{lem:increase}
+Let $\Gamma$ be well ordered. Suppose $W_n[\Gamma]$ admits a coloring
+in $q$ colors whose monochromatic $1$-components have diameter less
+than $n$. Then
+\[
+ |\Gamma|\le E_{n-1}(nq).
+\]
+\end{lemma}
+
+\begin{proof}
+For $n=1$ the graph is complete and the conclusion holds immediately.
+For $n>1$ consider only forward shifts between strictly increasing words. A path of $n$ such shifts has endpoints with no
+common letter. Their distance in the full graph is $n$ since each
+step in either direction can remove at most one original letter.
+Thus a monochromatic forward path has at most $n-1$ edges.
+Refine the color of a word by the maximum length of a monochromatic
+forward path starting there. Along a forward edge of the same original
+color this length strictly decreases. The refined coloring is proper
+on the increasing words, so Lemma~\ref{lem:power} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:card}]
+\noindent\textup{(1)}
+Fix $r>0$ and choose a dense subset $Z$ of cardinality at most
+$\beth_n(\kappa)$ for some finite $n$. Take a uniformly bounded
+cover such that every ball of radius $(n+1)r+1$ meets only finitely
+many members. For each $z\in Z$ choose one member containing it.
+Label each $x$ by the member chosen for a point $z$ with $d(x,z)<1$.
+The fibers have diameter at most the cover bound plus two, and each
+$(n+1)r$-ball has only finitely many labels.
+Apply Lemma~\ref{lem:reduce} successively $n$ times, decreasing $s$
+by $r$ each time, to get at most $\kappa$ colors.
+Points of the same final color at distance at most $r$ have the same
+initial label. Hence the monochromatic $r$-components have the desired
+uniform bound.
+
+\noindent\textup{(2)}
+Take a well-ordered alphabet $\Gamma$ of cardinality
+$\beth_\omega(\kappa)$. Let $X$ be the disjoint union of
+$W_n[\Gamma]$ for $n\ge1$, with distance $m+n$ between points in
+distinct graphs of lengths $m$ and $n$. This is a metric since the
+diameter in length $n$ is at most $n$. The space is uniformly discrete
+and has density $|\Gamma|$.
+
+For $0<t<1$ use singletons. For $t\ge1$ put $h=\lfloor t\rfloor$
+and take all graphs of length at most $2h$
+together as one part of diameter at most $4h$.
+On each other graph take the partition of Lemma~\ref{lem:middle}.
+Since the metric is integral, every $t$-ball meets at most $2h+1$ parts, so $u_X(t)\le 2h$.
+If there were a uniformly bounded cover by $\kappa$ many
+$1$-disjoint families, coloring by a choice of family would give
+a diameter bound $D$ on the monochromatic $1$-components.
+For any integer $n>D$, Lemma~\ref{lem:increase} would imply
+$|\Gamma|\le E_{n-1}(n\kappa)=\beth_{n-1}(\kappa)$, a contradiction.
+
+\noindent\textup{(3)}
+Use the same construction with a finite alphabet $\Gamma_n$ of size
+$1+E_{n-1}(n^2)$ at length $n$. Each bounded ball is finite,
+and the argument for $u_X$ is unchanged.
+If $q$ colors sufficed at scale one with diameter bound $D$,
+take $n>\max\{q,D\}$. By Lemma~\ref{lem:increase},
+$|\Gamma_n|\le E_{n-1}(nq)$, again a contradiction.
+\end{proof}
+
+The space with finite balls also gives the sharp scale in
+Theorem~\ref{thm:gap}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}\textup{(2)}]
+For the space of Theorem~\ref{thm:card}(3) and $0<s<h$ we have
+\[
+ 1+u_X(s)\le 1+2\lfloor s\rfloor\le 2h-1\le N.\qedhere
+\]
+\end{proof}
+
+For finite spaces the number of colors and the diameter bound must
+be chosen uniformly over all the spaces under consideration. With
+this order of quantifiers the same threshold holds.
+
+\begin{corollary}\label{cor:finite}
+Fix an integer $N\ge1$ and a real number $a>0$.
+Then $a\ge\lceil N/2\rceil$ if and only if there are a positive
+integer $q$ and a finite bound $B$ with the following property.
+Every finite metric space admitting a cover of diameter bound $4a$
+in which each closed $a$-ball meets at most $N$ members admits a
+$q$-coloring whose monochromatic $1$-components have diameter at
+most $B$.
+\end{corollary}
+
+\begin{proof}
+Suppose $a\ge\lceil N/2\rceil$. Enlarge each member of the cover
+by taking the union of the closed $a$-balls centered in that member.
+The new cover has multiplicity at most $N$ and diameter bound $6a$.
+Every closed $a$-ball lies in a member. By the proof of
+Theorem~\ref{thm:gap}(1), we can take $q=N$ and $B=6a$.
+
+Suppose $a<\lceil N/2\rceil$. Given $q,B$, take a single graph
+$W_n[\Gamma_n]$ from the proof of Theorem~\ref{thm:card}(3)
+with $n>\max\{q,B,2a\}$. By Lemma~\ref{lem:middle} with
+$h=\lfloor a\rfloor$, this finite space has a partition of diameter
+bound $4h\le4a$ in which each $a$-ball meets at most $2h+1\le N$
+parts. A coloring as in the statement would give
+$|\Gamma_n|\le E_{n-1}(nq)$ by Lemma~\ref{lem:increase}, a contradiction.
+\end{proof}
+
+\paragraph{Formal scope.}
+We prove Theorem~\ref{thm:graph} in Sections~\ref{sec:base}
+and~\ref{sec:degree}. This release contains no Lean proof of
+Theorem~\ref{thm:graph}. The following declarations are in the
+namespace \texttt{DimensionGrowth}.
+
+In Theorem~\ref{thm:gap}(1), the coloring preserves the diameter
+bound of the cover (\texttt{sharp\_upper}). A single space with
+finite balls works in part~(2) for all $N$ and all
+$0<s<\lceil N/2\rceil$ (\texttt{sharp\_lower}).
+The least factor in part~(1) is $\lceil N/2\rceil$
+(\texttt{factor\_iff}). The same factor is necessary and sufficient
+on spaces with finite balls if each ball at the enlarged scale
+meets at most $N$ cover members and both the finite palette and
+diameter bound may depend on the input
+(\texttt{finite\_ball\_factor\_iff}). For finite spaces,
+\texttt{finite\_factor\_iff} proves Corollary~\ref{cor:finite}
+with uniform bounds, using \texttt{finite\_witness} for the converse.
+
+For Theorem~\ref{thm:card}, \texttt{small\_density\_families}
+and \texttt{density\_lower} give the two bounds on density, combined
+in \texttt{density\_threshold}. The example with finite balls is
+formalized in \texttt{finitistic\_counterexample}.
+The declaration \texttt{exact\_growth} computes all three functions
+for this example at every positive scale. The equivalence
+of colorings and covers by disjoint families is
+\texttt{families\_iff}. The formal examples use a different metric
+within each block of words of length $n$. The distance is $n$ minus
+the length of a longest common contiguous subword. The finite
+alphabet in Lean has size $1+E_{n-1}(n2^n)$.
+
+The proof of Proposition~\ref{prop:rounds} uses local views of radius
+$q=\lfloor N/2\rfloor$. In the metric formulation, the coloring
+separates distinct labels at distance at most $r$
+(\texttt{LocalRule.local\_upper}). Two roots receive the same color
+if there are rooted maps in both directions preserving labels and
+steps of length at most $r$ on the $qr$-balls
+(\texttt{LocalRule.color\_local}). For graphs we take $r=1$.
+For each fixed finite output palette, \texttt{Cycle.local\_lower}
+rules out a proper coloring determined by the radius-$(q-1)$ views
+of identifiers and input labels on a suitable oriented cycle.
+The inputs use at most $N$ labels globally. The correspondence
+between local views and communication rounds is argued in the text.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out the mathematical exploration, proof
+development, formalization, computational checks and writing under
+the author's direction. No human has verified the results or the
+correspondence between the formal statements and the manuscript.
+The exposition and the separate computational checks are outside
+the formal verification.
+
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

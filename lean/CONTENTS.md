@@ -161,3 +161,19 @@ Each entry links to the declaration and to its preprint.
 - [`RankFour.Visible.transfer`](AutonomousMath/RankFour/RankFour/VisibleProfile.lean#L67)
 
 [Kernel replay and axiom reports](AutonomousMath/RankFour/lean-check.log) · [Formal scope](AutonomousMath/RankFour/)
+
+## [019 · Colored and Uncolored Dimension Growth on Graphs of Maximum Degree Three](../preprints/019-dimension-growth/)
+
+- [`DimensionGrowth.sharp_upper`](AutonomousMath/DimensionGrowth/DimensionGrowth/Threshold.lean#L34)
+- [`DimensionGrowth.sharp_lower`](AutonomousMath/DimensionGrowth/DimensionGrowth/Balls.lean#L38)
+- [`DimensionGrowth.factor_iff`](AutonomousMath/DimensionGrowth/DimensionGrowth/Factor.lean#L11)
+- [`DimensionGrowth.exact_growth`](AutonomousMath/DimensionGrowth/DimensionGrowth/Factor.lean#L51)
+- [`DimensionGrowth.finite_witness`](AutonomousMath/DimensionGrowth/DimensionGrowth/FiniteWitness.lean#L11)
+- [`DimensionGrowth.finite_factor_iff`](AutonomousMath/DimensionGrowth/DimensionGrowth/FiniteWitness.lean#L62)
+- [`DimensionGrowth.density_lower`](AutonomousMath/DimensionGrowth/DimensionGrowth/InfiniteSpace.lean#L57)
+- [`DimensionGrowth.density_threshold`](AutonomousMath/DimensionGrowth/DimensionGrowth/Dydak.lean#L25)
+- [`DimensionGrowth.finitistic_counterexample`](AutonomousMath/DimensionGrowth/DimensionGrowth/Dydak.lean#L44)
+- [`DimensionGrowth.LocalRule.color_local`](AutonomousMath/DimensionGrowth/DimensionGrowth/LocalUpper.lean#L155)
+- [`DimensionGrowth.Cycle.local_lower`](AutonomousMath/DimensionGrowth/DimensionGrowth/LocalLower.lean#L162)
+
+[Kernel replay and axiom reports](AutonomousMath/DimensionGrowth/lean-check.log) · [Formal scope](AutonomousMath/DimensionGrowth/)

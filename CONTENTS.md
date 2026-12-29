@@ -168,3 +168,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/017-multicoloring/paper.
 A graph on 274 vertices with independence number four has minimum fitting rank $4d+1$ over every field of characteristic different from two at each positive block size $d$. Minimization over fields and real or complex orthogonal representations of the complement give the same value. Lean verifies this example and classifies common attaining sizes for the signed word construction. The effective undecidability reduction and its geometric restrictions are proved in the paper.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/018-rank-four/paper.pdf) · [Lean](lean/AutonomousMath/RankFour/) · [Checks](computational/018-rank-four/) · [日本語](research_notes/018-rank-four/) · [Citation](preprints/018-rank-four/CITATION.cff)
+
+## 019 · Metric geometry and distributed algorithms
+
+[Colored and Uncolored Dimension Growth on Graphs of Maximum Degree Three](preprints/019-dimension-growth/)
+
+The paper separates two dimension growth functions on a connected graph of maximum degree three. Lean verifies the exact radius factor $\lceil N/2\rceil$ for converting covers into colorings in general metric spaces, the finite obstructions below it and the sharp density threshold for infinite palettes. The degree-three construction is proved in the paper.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/019-dimension-growth/paper.pdf) · [Lean](lean/AutonomousMath/DimensionGrowth/) · [Checks](computational/019-dimension-growth/) · [日本語](research_notes/019-dimension-growth/) · [Citation](preprints/019-dimension-growth/CITATION.cff)

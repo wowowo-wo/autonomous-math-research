@@ -24,10 +24,11 @@
 | 016 · フロー疎化 | [PDF](preprints/016-flow-transport/paper.pdf) | [解説](research_notes/016-flow-transport/) | [CITATION.cff](preprints/016-flow-transport/CITATION.cff) |
 | 017 · 多重彩色と階数の達成サイズ | [PDF](preprints/017-multicoloring/paper.pdf) | [解説](research_notes/017-multicoloring/) | [CITATION.cff](preprints/017-multicoloring/CITATION.cff) |
 | 018 · 分数ランク4と符号付き方程式 | [PDF](preprints/018-rank-four/paper.pdf) | [解説](research_notes/018-rank-four/) | [CITATION.cff](preprints/018-rank-four/CITATION.cff) |
+| 019 · 被覆と彩色による次元の成長 | [PDF](preprints/019-dimension-growth/paper.pdf) | [解説](research_notes/019-dimension-growth/) | [CITATION.cff](preprints/019-dimension-growth/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜018 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜019 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -49,13 +50,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011、013、016〜018 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜018 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016〜019 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜019 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜018 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜019 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -72,6 +73,7 @@ python verify.py 001 --lean /path/to/lean
 | [016](preprints/016-flow-transport/) | 単純路上の需要と距離による判定の対応を確認する。主定理の存在・品質・サイズ上界は形式化済み。第5節の計算時間は未形式化。 |
 | [017](preprints/017-multicoloring/) | 三つの最小値に同じグラフを使い、体を後から選べることを確認する。一般の次数、距離、頂点数の評価と木幅を固定した上界は論文を参照。 |
 | [018](preprints/018-rank-four/) | 274 頂点の例で、体を固定するときと全体で最小化するときの標数の扱いを確認する。決定不能性の帰着と連結グラフの距離評価は論文を参照。 |
+| [019](preprints/019-dimension-growth/) | 定理1.3、1.5の尺度と量化を確認する。最大次数3のグラフに関する定理1.2は論文で証明しており、Lean の検証範囲には含まれない。 |
 
 ## 研究を追加・改訂する
 

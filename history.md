@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+Added [019](preprints/019-dimension-growth/) on dimension growth. Lean verifies the sharp conversion factor for covers and colorings, finite witnesses and the density threshold. The connected graph of maximum degree three has a written proof. This is a GitHub preprint with no DOI.
+
 Added [017](preprints/017-multicoloring/) on simultaneous optimal multicoloring and rank profiles and [018](preprints/018-rank-four/) on signed word equations and exact rank excess. Both GitHub preprints include Lean 4.36.0 packages, kernel replay logs, independent computations and Japanese notes. The proof guides distinguish formal statements from the remaining written arguments. Neither preprint has a DOI.
 
 ## 2026-12-28

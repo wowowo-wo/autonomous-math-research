@@ -28,6 +28,7 @@ jobs:
           - {result: "016", version: "4.36.0", flag: "--lean", mathlib: FlowTransport}
           - {result: "017", version: "4.36.0", flag: "--lean", mathlib: Multicoloring}
           - {result: "018", version: "4.36.0", flag: "--lean", mathlib: RankFour}
+          - {result: "019", version: "4.36.0", flag: "--lean", mathlib: DimensionGrowth}
     steps:
       - uses: actions/checkout@v4
         with:

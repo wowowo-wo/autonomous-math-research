@@ -1,0 +1,55 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'DimensionGrowth.alphabet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.finiteBalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.noFiniteColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.sparse_at_all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.enlarge_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.integer_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.sparse_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.reduce_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.reduce_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.infinite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.density_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.word_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.word_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.density_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.families_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.small_density_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.density_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.finitistic_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.LocalRule.local_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.LocalRule.color_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.LocalRule.color_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.Cycle.cycle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.Cycle.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.finite_ball_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.exact_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DimensionGrowth.finite_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed DimensionGrowth.Balls
+Replayed DimensionGrowth.Cover
+Replayed DimensionGrowth.Density
+Replayed DimensionGrowth.Dydak
+Replayed DimensionGrowth.Factor
+Replayed DimensionGrowth.Families
+Replayed DimensionGrowth.FiniteWitness
+Replayed DimensionGrowth.Height
+Replayed DimensionGrowth.InfiniteHeight
+Replayed DimensionGrowth.InfiniteSpace
+Replayed DimensionGrowth.LocalLower
+Replayed DimensionGrowth.LocalUpper
+Replayed DimensionGrowth.Main
+Replayed DimensionGrowth.Metric
+Replayed DimensionGrowth.Power
+Replayed DimensionGrowth.Reduction
+Replayed DimensionGrowth.Space
+Replayed DimensionGrowth.Threshold
+Replayed DimensionGrowth.Upper
+19 modules with kernel replay, 34 axiom reports PASS
