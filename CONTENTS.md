@@ -256,3 +256,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/028-shift-graphs/paper.p
 One randomized procedure recovers every metric on n labels and certifies the result. The expected number of queries is bounded in terms of the smallest realizing graph, allowing hidden vertices, and the fewest entries determining the input. The same order is necessary under prescribed budgets, even for approximation to within less than one twelfth of the diameter.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/029-adaptive-reconstruction/paper.pdf) · [Lean](lean/AutonomousMath/Recover/) · [Checks](computational/029-adaptive-reconstruction/) · [日本語](research_notes/029-adaptive-reconstruction/) · [Citation](preprints/029-adaptive-reconstruction/CITATION.cff)
+
+## 030 · Average hyperbolicity
+
+[A Sharp Square Root Bound for Average Hyperbolicity](preprints/030-average-hyperbolicity/)
+
+A bounded symmetric similarity with mean three-point defect H admits a hierarchical approximation with mean error at most 198√(bH), where b bounds the entries. This gives the exponent asked for by Yim. The estimates also control the number of clusters and apply to ultrametric and tree approximation of finite distances.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/030-average-hyperbolicity/paper.pdf) · [Lean](lean/AutonomousMath/MeanTree/) · [Checks](computational/030-average-hyperbolicity/) · [日本語](research_notes/030-average-hyperbolicity/) · [Citation](preprints/030-average-hyperbolicity/CITATION.cff)

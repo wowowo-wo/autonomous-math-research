@@ -39,6 +39,7 @@ jobs:
           - {result: "027", version: "4.36.0", flag: "--lean", mathlib: IntervalLink}
           - {result: "028", version: "4.36.0", flag: "--lean", mathlib: ShiftGraphs}
           - {result: "029", version: "4.36.0", flag: "--lean", mathlib: Recover}
+          - {result: "030", version: "4.36.0", flag: "--lean", mathlib: MeanTree}
     steps:
       - uses: actions/checkout@v4
         with:

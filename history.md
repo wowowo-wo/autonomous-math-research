@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [030](preprints/030-average-hyperbolicity/) on the sharp square root estimate for average hyperbolicity. The finite proofs include a bound on the size of the hierarchy and examples showing sharpness of the exponent. This GitHub preprint has no DOI.
+
 Added [029](preprints/029-adaptive-reconstruction/) on the query complexity of reconstructing a finite metric. The Lean proofs include restart rules, certificates, the realizing graphs for the lower bound and the reduction to a finite random tape. This GitHub preprint has no DOI.
 
 Added [028](preprints/028-shift-graphs/) on the classification of shift graph families by exact walk lengths. The Lean proofs include two constructions of two-colorings and linear diameter control. This GitHub preprint has no DOI.

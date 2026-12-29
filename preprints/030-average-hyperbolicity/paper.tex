@@ -1,0 +1,1064 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={A Sharp Square Root Bound for Average Hyperbolicity}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\Tree}{Tree}
+\numberwithin{equation}{section}
+\title{A Sharp Square Root Bound\\for Average Hyperbolicity}
+\author{Ryo Fukano}
+\date{Research note 030 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $s$ be a symmetric measurable similarity with values in $[0,b]$
+on a probability space with measurable diagonal. Its average
+hyperbolicity $H$ is the expected positive part of
+$\min\{s(X,Z),s(Y,Z)\}-s(X,Y)$ for three independent samples.
+We prove that the infimum of the mean absolute error in representing
+$s$ by shared path lengths in a rooted tree is at most
+$198\sqrt{bH}$. This answers a question of Yim and gives the optimal
+exponent. We first prove a finite weighted result by partitioning the
+points according to the mean distance between their similarity rows.
+The proof gives a deterministic polynomial-time construction for
+rational data. We also obtain sharp exponents for the approximation
+of finite metrics by ultrametrics and tree metrics.
+\end{abstract}
+
+\section{Introduction}
+
+How well can a rooted tree represent the similarities between points
+of a probability space? In a tree the paths from the root to $x$ and
+$y$ share an initial segment of length $t(x,y)$. If the paths to $x$
+and $y$ each agree with the path to $z$ up to depth $a$, they agree
+with one another up to depth $a$. Thus
+\begin{equation}\label{eq:ultra}
+ t(x,y)\ge\min\{t(x,z),t(y,z)\}.
+\end{equation}
+We seek a bound for the mean error of a tree representation in terms
+of the mean violation of \eqref{eq:ultra}.
+
+Let $(S,\F,\mu)$ be a probability space and let $s:S^2\to[0,b]$ be
+symmetric and product measurable, with $0\le b<\infty$. Following
+Chatterjee and Sloman \cite[Definition~2.1]{CS}, put
+\begin{equation}\label{eq:hyp}
+ \delta_s(x,y,z)=(\min\{s(x,z),s(y,z)\}-s(x,y))_+,
+ \qquad H(s)=\E\delta_s(X,Y,Z),
+\end{equation}
+where $a_+=\max\{a,0\}$ and $X,Y,Z$ are independent with law $\mu$.
+We call $H(s)$ the average hyperbolicity of $s$. For any two
+measurable tables $s,t$ let $L(s,t)=\E|s(X,Y)-t(X,Y)|$.
+
+Chatterjee and Sloman \cite[Theorem~2.4]{CS} proved that for fixed
+$b$ the optimal mean error tends to zero with $H(s)$, uniformly over
+countably generated probability spaces with measurable diagonal.
+Yim \cite[Theorem~2.2, p.~3]{Yim} gave the bound
+$(63/e)^{1/3}b^{2/3}H(s)^{1/3}$ and asked whether a bound of order
+$\sqrt{bH(s)}$ holds \cite[p.~11]{Yim}. We answer this question
+affirmatively. The exponent $1/2$ is best possible by the atomless
+examples of Yim \cite[Proposition~5.1, p.~11]{Yim}.
+
+\paragraph{Finite similarities.}
+We call a symmetric $t:S^2\to[0,b]$ satisfying \eqref{eq:ultra} for
+all triples a \emph{hierarchical similarity}. We include triples
+with repetitions. In particular, applying \eqref{eq:ultra} to
+$(x,x,y)$ gives $t(x,x)\ge t(x,y)$.
+On a finite set these functions are exactly the shared path lengths
+for marked points of height at most $b$ in a rooted tree. Marks
+may coincide or lie inside the tree.
+
+\begin{theorem}\label{th:finite}
+Let $S$ be finite, with arbitrary probability weights, and let
+$s:S^2\to[0,b]$ be symmetric. There is a hierarchical similarity $t$
+such that
+\begin{equation}\label{eq:sqrt}
+ L(s,t)\le198\sqrt{bH(s)}.
+\end{equation}
+If $s(x,y)\le s(x,x)$ for all $x,y$, we can require $t(x,x)=s(x,x)$
+for every $x$.
+
+For each integer $k\ge1$ there is also a hierarchical similarity $t$
+constant on the products of cells of a partition into at most $2k$
+cells, each of mass at least $1/(2k)$, with
+\begin{equation}\label{eq:trade}
+ L(s,t)\le \frac{96b}{k+1}+102kH(s).
+\end{equation}
+\end{theorem}
+
+Both estimates allow arbitrary diagonal entries of $s$.
+The option of preserving the diagonal in \eqref{eq:sqrt} is useful
+for fitting distances. In \eqref{eq:trade} all points in a cell
+have a common fitted height.
+
+\paragraph{Measurable trees.}
+To compare with Yim we use the following convention
+\cite[\S2, pp.~2--3]{Yim}. Assume that the diagonal of $S$ belongs to
+$\F\otimes\F$. A compatible tree is a rooted tree with positive edge
+lengths, leaf set $S$ and finitely many internal vertices, including
+the root. The root is never counted as a leaf. The descendant leaves
+of each internal vertex form a measurable set, and the length of the
+edge incident to a leaf is a measurable function of that leaf.
+Then the shared path length
+\[
+ t_T(x,y)=\tfrac12\bigl(d_T(x,r)+d_T(y,r)-d_T(x,y)\bigr)
+\]
+at the root $r$ is measurable. Indeed each internal edge contributes
+its length on the square of a measurable set, and leaf edges contribute
+only on the diagonal. Write $\Tree(s)=\inf_T L(s,t_T)$ over compatible
+trees. Chatterjee and Sloman use unweighted trees with a common scale
+factor \cite[Definitions~2.2 and~2.3]{CS}. The infimum is the same
+\cite[\S2]{Yim}.
+
+\begin{theorem}\label{th:meas}
+Let $(S,\F,\mu)$ be a probability space with measurable diagonal and
+let $s:S^2\to[0,b]$ be symmetric and product measurable. Then
+\[
+ \Tree(s)\le198\sqrt{bH(s)}.
+\]
+For every integer $k\ge1$ and every $\eta>0$ there is a compatible
+tree with at most $4k$ internal vertices and error at most
+$96b/(k+1)+102kH(s)+\eta$.
+\end{theorem}
+
+Countable generation of $\F$ is unnecessary here. The number of
+internal vertices matters even when $H(s)=0$. In that case the
+worst possible error with at most $M$ internal vertices is of
+order $b/M$, already on finite spaces.
+
+\paragraph{Metric approximation.}
+For three numbers let $\gap$ denote the largest minus the second
+largest, counting multiplicity. For a finite metric $d$, write
+$p_r(x,y,z)=d(x,y)+d(z,r)$ and define
+\begin{equation}\label{eq:quartet}
+ G_r(x,y,z)=\tfrac12\gap\bigl(p_r(x,y,z),p_r(y,z,x),p_r(z,x,y)\bigr).
+\end{equation}
+With a fourth independent draw $W$ let
+\[
+ U(d)=\E\gap\bigl(d(X,Y),d(Y,Z),d(Z,X)\bigr),
+ \qquad A(d)=\E G_W(X,Y,Z).
+\]
+The three-point gap vanishes for ultrametrics and $G_r$ vanishes
+for distances in a tree. We use the term \emph{tree pseudometric} for
+the distances between marks in a finite tree with positive edge
+lengths, allowing coincident marks.
+
+\begin{theorem}\label{th:metric}
+Let $d$ be a metric on a finite probability space with diameter
+at most $D$. There are an ultrametric $u$ of diameter at most $D$
+and a tree pseudometric $e$ such that
+\[
+ L(d,u)\le198\sqrt{D\,U(d)/3},
+ \qquad L(d,e)\le396\sqrt{D\,A(d)/3}.
+\]
+For some $r\in S$ we have $e(x,r)=d(x,r)$ for all $x$.
+\end{theorem}
+
+We give a version for a prescribed root and show that the marks can
+be separated. Neither exponent can be increased, even with uniform
+weights and distances in $\{0,1,2\}$.
+
+\paragraph{Method and related bounds.}
+For a finite metric, Yim and Gilbert \cite[Theorem~3.4]{YG}
+bound the sum of absolute errors of an ultrametric fit by four times
+the sum of the three-point gaps, counting unordered pairs and triples.
+Their algorithm takes $O(n^2\log n)$ time. The direct implementation
+of our merge procedure takes $O(n^3)$ arithmetic operations.
+We give a merge procedure with the best possible coefficient one
+(Corollary~\ref{cor:linear}). For a metric on $n$ uniformly weighted
+points this gives $L(d,u)\le nU(d)/3$. The factor $n$ arises because
+a sum over pairs is compared with a sum over triples. With general
+positive weights the corresponding factor is the reciprocal of the
+smallest mass.
+
+Yim \cite[\S3]{Yim} samples pivots to group points at several
+thresholds and takes common refinements to obtain nested classes.
+We work with a single partition before constructing the hierarchy.
+We group points by the mean absolute difference of their similarity
+rows, which up to scaling is the neighborhood distance of
+Lov\'asz and Szegedy \cite[\S3.1]{LS}.
+We construct cells of mass at least $1/(2k)$ with mean distance
+to their centers of order $b/k+kH(s)$. The key estimate comes from
+pairing points of a sample in order of decreasing similarity and
+comparing their rows at an independent point. The fitting procedure
+then applies to one representative per cell. We use a second draw
+in the same cell to estimate its height.
+
+In testing metric properties one often measures the fraction
+of pairs whose values must change. Tan and Teske
+\cite[Corollary~6.1]{TT} give quadratic removal bounds for
+ultrametrics and tree pseudometrics in this distance. Kolbe and
+Pandey \cite[\S1]{KP} study the number of distance queries needed
+to test hyperbolicity. In Theorem~\ref{th:metric} we measure the
+magnitudes of both the errors and the violations. For example, a
+triangle of lengths $1,1,1+\varepsilon$ contributes $\varepsilon$ to
+the sum of gaps for $0<\varepsilon\le1$.
+
+\paragraph{Organization.}
+Section~\ref{sec:partition} constructs the partition.
+In Section~\ref{sec:merge} we fit a weighted table by merging pairs.
+Section~\ref{sec:finite} combines the two arguments to prove
+Theorem~\ref{th:finite} and gives a deterministic algorithm for rational
+inputs. Section~\ref{sec:trees} passes to measurable trees and treats
+the size and exponent bounds. In Section~\ref{sec:metric} we prove
+Theorem~\ref{th:metric} and compute the optimal errors on a family
+of finite metrics.
+
+\paragraph{Conventions and notation.}
+Throughout the finite arguments $\mu$ is given by weights $w_x\ge0$
+with $\sum_x w_x=1$. Samples are independent with replacement unless
+otherwise stated. All expectations include repeated labels. We write
+$L_w$ and $H_w$ when several weight systems occur. When a reference
+lists an arXiv version, numerical locators refer to that version.
+
+\section{A partition by distance between rows}\label{sec:partition}
+
+For each integer $k\ge1$ we want to group rows of $s$ into cells
+of mass at least $1/(2k)$. We measure the error of replacing a row by
+a representative using the pseudometric
+\begin{equation}\label{eq:Q}
+ Q(x,y)=\sum_{z\in S}w_z|s(x,z)-s(y,z)|.
+\end{equation}
+In particular, \eqref{eq:Q} uses the full probability measure on
+columns, even when we compare two rows from a sample.
+Write $H=H_w(s)$.
+
+\begin{proposition}\label{prop:partition}
+For every integer $k\ge1$ there is a set of centers $I\subseteq S$
+and a map $f:S\to I$ whose cell masses $m_i=\mu(f^{-1}(i))$
+and mean distance $D_f=\sum_x w_x Q(x,f(x))$ satisfy
+\begin{equation}\label{eq:partition}
+ m_i\ge \frac1{2k}\quad(i\in I),\qquad
+ D_f\le \frac{12b}{k+1}+12kH.
+\end{equation}
+\end{proposition}
+
+\subsection{Pairing a sample}
+
+We first bound the sum of the distances within a pairing of an
+arbitrary list of points. A list may contain several occurrences of
+the same point, which we keep distinct by their indices.
+
+\begin{construction}\label{con:matching}
+Given $x_1,\ldots,x_N\in S$, start with all indices present.
+While at least two remain, choose a pair of distinct remaining
+indices $i,j$ maximizing $s(x_i,x_j)$. Record $\{i,j\}$ and remove both.
+Ties are arbitrary. Denote the resulting set of pairs by $P$.
+\end{construction}
+
+For a fixed column $z$, a large difference between two paired rows
+can occur even in an exact hierarchy. In that case the larger entry
+is the maximum of the remaining column, and the maximum drops when
+the pair is removed. We bound the part of the difference that exceeds
+this drop by violations involving the removed indices.
+
+\begin{lemma}\label{lem:matching}
+Put $c(x,y,z)=2\delta_s(x,z,y)+\delta_s(x,y,z)$. For every
+$z\in S$, the pairs in Construction~\ref{con:matching} satisfy
+\begin{equation}\label{eq:matching}
+ 2\sum_{\{i,j\}\in P}|s(x_i,z)-s(x_j,z)|
+ \le 2b+\sum_{i\ne j}c(x_i,x_j,z),
+\end{equation}
+where the sum on the right is over ordered pairs of indices.
+\end{lemma}
+
+\begin{proof}
+Write $p_i=s(x_i,z)$ and $M_A=\max(\{0\}\cup\{p_i:i\in A\})$.
+Consider a step with remaining set $A$, chosen pair $i,j$ and
+$B=A\setminus\{i,j\}$. Order the pair so that $p_i\ge p_j$, and
+put $a=s(x_i,x_j)$. For each $\ell\in B$,
+\[
+ \min\{p_i,p_\ell\}\le s(x_i,x_\ell)+\delta_s(x_i,x_\ell,z)
+ \le a+\delta_s(x_i,x_\ell,z).
+\]
+Taking an index attaining $M_B$ when $B$ is nonempty, we obtain
+\[
+ \min\{p_i,M_B\}\le
+ \min\{p_i,a\}+\sum_{\ell\in B}\delta_s(x_i,x_\ell,z).
+\]
+This holds also for $B=\varnothing$. Since
+$\min\{p_i,a\}\le p_j+\delta_s(x_j,z,x_i)$ and
+$\max\{p_i,M_B\}=M_A$, we have
+\begin{equation}\label{eq:drop}
+ p_i-p_j\le M_A-M_B+\delta_s(x_j,z,x_i)
+       +\sum_{\ell\in B}\delta_s(x_i,x_\ell,z).
+\end{equation}
+
+Double \eqref{eq:drop} and sum over the steps.
+The differences of maxima telescope to at most $b$ before doubling.
+For the chosen pair, $2\delta_s(x_j,z,x_i)$ is a term of
+$c(x_j,x_i,z)$. For each $\ell\in B$, the cost
+$2\delta_s(x_i,x_\ell,z)$ is covered by
+$c(x_i,x_\ell,z)+c(x_\ell,x_i,z)$ by symmetry.
+Every unordered pair of indices occurs in this accounting at most
+once, at the step where one or both of its indices are removed.
+This proves \eqref{eq:matching}.
+\end{proof}
+
+\subsection{The mean radius and the centers}
+
+For each $x\in S$ let $r_x$ be the smallest radius of a closed
+$Q$-ball about $x$ of mass at least $1/(2k)$. Since $S$ is finite
+and $0\le Q\le b$, we have $0\le r_x\le b$ and
+\begin{equation}\label{eq:balls}
+ \mu\{y:Q(x,y)<r_x\}\le\frac1{2k}
+ \le\mu\{y:Q(x,y)\le r_x\}.
+\end{equation}
+We use the first inequality to control the mean radius and the
+second to guarantee the mass of every cell.
+
+\begin{lemma}\label{lem:radius}
+The radii satisfy $\E r_X\le 6b/(k+1)+6kH$.
+\end{lemma}
+
+\begin{proof}
+Apply Construction~\ref{con:matching} to $N=k+1$ independent draws
+$X_1,\ldots,X_N$, breaking ties by index. Integrating
+\eqref{eq:matching} over an independent $Z$ gives the sum of the
+$Q$-distances on the left, with coefficient two. Since
+$\E c(X_i,X_j,Z)=3H$ for $i\ne j$, we obtain
+\begin{equation}\label{eq:pairmean}
+ 2\E\sum_{\{i,j\}\in P}Q(X_i,X_j)\le 2b+3N kH.
+\end{equation}
+Here the indices $i\ne j$ on the right of \eqref{eq:matching}
+range over the whole list, independently of how the pairs were
+selected.
+
+For each paired index $i$ with partner $j$,
+\[
+ r_{X_i}\le Q(X_i,X_j)+
+ r_{X_i}\one_{\{Q(X_i,X_j)<r_{X_i}\}}.
+\]
+The possible unpaired index contributes at most $b$. We bound the
+sum of the second terms by summing over \emph{all} ordered pairs
+$i\ne j$. For each such pair, conditioning on $X_i$ and using
+\eqref{eq:balls} bounds the expectation by $\E r_X/(2k)$.
+Together with \eqref{eq:pairmean}, this yields
+\[
+ N\E r_X\le 3b+3NkH+\frac N2\E r_X.
+\]
+Subtracting the last term proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:partition}]
+Choose a center $i$ with smallest radius among the remaining points,
+and remove every remaining $x$ with $Q(x,i)\le2r_x$.
+Repeat until all points are removed. In particular each center
+removes itself. If $j$ is chosen after $i$, then
+\[
+ Q(i,j)>2r_j\ge2r_i .
+\]
+Map each point $x$ to a nearest center $f(x)$, resolving ties
+arbitrarily. The center that removed $x$ was at distance at most
+$2r_x$, so Lemma~\ref{lem:radius} gives the asserted bound on $D_f$.
+
+If $Q(x,i)\le r_i$ for some center $i$, then
+\[
+ Q(i,f(x))\le Q(i,x)+Q(x,f(x))\le2r_i.
+\]
+The separation of centers implies $f(x)=i$. The closed ball in
+\eqref{eq:balls} is therefore contained in the cell of $i$.
+\end{proof}
+
+\section{Fitting a weighted table by merging pairs}\label{sec:merge}
+
+Suppose for now that all prescribed diagonal values equal $b$.
+We again choose a pair of greatest similarity. This time we keep
+one of its rows, giving it the combined mass of the two indices.
+To decide which row to keep we compare the contributions of the
+two rows to the defect.
+
+For a finite set $I$ with positive weights $m_i$, write
+\[
+ L_m(q,v)=\sum_{i,j}m_i m_j|q_{ij}-v_{ij}|,\qquad
+ H_m(q)=\sum_{i,j,\ell}m_i m_j m_\ell\,\delta_q(i,j,\ell).
+\]
+We allow arbitrary total mass in this section.
+
+\begin{lemma}\label{lem:merge}
+Let $q:I^2\to[0,b]$ be symmetric with $q_{ii}=b$ for every index.
+Suppose $K\ge0$ and $Km_i\ge1$ for all $i\in I$.
+There is a hierarchical similarity $v$ with $v_{ii}=b$ and
+\begin{equation}\label{eq:linear}
+ L_m(q,v)\le K H_m(q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove the lemma by induction on $|I|$, requiring in addition
+that every upper bound on the off-diagonal entries of $q$ is also
+an upper bound on those of $v$. For at most one index take $v=q$.
+
+For the induction step, write
+\[
+ g(i,j,\ell)=\delta_q(i,j,\ell)+\delta_q(j,\ell,i)+\delta_q(\ell,i,j).
+\]
+This is the middle minus the smallest of $q_{ij},q_{j\ell},q_{\ell i}$.
+It is invariant under permutations and vanishes for repeated indices
+because $q_{ii}=b$. The contribution of an unordered triple of
+distinct indices to $H_m(q)$ is $2m_i m_j m_\ell g(i,j,\ell)$.
+
+Choose distinct indices $x,y$ maximizing $M=q_{xy}$. Let
+$J=I\setminus\{x,y\}$ and put
+\[
+ P_a=\sum_{i,j\in J}m_i m_j g(a,i,j)\quad(a=x,y),\qquad
+ C=\sum_{i\in J}m_i g(x,y,i).
+\]
+Since $M\ge\max\{q_{xi},q_{yi}\}$,
+\begin{equation}\label{eq:copy}
+ C=\sum_{i\in J}m_i|q_{xi}-q_{yi}|.
+\end{equation}
+Order the chosen pair so that $P_x\le P_y$. Write $\alpha=m_x$
+and $\beta=m_y$. We delete $y$ and give $x$ weight $\alpha+\beta$,
+leaving all remaining similarities unchanged. The weight condition
+persists.
+
+Write $H'$ for the defect on the smaller set. Triples meeting
+exactly one of $x,y$ contribute $\alpha P_x+\beta P_y$ before
+the merge and $(\alpha+\beta)P_x$ afterward. Those meeting both
+contribute $2\alpha\beta C$ before the merge and disappear. Hence
+\begin{equation}\label{eq:merge-drop}
+ H_m(q)-H'=\beta(P_y-P_x)+2\alpha\beta C\ge 2\alpha\beta C.
+\end{equation}
+
+By induction there is a fit on $J\cup\{x\}$ of loss $L'\le KH'$
+with off-diagonal entries at most $M$. Extend it to $v$ on $I$ by
+taking $v_{yy}=b$, $v_{xy}=v_{yx}=M$ and $v_{yi}=v_{iy}=v_{xi}$
+for $i\in J$. Every triple containing both $x$ and $y$ and a third
+index has two equal similarities at most $M$ and the remaining
+similarity $M$. All other inequalities follow from the smaller fit
+and the diagonal condition.
+
+For $i\in J$ we have
+$|q_{yi}-v_{yi}|\le|q_{yi}-q_{xi}|+|q_{xi}-v_{xi}|$.
+The pair $x,y$ is fitted exactly. By \eqref{eq:copy},
+\eqref{eq:merge-drop} and $K\alpha\ge1$,
+\[
+ L_m(q,v)\le L'+2\beta C\le KH'+2K\alpha\beta C\le K H_m(q).
+\]
+The off-diagonal bound holds by construction.
+\end{proof}
+
+With all weights one, both sides of \eqref{eq:linear} count each
+unordered contribution twice. This gives the following comparison
+with the coefficient four in \cite[Theorem~3.4]{YG}.
+
+\begin{corollary}\label{cor:linear}
+For any finite metric $d$ there is an ultrametric $u$ such that
+\[
+ \sum_{\{i,j\}}|d_{ij}-u_{ij}|
+ \le\sum_{\{i,j,\ell\}}\gap(d_{ij},d_{j\ell},d_{\ell i}),
+\]
+where the sums are over subsets of sizes two and three, respectively.
+The coefficient one is best possible.
+\end{corollary}
+
+\begin{proof}
+Take $b=\operatorname{diam}(d)$, $q=b-d$ and $K=1$ in
+Lemma~\ref{lem:merge}. Then $g(i,j,\ell)$ is the stated gap.
+The table $u=b-v$ satisfies the strong triangle inequality.
+Every off-diagonal entry of $v$ is bounded by the largest
+off-diagonal entry of $q$ when there are at least two points,
+by the proof of Lemma~\ref{lem:merge}. Thus $u$ separates points.
+For a triangle of side lengths $1,1,2$, at least one short side
+must be fitted at a value at least as large as the fitted long side.
+The errors on these two sides sum to at least one.
+\end{proof}
+
+For positive probability weights take $K=1/\min_i w_i$ and
+$m_i=w_i$ in Lemma~\ref{lem:merge}. Each unordered triple then
+contributes $2w_iw_jw_\ell g(i,j,\ell)$ to $H_w(q)$ and three times
+as much to $U(d)$. The same construction gives
+$L_w(d,u)\le K U(d)/3$.
+
+\section{Fitting the cells and the original points}\label{sec:finite}
+
+We now apply Lemma~\ref{lem:merge} to the cells of
+Proposition~\ref{prop:partition}. The common diagonal $b$ required
+by the lemma can be a poor approximation within a cell. For example,
+every similarity in that cell may be zero. We use a second draw from
+the cell to estimate the similarity of two independent points there
+and adjust the fitted height accordingly.
+
+\subsection{Two representatives in each cell}
+
+Fix $k\ge1$ and a partition as in \eqref{eq:partition}. For $i\in I$
+let $\mu_i$ be the conditional law in cell $i$, so that
+$\mu=\sum_i m_i\mu_i$. Define
+\begin{equation}\label{eq:var}
+ \Delta=\sum_i m_i \E_{x,z\sim\mu_i} Q(x,z)\le 2D_f,
+\end{equation}
+where the draws within each cell are independent. The inequality
+follows from $Q(x,z)\le Q(x,i)+Q(i,z)$.
+
+\begin{construction}\label{con:reps}
+For each $i$ draw $R_i,T_i$ with law $\mu_i$, with all $2|I|$ draws
+independent. Form two tables $a,q$ on $I$ by taking
+\[
+ a_{ij}=q_{ij}=s(R_i,R_j)\quad(i\ne j),\qquad
+ a_{ii}=h_i=s(R_i,T_i),\qquad q_{ii}=b.
+\]
+Use Lemma~\ref{lem:merge} with $K=2k$ to fit $q$ by $v$.
+Put
+\[
+ u_{ij}=\min\{v_{ij},h_i,h_j\},\qquad
+ t(x,y)=u_{f(x)f(y)}.
+\]
+\end{construction}
+
+We have $u_{ii}=h_i$. Also
+$\min\{u_{i\ell},u_{j\ell}\}\le\min\{v_{ij},h_i,h_j\}$, so $u$
+and $t$ are hierarchical. For real numbers $a',v',h$,
+\[
+ |a'-\min\{v',h\}|\le |a'-v'|+(a'-h)_+.
+\]
+Thus the extra error in clipping the entry $v_{ij}$ for $i\ne j$
+is at most $(q_{ij}-h_i)_++(q_{ij}-h_j)_+$. Writing
+$a^f(x,y)=a_{f(x)f(y)}$, we obtain
+\begin{align}
+ L_w(s,t)&\le L_w(s,a^f)+L_m(a,u)\notag\\
+ &\le L_w(s,a^f)+2kH_m(q)+2\sum_{i\ne j}m_i m_j(q_{ij}-h_i)_+
+ =: F(R,T). \label{eq:surrogate}
+\end{align}
+The factor two in the last sum accounts for the equal contributions
+of the two endpoints.
+
+\begin{lemma}\label{lem:expect}
+The choices in Construction~\ref{con:reps} satisfy
+$\E F(R,T)\le 4\Delta+6kH$.
+\end{lemma}
+
+\begin{proof}
+We estimate the three terms of \eqref{eq:surrogate} separately.
+
+\paragraph{Replacement of the rows.}
+For fixed $x,y$, the distribution of $a^f(x,y)$ is that of
+$s(X',Y')$ for independent $X'\sim\mu_{f(x)}$ and $Y'\sim\mu_{f(y)}$.
+This holds even if $f(x)=f(y)$, by the use of $T_{f(x)}$.
+Now take $X,Y$ independent with law $\mu$ and use these conditional
+draws $X',Y'$. The pairs $(X,X')$ and $(Y,Y')$ are independent,
+and each coordinate has marginal $\mu$. Consequently
+\begin{align*}
+ \E L_w(s,a^f)
+ &\le \E|s(X,Y)-s(X',Y)|+\E|s(Y,X')-s(Y',X')|\\
+ &=\E Q(X,X')+\E Q(Y,Y')=2\Delta .
+\end{align*}
+
+\paragraph{Defect of the table.}
+Since $q_{ii}=b$, repeated indices in $H_m(q)$ contribute zero.
+For distinct indices the representatives are independent. Extending
+the sum to all indices, using fresh independent draws at repetitions,
+gives
+\[
+ \E H_m(q)\le\sum_{i,j,\ell}m_i m_j m_\ell
+ \E_{\substack{x\sim\mu_i,\ y\sim\mu_j\\ z\sim\mu_\ell}}
+       \delta_s(x,y,z)=H .
+\]
+
+\paragraph{Clipping the heights.}
+For any three points,
+\begin{equation}\label{eq:over}
+ (s(x,y)-s(x,z))_+
+ \le \delta_s(x,z,y)+|s(x,y)-s(z,y)|.
+\end{equation}
+Indeed replacing $s(x,y)$ by $\min\{s(x,y),s(z,y)\}$ on the left
+gives the defect, and the change is at most the absolute difference.
+For $i\ne j$ use \eqref{eq:over} with $(x,y,z)=(R_i,R_j,T_i)$.
+In each of the two resulting sums we may include $j=i$ by adding
+nonnegative terms with fresh independent variables. The term from
+the defect is bounded by
+\begin{align*}
+ \sum_{i,j}m_i m_j\E_{\substack{x,z\sim\mu_i\\y\sim\mu_j}}
+    \delta_s(x,z,y)
+ &\le 2k\sum_{i,j}m_i^2 m_j
+        \E_{\substack{x,z\sim\mu_i\\y\sim\mu_j}}\delta_s(x,z,y)\\
+ &\le 2kH .
+\end{align*}
+Here $m_i\ge 1/(2k)$, and the sum with $m_i^2 m_j$ is part of
+the expansion of $H$ over triples of cells. The absolute difference
+in \eqref{eq:over} has weighted sum
+\[
+ \sum_i m_i\E_{x,z\sim\mu_i}
+ \sum_j m_j\E_{y\sim\mu_j}|s(x,y)-s(z,y)|=\Delta.
+\]
+Hence the third term in \eqref{eq:surrogate} has expectation at most
+$2(2kH+\Delta)$. Summing the three bounds proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Some choice of the representatives gives
+\[
+ L_w(s,t)\le4\Delta+6kH\le8D_f+6kH
+ \le\frac{96b}{k+1}+102kH
+\]
+by Lemma~\ref{lem:expect}, \eqref{eq:var} and \eqref{eq:partition}.
+The cells have total mass one, so there are at most $2k$ of them.
+
+If $H>0$, then $H\le b$ and $k=\lfloor\sqrt{b/H}\rfloor\ge1$.
+Since $k\le\sqrt{b/H}<k+1$, \eqref{eq:trade} gives
+$L_w(s,t)<198\sqrt{bH}$. If $H=0$, \eqref{eq:ultra} holds for $s$
+on the support of $w$. Use $s$ there and zero on all pairs involving
+a point of weight zero. This gives a hierarchical similarity of zero
+loss.
+
+Finally suppose $s(x,y)\le s(x,x)$ for all $x,y$. Set the fitted
+diagonal to $s(x,x)$ and replace each off-diagonal $t(x,y)$ by
+\[
+ \min\{t(x,y),s(x,x),s(y,y)\}.
+\]
+This preserves \eqref{eq:ultra} on distinct triples by the same
+minimum inequality as in Construction~\ref{con:reps}. For repeated
+indices it suffices that each diagonal entry dominates its row.
+Every target entry already satisfies both upper bounds, so the loss
+does not increase.
+\end{proof}
+
+\subsection{A deterministic construction for rational inputs}
+
+The list of $k+1$ points was used only to prove
+Lemma~\ref{lem:radius}. To compute the partition we use the entire
+table directly. We can also choose the two representatives in each
+cell without sampling.
+
+\begin{proposition}\label{prop:algorithm}
+Given a rational similarity table on $n$ points, rational probability
+weights and a rational bound $b$, the fits in Theorem~\ref{th:finite}
+can be constructed in deterministic polynomial time in the binary
+input length. For a given $k$ in binary, the construction for
+\eqref{eq:trade} uses $O(n^3)$ arithmetic operations and comparisons.
+\end{proposition}
+
+\begin{proof}
+Computing $Q$ takes $O(n^3)$ operations. Sorting each row of $Q$ and
+summing the corresponding weights gives the radii in
+\eqref{eq:balls}. The selection of centers and nearest assignments
+take $O(n^2)$ further operations by direct scans.
+
+We use conditional expectations to choose the representatives.
+For this we tabulate $F(R,T)$ in \eqref{eq:surrogate} as a sum
+of functions, each of at most three independent variables. Let $n_i$ be the
+number of labels in cell $i$. For the first term, the cost of
+a value $z$ in block $i,j$ is
+\[
+ B_{ij}(z)=\sum_{f(x)=i,\ f(y)=j}w_x w_y|s(x,y)-z|.
+\]
+Every requested $z$ occurs in this block. After sorting the $n_i n_j$
+entries by value, we can evaluate $B_{ij}$ at all of them by a
+single scan. In fact, for entries at most $z$, their contribution
+is $z$ times the sum of their weights minus the weighted sum of their
+values. For larger entries the sign is reversed. Thus the pair cost
+tables, indexed by $(R_i,R_j)$ or by $(R_i,T_i)$ for $i=j$, take
+$O(n^2\log(2n))$ operations altogether.
+
+For the defect we need only distinct indices. Its tables have at
+most $\sum_{i,j,\ell} n_i n_j n_\ell=n^3$ entries in all. For the
+clipping term the tables are indexed by $(R_i,T_i,R_j)$ for $i\ne j$
+and have at most $\sum_{i,j}n_i^2 n_j\le n^3$ entries. Each entry of
+either kind takes a bounded number of operations.
+
+We fix the variables one at a time. For the current variable we
+compute, at each value of positive probability, the conditional mean
+of the sum of the tables involving it. One scan of each such table
+suffices. For an entry consistent with the fixed choices we multiply
+its value by the probabilities of the coordinates still to be chosen,
+excluding the current variable. We add the result to the total for
+the current coordinate of that entry. Choosing a value with smallest
+total cannot increase the conditional mean of $F$, because the tables
+omitted at this step are independent of the current choice.
+Each table is scanned at most three times. The final $F$ is at most
+its initial mean. We then apply Lemma~\ref{lem:merge} once, using
+quadratic work per merge to find the pair and evaluate $P_x,P_y$.
+
+For \eqref{eq:sqrt} compute $H$ by summing ordered triples.
+If $H>0$, $k$ is the integer square root of $\lfloor b/H\rfloor$.
+The case $H=0$ and the diagonal adjustment require only the operations
+in the proof of Theorem~\ref{th:finite}.
+
+For the bit bound, write the input weights and similarities over
+common denominators, using products of input denominators.
+The cell masses and conditional probabilities then have polynomial
+bit length. Take a common denominator also for these probabilities.
+The table sums and conditional means are sums of polynomially many
+products of bounded degree in these numbers, the input data and $k$.
+Consequently a fixed power of the common denominator suffices for
+all of them. During the merges, every active mass is a sum of original
+cell masses and each similarity is an original table entry or $b$.
+The comparisons and the integer square root therefore use only
+numbers of polynomial bit length.
+\end{proof}
+
+\section{From finite tables to measurable trees}\label{sec:trees}
+
+The partition in \eqref{eq:trade} bounds the number of internal
+vertices needed to realize the fitted table. This bound will hold
+uniformly as we approximate the input on a general probability
+space by finite tables.
+
+\begin{lemma}\label{lem:realize}
+Let $u$ be a hierarchical similarity on a nonempty set of $q$ indices.
+There is a finite rooted tree with at most $2q$ vertices and one
+mark for each index, with shared path lengths $u_{ij}$.
+\end{lemma}
+
+\begin{proof}
+Take one interval $[0,u_{ii}]$ per index $i$. At each height $a$,
+identify the points of that height on intervals $i,j$ precisely when
+$u_{ij}\ge a$. This is an equivalence relation on the intervals that
+reach $a$, by \eqref{eq:ultra}. All intervals meet at zero, and a
+class at a larger height lies in one class at every smaller height.
+Thus the intervals form a tree. Explicitly, take vertices at each
+distinct height among zero and the $u_{ij}$, one for each class
+there. Each vertex above zero has a unique parent at the preceding
+height, and the length of the edge is the difference of heights.
+Mark the endpoint of each interval. The path of $i$ agrees with
+that of $j$ exactly up to height $u_{ij}$.
+
+We retain the root and suppress every other unmarked vertex
+with one child, adding the lengths of its two incident edges.
+Every terminal vertex is marked, so at most $q-1$ vertices have
+at least two children.
+Counting also the root and the marked vertices gives at most $2q$.
+\end{proof}
+
+Conversely, the shared path lengths of marks satisfy
+\eqref{eq:ultra}. We can record the tree of Lemma~\ref{lem:realize}
+by the distinct sets
+\[
+ C_{ij}=\{\ell:u_{i\ell}\ge u_{ij}\}
+ \quad\text{at heights }u_{ij}.
+\]
+These are the sets of indices whose root paths contain the last
+common ancestor of $i,j$, allowing $i=j$. Two intersecting sets
+are nested, and $u_{ij}$ is the minimum similarity on $C_{ij}^2$.
+The vertices so obtained are exactly the marked vertices and the
+vertices with at least two children. There are at most $2q-1$ of
+them, with only the root possibly missing. The distance between two
+marks is the sum of lengths of edges traversed by exactly one of
+their paths from the root.
+
+For a measurable partition of $S$ into $q$ cells, use the mark of
+cell $i$ as the attachment point for all $x$ in that cell. Add a
+separate edge of length $\varepsilon>0$ ending at each $x$.
+The resulting tree is compatible. Every old terminal vertex
+has a descendant leaf, and the descendant sets at all old vertices
+are unions of cells. The shared path length equals the fitted entry
+for distinct leaves and exceeds it by $\varepsilon$ on the diagonal.
+Thus converting marks into leaves adds at most $\varepsilon$ to the
+mean error, including when $\mu$ has atoms.
+
+\begin{proof}[Proof of Theorem~\ref{th:meas}]
+Fix $k\ge1$ and $\eta>0$. Given $\rho>0$, choose a finite measurable
+partition of $S$ and a symmetric function $s_0:S^2\to[0,b]$ constant
+on products of its cells such that $L(s,s_0)<\rho$.
+For completeness, sets approximable in product measure by finite
+unions of measurable rectangles form a $\sigma$-algebra. Indeed the
+finite unions form an algebra, and a countable union may be replaced
+to arbitrary accuracy by a finite subunion by continuity from below.
+It follows that every product measurable set has such approximations.
+Approximate $s$ first by a simple function and then approximate the
+sets defining it by finite unions of rectangles. Take the partition
+generated by all sides of those rectangles. Averaging the function
+with its transpose and projecting its values onto $[0,b]$ cannot
+increase the error.
+
+By \eqref{eq:hyp} and the Lipschitz bounds for the minimum and
+positive part,
+\[
+ |H(s)-H(s_0)|\le 3L(s,s_0)<3\rho .
+\]
+Use the table of $s_0$ on this partition with weights equal to the
+cell masses, including any zeros. Its defect equals $H(s_0)$ since
+independent draws from $S$ give independent cell indices.
+By \eqref{eq:trade} we can group its indices into $q\le2k$ classes
+and fit the resulting blocks by a hierarchical similarity. Pulling
+this fit back to $S$ gives the same loss against $s_0$ as on the
+finite table. By Lemma~\ref{lem:realize} and the leaf construction
+we obtain a compatible tree with at most $2q\le4k$ internal vertices
+and error against $s$ at most
+\[
+ \rho+\frac{96b}{k+1}+102k(H(s)+3\rho)+\varepsilon .
+\]
+Choose $\rho$ and $\varepsilon$ with
+$(1+306k)\rho+\varepsilon\le\eta$.
+For $H(s)>0$ take $k=\lfloor\sqrt{b/H(s)}\rfloor$ and let
+$\eta$ tend to zero. For $H(s)=0$ let $k$ tend to infinity and
+$\eta$ tend to zero.
+\end{proof}
+
+\subsection{Lower bounds on the error and the number of vertices}
+
+Yim's example \cite[Proposition~5.1]{Yim} assigns high similarity
+across paired classes of an atomless space. On a finite set, taking
+one point for each of those classes gives an exact example when we
+set the diagonal to zero.
+
+\begin{proposition}\label{prop:matching}
+For each $m\ge1$ and $b>0$, there is a similarity on $2m$ uniformly
+weighted points with
+\[
+ H(s)=\frac{b}{4m^2},\qquad
+ \min_{t\ \mathrm{hierarchical}} L(s,t)
+ =\Tree(s)=\frac{b}{2m}=\sqrt{bH(s)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Partition the points into pairs and denote the mate of $x$ by $x'$.
+Take $s(x,x')=b$ and set all other entries to zero.
+The only positive defects are $\delta_s(x,x,x')=b$, one per point.
+This gives the stated $H(s)$. In every hierarchical fit,
+$t(x,x)\ge t(x,x')$, so
+\[
+ |t(x,x)|+|b-t(x,x')|\ge b .
+\]
+The same inequality holds for any shared path lengths. Adding over
+the rows and dividing by $(2m)^2$ gives the lower bound. The zero
+table attains it, and stars with arbitrarily short leaf edges approach
+it in the compatible tree convention.
+\end{proof}
+
+Even with zero defect, a tree with few internal vertices can have
+too few distinct common path lengths. We give a lower bound allowing
+a separate set of fitted values in every row.
+
+\begin{proposition}\label{prop:levels}
+For each $M\ge1$ and $b>0$ there is a similarity on $4M$ uniformly
+weighted points with $H(s)=0$ for which
+\[
+ L(s,t)\ge\frac{b}{16M}
+\]
+for every symmetric table $t$ taking at most $M$ distinct
+off-diagonal values in each row. In particular this holds for every
+compatible tree with at most $M$ internal vertices.
+\end{proposition}
+
+\begin{proof}
+Assign $2M$ points height $b$ and the other $2M$ points the heights
+$jb/(2M)$ for $1\le j\le2M$. Let $s(x,y)$ be the minimum of the two
+heights. Then \eqref{eq:ultra} holds. In each row of the first
+group, the targets in the second group have spacing $b/(2M)$.
+Each fitted value can lie at distance strictly less than $b/(4M)$
+from at most one such target. Thus at least $M$ entries in that
+row have error at least $b/(4M)$. Counting both directions gives
+\[
+ L(s,t)\ge\frac{2(2M)M}{(4M)^2}\frac b{4M}=\frac b{16M}.
+\]
+For distinct leaves the shared path length is the depth of their
+last common ancestor, an internal vertex.
+\end{proof}
+
+For the table in Proposition~\ref{prop:levels}, round each height
+up to the next multiple of $b/M$, leaving exact multiples unchanged.
+The minimum of the two rounded heights has error at most $b/(2M)$
+on every pair and uses only $M$ values. In general, when $H(s)=0$
+and $M\ge4$, taking $k=\lfloor M/4\rfloor$ in
+Theorem~\ref{th:meas} gives infimal error at most $384b/M$ with
+at most $M$ internal vertices. For $M<4$ a star suffices for this
+bound. Thus the order in Proposition~\ref{prop:levels} is sharp.
+
+\section{Approximation of finite metrics}\label{sec:metric}
+
+The two distance estimates come from different similarities.
+Subtracting distances from a common bound gives the three-point
+gap. Taking Gromov products at a root gives the four-point gap.
+We use the usual rooted reconstruction as in
+\cite[Remark~2.1]{Yim} and \cite[Theorem~3.5]{YG}, keeping the
+weights and all distances from the chosen root.
+
+\begin{proof}[Proof of Theorem~\ref{th:metric}]
+For any $s$ the sum
+$\delta_s(x,y,z)+\delta_s(y,z,x)+\delta_s(z,x,y)$ is the middle
+minus the smallest of the three similarities. Its expectation is
+$3H(s)$ by cyclic symmetry of the sample.
+
+\paragraph{Ultrametric approximation.}
+Take $s=D-d$. The difference between the middle and smallest
+similarities is the difference between the largest and middle
+distances. Thus $3H(s)=U(d)$. By Theorem~\ref{th:finite} take
+a fit $t$ with diagonal $D$. Then $u_0=D-t$ is nonnegative with
+zero diagonal and satisfies the strong triangle inequality by
+\eqref{eq:ultra}. Moreover $L(d,u_0)=L(s,t)$. When there are at least
+two points, let $\varepsilon$ be the smallest positive distance in
+$d$. On distinct pairs replace $u_0(x,y)$ by
+$\max\{\varepsilon,u_0(x,y)\}$, keeping zero on the diagonal.
+This preserves the strong triangle inequality, ensures separation
+and cannot increase the error. On a singleton take $u=d$.
+
+\paragraph{Tree approximation.}
+For any $r\in S$, set $h_x=d(x,r)$ and
+\[
+ s_r(x,y)=\tfrac12(h_x+h_y-d(x,y)).
+\]
+By the triangle inequality, $0\le s_r(x,y)\le\min\{h_x,h_y\}$
+and $s_r(x,x)=h_x\le D$. Theorem~\ref{th:finite} gives a fit $t$
+with these heights. By Lemma~\ref{lem:realize} there is a tree
+with distance between marks
+\begin{equation}\label{eq:attach}
+ e(x,y)=h_x+h_y-2t(x,y).
+\end{equation}
+The mark of $r$ is at the root, so $e(x,r)=d(x,r)$ for all $x$.
+The error satisfies
+\begin{equation}\label{eq:root}
+ L(d,e)=2L(s_r,t)\le396\sqrt{D H(s_r)}.
+\end{equation}
+
+For every $z$ we can write
+\[
+ s_r(x,y)=\tfrac12\bigl(h_x+h_y+h_z-p_r(x,y,z)\bigr).
+\]
+The sum of heights is unchanged by cyclic permutation of $x,y,z$.
+Thus the middle minus the smallest of the three similarities is
+$G_r(x,y,z)$ from \eqref{eq:quartet}. Consequently
+\[
+ 3H(s_r)=\E G_r(X,Y,Z),\qquad 3\E_W H(s_W)=A(d).
+\]
+Choose $r$ with $H(s_r)\le A(d)/3$ and apply \eqref{eq:root}.
+\end{proof}
+
+\paragraph{Separation of the marks.}
+For each fixed $r$ the bound \eqref{eq:root} also holds for a tree
+metric with distinct marks. If $H(s_r)>0$, the proof of
+Theorem~\ref{th:finite} gives strict inequality in \eqref{eq:root}.
+Choose $\varepsilon>0$ smaller than all positive $h_x$. For each
+$x\ne r$, use the point of height $h_x-\varepsilon$ on its old
+root path as the start of a new edge of length $\varepsilon$ and
+place $x$ at its tip. All root distances are preserved, and each
+mark has moved by at most $2\varepsilon$ in the enlarged tree.
+Thus each distance changes by at most $4\varepsilon$, which
+suffices for small enough $\varepsilon$.
+
+If $H(s_r)=0$, the fit is exact on the support. Those marks already
+have the original positive distances between distinct points, and
+each point other than $r$ has positive height. We may place each
+zero-weight point other than $r$ on a separate new edge from the
+root at its prescribed height.
+
+\paragraph{A linear estimate for a fixed root.}
+For a prescribed $r$, Yim and Gilbert \cite[Theorem~3.5]{YG} bound
+the sum of absolute errors over unordered pairs by eight times the
+sum of $G_r$ over unordered triples. We obtain a tree pseudometric
+$e$ preserving all distances from $r$ with
+\begin{equation}\label{eq:root-linear}
+ \sum_{\{x,y\}}|d(x,y)-e(x,y)|
+ \le 2\sum_{\{x,y,z\}}G_r(x,y,z).
+\end{equation}
+Indeed, we replace the diagonal of $s_r$ by $D$ and apply
+Lemma~\ref{lem:merge} with unit weights and $K=1$. Repeated
+indices have zero defect and each unordered triple contributes
+$2G_r(x,y,z)$ to the sum of defects. Restore the original heights
+by the minimum operation in the proof of Theorem~\ref{th:finite}.
+This can only decrease the off-diagonal error, and the diagonal
+is exact. Passing from ordered to unordered pairs divides the
+similarity loss by two, and \eqref{eq:attach} doubles it again.
+For positive probability weights and $K=1/\min_x w_x$, the same
+argument gives
+\[
+ L_w(d,e)\le 2K H_w(s_r)=\frac{2K}{3}\E G_r(X,Y,Z).
+\]
+
+\subsection{Exact errors on disjoint four-cycles}
+
+To see that the square root is necessary even for genuine metrics,
+we use a finite version of the paired classes in
+\cite[Proposition~5.1]{Yim}. Taking two points on each side of a
+pair of classes gives four vertices on which the tree condition
+itself fails.
+
+\begin{proposition}\label{prop:cycles}
+For every integer $m\ge1$ and $b>0$ there is a metric $d$ of
+diameter $2b$ on $4m$ uniformly weighted points with
+\[
+ U(d)=\frac{3b}{8m^2},\qquad A(d)=\frac{3b(8m-7)}{32m^3}.
+\]
+The minimum of $L(d,u)$ over ultrametrics and the minimum of $L(d,e)$
+over tree pseudometrics are both $b/(4m)$.
+\end{proposition}
+
+\begin{proof}
+Take $m$ disjoint four-cycles. Give each adjacent pair distance
+$b$ and every other distinct pair distance $2b$. These lengths
+satisfy the triangle inequality. A triple has nonzero gap precisely
+when it consists of three vertices of one cycle. Each such triple has
+gap $b$. Counting all six orders gives
+$U(d)=6\cdot4mb/(4m)^3$.
+
+For a whole cycle the three pair sums are $4b,2b,2b$, so
+\eqref{eq:quartet} gives $b$. For three vertices of a cycle and a
+fourth outside that cycle the sums are $4b,3b,3b$, giving $b/2$.
+The latter case occurs for $4m\cdot4(m-1)$ unordered quartets.
+For the remaining quartets of distinct points we can pair across
+cycles in at least two ways, giving the maximum sum $4b$ twice.
+Quartets with repetitions have gap zero by the triangle inequality.
+Consequently
+\[
+ A(d)=\frac{24}{(4m)^4}
+ \left(mb+16m(m-1)\frac b2\right)=\frac{3b(8m-7)}{32m^3}.
+\]
+
+For four marks in a tree, the largest two pair sums coincide.
+Indeed an edge separating one mark from the others contributes
+equally to the three sums. An edge splitting them two against two
+contributes twice its length to two sums and zero to the third.
+All edges giving such a split give the same split, since after
+removing one of them every other edge lies on one side of it.
+The same equality holds for any ultrametric $u$. Indeed, applying
+Lemma~\ref{lem:realize} to $(\operatorname{diam}(u)-u)/2$ realizes
+$u$ as distances in a tree.
+
+In a fitted cycle at least one of the sums originally equal to $2b$
+is now at least as large as the sum originally equal to $4b$.
+The absolute errors on the pairs in these two sums therefore total
+at least $2b$. Adding over the cycles and counting both orientations
+gives mean error at least $4mb/(4m)^2=b/(4m)$.
+
+Finally, split each cycle into two adjacent pairs. Use distance $b$
+within pairs and $2b$ between pairs. This ultrametric changes two
+unordered distances per cycle by $b$ each and attains the bound.
+\end{proof}
+
+For a single cycle and any choice of root, exactly one unordered
+triple omits the root and its $G_r$ equals $b$. The minimum sum
+of errors over unordered pairs is at least $2b$ even without the
+root constraint. Thus the coefficient two in \eqref{eq:root-linear}
+is sharp.
+
+\paragraph{Verification and scope.}
+The accompanying Lean development proves Theorem~\ref{th:finite}
+and Lemma~\ref{lem:merge}. For \eqref{eq:trade} it also gives an
+encoding by nested sets with heights, with at most $4k$ vertices
+including the root. For Theorem~\ref{th:metric} it proves the
+ultrametric estimate and constructs a pseudometric with the
+four-point property, the prescribed root distances and hierarchical
+Gromov products at that root. It verifies a representation of the
+distance as a sum of lengths over sets separating two marks.
+
+Lean also proves the weighted linear estimates underlying
+Corollary~\ref{cor:linear} and \eqref{eq:root-linear} using ordered
+sums, and the finite table bounds in Propositions~\ref{prop:matching},
+\ref{prop:levels} and~\ref{prop:cycles}. The realization by graphs,
+the measurable extension, the separation of tree marks and the
+running time have written proofs only.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

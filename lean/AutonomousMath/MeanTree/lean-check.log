@@ -1,0 +1,206 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MeanTree.av_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.av_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.av_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.av_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.av_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.av_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.av_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.av_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.mass_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.cond_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.disintegrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.defect_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.fit_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.ultrametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.four_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.fit_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.hyp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.choose_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.clip_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.sampled_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.sampled_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.table_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.zero_repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.sampled_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.law_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.marginal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.marginal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.marginal_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.fit_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.fit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.le_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.kept_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.kept_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.error_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.expand_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.expand_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.expand_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.avg_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.avg_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.gap_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.gap_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.gap_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.triples_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.through_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.row_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.error_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.both_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.both_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Merge.triples_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.radii_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.nodes_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.node_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.represented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.linear_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.linear_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.linear_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.peak_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.peak_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.charge_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.BoundedMetric.complement_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.BoundedMetric.product_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.BoundedMetric.product_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.tree_attachment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.make_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.ultrametric_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.restore_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.tree_fit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.tree_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.prod_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.triMean.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.triMean.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.cyclic_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.triangle_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.quartet_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.loss_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.best_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.quad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.IsUltrametric.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.clip_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.clip_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.clip_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.clip_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.clip_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.fit_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.mem_ancestors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.mem_stem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Represents.edge_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Represents.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Represents.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Represents.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Represents.separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.TreePseudo.product_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.TreePseudo.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.over_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.single_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.over_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.row_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.row_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.row_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.choose_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.draw_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.table_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.mixed_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.replace_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Greedy.mean_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.via_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.mean_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.uniform_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.uniform_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.uniform_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.matching_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.matching_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.matching_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.matching_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.matching_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.card_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.Adj.symm' does not depend on any axioms
+'MeanTree.Examples.Adj.ne' does not depend on any axioms
+'MeanTree.Examples.opp_ne' depends on axioms: [propext]
+'MeanTree.Examples.opp_not_adj' does not depend on any axioms
+'MeanTree.Examples.opp_adj' does not depend on any axioms
+'MeanTree.Examples.Adj.opp' depends on axioms: [propext]
+'MeanTree.Examples.cycle_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.twin_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.twin_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.wedge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.cycle_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.twin_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.cycle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.few_of_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.stairs_similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.stairs_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.stairs_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.stairs_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.stairs_lower_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.triple_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.triple_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.triple_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.fixed_root_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.cycle_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.cycle_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.quartet_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.few_of_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.stairs_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.Examples.stairs_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.variation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MeanTree.zero_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed MeanTree.Average
+Replayed MeanTree.Basic
+Replayed MeanTree.Bounds
+Replayed MeanTree.Cap
+Replayed MeanTree.Clip
+Replayed MeanTree.ClipSample
+Replayed MeanTree.Draw
+Replayed MeanTree.Encoding
+Replayed MeanTree.Fit
+Replayed MeanTree.FitDrop
+Replayed MeanTree.FitExpand
+Replayed MeanTree.FitSums
+Replayed MeanTree.Greedy
+Replayed MeanTree.Hierarchy
+Replayed MeanTree.Linear
+Replayed MeanTree.Main
+Replayed MeanTree.Match
+Replayed MeanTree.Metric
+Replayed MeanTree.MetricCore
+Replayed MeanTree.MetricCuts
+Replayed MeanTree.Over
+Replayed MeanTree.Partition
+Replayed MeanTree.Radius
+Replayed MeanTree.Replace
+Replayed MeanTree.Sample
+Replayed MeanTree.Selection
+Replayed MeanTree.Sharp
+Replayed MeanTree.SharpCycle
+Replayed MeanTree.SharpFit
+Replayed MeanTree.SharpLevels
+Replayed MeanTree.SharpLinear
+Replayed MeanTree.SharpMetric
+Replayed MeanTree.SharpQuartet
+Replayed MeanTree.SharpSteps
+Replayed MeanTree.Variation
+Replayed MeanTree.Zero
+36 modules with kernel replay, 168 axiom reports PASS
