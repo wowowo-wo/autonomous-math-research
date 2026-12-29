@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [022](preprints/022-triple-reports/) on recovery from triple merge times. Lean checks the comparison theorem, optimal factors and moduli, and sampling bounds. The paper gives finite algorithms. This GitHub preprint has no DOI.
+
 Added [021](preprints/021-helly-gap/) on the Helly gap of a graph. The two extremal bounds, the test with one exceptional radius and the examples now have Lean proofs and independent finite checks. This GitHub preprint has no DOI.
 
 Consolidated manuscript navigation in [preprints/](preprints/). The two original results use the repository verifier with IDs `001` and `002`.

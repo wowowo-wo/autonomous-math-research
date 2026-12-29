@@ -192,3 +192,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/020-component-costs/pape
 A unit enlargement for equal radii allows a Helly gap of order $\log n$ on at most $n$ vertices, even for bipartite subgraphs of the square grid. Requiring the unit bound also for all triples reduces the extremal order to $\log\log n$ on general graphs. Tests with one exceptional radius recover the gap within a factor of five.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/021-helly-gap/paper.pdf) · [Lean](lean/AutonomousMath/HellyGap/) · [Checks](computational/021-helly-gap/) · [日本語](research_notes/021-helly-gap/) · [Citation](preprints/021-helly-gap/CITATION.cff)
+
+## 022 · Metric recovery from triple reports
+
+[Sharp Recovery of Metrics from Triple Merge Times](preprints/022-triple-reports/)
+
+Given the two shortest distances in each labeled triple, accurate within a factor $Q$, one estimator recovers the metric within the sharp factor $\sqrt{Q^6+Q^2}$ for all $Q\ge1$ and $n\ge5$. A truncation is exactly recoverable at $Q=1$. Its optimal error, modulus of continuity and sampling cost change at the same threshold.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/022-triple-reports/paper.pdf) · [Lean](lean/AutonomousMath/TripleReports/) · [Checks](computational/022-triple-reports/) · [日本語](research_notes/022-triple-reports/) · [Citation](preprints/022-triple-reports/CITATION.cff)

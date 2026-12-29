@@ -1,0 +1,14 @@
+# TripleReports
+
+This package accompanies [Sharp Recovery of Metrics from Triple Merge Times](../../../preprints/022-triple-reports/paper.pdf). Use [Lean 4.36.0 and the pinned Mathlib](../../../REPRODUCING.md#mathlib). From the repository root run `python3 verify.py 022 --lean /path/to/lean`. See the [theorem index](../../CONTENTS.md) and [kernel log](lean-check.log).
+
+## Statements
+
+[Basic](TripleReports/Basic.lean) uses real arrays and the usual metric axioms, including strict positivity off the diagonal. [Reports](TripleReports/Reports.lean) represents rows by ordered triples and ignores repeated labels. The answers for different orders may contain different errors. Copying an unordered report to all six orders gives the paper's input. Selecting one ordering gives the converse reduction, with a constant metric on tables with a nonpositive selected coordinate. Both operations preserve multiplicative bounds on the inputs where they are used.
+
+* [Cap](TripleReports/Cap.lean) defines the truncation. [Five](TripleReports/Five.lean) gives the graph argument behind [Comparison](TripleReports/Comparison.lean). [Local](TripleReports/Local.lean) realizes a clipped distance on five labels.
+* [Envelope](TripleReports/Envelope.lean) proves the simultaneous criterion. If the largest possible target ratio at report ratio $R$ is $F(R)$, a common decoder with guarantees $g(A)$ exists exactly when $F(AB)\le g(A)g(B)$ for every pair of allowed factors. [Recovery](TripleReports/Recovery.lean) supplies sharp witnesses for every $n\ge5$ on `Fin n`. [Calibration](TripleReports/Calibration.lean) treats a prescribed accuracy together with exactness on noiseless data.
+* [Modulus](TripleReports/Modulus.lean) and [ModLower](TripleReports/ModLower.lean) give matching bounds on the output ratio at any input ratio $t\ge1$. Their maximum expression is the exponential of the modulus in the paper. [Recovery](TripleReports/Recovery.lean) also proves both directions of the Lipschitz exponent tests.
+* [Anchors](TripleReports/Anchors.lean) and [SparseClip](TripleReports/SparseClip.lean) allocate $15n^2$ ordered slots with repetitions, including unused slots. A distinct unordered query needs to be asked only once. [Omit](TripleReports/Omit.lean) handles a missing unordered triple. [PairCount](TripleReports/PairCount.lean) assumes a family of triples such that matching the unit answers there forces the same output as the all-unit table. This covers the transcript of a deterministic adaptive algorithm by induction on its queries. The implementation of such a strategy is outside the library.
+
+The formal statements use multiplicative factors. The paper supplies the logarithmic translation, the cases of fewer than five points, the local optimization algorithms and their complexity analysis. The existence proofs use choice. None invokes the [finite tests](../../../computational/022-triple-reports/).

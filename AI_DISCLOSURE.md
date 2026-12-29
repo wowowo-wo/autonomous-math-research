@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–021. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–022. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -20,7 +20,7 @@ The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006,
 
 Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.
 
-## Preprints 017–021
+## Preprints 017–022
 
 Ryo Fukano directed the research. OpenAI Codex developed the mathematical arguments, wrote the papers, formalized the results and implemented the checks. The papers identify related work, including prior results on coloring and fitting ranks. No independent human assessment of the proofs, correspondence, novelty or priority is recorded.
 
@@ -29,5 +29,6 @@ Ryo Fukano directed the research. OpenAI Codex developed the mathematical argume
 * [019](lean/AutonomousMath/DimensionGrowth/) verifies Theorems 1.3 and 1.5 and local bounds underlying Proposition 3.4. Theorem 1.2 on dimension growth for a connected graph of maximum degree three has a written proof. The formalization uses longest common contiguous substrings for distances within word blocks.
 * [020](lean/AutonomousMath/ComponentCosts/) verifies Theorems 1.1–1.3 and the fixed-size comparisons of Theorem 1.4 in terms of equation solvability, including the representation criterion in Corollary 7.1. The translation to existential sentences and the limiting comparison by characteristic have written proofs.
 * [021](lean/AutonomousMath/HellyGap/) Codex developed the proofs and examples, wrote the paper and implemented the Lean library and finite checks. The Lean arguments use integer radii on graphs and a subdivision construction for the general diameter lower bound. The VC dimension and minor exclusion arguments have written proofs.
+* [022](lean/AutonomousMath/TripleReports/) Codex developed the arguments, wrote the paper and implemented the Lean proofs and finite checks. The formalization uses multiplicative inequalities and a transcript condition for the adaptive lower bound. The algorithmic complexity statements have written proofs.
 
 The logs record a clean build, standard-axiom audits of selected declarations and kernel replay of each module. The independent finite checks do not certify the infinite families.

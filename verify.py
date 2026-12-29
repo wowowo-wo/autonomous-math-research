@@ -29,10 +29,11 @@ projects = {
     "019": ("019-dimension-growth", "DimensionGrowth", ["check.py"]),
     "020": ("020-component-costs", "ComponentCosts", ["check.py"]),
     "021": ("021-helly-gap", "HellyGap", ["check.py"]),
+    "022": ("022-triple-reports", "TripleReports", ["check.py"]),
 }
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("result", nargs="?", choices=projects)
-parser.add_argument("--lean", default="lean", help="Lean 4.36.0 for 001–002 and 006–021")
+parser.add_argument("--lean", default="lean", help="Lean 4.36.0 for 001–002 and 006–022")
 parser.add_argument("--lean433", default="lean", help="Lean 4.33.1 for results 003 to 005")
 parser.add_argument("--packages", type=Path, help="external Lake packages directory for Lean 4.33.1")
 mode = parser.add_mutually_exclusive_group()

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this version with its Git commit when using the manuscript or proofs."
+type: software
+title: "Sharp Recovery of Metrics from Triple Merge Times"
+version: "0.1.0-rc1"
+url: "https://github.com/wowowo-wo/autonomous-math-research/tree/main/preprints/022-triple-reports"
+repository-code: "https://github.com/wowowo-wo/autonomous-math-research"
+authors:
+  - family-names: Fukano
+    given-names: Ryo
+    orcid: "https://orcid.org/0009-0001-8331-128X"

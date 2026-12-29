@@ -158,8 +158,17 @@ If the unit bound must also hold for all triples of balls, the maximum
 over general graphs has order $\log\log n$. Allowing one radius to
 differ from the others determines the gap within a factor of five.
 
+\section*{022 \quad What do the two shortest sides of each triangle determine?}
+Suppose each reported length is accurate within a factor $Q$.
+On five or more points, one estimator recovers all distances within
+the best possible factor $\sqrt{Q^6+Q^2}$ without knowing $Q$.
+For a truncation recovered exactly at $Q=1$, an estimator that
+knows $Q$ can do strictly better at high noise than any estimator
+exact at $Q=1$. The transition also determines when an optimal
+fixed sample can omit a triple.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--021. Lean 4.36.0 checked the formal statements of 001--002 and 006--021.
+OpenAI Codex researched and wrote papers 006--015 and 017--022. Lean 4.36.0 checked the formal statements of 001--002 and 006--022.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}

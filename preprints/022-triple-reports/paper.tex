@@ -1,0 +1,826 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Sharp Recovery of Metrics from Triple Merge Times}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Met}{\mathcal M}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\numberwithin{equation}{section}
+\title{Sharp Recovery of Metrics from~Triple~Merge~Times}
+\author{Ryo Fukano}
+\date{Research note 022 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose we know the two shortest distances on every labeled triple
+of an $n$-point metric space, each within a factor $Q\ge1$.
+For $n\ge5$ we prove that a single estimator recovers all distances
+within the optimal factor $\sqrt{Q^6+Q^2}$ without knowing $Q$.
+We also study a truncation of the metric. At each threshold we
+form the graph of edges at least that long and keep only the
+edges in components of order at least five.
+For this metric the optimal factor is $\min\{Q^5,\sqrt{Q^6+Q^2}\}$
+when $Q$ is given. An estimator exact on noiseless data incurs a
+strictly larger worst-case error above the transition between the two
+terms. For optimal nonadaptive recovery of the truncation we need
+every triple below this transition and only $\Theta(n^2)$ triples
+at and above it.
+\end{abstract}
+
+\section{Introduction}
+Given three labeled points, suppose we learn the two shortest distances
+in increasing order, with ties allowed. We are given neither the longest
+distance nor the pairs realizing the reported values. Even if we have
+this information for every triple, we cannot in general recover the
+metric. In an equilateral space of side one, we can increase any one
+distance to two without changing a single report. How accurately can
+we estimate all the distances if the reports themselves have errors?
+
+Let $d$ be a metric on a set $V$ of $n$ labels. We write $P(d)$ for
+the table whose row on $\{x,y,z\}$ consists of the two smallest of
+$d_{xy},d_{xz},d_{yz}$, counting multiplicity. These are the two
+merge times of the components of the graph on the triple in which
+edges enter at their lengths. Equivalently, they are the two finite
+death times in degree-zero Vietoris--Rips persistence with this choice
+of scale.
+
+Two positive arrays agree within a factor $Q\ge1$ if each entry of
+either is at most $Q$ times the corresponding entry of the other.
+An estimator $A$ assigns a metric on $V$ to every positive table $Y$.
+It recovers a target metric $T(d)$ within a factor $K$ at noise
+level $Q$ if $A(Y)$ and $T(d)$ agree within $K$ whenever $Y$ and
+$P(d)$ agree within $Q$. The table $Y$ may be inconsistent with
+every metric.
+
+\subsection{Two recovery problems}
+For the original metric we obtain a single estimator that is optimal
+at every noise level. In particular the ambiguity in the equilateral
+example accounts for the entire loss at $Q=1$.
+
+\begin{theorem}\label{thm:full}
+For $n\ge5$, the least possible worst-case factor for estimating $d$
+at noise level $Q$ is
+\[
+                    K(Q)=\sqrt{Q^6+Q^2}.
+\]
+One estimator attains $K(Q)$ simultaneously for all $Q\ge1$.
+\end{theorem}
+
+For $n=3,4$ even exact reports give no finite guarantee. On three
+points take one distance equal to one and the others equal to $M>1$.
+On four points give the edges of a perfect matching length one
+and every other pair length $M$. In both cases every triple reports
+$(1,M)$. By changing which pairs have length one we obtain two
+inputs requiring a worst-case factor of at least $\sqrt M$.
+
+We next ask what can be recovered exactly. Consider the graph
+$G_d(s)$ of edges of length \emph{at least} $s$.
+As $s$ decreases, the component of a vertex $x$ grows. For $n\ge5$
+write $c_x(d)$ for the largest $s$ at which this component has at
+least five vertices. We study the truncation
+\begin{equation}\label{eq:clip}
+            p(d)_{xy}=\min\{d_{xy},c_x(d),c_y(d)\}.
+\end{equation}
+At every threshold we retain just the edges in components of order
+at least five. For example, if three points have mutual distances
+$3/2$ and all other distances are one, $p(d)$ is equilateral of side
+one. In particular, $P(p(d))$ can differ from $P(d)$.
+
+\begin{theorem}\label{thm:clip}
+For $n\ge5$, $p(d)$ is a metric and $p(p(d))=p(d)$.
+At a prescribed noise level $Q$ the optimal worst-case factor for
+estimating $p(d)$ is
+\begin{equation}\label{eq:known}
+                  K_p(Q)=\min\{Q^5,K(Q)\}.
+\end{equation}
+Among estimators satisfying $A(P(d))=p(d)$ for every $d$,
+the optimal worst-case factor at $Q$ is
+\begin{equation}\label{eq:exact}
+                  \min\{Q^5,Q^3+Q\}.
+\end{equation}
+One such estimator attains \eqref{eq:exact} simultaneously for all $Q$.
+\end{theorem}
+
+Put $\varphi=(1+\sqrt5)/2$ and $Q_*=\varphi^{1/4}$. The two terms
+in \eqref{eq:known} coincide at $Q_*$. For $Q>Q_*$ the factor in
+\eqref{eq:exact} is strictly greater than $K_p(Q)$. Thus a single
+estimator can attain all the prescribed optima for $d$, whereas
+for $p(d)$ even attaining the optimum at $Q=1$ precludes doing so
+at any $Q>Q_*$.
+
+The same value $Q_*$ governs the number of triples needed when we
+choose them in advance. By Theorem~\ref{thm:queries}, for $Q<Q_*$
+every triple is necessary to attain $K_p(Q)$. For $Q\ge Q_*$,
+$O(n^2)$ triples suffice. We can attain $K(Q)$ for $d$ from
+$O(n^2)$ triples throughout.
+
+\subsection{Related work and method}
+Solomon, Wagner and Bendich \cite[Problems~1--3]{SWB} ask how much
+information persistence on labeled subsets gives about a metric space.
+Their example of an obtuse triangle \cite[Lemma~7]{SWB} shows
+nonuniqueness for triples. Their inverse theorems
+\cite[Theorems~14 and~20]{SWB} use persistence of $m$-skeleta
+on several subset sizes, from $k$ down to $k-m-1$. Even for $m=1$
+the diagrams include cycle births. Here we use only component
+mergers on triples. The fixed-noise factor $K(Q)$, the extremal
+pair for this bound and the supremum argument at a prescribed
+noise level also appear in the unpublished manuscript \emph{Metric
+recovery from merge times on subsets of fixed size}. We give a
+direct five-point upper bound, treat unknown noise and determine
+the effect of truncation on estimation, stability and sampling.
+
+At a fixed threshold $s$, the second entry of a row is at least $s$
+precisely when the triple is connected in $G_d(s)$. Reconstruction
+from connected triples was studied by Bastide et al.~\cite{B}
+and Qi~\cite{Qi}. The first entry distinguishes triangles from
+paths on three vertices. This gives exactly the partition
+$\mathbf D$ of Galliot, La, Maistre, Petiteau and
+Watel~\cite[Theorem~13]{GLMPW}, with classes given by edge counts
+$\{0,1\},\{2\},\{3\}$. They characterize the graphs uniquely
+determined by these answers. Such a graph has at most one isolated
+vertex and no component isomorphic to $P_2,P_3,P_4$ or $C_4$, and
+conversely. Here $P_j$ is the path on $j$ vertices.
+
+It follows from \cite[Theorem~13]{GLMPW} that $P(d)$ determines
+$p(d)$. Indeed the connected triples identify the vertex sets of
+all components of order at least three, and we can apply the theorem
+separately on each component of order at least five. Galliot et al.\
+also ask about recovery from noisy answers \cite[Section~4]{GLMPW}.
+If two exact tables agree within a factor $R$, a connected triple
+at threshold $s$ in one graph remains connected at threshold $s/R$
+in the other. We alternate between the graphs and divide the
+threshold by $R$ each time. After five steps every retained edge
+of the first graph is present in the second. The loss $R^5$ is
+sharp for $R$ near one. To pass from a comparison of two metrics
+to an estimator we give a criterion for the errors attainable at
+all noise levels simultaneously.
+
+\paragraph{Organization.}
+In Section~\ref{sec:comparison} we prove the two sharp comparison
+bounds and exhibit extremizers on five labels. In Section~\ref{sec:est}
+we deduce Theorems~\ref{thm:full} and~\ref{thm:clip} and determine
+the best modulus of continuity of an optimal estimator
+(Theorem~\ref{thm:modulus}).
+In Section~\ref{sec:alg} we give finite algorithms and prove the
+bounds on the number of observed triples.
+
+\paragraph{Conventions and notation.}
+Henceforth $|V|=n\ge5$. We abbreviate an unordered pair
+$\{x,y\}$ to $xy$ and a triple $\{x,y,z\}$ to $xyz$.
+Metrics and arrays on pairs have zero diagonal.
+We take logarithms only of the off-diagonal entries, and use
+natural logarithms. For positive arrays $A,B$ on the same index set
+write $\delta(A,B)=\|\log A-\log B\|_\infty$. The entries of a
+noisy row may appear in either numerical order. All estimators
+are deterministic.
+
+\section{Comparing two metrics}\label{sec:comparison}
+We first ask how far two metrics can be from one another if their
+tables agree within a factor $R$. The answer for $p(d)$ agrees
+with that for $d$ when $R$ is large, but tends to one as $R$
+decreases to one.
+
+\begin{theorem}\label{thm:comparison}
+For every $R\ge1$ put
+\begin{equation}\label{eq:FD}
+             F(R)=R^3+R,\qquad D(R)=\min\{R^5,F(R)\}.
+\end{equation}
+If $P(d)$ and $P(d')$ agree within a factor $R$, then $d,d'$
+agree within $F(R)$ and $p(d),p(d')$ agree within $D(R)$.
+Both factors are sharp for each $n\ge5$. For $D(R)$ both
+extremizers can satisfy $p(d)=d$ and $p(d')=d'$.
+\end{theorem}
+
+\subsection{The triangle inequality and the truncation}
+To bound $d_{xy}$ when $d'_{xy}$ is small, we need two other
+labels close to the same endpoint in $d$. Three labels outside
+$xy$ suffice to find them.
+
+\begin{lemma}\label{lem:full}
+Under the hypotheses of Theorem~\ref{thm:comparison},
+$d_{xy}\le (R^3+R)d'_{xy}$ for every $xy$.
+\end{lemma}
+\begin{proof}
+Put $\ell=d'_{xy}$ and suppose $d_{xy}>R^3\ell$.
+For each $z\notin\{x,y\}$ the first report on $xyz$ gives
+$\min\{d_{xz},d_{yz}\}\le R\ell$. After exchanging $x,y$ if
+necessary, there are distinct $z,u$ with
+$d_{xz},d_{xu}\le R\ell$. The second report on $xzu$ for $d'$
+is at most $R^2\ell$. At least one of $d'_{xz},d'_{xu}$ is
+therefore at most $R^2\ell$, say $d'_{xz}$.
+Since $d'_{xy}=\ell$, the second report on $xyz$ for $d$ is
+at most $R^3\ell$. Hence $d_{yz}\le R^3\ell$, and
+$d_{xy}\le d_{xz}+d_{yz}\le (R+R^3)\ell$.
+\end{proof}
+
+We next record how \eqref{eq:clip} respects both the metric and
+the order of the distances. We use $p$ on any set of at least
+five labels, always computing components in that set.
+
+\begin{lemma}\label{lem:p}
+The map $p$ is an idempotent, order-preserving map on metrics,
+homogeneous of degree one. For every pair,
+\begin{equation}\label{eq:local}
+ p(d)_{xy}=\max_{\substack{S\subseteq V,\ |S|=5\\x,y\in S}}
+                          p(d|_S)_{xy}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+An edge of $G_d(s)$ belongs to $G_{p(d)}(s)$ exactly when its
+component has at least five vertices. This proves idempotence.
+Increasing the distances preserves each such membership, and
+scaling them scales every threshold by the same factor. To obtain
+\eqref{eq:local}, start from an edge retained at $s$ and add
+one adjacent vertex at a time until the five selected vertices
+induce a connected graph at $s$. The reverse inclusion holds
+because a connected five-set lies in a component of order at least
+five.
+
+For the triangle inequality, suppose $p(d)_{xy}<d_{xy}$. We may
+assume $c=c_x(d)\le c_y(d)$. At all thresholds up to $d_{xy}$,
+the vertices $x,y$ belong to the same component, so $c_y(d)=c$.
+For any $z\notin\{x,y\}$ we then have
+$p(d)_{xz}=\min\{d_{xz},c\}$. Indeed, at threshold
+$\min\{d_{xz},c\}$ the component of $z$ contains that of $x$.
+The same holds for $yz$. Thus in any triangle with a shortened
+side all lengths are truncated at one common value $c$. This
+preserves the triangle inequality since
+$\min\{a+b,c\}\le\min\{a,c\}+\min\{b,c\}$ for $a,b\ge0$.
+All off-diagonal lengths remain positive.
+\end{proof}
+
+By Lemmas~\ref{lem:full} and~\ref{lem:p}, the factor $F(R)$ also
+holds after truncation. To improve it for $R$ near one we use
+both entries of each row at several thresholds.
+
+\subsection{Five successive changes of threshold}
+For graphs $G,H$ on $V$, write $G\preceq H$ if each triple
+with at least two edges of $G$ contains at least as many edges
+of $H$. In particular every connected triple of $G$ stays
+connected in $H$. Each edge of a component of order at least
+three lies in a connected triple. Hence the vertices of each
+such component remain together in $H$.
+
+Suppose $G\preceq H$ and $xy\in E(G)\setminus E(H)$. For every
+other edge $xu$ of $G$, the triple $xyu$ must have exactly two
+edges of $G$, and both $xu,yu$ belong to $H$. In particular the
+edges lost in one comparison form a matching. We will use this
+fact at consecutive steps.
+
+\begin{lemma}\label{lem:five}
+Let $G_0\preceq G_1\preceq\cdots\preceq G_5$ with
+$G_i\subseteq G_{i+2}$ for $0\le i\le3$.
+Each edge of $G_0$ in a component of order at least five belongs
+to $G_5$.
+\end{lemma}
+\begin{proof}
+First suppose $xy\in E(G_i)\setminus E(G_{i+3})$ for $0\le i\le2$.
+Then $xy$ is absent from $G_{i+1}$. Each additional neighbor $u$
+of $x$ in $G_i$ satisfies $yu\in E(G_{i+1})$. We have
+$yu\notin E(G_{i+2})$, since otherwise $xyu$ would be a triangle
+of $G_{i+2}$ and hence of $G_{i+3}$. All these edges $yu$ are
+lost in one comparison, so there is at most one such $u$. Thus
+both $x$ and $y$ have degree at most two in $G_i$.
+
+Now let $xy\in E(G_0)\setminus E(G_5)$. Since
+$G_1\subseteq G_3\subseteq G_5$, the edge $xy$ is absent from
+both $G_1$ and $G_3$. The degree bound therefore applies in
+both $G_0$ and $G_2$.
+Suppose that the component of $xy$ in $G_0$ has more than four
+vertices. At most four vertices lie at distance at most one from
+$\{x,y\}$. After exchanging $x,y$ if necessary, we can therefore
+choose a path $x,u,z$ in $G_0$ with $z$ at distance two from
+$\{x,y\}$.
+
+In $G_1$ both $xu$ and $yu$ are present. In $G_4$ the edge $yu$
+is absent, since $xy,xu$ are present there and $xy$ is absent
+from $G_5$. Applying the degree bound to $yu$ in $G_1$ shows
+that the only neighbors of $u$ there are $x,y$. Hence $uz$ is
+lost from $G_0$ to $G_1$. Every other neighbor of $z$ in $G_0$
+would be adjacent to $u$ in $G_1$, and so would belong to
+$\{x,y\}$. This is impossible by the choice of $z$. Also $u$
+has no other neighbor outside $\{x,y,z\}$ in $G_0$, since the
+lost edges form a matching.
+
+Finally $xz\in E(G_1)$ by the loss of $uz$ and the presence of
+$ux$ in $G_0$. We have $xz\notin E(G_2)$ by the degree bound
+at $x$. If $v\ne x$ is a neighbor of $y$ in $G_0$, then
+$xv\in E(G_1)$ by the loss of $xy$. But $xv\notin E(G_2)$,
+since otherwise $xyv$ would be a triangle in $G_2$ and in $G_3$.
+By the matching property $v=z$, contrary to the choice of $z$.
+Thus the component lies in $\{x,y,u,z\}$, a contradiction.
+\end{proof}
+
+For tables agreeing within $R$, we have $G_d(s)\preceq G_{d'}(s/R)$.
+Indeed, the second entry tests for at least two edges and the
+first for three. Starting at $s=p(d)_{xy}$, let
+\[
+ G_i=\begin{cases}
+ G_d(s/R^i)&i\text{ even},\\
+ G_{d'}(s/R^i)&i\text{ odd}.
+ \end{cases}
+\]
+The hypotheses of Lemma~\ref{lem:five} hold. The edge $xy$ belongs
+to $G_5$, and its original component still lies in one component
+of $G_5$. Hence $p(d')_{xy}\ge s/R^5$. Exchanging the metrics
+proves the remaining upper bound in Theorem~\ref{thm:comparison}.
+
+\subsection{Extremal metrics}
+The upper bound for $d$ can be attained with one long edge.
+To attain the bound for $p(d)$ we must also keep the endpoints
+in sufficiently large components.
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{thm:comparison}]
+For $F=F(R)$, take $d_{xy}=F$, $d_{yz}=R^3$ for every
+$z\notin\{x,y\}$, and all other distances $R$.
+Take $d'_{xy}=1$ and all other distances $R^2$. These are metrics,
+with $d_{xy}=d_{xz}+d_{yz}$. On $xyz$ the reports are $(R,R^3)$
+and $(1,R^2)$. On any other triple the row of $P(d)$ lies in
+$[R,R^3]^2$ and that of $P(d')$ is $(R^2,R^2)$.
+
+For $D=D(R)$ put $H=D/R$. We have
+\[
+ R^3\le D\le R^3+R,\qquad R^2\le H\le\min\{R^4,R^2+1\}.
+\]
+On the five labels $x,y,z,u,v$ use the following distances.
+\begin{equation}\label{eq:extreme}
+\begin{array}{c|cccccccccc}
+ &xy&xz&xu&xv&yz&yu&yv&zu&zv&uv\\ \hline
+ d &D&R&R&D&R^3&D&R&R&D&R^3\\
+ d'&1&R^2&H&H&R^2&H&H&R^2&H&R^2
+\end{array}
+\end{equation}
+The two largest sides of each $d$-triangle either agree or have
+lengths $D,R^3$, with $D-R^3\le R$. In $d'$ they agree whenever
+$xy$ occurs, and $H\le2R^2$ suffices on the other triples.
+Thus both arrays are metrics. The reports, grouped by their
+values, are
+\[
+\begin{array}{l|cc}
+ \text{triples}&P(d)&P(d')\\ \hline
+ xyz           &(R,R^3)&(1,R^2)\\
+ xyu,xyv       &(R,D)&(1,H)\\
+ xzu           &(R,R)&(R^2,R^2)\\
+ xzv           &(R,D)&(R^2,H)\\
+ xuv,yzv,yuv   &(R,R^3)&(R^2,H)\\
+ yzu,zuv       &(R,R^3)&(R^2,R^2).
+\end{array}
+\]
+They agree within $R$ since $D=RH$ and $R^2\le H\le R^4$.
+The edges of maximum length connect all five vertices in each
+metric. In particular $p(d)_{xy}/p(d')_{xy}=D$.
+
+For larger $n$ we add copies of $z$. The distances between distinct
+members of the class of $z$ are $R$ in $d$ and $R^2$ in $d'$.
+Each member has the same distances to other labels as $z$.
+Each new internal distance is at most every distance from
+the class to its exterior in the same metric. Thus both metrics
+extend. For triples containing at least two members of
+the class, even the individual distances agree within $R$.
+Every copy has an edge of maximum length to $v$ in each metric.
+\end{proof}
+
+The number of changes of threshold also gives the sharp constant
+in ordinary distance units. For $\eta=\|P(d)-P(d')\|_\infty$,
+using thresholds $s-i\eta$ in Lemma~\ref{lem:five} gives
+\[
+                 \|p(d)-p(d')\|_\infty\le5\eta .
+\]
+To see equality, choose $1<R<\sqrt{\varphi}$ in \eqref{eq:extreme}
+and replace every off-diagonal length $a$ by $5+\log_R a$.
+All lengths now lie in $[5,10]$, so the arrays are still metrics.
+Their maximum-length graphs are unchanged. The reports differ
+by at most one while the lengths of $xy$ differ by five.
+
+\section{Optimal estimation at one or all noise levels}\label{sec:est}
+An observed table can be consistent with two metrics at different
+noise levels. To decide which accuracy guarantees can hold
+simultaneously, we measure errors in logarithmic units. For the
+target $T=\id$ or $T=p$, define
+\begin{equation}\label{eq:omega}
+ \omega_{\id}(t)=\log F(e^t)=3t+\log(1+e^{-2t}),\qquad
+ \omega_p(t)=\min\{5t,\omega_{\id}(t)\}.
+\end{equation}
+By Theorem~\ref{thm:comparison}, $\omega_T(t)$ is the maximum
+of $\delta(T(d),T(d'))$ over $\delta(P(d),P(d'))\le t$.
+Here $\id(d)=d$. In particular $\omega_{\id}(0)=\log 2$
+while $\omega_p(0)=0$.
+
+\subsection{Which error bounds can one estimator attain?}
+If a single observation is within $a$ of one exact table and $b$
+of another, the sum of the allowed errors must cover the distance
+between the two targets. The converse uses the fact that the
+pointwise supremum of a nonempty family of metrics is a metric
+whenever it is finite.
+
+\begin{theorem}\label{thm:criterion}
+Fix $T=\id$ or $T=p$. Let $g\colon[0,\infty)\to[0,\infty)$
+be nondecreasing.
+There exists a metric-valued estimator $A$ such that
+\begin{equation}\label{eq:risk}
+ \delta(A(Y),T(d))\le g\bigl(\delta(Y,P(d))\bigr)
+       \quad\text{for every $Y$ and every metric $d$}
+\end{equation}
+if and only if
+\begin{equation}\label{eq:condition}
+                 g(a)+g(b)\ge\omega_T(a+b)
+                 \qquad(a,b\ge0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose \eqref{eq:risk} holds. Choose extremizers $d,d'$ for
+$\omega_T(a+b)$. On the segment from $\log P(d)$ to $\log P(d')$
+there is a point $\log Y$ within $a$ of the first endpoint
+and $b$ of the second in the sup norm. Applying \eqref{eq:risk}
+to both inputs and using the triangle inequality gives
+\eqref{eq:condition}.
+
+Conversely, assume \eqref{eq:condition} and put $a_d=\delta(Y,P(d))$.
+For any two metrics $d,d'$ we have
+\begin{equation}\label{eq:intervals}
+ e^{-g(a_d)}T(d)_{xy}\le e^{g(a_{d'})}T(d')_{xy},
+\end{equation}
+since $\delta(P(d),P(d'))\le a_d+a_{d'}$. Define
+\begin{equation}\label{eq:sup}
+ A(Y)_{xy}=\sup_{d\in\Met(V)} e^{-g(a_d)}T(d)_{xy},
+\end{equation}
+where $\Met(V)$ denotes the metrics on $V$. For fixed $d'$,
+the right side of \eqref{eq:intervals} bounds the supremum, and
+the term $d=d'$ supplies the required lower bound.
+Each metric in \eqref{eq:sup} has a single scaling factor for
+all its pairs. Taking the supremum preserves the triangle
+inequality, and every off-diagonal entry is positive.
+\end{proof}
+
+For a prescribed bound $\delta(Y,P(d))\le r$, the smallest
+worst-case log error is
+\begin{equation}\label{eq:minimax}
+                       b_T(r)=\tfrac12\omega_T(2r).
+\end{equation}
+Indeed the midpoint argument in Theorem~\ref{thm:criterion} applies
+with $a=b=r$. For the upper bound, take the supremum of
+$e^{-b_T(r)}T(d)$ over $\delta(Y,P(d))\le r$, returning any metric if
+this set is empty. Any two such targets agree within
+$e^{2b_T(r)}$. For example, at $r=0$ with $T=\id$ and every
+report equal to $(1,1)$, the supremum of the input metrics has
+all distances two. The estimate has all distances $\sqrt2$.
+Neither reproduces the reports.
+
+In particular one estimator attains all the optima
+\eqref{eq:minimax} if and only if $\omega_T$ is convex.
+Indeed, for $g=b_T$ the condition \eqref{eq:condition} is
+midpoint convexity of $\omega_T$, which is continuous.
+
+\begin{proof}[Proof of Theorems~\ref{thm:full} and~\ref{thm:clip}]
+Putting $r=\log Q$ in \eqref{eq:minimax} yields the two prescribed
+factors. Lemma~\ref{lem:p} gives the metric and idempotence
+assertions.
+
+For the original metric, $\omega_{\id}$ is convex since
+$\omega_{\id}'(t)=3-2/(1+e^{2t})$ is increasing. Thus
+\eqref{eq:sup} with $g=b_{\id}$ gives the desired simultaneous
+estimator.
+
+For the truncation, an estimator exact on noiseless tables must
+output $p(d')$ on $P(d')$. The same table can be observed for
+$d$ at log noise $t$ whenever $\delta(P(d),P(d'))\le t$.
+Thus its worst-case log error at $t$ is at least $\omega_p(t)$.
+Conversely,
+\[
+ \frac{\omega_p(t)}{t}
+  =\min\left\{5,3+\frac{\log(1+e^{-2t})}{t}\right\}
+ \quad(t>0)
+\]
+is nonincreasing. It follows that $\omega_p$ is subadditive.
+Indeed for $a,b>0$,
+\[
+ \omega_p(a+b)=a\frac{\omega_p(a+b)}{a+b}
+                +b\frac{\omega_p(a+b)}{a+b}
+              \le\omega_p(a)+\omega_p(b).
+\]
+Thus $g=\omega_p$ satisfies \eqref{eq:condition} and $g(0)=0$.
+Exponentiating gives \eqref{eq:exact}.
+\end{proof}
+
+The equality $Q^5=K(Q)$ is equivalent to $Q^8=Q^4+1$, which
+gives $Q_*=\varphi^{1/4}$. Above $Q_*$ we have $Q^5>K(Q)$
+and $(Q^3+Q)^2>K(Q)^2$, as required for the strict comparison.
+
+\subsection{Continuity on arbitrary tables}
+The error bound at radius $r$ leaves the estimator unrestricted
+on tables farther than $r$ from every exact table. We ask how
+small we can make its variation on the entire domain. Write
+\[
+  M_A(t)=\sup_{\delta(Y,Y')\le t}\delta(A(Y),A(Y')) .
+\]
+The same choice of estimator will minimize $M_A(t)$ for all $t$.
+
+\begin{theorem}\label{thm:modulus}
+Fix $T=\id$ or $T=p$ and $r\ge0$. Among estimators with log
+error at most $b_T(r)$ whenever $\delta(Y,P(d))\le r$, the
+smallest possible modulus $M_A$ is
+\begin{equation}\label{eq:modulus}
+        m_{T,r}(t)=\max\{3t,\omega_T(2r+t)-\omega_T(2r)\}.
+\end{equation}
+For the original metric this is $3t$ for every $r$. For the
+truncation the optimal Lipschitz constant is five for
+$e^r<Q_*$ and three for $e^r\ge Q_*$.
+\end{theorem}
+\begin{proof}
+Choose extremizers for $\omega_T(2r+t)$. On the segment between
+their log tables choose two points at distance at most $t$ apart,
+each within $r$ of its corresponding endpoint. Their estimates
+are separated by at least $\omega_T(2r+t)-2b_T(r)$. For any
+positive integer $N$ the same argument with $Nt$ in place of
+$t$, followed by subdivision of the intervening segment, gives
+\[
+          N M_A(t)\ge \omega_T(2r+Nt)-\omega_T(2r).
+\]
+Dividing by $N$ and taking $N\to\infty$ gives $M_A(t)\ge3t$
+by \eqref{eq:omega}.
+
+Write $m=m_{T,r}$. We show that $m$ is subadditive. If $T=\id$,
+or if $T=p$ and $e^r\ge Q_*$, the derivative bound
+$\omega_{\id}'\le3$ gives $m(t)=3t$. In the remaining case,
+writing $[x]_+=\max\{x,0\}$, we have
+\begin{equation}\label{eq:smallm}
+ m(t)=3t+\min\{2t,\pos{\log(1+e^{-4r-2t})-4r}\}.
+\end{equation}
+Again $m(t)/t$ is nonincreasing for $t>0$, which gives
+subadditivity. The function $m$ is nondecreasing by
+\eqref{eq:modulus} and $m(0)=0$.
+
+Define the penalty
+\begin{equation}\label{eq:penalty}
+                 g_r(a)=b_T(r)+m\bigl([a-r]_+\bigr).
+\end{equation}
+For $a,b\ge0$ set $u=[a-r]_+$ and $v=[b-r]_+$. Then
+\[
+ \omega_T(a+b)\le\omega_T(2r+u+v)
+ \le\omega_T(2r)+m(u+v)\le g_r(a)+g_r(b).
+\]
+By Theorem~\ref{thm:criterion}, \eqref{eq:sup} with this penalty
+gives the required accuracy. By monotonicity and subadditivity
+of $m$ we have $|g_r(a)-g_r(b)|\le m(|a-b|)$. Thus
+each term in the supremum changes by a factor at most
+$\exp m(\delta(Y,Y'))$ when $Y$ is replaced by $Y'$. The same
+bound holds for the supremum. Finally, in \eqref{eq:smallm} the
+positive part is strictly positive at $t=0$ when $e^r<Q_*$, so
+$m(t)=5t$ for all sufficiently small $t>0$ and $m(t)\le5t$
+everywhere.
+\end{proof}
+
+The two simultaneous estimators obtained from \eqref{eq:sup}
+also have the smallest possible modulus at $r=0$. For $T=p$ the
+penalty is $g_0=\omega_p$. For $T=\id$ the penalty $b_{\id}$ is
+$3$-Lipschitz by \eqref{eq:omega}, so the same estimate for the
+supremum applies.
+
+\section{Estimation from five-point subsets}\label{sec:alg}
+The supremum in \eqref{eq:sup} involves all metrics on $V$.
+We obtain finite algorithms with the same guarantees by working on
+sets of five labels. Each local estimate uses ten rows of the table.
+Which five-sets we need depends on the target.
+
+\subsection{Local estimates and shortest paths}
+Fix a nondecreasing $g$ satisfying \eqref{eq:condition}. We take
+the infimum of the upper bounds in \eqref{eq:intervals} for each
+distance separately. For $T=p$ and $g=\omega_p$, taking logarithms
+gives the scalar Lipschitz extension formula \cite{McShane}
+for the function $P(d)\mapsto\log p(d)_{xy}$ on exact tables,
+with distance $\omega_p\circ\delta$ on the space of positive
+tables. We impose the metric inequalities after combining the
+local estimates.
+
+\begin{construction}\label{con:local}
+For $|S|=5$ let $Y_S$ be the rows on triples contained in $S$.
+For each $xy\subset S$ put
+\begin{equation}\label{eq:inf}
+ L_{xy,S}(Y)=\inf_{d\in\Met(S)}
+       T(d)_{xy}\exp g\bigl(\delta(Y_S,P(d))\bigr).
+\end{equation}
+For $T=\id$ we choose one such $S$ for each $xy$ in advance
+and put $L_{xy}=L_{xy,S}$. For $T=p$ we take the maximum of
+$L_{xy,S}$ over all such $S$. The output is the shortest path
+metric on the complete graph with edge lengths $L_{xy}$.
+\end{construction}
+
+We can estimate different edges using different local metrics
+because each local bound holds for the restriction of every
+possible input.
+
+\begin{proposition}\label{prop:local}
+Construction~\ref{con:local} satisfies \eqref{eq:risk}. If
+$|g(a)-g(b)|\le m(|a-b|)$ for a nondecreasing $m$, the output
+has modulus at most $m$.
+\end{proposition}
+\begin{proof}
+For any metric $d$ on $V$ put $a=\delta(Y,P(d))$.
+The local discrepancy of $d|_S$ is at most $a$. Using
+\eqref{eq:intervals} on $S$ with $d|_S$ on the left and then
+using $d|_S$ as a candidate in \eqref{eq:inf} gives
+\[
+ e^{-g(a)}T(d|_S)_{xy}
+ \le L_{xy,S}(Y)\le e^{g(a)}T(d|_S)_{xy}.
+\]
+For $T=\id$ we have $T(d|_S)_{xy}=d_{xy}$. For $T=p$ we take
+maxima over $S$ and use \eqref{eq:local}. In both cases we obtain
+\[
+                e^{-g(a)}T(d)_{xy}\le L_{xy}\le e^{g(a)}T(d)_{xy}.
+\]
+The direct edge gives the upper bound for the
+shortest path distance, and the triangle inequality for $T(d)$
+gives the lower bound along every path.
+
+If $\delta(Y,Y')\le t$, the arguments of $g$ in
+\eqref{eq:inf} differ by at most $t$ for each fixed local
+metric. Thus corresponding lengths agree within a factor
+$e^{m(t)}$ after taking the infima and maxima. The same is true
+of all path lengths and hence of the shortest path distances.
+\end{proof}
+
+\subsection{Finite evaluation on five labels}
+To compute \eqref{eq:inf} we introduce a variable for the noise
+level. A rescaling turns the constraints on a local metric into
+linear inequalities. For the three choices of $g$ used above,
+we can find a minimum at a vertex of a polytope.
+
+\begin{proposition}\label{prop:cost}
+Each value in \eqref{eq:inf} takes a bounded number of arithmetic
+operations, comparisons and square roots for $g=b_{\id}$ with
+$T=\id$, for $g=\omega_p$ with $T=p$, and for the prescribed
+penalty \eqref{eq:penalty} with either target.
+The inputs are the positive table entries and, in the prescribed
+case, $Q=e^r$. The total cost of Construction~\ref{con:local} is
+$O(n^3)$ for $d$ and $O(n^5)$ for $p(d)$ in this model.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:inf} we may minimize jointly over $d$ and
+$a\ge\delta(Y_S,P(d))$, with penalty $g(a)$, by monotonicity.
+For \eqref{eq:penalty} we may further require $a\ge r$ since
+$g_r$ is constant on $[0,r]$. Put
+\[
+                  z=e^{2a},\qquad B=e^a d .
+\]
+The constraints are that $B$ is a metric and
+\begin{equation}\label{eq:linear}
+               Y_S\le P(B)\le zY_S,\qquad z\ge z_{\min},
+\end{equation}
+where $z_{\min}=Q^2$ in the prescribed case and $z_{\min}=1$
+otherwise. The quantity to minimize is
+\[
+       T(B)_{xy}W(z),\qquad
+       W(z)=\frac{\exp g((\log z)/2)}{\sqrt z}.
+\]
+
+We enumerate the orders of the ten distances, imposing weak
+inequalities in each order. On a fixed order each report entry
+selects one coordinate of $B$. For $T=p$ the common threshold
+$c_x(B)$ on five labels is the length of the edge at which the
+graph first becomes connected when edges are added in decreasing
+order. Thus $T(B)_{xy}$ also selects a fixed coordinate. Ties can
+be resolved according to the chosen order, since the numerical
+values agree. The constraints in \eqref{eq:linear}, the order
+and the triangle inequalities are now linear.
+
+For the two simultaneous bounds we obtain
+\[
+\begin{array}{c|c}
+  g & W(z)\\ \hline
+  b_{\id} & \sqrt{z^2+1}\\
+  \omega_p & \min\{z^2,z+1\}.
+\end{array}
+\]
+For \eqref{eq:penalty} with $m_{T,r}(t)=3t$ we have
+$W(z)=e^{b_T(r)}z/Q^3=\sqrt{1+Q^{-4}}\,z$.
+In the remaining case $T=p$ and $1\le Q<Q_*$, substitution
+in \eqref{eq:smallm} gives
+\begin{equation}\label{eq:piecewise}
+   W(z)=\max\{Q^2z,\min\{z^2,z/Q^2+Q^{-4}\}\}.
+\end{equation}
+Since $z\ge Q^2$, we have $z^2\ge Q^2z$. For $Q>1$ we split
+the range at $z=Q^{-2}/(Q^4-1)$, where $z/Q^2+Q^{-4}=Q^2z$.
+Below this value we use the inner minimum in \eqref{eq:piecewise}
+and above it we use $Q^2z$. At $Q=1$ the inner minimum suffices.
+
+On each resulting interval $\log W(z)$ is concave. Indeed
+$(\log\sqrt{z^2+1})''=(1-z^2)/(1+z^2)^2\le0$ for $z\ge1$,
+and the minimum of concave functions is concave. Since
+$T(B)_{xy}$ is a positive coordinate, the logarithm of the
+objective is concave on each feasible region.
+
+For completeness, we can bound all the regions in advance.
+Let $l,u$ be the least and greatest entries of $Y_S$.
+Each distance of $B$ is at least $l$ by the first entry on
+any triple containing it. It is at most $2zu$ by the triangle
+inequality and the two upper bounds on that triple.
+At $z_0=\max\{z_{\min},u/l\}$ the equilateral metric of side
+$u$ is feasible. Since $W(z)\ge z$, we may add the bound
+$z\le uW(z_0)/l$ without changing the infimum.
+On each nonempty polytope the minimum is attained at some
+vertex, by concavity of the logarithm of the objective.
+We can enumerate the vertices by solving systems of active
+linear constraints in eleven variables. The numbers of orders
+and constraints are absolute constants.
+
+For $T=\id$ there are $\binom n2$ local evaluations. For $T=p$
+there are at most $10\binom n5$. Computing shortest paths
+between all pairs adds $O(n^3)$ operations.
+\end{proof}
+
+By Propositions~\ref{prop:local} and~\ref{prop:cost}, we can
+attain the optimal moduli as well as the error bounds in polynomially
+many arithmetic operations. The enumeration includes $10!$ orders
+per five-set. The operation count gives no bit complexity bound for
+comparisons between path lengths involving sums of square roots.
+
+\subsection{How many triples must be observed?}
+The argument for $d$ uses only one five-set per pair. For
+$p(d)$ we can use the same shortcut when the noise is large
+enough. To see why the transition occurs precisely at $Q_*$,
+we determine the ambiguity created by omitting even one triple.
+
+\begin{theorem}\label{thm:queries}
+For every $Q\ge1$ the factor $K(Q)$ for $d$ can be attained
+from $O(n^2)$ triples chosen in advance, with the same estimator
+for all $Q$. For $p(d)$, every fixed family omitting at least
+one triple has worst-case factor at least $K(Q)$ at noise
+level $Q$. Thus optimal nonadaptive recovery of $p(d)$ requires
+all $\binom n3$ triples for $Q<Q_*$ and $\Theta(n^2)$ triples
+for $Q\ge Q_*$.
+\end{theorem}
+\begin{proof}
+For each pair we may take the two endpoints together with three
+other labels from a fixed set of five. This uses at most
+$10\binom n2$ triples. Applying Construction~\ref{con:local}
+with $g=b_{\id}$ gives the asserted estimate for $d$. Applying
+$p$ to the estimate preserves the factor by Lemma~\ref{lem:p}.
+For either target, any finite guarantee requires at least
+$\binom n2/3$ triples. Indeed, suppose that when every answer is
+$(1,1)$ some pair belongs to no queried triple. We can reduce its
+distance to any positive value below one. The other distances stay equal to one,
+so both metrics are fixed by $p$ and the observations agree.
+This argument applies also to adaptive deterministic strategies.
+
+Suppose now that $xyz$ is omitted from a fixed family. Write
+$R=Q^2$, $F=R^3+R$ and $H=R^2+1$. On $V\setminus\{z\}$ take
+the two metrics used for $F$ in the proof of
+Theorem~\ref{thm:comparison}. Thus $d_{xy}=F$,
+$d_{yu}=R^3$ for $u\notin\{x,y,z\}$ and the other distances
+there are $R$. We have $d'_{xy}=1$ and all other distances
+there equal $R^2$. Now give $z$ distance $F$ from every other
+label in $d$, and distance $H$ from every other label in $d'$.
+Each extension is a metric, and the edges at the largest length
+contain a spanning star. Hence $p(d)=d$ and $p(d')=d'$.
+
+Every triple avoiding $z$ has reports agreeing within $R$.
+On $zuv$ with $uv\ne xy$ the reports are
+$(d_{uv},F)$ and $(R^2,H)$. Since $R\le d_{uv}\le R^3$ and
+$F=RH$, these too agree within $R$. The coordinatewise geometric
+mean on the observed triples is therefore within $Q$ of both
+tables. As the two targets differ by $F$ on $xy$, any estimate
+has error factor at least $\sqrt F=K(Q)$ on one of the inputs.
+The conclusion follows from \eqref{eq:known}.
+\end{proof}
+
+\section*{Formalization}
+The Lean library \texttt{TripleReports} proves the comparison,
+the simultaneous estimation criterion, the optimal factors and
+moduli, and the bounds on the number of triples. It uses
+multiplicative inequalities throughout. For the adaptive lower bound
+it assumes that any table agreeing with the replies on the all-unit
+run gives the same output. It also proves the five-point maximum
+formula for the truncation. The finite algorithms and their running
+times have written proofs.
+
+Lean indexes rows by ordered triples of distinct labels, allowing
+separate errors for different orders. Upper bounds apply to unordered
+tables by copying each row. Conversely, an estimator on positive
+unordered tables extends by reading one fixed ordering of each
+triple. Return a fixed metric if any selected coordinate is nonpositive.
+Such a table cannot be close within a finite factor to a table
+with positive selected coordinates. Thus this convention preserves
+both accuracy and continuity bounds.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out the mathematical exploration, developed
+the arguments, wrote the manuscript and implemented the Lean proofs
+and finite checks under the author's direction.
+No human has verified the results or their correspondence with the
+formal statements. The literature search does not establish priority.
+
+\clearpage
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}
