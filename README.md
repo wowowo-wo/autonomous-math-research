@@ -4,7 +4,7 @@
 
 This repository pairs mathematical manuscripts with Lean proofs and independent computational checks. Results have stable identifiers across revisions. [History](history.md) records when they appeared.
 
-**Verification status.** Results 001–002 and 006–036 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–036 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
+**Verification status.** Results 001–002 and 006–037 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–037 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
 
 [Preprints](preprints/) · [利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
 
@@ -48,10 +48,11 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | 034 | [Does every free abelian subgroup preserve a quasiflat with constants depending only on its rank?](preprints/034-equivariant-quasiflats/) | [PDF](preprints/034-equivariant-quasiflats/paper.pdf) | [Quasiflats](lean/AutonomousMath/Quasiflats/) |
 | 035 | [Can a weighting rule limit the effect of near duplicates independently of the sample size?](preprints/035-clone-weights/) | [PDF](preprints/035-clone-weights/paper.pdf) | [RobustWeights](lean/AutonomousMath/RobustWeights/) |
 | 036 | [When does the intersection property for three balls extend to four at large scales?](preprints/036-four-balls/) | [PDF](preprints/036-four-balls/paper.pdf) | [FourBalls](lean/AutonomousMath/FourBalls/) |
+| 037 | [What can the injective hull contain if every asymptotic cone of a graph is a plane?](preprints/037-grid-hulls/) | [PDF](preprints/037-grid-hulls/paper.pdf) | [PlanarHull](lean/AutonomousMath/PlanarHull/) |
 
 [Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
-36件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
+37件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
 
 ## Verification and citation
 

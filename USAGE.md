@@ -42,10 +42,11 @@
 | 034 · 重心をもつ空間で自由アーベル群が保つ準平坦部分空間 | [PDF](preprints/034-equivariant-quasiflats/paper.pdf) | [解説](research_notes/034-equivariant-quasiflats/) | [CITATION.cff](preprints/034-equivariant-quasiflats/CITATION.cff) |
 | 035 · 似た項目を追加しても遠くの項目の重みが安定する配分法 | [PDF](preprints/035-clone-weights/paper.pdf) | [解説](research_notes/035-clone-weights/) | [CITATION.cff](preprints/035-clone-weights/CITATION.cff) |
 | 036 · 三つの球と四つの球の交差条件を分ける三次元の平坦部分空間 | [PDF](preprints/036-four-balls/paper.pdf) | [解説](research_notes/036-four-balls/) | [CITATION.cff](preprints/036-four-balls/CITATION.cff) |
+| 037 · どの漸近錐も平面になるグラフの入射包 | [PDF](preprints/037-grid-hulls/paper.pdf) | [解説](research_notes/037-grid-hulls/) | [CITATION.cff](preprints/037-grid-hulls/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜036 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜037 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -67,13 +68,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011、013、016〜036 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜036 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016〜037 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜037 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜036 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜037 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -108,6 +109,7 @@ python verify.py 001 --lean /path/to/lean
 | [034](preprints/034-equivariant-quasiflats/) | 安定移動長、任意に細かい同変格子、両方向の倍率が 2√n 以下の不変部分空間と立方体の線形下界を検証。最良定数の下限値と等長な平坦部分空間は論文で証明。 |
 | [035](preprints/035-clone-weights/) | 重みの構成と下限、距離の摂動と追加に対する上界、確率的な距離照会の下界を検証。定数の鋭さ、他の配分法との比較、計算時間は本文で証明。 |
 | [036](preprints/036-four-balls/) | 三球と四球の増分の比較、格子の構成、指定した倍率の漸近錐、直方体の半径、引き戻しの上界と漸近 Jung 定数を検証。引き戻しの最適性とグラフへの応用は本文で証明。 |
+| [037](preprints/037-grid-hulls/) | 単位辺の細分グラフ、全漸近錐の平面性、入射包の有限距離空間と漸近錐の可分距離空間に対する普遍性、球の正規化距離の極限と正方形への収束を検証。グラフの平面を保つ二列の構成と漸近次元は本文で証明。 |
 
 ## 研究を追加・改訂する
 

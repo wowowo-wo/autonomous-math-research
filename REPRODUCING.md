@@ -13,7 +13,7 @@ cd ../../..
 python verify.py 003
 ```
 
-For 004 substitute [PlanarLocal](lean/AutonomousMath/PlanarLocal/), and for 005 use [Tetrahedron](lean/AutonomousMath/Tetrahedron/). The three manifests have the same mathlib revision. To reuse one prepared cache for all three, specify the packages directory. After the [Mathlib setup for 011, 013 and 016–036](#mathlib) and with both Lean versions installed, the following command rebuilds all results.
+For 004 substitute [PlanarLocal](lean/AutonomousMath/PlanarLocal/), and for 005 use [Tetrahedron](lean/AutonomousMath/Tetrahedron/). The three manifests have the same mathlib revision. To reuse one prepared cache for all three, specify the packages directory. After the [Mathlib setup for 011, 013 and 016–037](#mathlib) and with both Lean versions installed, the following command rebuilds all results.
 
 ```sh
 python verify.py --lean /path/to/4.36.0/bin/lean --lean433 /path/to/4.33.1/bin/lean --packages lean/AutonomousMath/MarkovTest/.lake/packages
@@ -21,9 +21,9 @@ python verify.py --lean /path/to/4.36.0/bin/lean --lean433 /path/to/4.33.1/bin/l
 
 Each verifier builds fresh modules, checks the SHA-256 hashes of the submissions and checks their axiom reports. [MarkovTest](lean/AutonomousMath/MarkovTest/) contains one proof. PlanarLocal links six independent submissions, so its run may be long. Tetrahedron verifies the explicit example. Its perturbation argument appears only in the paper.
 
-## Results 001–002 and 006–036
+## Results 001–002 and 006–037
 
-Run these commands from the repository root with Python 3.10 or later and Lean 4.36.0. Only 011, 013 and 016–036 in this group require [Mathlib](#mathlib). Select a result number such as `001` or `002` immediately after `verify.py` to check just one result. Without an identifier, a full run also needs the 4.33.1 environment above.
+Run these commands from the repository root with Python 3.10 or later and Lean 4.36.0. Only 011, 013 and 016–037 in this group require [Mathlib](#mathlib). Select a result number such as `001` or `002` immediately after `verify.py` to check just one result. Without an identifier, a full run also needs the 4.33.1 environment above.
 
 ```sh
 python verify.py --quick
@@ -43,7 +43,7 @@ The first command compares each result's files with its SHA-256 manifest. The se
 
 ## Mathlib
 
-011, 013 and 016–036 each have a separate Lake package. Their manifests pin Mathlib v4.36.0. With the matching Lean and Lake on PATH, run the following from the repository root for 011. Replace the directory and result number for 013 (`Minesweeper`), 016 (`FlowTransport`), 017 (`Multicoloring`), 018 (`RankFour`), 019 (`DimensionGrowth`), 020 (`ComponentCosts`), 021 (`HellyGap`), 022 (`TripleReports`), 023 (`HubLabels`), 024 (`Hierarchy`), 025 (`PlaneFit`), 026 (`MergeRanks`), 027 (`IntervalLink`), 028 (`ShiftGraphs`), 029 (`Recover`), 030 (`MeanTree`), 031 (`LevelTrees`), 032 (`CompletionSets`), 033 (`SumRank`), 034 (`Quasiflats`), 035 (`RobustWeights`) or 036 (`FourBalls`). Results 017–036 also require the accompanying Lean 4.36.0 `leanchecker` binary beside `lean`. Their verifiers run separate kernel replays. Set `PROOF_JOBS=1` to reduce memory use.
+011, 013 and 016–037 each have a separate Lake package. Their manifests pin Mathlib v4.36.0. With the matching Lean and Lake on PATH, run the following from the repository root for 011. Replace the directory and result number for 013 (`Minesweeper`), 016 (`FlowTransport`), 017 (`Multicoloring`), 018 (`RankFour`), 019 (`DimensionGrowth`), 020 (`ComponentCosts`), 021 (`HellyGap`), 022 (`TripleReports`), 023 (`HubLabels`), 024 (`Hierarchy`), 025 (`PlaneFit`), 026 (`MergeRanks`), 027 (`IntervalLink`), 028 (`ShiftGraphs`), 029 (`Recover`), 030 (`MeanTree`), 031 (`LevelTrees`), 032 (`CompletionSets`), 033 (`SumRank`), 034 (`Quasiflats`), 035 (`RobustWeights`), 036 (`FourBalls`) or 037 (`PlanarHull`). Results 017–037 also require the accompanying Lean 4.36.0 `leanchecker` binary beside `lean`. Their verifiers run separate kernel replays. Set `PROOF_JOBS=1` to reduce memory use.
 
 ```sh
 cd lean/AutonomousMath/GridTriangles

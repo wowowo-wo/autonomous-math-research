@@ -1,0 +1,221 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PlanarHull.approx_square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.approx_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.diameter_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.Packed.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Ramp.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.separated_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.separated_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.separated_LR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.labels_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.real_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.dist_le_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Coordinates.rotate_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Coordinates.image_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Coordinates.image_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.cone_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Coordinates.Located.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Coordinates.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Coordinates.located' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Coordinates.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.rescaled_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.cone_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.cone_plane_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.gridMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.ultra_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Representative.dist_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.cone_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.supGap.max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.supGap.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.supGap.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.contains_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.inhabited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.base_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.ball_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.example_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Metric.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.contains_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.rise' depends on axioms: [propext, Quot.sound]
+'PlanarHull.horizontal' depends on axioms: [propext, Quot.sound]
+'PlanarHull.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Walk.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.steps_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.steps_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Walk.man_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.dist_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.dist_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.dist_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.dist_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.grid_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.dist_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.hull_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.eval_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.hullDist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.hull_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.vertex_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.hullMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Isometric.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Isometric.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Isometric.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Compare.Packed.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.hull_cone_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.hull_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Hull.isometryExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.ConeData.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.universal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.LocalHull.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.LocalHull.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.LocalHull.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.localDist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.localMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_vertex_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.local_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.inf_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.tighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Schedule.upper' depends on axioms: [propext]
+'PlanarHull.Schedule.at_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Schedule.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Schedule.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Profile.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Profile.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Profile.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Profile.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Profile.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.realize_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Rows.above' depends on axioms: [propext, Quot.sound]
+'PlanarHull.Rows.below' depends on axioms: [propext, Quot.sound]
+'PlanarHull.Rows.mono' depends on axioms: [propext, Quot.sound]
+'PlanarHull.Rows.exact_rank' depends on axioms: [propext, Quot.sound]
+'PlanarHull.Rows.advance' depends on axioms: [propext, Quot.sound]
+'PlanarHull.Rows.vertical_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Rows.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Rows.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.signed_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Packing.signed_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.SquareFit.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.SquareFit.met' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.SquareFit.hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.SquareFit.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.SquareFit.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Rows.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.adj_symm' does not depend on any axioms
+'PlanarHull.Subdivision.adj_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.Path.rev' does not depend on any axioms
+'PlanarHull.Subdivision.Path.zero' depends on axioms: [propext, Quot.sound]
+'PlanarHull.Subdivision.expand' depends on axioms: [propext]
+'PlanarHull.Subdivision.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.Path.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.old_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.Path.one' depends on axioms: [propext, Quot.sound]
+'PlanarHull.Subdivision.adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Band.match_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.finite_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.separable_spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Subdivision.unit_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.Series.all_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarHull.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed PlanarHull.ApproxSquare
+Replayed PlanarHull.BallLimit
+Replayed PlanarHull.Basic
+Replayed PlanarHull.Box
+Replayed PlanarHull.Cells
+Replayed PlanarHull.Cone
+Replayed PlanarHull.ConeCoordinates
+Replayed PlanarHull.ConeError
+Replayed PlanarHull.ConeNet
+Replayed PlanarHull.ConeSpace
+Replayed PlanarHull.Coordinates
+Replayed PlanarHull.Correspondence
+Replayed PlanarHull.Entropy
+Replayed PlanarHull.Example
+Replayed PlanarHull.Family
+Replayed PlanarHull.Finite
+Replayed PlanarHull.Grid
+Replayed PlanarHull.Hull
+Replayed PlanarHull.HullCone
+Replayed PlanarHull.HullInjective
+Replayed PlanarHull.HullTransfer
+Replayed PlanarHull.LocalHull
+Replayed PlanarHull.LocalInjective
+Replayed PlanarHull.Main
+Replayed PlanarHull.Minimal
+Replayed PlanarHull.Packing
+Replayed PlanarHull.Plane
+Replayed PlanarHull.Profiles
+Replayed PlanarHull.Realization
+Replayed PlanarHull.Rows
+Replayed PlanarHull.Separable
+Replayed PlanarHull.Series
+Replayed PlanarHull.Signed
+Replayed PlanarHull.SquareFit
+Replayed PlanarHull.Strip
+Replayed PlanarHull.Subdivision
+Replayed PlanarHull.Terminals
+Replayed PlanarHull.UnitGraph
+Replayed PlanarHull.Universal
+Replayed PlanarHull.Window
+40 modules with kernel replay, 179 axiom reports PASS

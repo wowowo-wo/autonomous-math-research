@@ -312,3 +312,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/035-clone-weights/paper.
 Suppose compatible triples of balls meet after a bounded enlargement. The analogous assertion for four balls fails precisely when an asymptotic cone contains a copy of the three-dimensional sum norm space with an extremal radius condition. The asymptotic Jung constant for four points is then 3/4 instead of 1/2.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/036-four-balls/paper.pdf) · [Lean](lean/AutonomousMath/FourBalls/) · [Checks](computational/036-four-balls/) · [日本語](research_notes/036-four-balls/) · [Citation](preprints/036-four-balls/CITATION.cff)
+
+## 037 · Injective hulls of subdivided grids
+
+[Injective Hulls of Subdivided Grids with Flat Asymptotic Cones](preprints/037-grid-hulls/)
+
+A square grid with selected vertical edges subdivided has only maximum-norm planes as asymptotic cones. Its injective hull contains every finite metric space, and one cone of the hull contains every separable metric space. Taking a ball and taking the hull in opposite orders gives the largest possible normalized Gromov–Hausdorff distance in the limit.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/037-grid-hulls/paper.pdf) · [Lean](lean/AutonomousMath/PlanarHull/) · [Checks](computational/037-grid-hulls/) · [日本語](research_notes/037-grid-hulls/) · [Citation](preprints/037-grid-hulls/CITATION.cff)

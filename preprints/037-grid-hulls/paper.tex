@@ -1,0 +1,938 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Injective Hulls of Subdivided Grids with Flat Asymptotic Cones}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\li}{\ell_1}
+\newcommand{\linf}{\ell_\infty}
+\newcommand{\E}{\mathrm E}
+\newcommand{\GH}{d_{\mathrm{GH}}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cone}{\operatorname{Cone}}
+\DeclareMathOperator{\diam}{diam}
+\numberwithin{equation}{section}
+\title{Injective Hulls of Subdivided Grids\\with Flat Asymptotic Cones}
+\author{Ryo Fukano}
+\date{Research note 037 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a subdivision of the square grid whose asymptotic
+cones are all isometric to the maximum-norm plane, while its
+injective hull contains every finite metric space isometrically.
+The increase in grid distances can grow arbitrarily slowly.
+With basepoints on the graph, a cone of the hull contains a
+continuum of points on the unit sphere at pairwise distance two.
+We realize the graph plane inside this cone as the constant
+functions in a family parametrized by a real coordinate and a
+bounded nondecreasing function. With other basepoints a cone
+contains every separable metric space isometrically. Finally, at
+suitable graph centers the Gromov--Hausdorff distance between the
+hull of a ball and the ball in the hull, divided by the radius,
+tends to the largest possible value, one.
+\end{abstract}
+
+\section{Introduction}
+
+The injective hull $\E(X)$ of a metric space $X$ is its minimal
+injective extension \cite[Theorem~2.1]{Isbell}. A metric space is
+injective if every $1$-Lipschitz map into it from a subset of any
+metric space extends to the whole space with the same bound.
+For example, the plane with the maximum norm is injective by
+coordinatewise extension. If all the asymptotic cones of a graph
+are isometric to this plane, how much larger can the cones of
+its injective hull be?
+
+There is a strong restriction in dimension one. If every
+asymptotic cone of a connected graph is a real tree, the graph
+is hyperbolic by Frigerio and Sisto \cite[Proposition~10]{FS},
+applied to the geodesic realization with unit edges. The vertices
+form a $1$-net, so passing to the realization preserves the cones,
+and hyperbolicity restricts to the vertices. By Lang
+\cite[Proposition~1.3]{Lang}, every point of the hull is then at
+uniformly bounded distance from the graph. In particular the
+inclusion induces an isometry onto the corresponding cone of
+the hull.
+
+We prove that for the maximum-norm plane the inclusion can fail
+to be onto even when the graph is obtained from the square grid
+with an arbitrarily slowly growing additive error in the distances.
+We use the vertex metric on graphs, with all edges of length one.
+On the original grid $\Z^2$ write $d_1$ for the sum distance.
+
+\begin{theorem}\label{th:grid}
+For every nondecreasing unbounded function
+$\omega:[0,\infty)\to[0,\infty)$ with $\omega(t)=o(t)$,
+there is a graph $G$ obtained by subdividing some vertical edges
+of the square grid once, such that
+\begin{equation}\label{eq:increase}
+ d_1(x,y)\le d_G(x,y)\le d_1(x,y)+1+\omega(d_1(x,y))
+ \qquad (x,y\in\Z^2).
+\end{equation}
+Every asymptotic cone of $G$ is isometric to the maximum-norm
+plane. For every integer $r\ge1$
+and every $L>0$, the hull $\E(G)$ contains an
+isometric copy of $[0,L]^r$ with the maximum metric. Consequently
+$\E(G)$ contains every finite metric space isometrically and
+has infinite asymptotic dimension.
+\end{theorem}
+
+We allow varying basepoints. For a nonprincipal ultrafilter
+$\mathcal U$ on $\N$, write $\Cone_{\mathcal U}(X,p_n,s_n)$ for
+the pointed ultralimit with distances divided by $s_n\to\infty$.
+If $p_n\in G$, we identify $\Cone_{\mathcal U}(G,p_n,s_n)$ with
+its image in the corresponding cone of $\E(G)$.
+
+The next result describes a subspace of a single cone of the
+hull relative to this plane. Let $I=\Q\cap[0,1]$ in its usual
+order, and let $\M$ be the space of all bounded nondecreasing
+functions $I\to\R$ with the supremum metric. On $\R\times_1\M$
+use the distance
+\[
+ d((u,g),(v,h))=|u-v|+\|g-h\|_\infty.
+\]
+The pairs $(u,t\one)$ with $t\one$ constant form a copy of the
+sum-norm plane, isometric to the maximum-norm plane via
+$(u,t)\mapsto(u+t,u-t)$.
+
+\begin{theorem}\label{th:cones}
+The graph in Theorem~\ref{th:grid} can be chosen to admit
+sequences $p_n\in G$
+and $q_n\in\E(G)$ for which the following hold for every
+nonprincipal $\mathcal U$.
+\begin{enumerate}
+\item There is an isometric embedding
+\[
+ \Phi:\R\times_1\M\longrightarrow\Cone_{\mathcal U}(\E(G),p_n,n)
+\]
+taking $(0,0)$ to the basepoint and the pairs $(u,t\one)$ onto
+the graph cone. The distance from $\Phi(u,g)$ to the graph cone
+is $(\sup g-\inf g)/2$.
+\item The cone $\Cone_{\mathcal U}(\E(G),q_n,n)$ contains
+$\linf(\N)$ isometrically, hence every separable metric space
+isometrically.
+\end{enumerate}
+\end{theorem}
+
+For example, take $u=0$ and
+$g_\theta(t)=\mathbf 1_{\{t\ge\theta\}}-\mathbf 1_{\{t<\theta\}}$
+for $0<\theta<1$.
+By density of $I$ the unit sphere contains a continuum of such
+points $\Phi(0,g_\theta)$ at pairwise distance two and distance
+one from the graph cone. One can also embed the probability measures on $[0,1]$
+with the Kolmogorov distance. Simply restrict the distribution
+functions to $I$. The supremum distance is unchanged by right
+continuity and the inclusion of the endpoint $1$.
+
+There is a quantitative distinction already at the level of
+balls. Write $B_X(p,s)$ for a closed ball with the restricted
+metric and $s^{-1}X$ for the space with all distances divided by
+$s$. We use Gromov--Hausdorff distance $\GH$ on bounded spaces,
+defined as half the infimum of the distortions of correspondences.
+In particular the distance between two spaces of diameter at most
+two is at most one.
+
+\begin{theorem}\label{th:balls}
+For the same $G$ and $p_n$, the spaces
+$n^{-1}\E(B_G(p_n,n))$ converge in Gromov--Hausdorff distance
+to $[-1,1]^2$ with the maximum metric, whereas
+\[
+ \lim_{n\to\infty}
+ \GH\bigl(n^{-1}\E(B_G(p_n,n)),\
+          n^{-1} B_{\E(G)}(p_n,n)\bigr)=1.
+\]
+\end{theorem}
+
+The convergence of the hulls of balls follows from the metric
+stability theorem of Lang, Pav\'on and Z\"ust
+\cite[Theorem~3.1 and Proposition~3.3]{LPZ}. We will also give a
+version for radii that grow arbitrarily fast relative to the
+scale, with the graph chosen after the growth rate is specified.
+
+\paragraph{Coarse injectivity and rank.}
+A metric space $X$ is coarsely injective if the canonical
+image of $X$ is at finite Hausdorff distance from $\E(X)$.
+A family of balls $B(x_i,r_i)$ is compatible if
+$d(x_i,x_j)\le r_i+r_j$ for all $i,j$. Coarse injectivity is
+equivalent both to being roughly isometric to an injective space
+and to intersection of every compatible family after a uniform
+additive enlargement of the radii
+\cite[Proposition~5.2]{JL}. Here a rough isometry is a map of
+bounded additive distortion with coarsely dense image.
+If the increase in \eqref{eq:increase} is bounded, then the graph
+is roughly isometric to the maximum-norm plane, since each new
+vertex is adjacent to an original vertex. In that case the graph
+and its hull have the same cones at graph basepoints.
+
+Hoda \cite[Theorem~5.4 and Corollary~5.5]{Hoda} proved that
+countable families of compatible balls intersect in every cone
+of a coarsely injective space, and that every separable cone of
+such a space is injective. Our example shows that injectivity
+of all cones does not imply coarse injectivity, even among
+subdivisions of the square grid.
+
+J{\o}rgensen and Lang \cite[Theorem~1.2]{JL} characterize
+asymptotic rank at most $r$ of $\E(X)$ by the absence of
+arbitrarily large isometric maximum-norm cubes of dimension
+$r+1$ in $\E(X)$. In particular the hull in
+Theorem~\ref{th:grid} has infinite asymptotic rank. They also
+show that for a coarsely injective $X$ with all cones isometric
+to the maximum-norm plane, this rank is at most two
+\cite[Theorems~1.2, 1.4 and Proposition~2.6]{JL}.
+The Euclidean plane already has a hull of infinite asymptotic
+rank by \cite[Theorem~1.2 and Proposition~2.6]{JL} and scaling.
+Its cones are Euclidean planes, where even three balls of radius
+one at the vertices of an equilateral triangle of side two have
+empty intersection.
+
+\paragraph{Planarity and the construction.}
+For a finite $2$-connected squaregraph, Eppstein
+\cite[Section~11, Theorem~2]{Epp}
+identifies the injective hull with the complex obtained by filling
+its bounded faces with unit sum-metric squares. The hypotheses
+include quadrilateral bounded faces. Subdividing even a single
+edge in the square grid changes the lengths of its incident
+facial cycles.
+
+We select widely separated rows and subdivide vertical edges
+within a finite range of columns. Between points on a central
+column, one can either pay for each subdivision or go around
+the modified edges. Near the change between these two shortest
+routes, many pairs of points admit simultaneous variation of
+their distances to a point of the hull. A single column supplies
+the cubes. Pairs on opposite sides of the central column let us
+locate the entire graph plane in the cone of the hull.
+
+\paragraph{Organization.}
+Section~\ref{sec:graph} gives the graph and computes distances
+in each group of selected rows. Section~\ref{sec:hull} uses the
+central column to prove Theorem~\ref{th:grid} and construct the
+basepoints $q_n$. Section~\ref{sec:plane} constructs functions on
+a finite sample from two columns and passes to the limit to
+prove Theorem~\ref{th:cones}. Section~\ref{sec:balls} compares
+balls in the hull with hulls of balls.
+
+\paragraph{Conventions and notation.}
+All metric spaces are nonempty. We identify $X$ with its canonical
+image in $\E(X)$. We write $\li^r$ and $\linf^r$ for $\R^r$
+with the sum and maximum norms, respectively. Indices in
+$\N$ start at one unless zero is explicitly included.
+
+\section{Sparse subdivisions of the square grid}\label{sec:graph}
+
+We arrange the selected rows so that the total number crossed
+on any vertical segment is small, while each of infinitely many
+groups of consecutive selected rows has constant spacing. The
+spacing will not affect the number of independent parameters
+in the hull.
+
+For each integer $n\ge0$, choose a positive integer $m_n$
+with $\omega(m_n)\ge(n+1)^3$. Define heights $t_j$ by $t_0=0$
+and
+\[
+ t_{j+1}=t_j+m_n\qquad\text{for }n^3\le j<(n+1)^3.
+\]
+At height $t_j$ in this group subdivide once every edge
+\[
+ (x,t_j)\longleftrightarrow(x,t_j+1),\qquad |x|<n^2 .
+\]
+All other edges remain unchanged. This defines a connected
+planar graph $G$ of maximum degree four. Between original
+vertices we may work in the original grid with length two on
+the indicated edges and length one elsewhere. Indeed, a shortest
+path traverses both halves of any subdivided edge it enters.
+
+\begin{lemma}\label{lem:plane}
+The graph satisfies \eqref{eq:increase}, and every asymptotic
+cone of $G$ is isometric to $\li^2$.
+\end{lemma}
+\begin{proof}
+An interval of length $d$ contains at most $1+\omega(d)$
+selected heights. To see this, suppose there are at least two,
+with last one $t_j$. Then $t_{j-1}$ is also in the interval. If
+$n^3\le j-1<(n+1)^3$, then $d\ge m_n$ and
+$j\le(n+1)^3\le\omega(d)$. There are at most $j+1$ heights up to
+$t_j$. The upper bound in \eqref{eq:increase} follows by traveling
+horizontally and then vertically. Contracting subdivisions gives
+the lower bound.
+
+For basepoints $z_n$ and divisors $s_n\to\infty$, the cone
+consists of sequences $(y_n)$ with $d_G(y_n,z_n)/s_n$ bounded,
+modulo zero distance for the pseudometric
+$\lim_{\mathcal U}d_G(y_n,y'_n)/s_n$. We can replace all vertices
+by original grid vertices within distance one. Then
+\begin{equation}\label{eq:coords}
+ [y_n]\longmapsto\lim_{\mathcal U}(y_n-z_n)/s_n
+\end{equation}
+preserves distances in the sum norm by \eqref{eq:increase},
+since $\omega(Cs_n)/s_n\to0$ for every fixed $C>0$. Rounding $z_n+s_n u$ to the lattice for
+$u\in\R^2$ gives a preimage of $u$.
+\end{proof}
+
+For the rest of the construction fix $n\ge1$ and put
+\[
+ D=n^2,\quad m=m_n,\quad h=t_{n^3},\quad
+ x_j=(0,h+jm)\quad(0\le j\le3D).
+\]
+We call the region between heights $h$ and $h+3Dm$ the
+$n$th band. As $(n+1)^3-n^3\ge3D$, all selected heights in
+$[h,h+3Dm)$ occur at spacing $m$, with subdivisions exactly
+in the columns $|x|<D$.
+
+\begin{lemma}\label{lem:column}
+For $0\le i\le j\le3D$,
+\begin{equation}\label{eq:column}
+ d_G(x_i,x_j)=(j-i)m+\min\{j-i,2D\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A path staying in the columns $|x|<D$ has vertical displacement
+$(j-i)m$ and crosses at least $j-i$ subdivided edges. A path
+leaving these columns has at least $2D$ horizontal steps in
+addition to the vertical displacement. These lower bounds apply
+even to paths leaving the height interval. The central column
+and the detour along column $D$ realize the two costs.
+\end{proof}
+
+For $t=|i-j|$, the right side of \eqref{eq:column} also equals
+$(m+1/2)t+\tfrac12\min\{t,4D-t\}$. Thus one summand is half
+the distance on a cycle of length $4D$. For the tight spans of even cycles,
+Suter \cite[Section~2]{Suter} points to the analysis of
+Goodman and Moulton \cite[Section~9]{GM}. We will use the exact distances in
+\eqref{eq:column}, including the linear term.
+
+\section{Monotone functions on the central column}\label{sec:hull}
+
+We use Isbell's model of the injective hull
+\cite[Section~2]{Isbell}, also called the tight span. A function
+$f:X\to\R$ is \emph{extremal} if it is pointwise minimal among
+functions satisfying
+\begin{equation}\label{eq:major}
+ f(x)+f(y)\ge d(x,y)\qquad (x,y\in X).
+\end{equation}
+The space of extremal functions with the supremum distance is
+$\E(X)$. A point $x\in X$ corresponds to $d(x,\cdot)$, and
+\begin{equation}\label{eq:value}
+ d_{\E(X)}(x,f)=f(x),\qquad
+ f(x)=\sup_{y\in X}\bigl(d(x,y)-f(y)\bigr).
+\end{equation}
+See Lang \cite[Section~3, equations (3.1), (3.2) and Theorem~3.3]{Lang}.
+On a finite sample, equality in \eqref{eq:major} with some
+partner $y$ for every $x$ suffices for extremality. J{\o}rgensen
+and Lang \cite[Lemmas~3.3 and~4.2]{JL} use equality on a pairing
+and uniform positive slack on the remaining pairs to obtain
+isometric cubes in the hull. Here some of the
+other inequalities may also be equalities, in particular when
+the parameter represents a graph vertex.
+
+\subsection{Simultaneous extension from a finite sample}
+
+For a nonempty subset $A\subset X$ there is an isometric embedding
+$\E(A)\to\E(X)$ fixing $A$, by the extension property and
+essentiality of the injective hull \cite[proof of Theorem~3.3]{Lang}.
+We give a direct construction for a family of functions on a
+finite sample. It will be useful to specify the values at a large
+number of graph vertices simultaneously.
+
+\begin{lemma}\label{lem:lift}
+Let $A\subseteq X$ be finite and nonempty, and let $f_\alpha$
+be extremal functions on $A$ indexed by a metric space $(P,r)$,
+with $\|f_\alpha-f_\beta\|_\infty\le r(\alpha,\beta)$. There
+are extremal functions $F_\alpha$ on $X$ extending $f_\alpha$
+with $\|F_\alpha-F_\beta\|_\infty\le r(\alpha,\beta)$.
+If the original family is isometric, then the
+extended family is isometric as well. If $f_\alpha(a)=0$ for some
+$a\in A$, its extension is the point $a$ of the hull.
+\end{lemma}
+\begin{proof}
+On $P\times X$ consider the inequalities
+\begin{equation}\label{eq:coupled}
+ F(\alpha,x)+F(\beta,y)\ge d(x,y)-r(\alpha,\beta).
+\end{equation}
+One solution is $U(\alpha,x)=\min_{a\in A}(d(x,a)+f_\alpha(a))$,
+since $f_\alpha(a)+f_\beta(b)\ge d(a,b)-r(\alpha,\beta)$.
+Choose a minimal solution $F\le U$ by Zorn's lemma.
+All solutions are nonnegative by the diagonal inequalities.
+The pointwise infimum of any nonempty chain is a solution
+because two specified values can be approximated from above
+by the same member of the chain.
+
+For each $(\alpha,x)$ and $\eps>0$ there are $(\beta,y)$ with
+\[
+ F(\alpha,x)+F(\beta,y)<d(x,y)-r(\alpha,\beta)+\eps.
+\]
+Otherwise decreasing the value at $(\alpha,x)$ by $\eps/2$
+would preserve even the diagonal inequality. Comparing with
+\eqref{eq:coupled} at $(\gamma,x)$ and $(\beta,y)$ shows that
+\[
+ F(\alpha,x)-F(\gamma,x)
+ <r(\gamma,\beta)-r(\alpha,\beta)+\eps
+ \le r(\alpha,\gamma)+\eps.
+\]
+Thus $F$ is $1$-Lipschitz in the parameter. In particular,
+$F(\alpha,y)\le F(\beta,y)+r(\alpha,\beta)$, so
+$F(\alpha,x)+F(\alpha,y)<d(x,y)+\eps$. This proves extremality
+of $F_\alpha=F(\alpha,\cdot)$, since no positive decrease at $x$
+is possible. On $A$ we have $F_\alpha\le f_\alpha$, hence equality
+by minimality of $f_\alpha$. Restriction gives
+$\|f_\alpha-f_\beta\|_\infty\le \|F_\alpha-F_\beta\|_\infty$. The last assertion follows from
+\eqref{eq:value}.
+\end{proof}
+
+\subsection{A family at known distances from a grid vertex}
+
+Use $D,m,x_j$ from Lemma~\ref{lem:column} and put
+\[
+ a_i=x_i,\qquad b_i=x_{2D+i}\qquad(0\le i\le D),\qquad
+ H=D(m+1).
+\]
+The opposite pairs $(a_i,b_i)$ all have distance $2H$. We include
+the endpoint $a_D$, which will be the graph basepoint $p_n$.
+Consider the space
+\[
+ P_D=\{g\in[0,D]^{D+1}:0\le g_j-g_i\le j-i
+                  \text{ for }0\le i\le j\le D\}
+\]
+with the maximum metric.
+
+\begin{proposition}\label{prop:ramps}
+There is an isometric embedding $\Psi_n:P_D\to\E(G)$ with
+\begin{equation}\label{eq:ramp}
+ \begin{aligned}
+ d(\Psi_n(g),a_i)&=H-i(m+1)+g_i,\\
+ d(\Psi_n(g),b_i)&=H+i(m+1)-g_i .
+ \end{aligned}
+\end{equation}
+In particular $d(\Psi_n(g),p_n)=g_D$ and $\Psi_n(0)=p_n$.
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:ramp} as the definition of $f_g$ on the sample
+of $2D+2$ points. For $i\le j$ the two slacks
+$f_g(x)+f_g(y)-d_G(x,y)$ on the same side are
+\[
+ \begin{array}{ll}
+ a_i,a_j:& 2(D-j)(m+1)+g_i+g_j,\\
+ b_i,b_j:& 2(D+i)(m+1)-g_i-g_j.
+ \end{array}
+\]
+These are nonnegative. For all $i,j$, \eqref{eq:column} gives
+\[
+ d_G(a_i,b_j)=2H+(j-i)(m+1)-(j-i)_+ ,
+\]
+where $t_+=\max\{t,0\}$. The cross slack is therefore
+$(j-i)_++g_i-g_j$, nonnegative by the two bounds on increments.
+Equality holds at $i=j$, so $f_g$ is extremal. The supremum
+distance between two such functions is exactly the maximum
+distance between their parameters. Lemma~\ref{lem:lift} with
+$X=G$ gives the conclusion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:grid}]
+By Lemma~\ref{lem:plane} it remains to prove the assertions on
+the hull. Given $r\ge1$ and $L>0$, choose an integer $k\ge2L$
+and $n$ with $D=n^2\ge rk$. For $y\in[0,L]^r$ prescribe
+\[
+ g_0=0,\qquad g_{jk}=(j-1)L+y_j\quad(1\le j\le r).
+\]
+Interpolate linearly between these indices and stay constant
+after $rk$. Consecutive prescribed values increase by between
+$0$ and $2L$, so $g\in P_D$. Interpolation does not increase the
+maximum difference between two lists, and the difference is
+attained at a prescribed index. Proposition~\ref{prop:ramps}
+therefore gives the required cube. A finite metric space embeds
+in such a cube by taking the distances to all its points.
+
+If the asymptotic dimension were at most $r-1$, there would be
+a uniformly bounded cover by $r$ families, with distinct members
+of each family at distance at least one. Restrict it to an
+isometric $r$-cube of side greater than the diameter bound.
+Only finitely many members of each family meet the compact cube,
+by separation. Their relative closures still have multiplicity
+at most $r$ and no one of them meets opposite faces. This
+contradicts the Lebesgue covering theorem for the cube
+\cite[Theorem~1.6]{Cube}.
+\end{proof}
+
+\subsection{A cone containing all separable metric spaces}
+
+For the second choice of basepoints in Theorem~\ref{th:cones}
+we center the parameters on the sequence of slope $1/2$. This
+allows independent perturbations in both directions. We prove
+this part first because the rest of the paper uses graph
+basepoints.
+
+\begin{proposition}\label{prop:universal}
+Set $q_n=\Psi_n((i/2)_{i=0}^D)$. Then
+$\Cone_{\mathcal U}(\E(G),q_n,n)$ contains $\linf(\N)$
+isometrically for every nonprincipal $\mathcal U$.
+\end{proposition}
+\begin{proof}
+In general it suffices to find isometrically embedded cubes
+$[-b_n,b_n]^{k_n}$ centered at $q_n$ with
+$k_n\to\infty$ and $b_n/n\to\infty$. Indeed, represent a
+bounded sequence $z=(z_j)$ at stage $n$ by the first $k_n$
+coordinates of $nz$ clipped to $[-b_n,b_n]$. These points
+are within $n\|z\|_\infty$ of $q_n$. For any fixed pair
+$z,z'$ there is eventually no clipping, so the rescaled
+distance is $\max_{j\le k_n}|z_j-z'_j|$. This tends to
+$\|z-z'\|_\infty$, giving the asserted isometry in the limit.
+One may thus use, for example, the centers of any copies of
+$[-n^2,n^2]^n$ from Theorem~\ref{th:grid}.
+
+For the specified centers let $k_n=\lfloor\sqrt n\rfloor$,
+$l=\lfloor D/k_n\rfloor$ and $b_n=l/4$. Given
+$z\in[-b_n,b_n]^{k_n}$ prescribe $e_0=0$ and $e_{jl}=z_j$
+for $1\le j\le k_n$. Interpolate linearly, keeping $e$
+constant after $k_nl$. Its absolute slope is at most $1/2$,
+so $g_i=i/2+e_i$ is nondecreasing with increments at most
+one. Since $g_0=0$, it belongs to $P_D$. The map $z\mapsto\Psi_n(g)$ preserves the maximum metric and takes the
+origin to $q_n$. Finally $l/n\to\infty$, as required.
+\end{proof}
+
+For a separable metric space $S$ take a dense sequence $(s_j)$
+and a basepoint $o$. The map
+$x\mapsto(d(x,s_j)-d(o,s_j))_j$ takes values in $\linf(\N)$
+by the triangle inequality and is isometric by density.
+
+\section{The graph plane inside a cone of the hull}\label{sec:plane}
+
+The basepoints of Proposition~\ref{prop:universal} are at distance
+$D/2=n^2/2$ from $p_n$, on a scale where we divide distances
+by $n$. At $p_n$ we can still use all bounded nondecreasing
+functions. We start with a direct proof of nonseparability using the
+central column. Two more columns will allow us to locate the
+entire graph cone inside the larger space.
+
+For $n\ge2$, let $r_n=\lfloor n/2\rfloor$ and let
+\begin{equation}\label{eq:signed}
+ g_i^\theta=\min\{2n,\max\{0,i-2n\lfloor r_n\theta\rfloor\}\}-n
+ \qquad(0\le i\le D,\ 0\le\theta<1).
+\end{equation}
+These sequences have increments between zero and one. Since
+$2nr_n\le D$, each reaches $g_D^\theta=n$. They take negative
+values, but the proof of Proposition~\ref{prop:ramps} still
+applies. Indeed, writing $g=g^\theta$, the cross slacks remain
+nonnegative by the increment bounds, and the $b_i,b_j$ slacks
+are nonnegative since $g_i,g_j\le n$. For $i\le j$ we have
+$g_i\ge-n$ and $g_j\ge n-(D-j)$, so the $a_i,a_j$ slack is
+at least
+\[
+ 2(D-j)(m+1)-(D-j)\ge0 .
+\]
+Thus the signed parameters in \eqref{eq:signed} give points
+at distance $n$ from $p_n$. Two different values of
+$\lfloor r_n\theta\rfloor$ give sequences at distance $2n$,
+as seen at the start of the later increase. Distinct
+$\theta,\theta'$ give different indices for all sufficiently
+large $n$. This yields a continuum of points at pairwise
+distance two on the unit sphere of the cone. To determine how
+the graph plane sits relative to such a family, we prescribe
+more distances.
+
+\subsection{Distances to two columns}
+
+To preserve horizontal distances as well, we choose pairs of
+vertices on opposite columns. A pair should admit shortest paths
+through all vertices in a central region of the band. We achieve
+this by reducing the vertical separation by exactly as many
+row spacings as there are horizontal steps between the columns.
+
+Let $R,k$ be positive integers with $12Rk\le D$, and take
+$v_j=6Rj$ for $1\le j\le k$. For $\sigma\in\{-1,1\}$ put
+\[
+ \begin{aligned}
+ A_j^\sigma&=(\sigma R,h+v_jm),&
+ T_j&=(D-v_j)(m+1),\\
+ B_j^\sigma&=(\sigma R,h+(2D+v_j-2R)m),&
+ U_j&=(D+v_j-2R)(m+1).
+ \end{aligned}
+\]
+All these vertices lie in the band. The numbers $T_j,U_j$ are
+the lengths on a column $|x|\le R$ from the height of $p_n$
+to the indicated heights. In particular $T_j,U_j\ge D$.
+
+For each integer height $y$ in the band let $t(y)$ be the
+signed length along the central column from height $h+Dm$ to
+$y$, positive upwards. It increases by one or two at each step.
+Let $W$ consist of the original vertices $z=(x,y)$ in the band
+with $|x|\le R$ and $|t(y)|\le R$. We call $(x,t(y))$ their
+coordinates in $W$.
+
+\begin{lemma}\label{lem:sides}
+For all $j,\sigma$ one has
+\begin{equation}\label{eq:paired}
+ d_G(A_j^\sigma,B_j^{-\sigma})=T_j+U_j+2R .
+\end{equation}
+For $z\in W$ with coordinates $(x,t)$,
+\begin{equation}\label{eq:region}
+ \begin{aligned}
+ d_G(z,A_j^\sigma)&=T_j+t+|x-\sigma R|,\\
+ d_G(z,B_j^\sigma)&=U_j-t+|x-\sigma R|.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+A path from $A_j^\sigma$ to $B_j^{-\sigma}$ staying in $|x|<D$
+must pay for $2D-2R$ selected levels and travel horizontally at
+least $2R$. A path reaching either boundary column has horizontal
+length at least $(D-R)+(D+R)=2D$. In both cases the cost
+in addition to the vertical displacement is at least $2D$.
+This gives the lower bound in \eqref{eq:paired}.
+
+A path going horizontally from $A_j^\sigma$ to column $x$,
+vertically to the height of $B_j^{-\sigma}$ and horizontally
+to that vertex has length $T_j+U_j+2R$. It passes through $z$,
+because $|t|\le R$ and $T_j,U_j\ge D$. Thus it is a shortest
+path, and its two pieces give \eqref{eq:region} for either
+choice of starting sign.
+\end{proof}
+
+Put
+\[
+ M_{k,R}=\{g\in\R^k:-R\le g_1\le\cdots\le g_k\le R\}
+\]
+with the maximum metric. We will embed a product with $M_{k,R}$
+in the hull, fixing the vertices of $W$ at parameters given by
+constant vectors.
+
+\begin{proposition}\label{prop:side-product}
+There is an isometric embedding
+\[
+ \Theta:[-R,R]\times_1 M_{k,R}\longrightarrow\E(G)
+\]
+with $\Theta(x,t\one)=z$ for every $z\in W$ of coordinates
+$(x,t)$. In particular $\Theta(0,0)=p_n$.
+\end{proposition}
+\begin{proof}
+For $|u|\le R$ and $g\in M_{k,R}$ define the values
+\begin{equation}\label{eq:terminal}
+ \begin{aligned}
+ f(A_j^\sigma)&=T_j+|\sigma R-u|+g_j,\\
+ f(B_j^\sigma)&=U_j+|\sigma R-u|-g_j .
+ \end{aligned}
+\end{equation}
+We verify \eqref{eq:major}, include the points of $W$ in the
+sample, and compare the resulting functions.
+
+\paragraph{Pairs on the same side.}
+For any $i,j$ and either choice of signs, the distance between
+the two $A$ vertices is at most $|T_i-T_j|+2R$ by a vertical
+and a horizontal path. The sum of their values is at least
+$T_i+T_j-2R$, which suffices since $\min(T_i,T_j)\ge D\ge2R$.
+For the two $B$ vertices the distance is at most
+$|U_i-U_j|+2R$ and the sum is at least $U_i+U_j-2R$.
+These estimates include repetitions.
+
+\paragraph{Pairs on opposite sides.}
+For $A_i^\sigma,B_j^\tau$ with $j\le i$, the direct route
+costs $T_i+U_j+|\sigma R-\tau R|$. The sum in
+\eqref{eq:terminal} is at least this large since $g_i\ge g_j$.
+Equality with the distance holds for $i=j$ and $\tau=-\sigma$
+by \eqref{eq:paired}.
+For $j>i$ the direct vertical route crosses
+$2D+v_j-v_i-2R$ selected rows. Going instead by the cheaper
+of columns $D$ and $-D$ costs at most $2D$ horizontal steps
+and avoids every subdivision. Thus
+\[
+ d_G(A_i^\sigma,B_j^\tau)
+ \le T_i+U_j-(v_j-v_i)+2R
+ \le T_i+U_j-4R.
+\]
+The sum of the two values is at least $T_i+U_j-2R$.
+
+\paragraph{The vertices of $W$.}
+At a vertex $z$ of coordinates $(x,t)$ define
+\begin{equation}\label{eq:onW}
+ f(z)=|x-u|+\max_j|t-g_j|.
+\end{equation}
+This is the parameter distance from $(u,g)$ to $(x,t\one)$.
+For two such vertices the graph distance is at most the sum
+distance between their coordinates by the direct path in the
+band. Hence \eqref{eq:major} on $W$ follows by the triangle
+inequality in the parameter space. For a pair with one vertex in
+$W$ and one in \eqref{eq:terminal}, the inequality follows
+from \eqref{eq:region}, since
+$|x-u|+|\sigma R-u|\ge|x-\sigma R|$ and
+$\max_j|t-g_j|\ge\pm(t-g_i)$ for every $i$.
+
+To see that $z$ has a partner giving equality, choose $j$
+maximizing $|t-g_j|$ and a sign $\sigma$ with $u$ between $x$
+and $\sigma R$. If $t\ge g_j$ use $A_j^\sigma$, and if $t<g_j$
+use $B_j^\sigma$. Equation~\eqref{eq:region} gives equality in
+both cases. Every sample point now has a partner, so $f$ is
+extremal on the enlarged sample.
+
+\paragraph{Distances in the family.}
+At each sample point the values change by at most
+$|u-u'|+\|g-g'\|_\infty$ as the parameters change. At the two
+$A_j^\sigma$ the differences are
+$-\sigma(u-u')+g_j-g'_j$, since $u,u'\in[-R,R]$. The maximum
+absolute value over $j,\sigma$ is exactly the parameter
+distance. Thus Lemma~\ref{lem:lift} extends the entire family
+isometrically to $\E(G)$. By \eqref{eq:onW}, at parameter
+$(x,t\one)$ the extended function vanishes at $z$, and hence is
+precisely the graph point $z$.
+\end{proof}
+
+\subsection{Limits with basepoints on the graph}
+
+The number of coordinates $k$ must tend to infinity, while
+the parameter range $[-R,R]$ must exhaust the line after division
+by $n$. We can do both because $D=n^2$. For all sufficiently
+large $n$ set
+\begin{equation}\label{eq:kn}
+ k_n=\lfloor\sqrt n\rfloor,\qquad
+ R_n=\left\lfloor\frac{n^2}{12k_n}\right\rfloor .
+\end{equation}
+Then $12R_n k_n\le D$ and $R_n/n\to\infty$. Write $\Theta_n$
+for a map from Proposition~\ref{prop:side-product} with these
+parameters.
+
+\begin{proof}[Proof of Theorem~\ref{th:cones}]
+\textbf{(1)}
+Fix an enumeration of $I$. Sort its first $k_n$ elements in
+increasing order as $\xi_{n,1},\ldots,\xi_{n,k_n}$. For
+$(u,g)\in\R\times_1\M$ use the sequence
+\[
+ Y_n(u,g)=
+ \Theta_n\left(nu,\bigl(ng(\xi_{n,j})\bigr)_{j=1}^{k_n}\right)
+\]
+whenever $\Theta_n$ is defined and
+$n\max\{|u|,\|g\|_\infty\}\le R_n$. At the finitely many
+remaining indices put $Y_n(u,g)=p_n$. In the first case the
+parameter belongs to the domain by monotonicity of $g$. Its
+distance from $p_n$ is at most $n(|u|+\|g\|_\infty)$.
+
+For two fixed parameters the rescaled distances eventually equal
+\[
+ |u-u'|+\max_{j\le k_n}|g(\xi_{n,j})-g'(\xi_{n,j})|.
+\]
+Since the sampled sets exhaust $I$, these numbers tend to the
+parameter distance. Thus $\Phi(u,g)=[Y_n(u,g)]$ is isometric.
+
+We identify the images of the constants. Fix $u,v\in\R$.
+Take an integer $x_n$ within one of $nu$. For large $n$ the
+interval of signed heights in the band extends beyond
+$[-R_n,R_n]$, and successive heights differ by at most two.
+Choose a height $y_n$ with $|t(y_n)-nv|\le2$. Since
+$R_n/n\to\infty$, both $|x_n|$ and $|t(y_n)|$ are at most $R_n$
+for all sufficiently large $n$. The corresponding vertex
+$z_n=(x_n,y_n)$ belongs to the set $W$ for this band. By Proposition~\ref{prop:side-product},
+\[
+ d_{\E(G)}(z_n,Y_n(u,v\one))
+ =|x_n-nu|+|t(y_n)-nv|\le3.
+\]
+Write $y_n^0$ for the ordinary height of $p_n$. We have
+$|y_n-y_n^0|\le|t(y_n)|=O(n)$. The row count in the proof of
+Lemma~\ref{lem:plane} gives
+\[
+ |t(y_n)-(y_n-y_n^0)|\le1+\omega(|y_n-y_n^0|)=o(n).
+\]
+Hence \eqref{eq:coords} identifies $[z_n]$ with $(u,v)$.
+This proves that the constants map onto the graph cone.
+Minimizing $|u-u'|+\|g-v\one\|_\infty$ gives the distance
+$(\sup g-\inf g)/2$, attained at $u'=u$ and
+$v=(\sup g+\inf g)/2$.
+
+\textbf{(2)}
+Proposition~\ref{prop:universal} gives the isometric embedding
+of $\linf(\N)$, and the distance coordinates following its proof
+give universality for separable spaces.
+\end{proof}
+
+\section{Hulls of balls and balls in the hull}\label{sec:balls}
+
+We now compare the two spaces in Theorem~\ref{th:balls}.
+The sparse subdivisions give a uniform approximation of graph
+balls by planar squares. On the other hand, the family in
+Proposition~\ref{prop:side-product} contains many points as far
+apart as possible within a ball of the full hull.
+
+A correspondence between two spaces is a relation projecting
+onto both. Its distortion is the supremum of
+$|d_X(x,x')-d_Y(y,y')|$ over pairs $(x,y),(x',y')$ in the
+relation. We use the estimate of Lang, Pav\'on and Z\"ust
+\cite[Theorem~3.1 and Proposition~3.3]{LPZ},
+\begin{equation}\label{eq:lpz}
+ \GH(\E(A),\E(B))\le 2\GH(A,B).
+\end{equation}
+A square $Q_s=[-s,s]^2$ with the maximum metric is injective
+by coordinatewise extension and clipping. Thus $\E(Q_s)=Q_s$.
+
+\begin{lemma}\label{lem:local}
+For every vertex $p\in G$ and $s>0$,
+\[
+ \GH\bigl(\E(B_G(p,s)),Q_s\bigr)\le 12+3\omega(2s).
+\]
+\end{lemma}
+\begin{proof}
+First let $p$ be an original vertex. Map every point of
+$B_G(p,s)$ to an original vertex on a shortest path to $p$,
+moving by at most one and fixing original vertices. The image
+lies in the continuous sum ball of radius $s$ about $p$,
+isometric to $Q_s$. The distortion is at most $3+\omega(2s)$
+by \eqref{eq:increase}.
+
+The image is $(3+\omega(2s))$-dense in the sum ball. Indeed,
+move each point toward $p$ until it has distance at most
+$(s-1-\omega(2s))_+$ and round both coordinates toward $p$.
+The resulting lattice point belongs to $B_G(p,s)$ by
+\eqref{eq:increase}, including the case when it is $p$.
+If the initial center is an inserted vertex, first shift it to
+an original neighbor. The two graph balls of radius $s$ have
+Hausdorff distance at most one, by following shortest paths
+one step toward the new center when needed.
+
+For a map $F$ of distortion $a$ whose image is a $b$-net,
+the pairs $(x,y)$ with $d(F(x),y)\le b$ form a correspondence
+of distortion at most $a+2b$. Thus the
+distance before taking hulls is at most
+$1+\tfrac32(3+\omega(2s))$. Applying \eqref{eq:lpz} proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:balls}]
+After division by $n$, the bound of Lemma~\ref{lem:local} tends
+to zero. For the other space take $k_n,R_n$ from \eqref{eq:kn}.
+For large $n$ we have $R_n\ge n$. In
+Proposition~\ref{prop:side-product} use $u=0$ and the $k_n+1$
+vectors with the first $j$ entries equal to $-n$ and the rest
+equal to $n$, for $0\le j\le k_n$. Since $\Theta_n(0,0)=p_n$, these points
+are all at distance $n$ from $p_n$ and pairwise distance $2n$.
+
+Let $Z_n=n^{-1}B_{\E(G)}(p_n,n)$. For each $\eps>0$ a
+correspondence between $Z_n$ and $Q_1$ of distortion less than
+$2-\eps$ would give $k_n+1$ points at mutual distances greater
+than $\eps$ in $Q_1$. This is impossible for large $n$ by
+compactness. Hence $\liminf_n\GH(Z_n,Q_1)\ge1$.
+Both spaces have diameter at most two, so the full product
+correspondence gives the reverse bound. The conclusion follows
+by the triangle inequality and the first convergence.
+Finally $\diam\E(A)\le\diam A$ for bounded $A$ by
+\eqref{eq:value} and nonnegativity. Thus one is also the largest
+possible distance between the two spaces in the theorem.
+\end{proof}
+
+\paragraph{A direct estimate for the distance limit.}
+The normalized distance tends to one by a second argument
+using just the central column and finite covers. This argument applies to any
+metric space $X$ containing the weighted grid isometrically with
+every point within a fixed distance $K$ of a grid vertex.
+Let $A_n=B_X(p_n,n)$, where $p_n$ is the central vertex
+used in \eqref{eq:signed}. The equilateral sets constructed
+there persist in $B_{\E(X)}(p_n,n)$ by Lemma~\ref{lem:lift}.
+Only the fact that their cardinalities tend to infinity is needed.
+
+Fix $0<\eps<1$. For all sufficiently large $n$, the ball $A_n$
+can be partitioned into a bounded number of sets of diameter
+at most $\eps n$, with the bound depending only on $\eps$.
+Indeed, assign each point to a grid vertex within $K$. These
+vertices have both coordinate displacements from $p_n$ at most
+$n+K\le2n$ since $d_1\le d_G$. Divide the coordinate square into
+cells of side at most $\eps n/8$ using at most
+$\lceil32/\eps\rceil^2$ cells. Two points assigned to the same
+cell are at distance at most $2K+\eps n/2\le\eps n$,
+since $d_G\le2d_1$ on grid vertices.
+
+Choose one point $z$ in each nonempty part. Each extremal
+function $f$ on $A_n$ takes values in $[0,2n]$ and is
+$1$-Lipschitz by \eqref{eq:value}. Record the integers
+$\lfloor f(z)/(\eps n)\rfloor$ at the chosen points.
+The number of possible records is bounded independently of $n$,
+and two functions with the same record are at supremum distance
+at most $3\eps n$. In any correspondence with $B_{\E(X)}(p_n,n)$,
+choose one function for each point of the equilateral set.
+For large $n$ two have the same record, so the distortion is
+at least $(2-3\eps)n$. Thus
+\[
+ 1-\tfrac32\eps\le
+ \GH\bigl(n^{-1}\E(A_n),n^{-1}B_{\E(X)}(p_n,n)\bigr)\le 1,
+\]
+where the upper bound follows from the diameters. Letting
+$\eps\downarrow0$ gives the limit.
+
+\paragraph{Other scales.}
+The divisors $n$ in Theorems~\ref{th:cones}
+and~\ref{th:balls} can be replaced by any prescribed
+$s_n\to\infty$, using the bands indexed by $\lfloor s_n\rfloor$
+for large $n$. Indeed the ratio $\lfloor s_n\rfloor/s_n$
+tends to one, and the two levels $-s_n,s_n$ still fit in the
+parameter range in \eqref{eq:kn} for those bands.
+
+Even observations at radii much larger than the divisor can
+have hulls close to planar squares. Here we are free to make the
+subdivisions sparser in response to a prescribed observation
+radius.
+
+\begin{corollary}\label{cor:window}
+Let $s_n\to\infty$ be positive and let $a_n\ge s_n$ be any
+finite radii. The graph in Theorem~\ref{th:grid} can be chosen
+to satisfy Theorems~\ref{th:cones} and~\ref{th:balls} and also
+\[
+ \sup_{p\in G}\GH\bigl(s_n^{-1}\E(B_G(p,a_n)),Q_{a_n/s_n}\bigr)
+ \longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Choose strictly increasing thresholds $T_j\ge j^2$ so that
+$T_j>2a_n$ whenever $s_n\le j^2$. There are only finitely many
+such $n$ for each $j$. Define $\eta(t)$ to be the number of
+indices $j\ge1$ with $T_j\le t$. Then $\eta$ is nondecreasing,
+unbounded and at most $\sqrt t$, and
+$\eta(2a_n)\le\sqrt{s_n}$. Use $\min\{\omega,\eta\}$ in the
+construction and apply Lemma~\ref{lem:local}.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The Lean development constructs the unit-edge subdivision.
+It checks that distances on the original vertices are the
+weighted grid distances and that each new vertex lies within
+one step of the grid. It proves the choice of rows,
+\eqref{eq:increase}, the distances \eqref{eq:column} and the
+identification of every asymptotic cone of the graph with the
+maximum-norm plane. It also proves injectivity and rigidity of
+the extremal function model, simultaneous extension, the
+profile construction in Proposition~\ref{prop:ramps} and
+the isometric embeddings of finite cubes and finite metric spaces.
+
+The formal proof of nonseparability constructs a continuum of
+points at pairwise distance two on the unit sphere. At scale $n$
+it takes the central vertex in the band of parameter $D=(2n)^2$
+and uses $n$ choices of the initial index in \eqref{eq:signed}.
+Here we use $D=n^2$ with $\lfloor n/2\rfloor$ choices.
+The formal proof of Theorem~\ref{th:cones}(2) uses centers of
+$n$-dimensional cubes of side $2n^2$, an alternative to the
+specific centers in Proposition~\ref{prop:universal}.
+Both cone constructions work for every nonprincipal ultrafilter.
+
+Lean also proves both limits in Theorem~\ref{th:balls}. For
+centers at original vertices and positive integer radii $n$, it
+bounds the distance to $Q_n$ before rescaling by $9+3\omega(2n)$
+using the intersection property of squares. The proof of the
+limit one uses finite covers. The argument for infinite asymptotic
+dimension, the full two-column construction and
+Corollary~\ref{cor:window} are given in the text.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

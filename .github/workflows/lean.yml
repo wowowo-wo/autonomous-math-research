@@ -46,6 +46,7 @@ jobs:
           - {result: "034", version: "4.36.0", flag: "--lean", mathlib: Quasiflats}
           - {result: "035", version: "4.36.0", flag: "--lean", mathlib: RobustWeights}
           - {result: "036", version: "4.36.0", flag: "--lean", mathlib: FourBalls}
+          - {result: "037", version: "4.36.0", flag: "--lean", mathlib: PlanarHull}
     steps:
       - uses: actions/checkout@v4
         with:
