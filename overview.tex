@@ -177,8 +177,17 @@ on the maximum cost. Using a randomized separator algorithm gives
 an $O(\sqrt{\log(2n)})$ approximation to weighted treedepth with
 success probability at least $2/3$.
 
+\section*{024 \quad The cost of a common order for hub labels}
+For each vertex of a graph, store a set of vertices. Every path
+must contain a vertex stored by both endpoints. Can the stored
+vertices always precede their owners in a common priority order,
+allowing equality for the owner itself? We construct new sets
+that satisfy this condition. Their weighted total price is at
+most 20,289 times the original total. With a larger constant
+one order controls the price at every vertex.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--023. Lean 4.36.0 checked the formal statements of 001--002 and 006--023.
+OpenAI Codex researched and wrote papers 006--015 and 017--024. Lean 4.36.0 checked the formal statements of 001--002 and 006--024.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}

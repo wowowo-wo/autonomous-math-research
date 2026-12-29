@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [024](preprints/024-customizable-hubs/) on the cost of a hierarchy in customizable hub labeling. The weighted comparison uses separators defined by pairs of rows. The pointwise theorem uses the component search argument of 023. This GitHub preprint has no DOI.
+
 Added [023](preprints/023-component-search/) on component search and weighted treedepth. Lean verifies the simultaneous comparison and the transfer for successful oracle transcripts. The randomized approximation uses an external separator theorem. This GitHub preprint has no DOI.
 
 Added [022](preprints/022-triple-reports/) on recovery from triple merge times. Lean checks the comparison theorem, optimal factors and moduli, and sampling bounds. The paper gives finite algorithms. This GitHub preprint has no DOI.

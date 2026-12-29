@@ -1,0 +1,732 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={The Cost of Hierarchy in Customizable Hub Labeling}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cc}{\operatorname{cc}}
+\newcommand{\ind}{\mathbf 1}
+\numberwithin{equation}{section}
+\title{The Cost of Hierarchy in\\Customizable Hub Labeling}
+\author{Ryo Fukano}
+\date{Research note 024 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A customizable hub labeling assigns a set of vertices to each vertex
+of a graph. Every path must contain a vertex in both endpoint labels.
+A labeling is hierarchical if some priority order places each entry
+at least as high as the owner of its label.
+We prove that the minimum average size of hierarchical labels is at
+most a constant times the unrestricted minimum. This answers a question
+of Blum and Storandt. We allow nonnegative weights on the owners and
+positive prices on the entries. In deterministic polynomial time we
+convert a supplied labeling into a hierarchical one whose weighted
+cost is at most a constant times the original cost. With a larger
+constant we bound all label costs simultaneously. The proof for
+weighted sums uses separators computed from pairs of labels and a
+potential that measures how much of the labeling can remain in small
+components.
+\end{abstract}
+
+\section{Introduction}
+Suppose that we know a graph before we know its edge lengths.
+At each vertex $x$ we choose a label $L(x)$ consisting of vertices.
+Once the edge lengths are given, we store at $x$ the distance to
+each $v\in L(x)$. For vertices $x,y$ in the same component, we
+want to recover their distance by taking the minimum of
+$d(x,v)+d(v,y)$ over $v\in L(x)\cap L(y)$.
+
+Blum and Storandt~\cite[Definition~1]{BS} call $L$ a
+\emph{customizable hub labeling} if
+\begin{equation}\label{eq:cover}
+ P\cap L(x)\cap L(y)\ne\varnothing
+ \qquad\text{for every path $P$ from $x$ to $y$}.
+\end{equation}
+We include the path of length zero, so $x\in L(x)$.
+Condition~\eqref{eq:cover} suffices for the distance formula under
+every choice of positive edge lengths. It is also necessary.
+For a given simple path, assign length one to its edges and length
+greater than the number of vertices to every other edge. Only
+vertices on that path can give equality in the distance formula
+for its endpoints.
+
+A labeling is \emph{hierarchical} if there is a total order $\pi$
+of the vertices in which every entry of $L(x)$ is either $x$ or
+precedes $x$. Earlier vertices have higher priority. The
+\emph{canonical} labeling for $\pi$ is
+\begin{equation}\label{eq:canonical}
+ H_\pi(x)=\{v:\text{$v$ is first in $\pi$ on some path from $x$ to $v$}\}.
+\end{equation}
+For a fixed order, these labels satisfy~\eqref{eq:cover} and are
+contained in every customizable hub labeling respecting the
+order~\cite[Lemma~1]{BS}. Indeed, the highest-priority vertex
+on a path belongs to both canonical endpoint labels. Conversely,
+suppose $L$ respects $\pi$ and satisfies~\eqref{eq:cover}.
+For $v\in H_\pi(x)$, the only vertex on a witnessing path that
+can belong to $L(v)$ is $v$. Hence $v\in L(x)$.
+
+\subsection{How much does a common order cost?}
+On an $n$-vertex graph, Blum and Storandt~\cite[Corollary~3 and
+Section~5]{BS} bounded the ratio of the minimum hierarchical
+average label size to the unrestricted minimum by $O(\log n)$ and
+asked whether one could improve the bound. We prove a constant
+bound, even when different vertices occur with different frequencies
+as query endpoints.
+
+We assign a nonnegative weight $w_x$ to each owner $x$ and a positive
+price $c_v$ to each entry $v$. Its price is the same in all labels.
+Write $c(S)=\sum_{v\in S}c_v$ and $w(S)=\sum_{x\in S}w_x$.
+We call $L(x)$ the row of $x$. For the weighted sum we need rows
+only for $x$ with $w_x>0$. All other vertices may still occur on
+paths and in the supplied rows.
+
+\begin{theorem}\label{thm:weighted}
+Let $G=(V,E)$ be a finite undirected graph with weights $w_x\ge0$
+and prices $c_v>0$. Suppose that $L$ satisfies~\eqref{eq:cover}
+whenever $w_x,w_y>0$. Set $L(x)=\varnothing$ at vertices of
+weight zero. There exists an order $\pi$ with
+\begin{equation}\label{eq:weighted}
+ \sum_{x\in V} w_x c(H_\pi(x))
+ \le 20\,289 \sum_{x\in V} w_x c(L(x)).
+\end{equation}
+Given $G,w,c,L$ with rational numerical data, we can construct
+such an order in deterministic polynomial time.
+\end{theorem}
+
+For unit prices and weights, taking $L$ of minimum total size in
+\eqref{eq:weighted} answers the question about average size.
+The order in Theorem~\ref{thm:weighted} may depend on the weights.
+If the query frequencies will be known only after preprocessing, we
+can instead control every row with one order.
+
+\begin{theorem}\label{thm:point}
+Let $L$ be a customizable hub labeling of a finite undirected graph
+$G=(V,E)$ with prices $c_v>0$. There exists an order $\sigma$ with
+\begin{equation}\label{eq:point}
+ c(H_\sigma(x))\le 8\,116\,000\,c(L(x))\qquad(x\in V).
+\end{equation}
+Given $G,c,L$ with rational prices, we can construct such an order
+in deterministic polynomial time.
+\end{theorem}
+
+With unit prices this bounds the maximum label size as well.
+More generally, the same order satisfies the comparison for every
+norm of the row costs that is monotone on the nonnegative orthant.
+When no labeling is supplied, we obtain randomized polynomial-time
+$O(\sqrt{\log(2n)})$ approximations for the minimum average and
+minimum maximum sizes by combining the two comparisons with
+algorithms for graph search~\cite[Corollary~1.3 and
+Proposition~6.2]{Search}.
+
+\subsection{Related work}
+For ordinary hub labeling the edge lengths are fixed, and for each
+pair a common entry on one shortest path suffices. Babenko
+et al.~\cite[Theorem~7.1 in the full version]{BGKSW} give examples
+in which hierarchy increases the minimum total size by a factor of
+$\Omega(\sqrt n)$. In their construction the centers of several
+stars form a clique, and one additional vertex is adjacent to all
+leaves. In their unrestricted labeling, leaves in different stars
+have just the extra vertex in common. It lies on a shortest path
+between them, but the path through the two centers avoids it.
+
+On trees the two path requirements coincide. Angelidakis,
+Makarychev and Oparin~\cite[proof of Theorem~10 in the full
+version]{AMO} construct a hierarchy without increasing the size of
+any row. They take the subtree spanned by each row and use the Helly
+property of subtrees to find a common vertex. For graphs with cycles,
+pairwise intersecting connected sets can have empty intersection.
+
+Blum and Storandt~\cite[Lemma~3]{BS} identify $H_\pi(x)$ with
+the set of vertices reachable from $x$ by upward arcs in the
+customizable contraction hierarchy for $\pi$. Thus
+\eqref{eq:point} also bounds the sizes of these search spaces, in
+vertices. Farhan et al.~\cite[Sections~1 and~4]{Farhan} use
+hierarchical customizable labels at one extreme of a tradeoff
+between customization and query time.
+
+\subsection{Idea of the proof}
+In nested dissection one places a balanced separator first and
+recurses on the remaining components. Blum and Storandt compare
+the size of a minimum balanced separator with the average label
+size in the current graph~\cite[Lemma~6 and Theorem~1]{BS}.
+In their induction one may count the same label entry at each of
+logarithmically many levels.
+
+We count an entry as lost when its owner can no longer reach it.
+A single cut may leave almost all entries within reach. We
+therefore ask how much of the labeling can remain once all
+components have small weight. For each pair of rows we take the
+entries in each row that become unreachable from their owner when
+we delete the other row. The union of these two sets is a candidate
+separator. We compare the cheapest balanced candidate with the
+loss on passing to small components. For this comparison we require
+that deleting the entries of any one row in a remaining component
+cost at least as much as the resulting loss, with the charge
+computed at the original weight. We sum the retained costs over
+a fixed number of scales.
+When the component weight drops by one scale, the difference of
+the two end terms suffices to pay for the separator.
+
+To control all rows, we use the component search theorem
+of~\cite[Theorem~1.1]{Search}. It converts a distribution on orders
+into a single order with a bound for every vertex. We construct
+the distribution by applying Theorem~\ref{thm:weighted} repeatedly,
+giving extra weight to rows that cost a large multiple of their
+original price. We also give every row a small share of the total
+weight to bound the number of iterations independently of the
+price ratios.
+
+\noindent\textbf{Organization.}
+In Section~\ref{sec:loss} we specify the deletions and the losses
+used to measure their cost. In Section~\ref{sec:four} we use four
+sampled rows to bound the cheapest balanced deletion from a pair.
+In Section~\ref{sec:weighted} we sum the charges and prove
+Theorem~\ref{thm:weighted}. In Section~\ref{sec:point} we prove
+Theorem~\ref{thm:point} and deduce approximation guarantees when
+only the graph and the cost data are given.
+
+\noindent\textbf{Conventions and notation.}
+Graphs are finite, simple and undirected, with $n=|V|\ge1$. We
+identify a vertex set with its induced subgraph and a path with its
+vertex set when taking intersections. We write $\cc(W)$ for the
+collection of vertex sets of the components of $G[W]$.
+Logarithms are natural. Numerical inputs to the algorithms are
+rationals encoded in binary.
+
+\section{The cost of deleting vertices}\label{sec:loss}
+We work under the hypotheses of Theorem~\ref{thm:weighted}.
+We construct an order by listing vertices as we delete them.
+When we delete a set $S$ in a current component $N$, we list
+its vertices in any order and charge
+\begin{equation}\label{eq:charge}
+                    w(N)c(S).
+\end{equation}
+This bounds the contribution of $S$ to the left side
+of~\eqref{eq:weighted}. Indeed, from a vertex outside $N$ every
+path to $S$ meets an earlier deletion. From a vertex in $N$ the
+contribution is at most $c(S)$ before weighting. We may process
+the components of $N\setminus S$ separately.
+
+\subsection{Entries retained in a subgraph}
+To compare~\eqref{eq:charge} with the supplied labels we keep
+track of each entry for as long as it lies in the component of
+its owner.
+
+\begin{definition}\label{def:retained}
+For $W\subseteq V$ let $C_W(x)$ be the component of $x$ in $W$,
+with $C_W(x)=\varnothing$ if $x\notin W$. The retained row and
+the total retained cost are
+\[
+ L_W(x)=L(x)\cap C_W(x),\qquad
+ M(W)=\sum_{x\in V} w_x c(L_W(x)).
+\]
+For $W\subseteq N$ the loss on passing from $N$ to $W$ is
+$M(N)-M(W)$.
+\end{definition}
+
+Since $C_W(x)\subseteq C_N(x)$ for $W\subseteq N$, the loss is
+nonnegative. Also $M(W)=\sum_{U\in\cc(W)}M(U)$. For each path
+in $W$ between positive-weight vertices, the common entry in
+\eqref{eq:cover} lies in both retained rows.
+
+Even on a cycle we may have to pay more for the first vertex
+than the immediate loss. Take the cycle on $\mathbb Z/6\mathbb Z$
+with unit prices and weights, and put $L(x)=\{x,x+1,x+4\}$.
+For distinct vertices in different residue classes modulo three,
+one endpoint belongs to both labels. The two paths between $x$
+and $x+3$ meet the common entries $x+1$ and $x+4$, respectively.
+Deleting any vertex costs six. Its own row and two entries in
+other rows are lost, and the remaining graph is connected.
+Thus the loss is five.
+
+\subsection{Testing a row and separating a pair}
+Let $N$ be connected with $m=w(N)>0$. We first try to delete
+$S=N\cap L(z)$ for some $z\in V$ with
+\begin{equation}\label{eq:pay}
+              M(N)-M(N\setminus S)>m c(S).
+\end{equation}
+We allow $z$ outside $N$. For the analysis we will also need to
+test rows on a subset $W$ of $N$, keeping the same multiplier $m$.
+
+\begin{definition}\label{def:stable}
+A set $W\subseteq N$ is \emph{stable in $N$} if
+\begin{equation}\label{eq:stable}
+ M(W)-M(W\setminus S)\le w(N)c(S)
+\end{equation}
+whenever $S=L(z)\cap U$ for $z\in V$ and a union $U$ of
+components of $W$.
+\end{definition}
+
+It suffices to check~\eqref{eq:stable} one component at a time,
+since the losses and prices add over components. In particular,
+$N$ is stable in itself precisely when no row satisfies~\eqref{eq:pay}.
+
+If $N$ is stable in itself, we seek a deletion that reduces the
+weight of every component. Put $\alpha=99/100$. A set $S\subseteq N$
+is \emph{balanced in $N$} if $w(U)\le\alpha m$ for every
+$U\in\cc(N\setminus S)$. By~\eqref{eq:cover}, the common entries
+\[
+ S_{yz}=N\cap L(y)\cap L(z)
+\]
+meet every $y,z$-path in $N$ when $w_y,w_z>0$. We enlarge $S_{yz}$
+to control how a path avoiding the enlarged set can meet either row.
+
+\begin{definition}\label{def:barrier}
+For $y,z\in N$, possibly equal, put
+\[
+ J_y(z)=L_N(y)\setminus C_{N\setminus L(z)}(y),\qquad
+ R_{yz}=J_y(z)\cup J_z(y).
+\]
+We call $R_{yz}$ the \emph{barrier} of the pair in $N$.
+\end{definition}
+
+We have $S_{yz}\subseteq R_{yz}$. Moreover,
+\begin{equation}\label{eq:link}
+ p\in L_N(y)\setminus R_{yz}
+ \quad\Longrightarrow\quad
+ \text{$p$ can reach $y$ in $N\setminus L(z)$}.
+\end{equation}
+We can compute all the barriers in $N$ by graph traversal.
+They depend only on $N$ and the original rows.
+
+\section{A balanced deletion from four rows}\label{sec:four}
+We will bound the price of a barrier in $N$ by the loss on passing
+to a stable subset $W$ with small components. We first estimate the
+price for a random pair whose owners are in different components or
+have been deleted. We then use~\eqref{eq:link} to show that some
+pair of low price has a balanced barrier.
+
+\begin{lemma}\label{lem:four}
+Let $N$ be connected with $m=w(N)>0$. Suppose $W\subseteq N$ is
+stable in $N$ and $w(U)\le m/24$ for every $U\in\cc(W)$. Then
+some $y,z\in N$ have a balanced barrier in $N$ with
+\begin{equation}\label{eq:four}
+                m c(R_{yz})\le 64\bigl(M(N)-M(W)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $y\in N$ write $U_y=C_W(y)$ and
+\[
+ X_y=L_N(y)\setminus U_y,\qquad
+ D=M(N)-M(W)=\sum_{y\in N} w_y c(X_y).
+\]
+We will use two successive losses to estimate the price, then
+sample four rows and derive a contradiction if all the inexpensive
+barriers are unbalanced.
+
+\noindent\textbf{Step 1. The price of a pair.}
+Fix $z\in N$. The set $T_z=W\cap X_z$ is the intersection of
+$L(z)$ with the union of all components of $W$ disjoint from $U_z$.
+If $z$ was deleted, this union is $W$. For each $y$ let
+$P_y(z)=L_W(y)\setminus L_{W\setminus T_z}(y)$. By
+Definition~\ref{def:stable},
+\begin{equation}\label{eq:testloss}
+ \sum_{y\in N}w_y c(P_y(z))
+   =M(W)-M(W\setminus T_z)
+   \le m c(T_z)\le m c(X_z).
+\end{equation}
+If $U_y\cap U_z=\varnothing$, then
+\begin{equation}\label{eq:blocked}
+                  J_y(z)\subseteq X_y\cup P_y(z).
+\end{equation}
+Indeed, an entry in $L_N(y)$ outside the right side can reach $y$
+in $W\setminus T_z$. Such a path stays in $U_y$, where we deleted
+all of $L(z)\cap U_y$. The same path therefore lies in
+$N\setminus L(z)$.
+
+Choose $y,z$ independently in $N$ with probabilities $w_x/m$.
+Then $\E c(X_y)=D/m$ and by~\eqref{eq:testloss},
+$\E c(P_y(z))\le D/m$. Applying~\eqref{eq:blocked} in both
+directions gives
+\begin{equation}\label{eq:meanpair}
+ \E\big[\ind_{\{U_y\cap U_z=\varnothing\}}c(R_{yz})\big]\le 4D/m.
+\end{equation}
+Also,
+\[
+ \Pr(U_y\cap U_z\ne\varnothing)
+ =\sum_{U\in\cc(W)}(w(U)/m)^2\le 1/24.
+\]
+
+\noindent\textbf{Step 2. Four samples.}
+Suppose no balanced barrier satisfies~\eqref{eq:four}. Whenever
+$m c(R_{yz})\le64D$, let $B_{yz}$ denote the unique component
+of $N\setminus R_{yz}$ of weight greater than $\alpha m$.
+
+Take four independent samples with the same distribution. The
+probability that some pair shares a nonempty component of $W$ is
+at most $6/24$. By~\eqref{eq:meanpair} the sum of the six prices,
+counting zero for pairs sharing a nonempty component, has expectation
+at most $24D/m$. The probability that this sum exceeds $64D/m$
+is at most $24/64$ by Markov's inequality if $D>0$, and zero if
+$D=0$. Conditional on a pair $y,z$ with $m c(R_{yz})\le64D$,
+each of the two other samples has probability less than $1/100$
+of missing $B_{yz}$. There are twelve choices of the pair and
+a third position. Since
+\[
+                   6/24+24/64+12/100<1,
+\]
+we can choose four samples so that all six barriers have price
+at most $64D/m$ and, for each pair, both other samples belong to
+$B_{yz}$.
+
+\noindent\textbf{Step 3. The first common entry on a path.}
+We orient the edges of the complete graph on the four sample
+positions. For a pair with values $x,y$, let $F_{xy}$ be the
+component of $N\setminus S_{xy}$ containing $B_{xy}$. It exists
+since $S_{xy}\subseteq R_{xy}$. At least one of $x,y$ lies outside
+$F_{xy}$ by~\eqref{eq:cover}. Direct the edge from such a position
+to the other, breaking ties arbitrarily. We use positions so that
+this rule also applies to repeated values.
+
+There are six edges, so some position has at least two outgoing
+edges. Denote the three values by $x,y,z$ with $x$ pointing to
+$y$ and to $z$. Then
+\[
+ x\in B_{yz},\qquad x\notin F_{xy}\cup F_{xz},\qquad
+ y\in F_{xz},\qquad z\in F_{xy}.
+\]
+Each of $B_{yz},F_{xy},F_{xz}$ has weight greater than
+$99m/100$, so their intersection has positive weight. Within
+$B_{yz}$ take a path from $x$ to this intersection. It must
+meet both $S_{xy}$ and $S_{xz}$. It cannot meet their intersection,
+which is contained in $R_{yz}$.
+
+By symmetry the first vertex $p$ of the path in
+$S_{xy}\cup S_{xz}$ may be assumed to lie in $S_{xy}$.
+Since $p\in L_N(y)\setminus R_{yz}$, we can join $p$ to $y$
+in $N\setminus L(z)$ by~\eqref{eq:link}. This connection and the
+initial segment from $x$ to $p$ give a walk from $x$ to $y$
+avoiding $S_{xz}$. This contradicts $y\in F_{xz}$ and
+$x\notin F_{xz}$.
+\end{proof}
+
+Taking $W=\varnothing$ shows that a balanced barrier always exists.
+The cheapest balanced barrier satisfies~\eqref{eq:four} for
+\emph{every} $W$ in Lemma~\ref{lem:four}, since the list of
+candidates is the same for all $W$.
+
+\section{Summing the charges over the hierarchy}\label{sec:weighted}
+We now specify the order for Theorem~\ref{thm:weighted}.
+At each step we use only a single row or one of the barriers
+computed in the current component. To bound the resulting cost
+we will apply Lemma~\ref{lem:four} with a stable set on which the
+retained cost is as large as possible.
+
+\begin{construction}\label{con:order}
+Process each connected component $N$ separately. If $w(N)=0$,
+list its vertices in any order. Otherwise, test~\eqref{eq:pay}
+for $S=N\cap L(z)$ over all $z\in V$. If some test succeeds, take
+one such $S$. If none succeeds, let $S$ be a balanced barrier of
+minimum price among the pairs in $N$. List $S$ first and recurse on the
+components of $N\setminus S$. All ties and orders within a deletion
+may be fixed by the input numbering of the vertices.
+\end{construction}
+
+A set satisfying~\eqref{eq:pay} is nonempty. Since $N$ is connected
+and $w(N)>0$ in the other case, every balanced barrier is nonempty
+as well. Hence the recursion terminates.
+
+\subsection{Retained costs at successive scales}
+Suppose $N'$ is a component left by a balanced deletion in $N$.
+For each $j\ge0$ we have
+$\alpha^j w(N')\le\alpha^{j+1}w(N)$. Thus a bound on component
+weights at scale $j$ in $N'$ suffices at scale $j+1$ in $N$.
+We use these scales to measure the cost retained in stable subsets.
+
+\begin{definition}\label{def:potential}
+For a connected $N$ and an integer $j\ge0$, let $p_j(N)$ be the
+maximum of $M(W)$ over sets $W\subseteq N$ stable in $N$ with
+\[
+            w(U)\le\alpha^j w(N)\qquad(U\in\cc(W)).
+\]
+Put $h=317$, so that $\alpha^h\le1/24$, and set
+\[
+               \Phi(N)=M(N)+64\sum_{j=0}^{h-1}p_j(N).
+\]
+\end{definition}
+
+The empty set is admissible and $M(W)\le M(N)$, so
+\begin{equation}\label{eq:potbound}
+     0\le\Phi(N)\le(1+64h)M(N)=20\,289 M(N).
+\end{equation}
+For $N$ stable in itself, $p_0(N)=M(N)$.
+
+To compare the potential before and after a deletion, we combine
+maximizing sets in different components.
+
+\begin{lemma}\label{lem:shift}
+Let $N_1,\ldots,N_s$ be the components of $N\setminus S$, where
+$N$ is connected and $S\subseteq N$. For every $j\ge0$,
+\[
+ \sum_{i=1}^s p_j(N_i)\le p_j(N).
+\]
+If $S$ is balanced in $N$, then
+$\sum_{i=1}^s p_j(N_i)\le p_{j+1}(N)$.
+\end{lemma}
+\begin{proof}
+Choose $W_i\subseteq N_i$ attaining $p_j(N_i)$ and put
+$W=\bigcup_i W_i$. Each component of $W$ is a component of some
+$W_i$, so $M(W)=\sum_i M(W_i)$. To check stability, consider a test
+$T=L(z)\cap U$ on a union $U$ of components of $W$. Then
+$T_i=T\cap W_i$ is a test with the same $z$ on $W_i$, even when
+$z\notin N_i$. Thus
+\[
+ \begin{aligned}
+ M(W)-M(W\setminus T)
+ &=\sum_i\bigl(M(W_i)-M(W_i\setminus T_i)\bigr)\\
+ &\le\sum_i w(N_i)c(T_i)\le w(N)c(T).
+ \end{aligned}
+\]
+For $U'\in\cc(W_i)$ we have
+$w(U')\le\alpha^j w(N_i)\le\alpha^j w(N)$.
+Under balance, $w(N_i)\le\alpha w(N)$, so
+$w(U')\le\alpha^{j+1}w(N)$. This proves both bounds.
+\end{proof}
+
+\subsection{The decrease of the potential}
+For single rows the immediate loss pays the charge. For barriers
+we use the shift by one in Lemma~\ref{lem:shift}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+In a call on a connected $N$ of weight $m>0$ let $S$ be the
+deletion in Construction~\ref{con:order}, with remaining components
+$N_i$. We show
+\begin{equation}\label{eq:dec}
+                   m c(S)+\sum_i\Phi(N_i)\le\Phi(N).
+\end{equation}
+
+\noindent\textbf{Case 1. A row satisfies~\eqref{eq:pay}.}
+We have $m c(S)\le M(N)-\sum_iM(N_i)$. By
+Lemma~\ref{lem:shift}, each difference
+$p_j(N)-\sum_i p_j(N_i)$ is nonnegative, giving~\eqref{eq:dec}.
+
+\noindent\textbf{Case 2. No row satisfies~\eqref{eq:pay}.}
+Here $N$ is stable in itself, so $p_0(N)=M(N)$. For any $W$
+attaining $p_h(N)$, the components have weight at most
+$\alpha^h m\le m/24$. Applying Lemma~\ref{lem:four} to this $W$
+and using the choice of $S$, we obtain
+\[
+                 m c(S)\le 64\bigl(M(N)-p_h(N)\bigr).
+\]
+Since $M(N)\ge\sum_i M(N_i)$ and $S$ is balanced,
+Lemma~\ref{lem:shift} gives
+\[
+ \begin{aligned}
+ \Phi(N)-\sum_i\Phi(N_i)
+ &\ge64\sum_{j=0}^{h-1}\bigl(p_j(N)-p_{j+1}(N)\bigr)\\
+ &=64\bigl(M(N)-p_h(N)\bigr)\ge m c(S).
+ \end{aligned}
+\]
+This proves~\eqref{eq:dec}.
+
+A component of weight zero contributes nothing to the weighted
+cost. Summing~\eqref{eq:dec} over the recursion bounds the total
+charge by
+\[
+ \sum_{N\in\cc(V)}\Phi(N)
+ \le20\,289 M(V)\le20\,289\sum_{x\in V}w_x c(L(x))
+\]
+by~\eqref{eq:potbound}. By~\eqref{eq:charge} this proves
+\eqref{eq:weighted}.
+
+There are at most $n$ deletions. At each we test at most $n$ rows
+and examine at most $n^2$ barriers. Computing the losses, prices and
+component weights uses graph traversal and sums of prices, weights
+and products $w_x c_v$. We may clear denominators for each of the
+two input vectors separately. The resulting integers have polynomial
+bit length. The maximizing sets in Definition~\ref{def:potential}
+are used only in the proof.
+\end{proof}
+
+\section{One order for all rows}\label{sec:point}
+In Theorem~\ref{thm:point} we are given a row at every vertex.
+We will construct a distribution on orders for which every expected
+row cost is at most $40\,580$ times its supplied cost. To pass to a
+single order we use a result about search in graphs.
+
+In component search the target is a vertex $x$, and we are given
+its component. We query the first vertex of the current component
+in an order $\pi$, paying its price. If we have queried $x$, the
+search ends. Otherwise the answer specifies the component containing
+$x$ after deletion of the queried vertex. The target itself must be
+queried. By~\cite[Lemma~2.2]{Search}, the queried vertices are
+precisely $H_\pi(x)$ in~\eqref{eq:canonical}. We can therefore
+state the search guarantee in terms of canonical labels.
+
+\begin{theorem}[{\cite[Theorem~1.1]{Search}}]\label{thm:round}
+For any distribution $\mu$ on orders of a finite undirected graph
+with positive vertex prices, there is an order $\sigma$ satisfying
+\[
+       c(H_\sigma(x))\le200\,\E_{\pi\sim\mu} c(H_\pi(x))
+                      \qquad(x\in V).
+\]
+For rational prices and an explicit list of orders with rational
+probabilities, we can compute $\sigma$ in deterministic polynomial
+time.
+\end{theorem}
+
+\subsection{Reweighting the ratios of row costs}
+Write $K=20\,289$ and put
+\[
+ b_x=c(L(x)),\qquad a_\pi(x)=c(H_\pi(x))/b_x.
+\]
+We have $b_x\ge c_x>0$. For any positive weights $w_x$, we can
+apply Theorem~\ref{thm:weighted} with weights $w_x/b_x$ to obtain
+$\sum_x w_x a_\pi(x)\le K\sum_x w_x$.
+For the multiplicative weights update of~\cite[Section~2]{AHK}
+and~\cite[Section~5]{Search} we also need an upper bound on each
+$a_\pi(x)$ for the orders we use. The bound $c(V)/b_x$ can be
+exponential in the input length.
+
+\begin{proof}[Proof of Theorem~\ref{thm:point}]
+We first modify the weights to bound all ratios in each iteration.
+We then estimate the mean ratio for each row over the resulting
+list of orders.
+
+\noindent\textbf{Step 1. Bounding every ratio in one iteration.}
+Set
+\[
+      N=2K(2K+1)n,\qquad C=N/2.
+\]
+Given $w_x>0$, put $B=\sum_x w_x$ and $t=B/(2Kn)$.
+Apply Theorem~\ref{thm:weighted} with weights $(w_x+t)/b_x$.
+For the resulting order $\pi$ we have
+\[
+        \sum_x (w_x+t)a_\pi(x)\le K(B+nt)=(K+1/2)B.
+\]
+Since the left side is at least $t a_\pi(x)$ for each $x$, we
+obtain both bounds
+\begin{equation}\label{eq:both}
+   \sum_x w_x a_\pi(x)\le(K+1/2)B,\qquad
+   a_\pi(x)\le(K+1/2)B/t=C\quad(x\in V).
+\end{equation}
+
+\noindent\textbf{Step 2. Averaging the orders.}
+Start with $w_{1,x}=1$ and use $T=N^2$ iterations. In iteration
+$j$ choose $\pi_j$ by Step~1 for $w_{j,x}$, and set
+\[
+           w_{j+1,x}=w_{j,x}\bigl(1+a_{\pi_j}(x)/C\bigr).
+\]
+For $B_j=\sum_x w_{j,x}$ we have
+$B_{j+1}\le (1+(K+1/2)/C)B_j$ by~\eqref{eq:both}. Since
+$u/2\le\log(1+u)\le u$ on $[0,1]$, for each $x$
+\[
+ \frac{1}{2C}\sum_{j=1}^T a_{\pi_j}(x)
+ \le \log w_{T+1,x}\le\log B_{T+1}
+ \le\log n+\frac{T(K+1/2)}{C}.
+\]
+Consequently,
+\[
+ \frac1T\sum_{j=1}^T a_{\pi_j}(x)
+ \le 2K+1+\frac{\log n}{N}\le 40\,580.
+\]
+We apply Theorem~\ref{thm:round} to the uniform distribution on
+the list, counting repetitions. Multiplying the last bound by
+$200 b_x$ proves~\eqref{eq:point}.
+
+There are $O(n^2)$ iterations. After clearing denominators of
+the prices, each update factor is a ratio of integers of
+polynomial bit length, since both $c(H_{\pi_j}(x))$ and $b_x$
+are sums of input prices. Thus each $w_{j,x}$, a product of at
+most $T$ such factors, has polynomial bit length. The same is true
+of $B_j$, $t$ and the weights passed to Theorem~\ref{thm:weighted}.
+The canonical labels can be computed by connectivity tests using
+\eqref{eq:canonical}. The list passed to Theorem~\ref{thm:round}
+has polynomial size.
+\end{proof}
+
+\subsection{Lower bounds and the price assumption}
+For unit prices no constant less than two works in
+Theorem~\ref{thm:point}. On a clique of order $n=2k+1$, number
+the vertices cyclically and let $L(x)$ consist of $x$ and its next
+$k$ successors. One of any two vertices belongs to both labels
+and lies on every path between them. Each label has size $k+1$.
+In every order the last vertex has all $2k+1$ vertices in its
+canonical label.
+
+In fact the unrestricted minimum maximum size is $k+1$. Each
+edge must contribute at least one entry other than the owner,
+so every labeling has total size at least $n+\binom n2=n(k+1)$.
+The cyclic labeling attains this bound, as does every canonical
+labeling, whose sizes are $1,\ldots,n$. Thus the ratio for maximum
+size tends to two while the ratio for average size is one on
+these graphs.
+
+If the price of an entry can depend on the owner, even the
+weighted sum admits no constant comparison. On the triangle use
+the cyclic labeling with $k=1$. In each row charge one for each
+of its two entries and $M$ for the omitted vertex. The total
+cost with unit row weights is six. Every hierarchy has a row
+containing all three vertices, of cost $M+2$, and $M$ may be
+arbitrarily large.
+
+\subsection{Optimization without supplied labels}
+Blum and Storandt~\cite[Theorem~2]{BS} gave an
+$O(\log^2 n)$ approximation for the minimum average size.
+For the weighted sum of component search costs, Szyfelbein
+\cite[Theorems~3 and~4]{Szy} obtained an $O(\sqrt{\log n})$
+approximation on connected graphs of order at least two with
+positive integer costs and weights. We use the versions for
+positive rational data in~\cite{Search}, which give explicit
+success probabilities for both the sum and the maximum.
+
+\begin{corollary}\label{cor:graph}
+Given $G$ and positive rational prices, there is a randomized
+polynomial-time algorithm returning a hierarchical customizable hub
+labeling whose maximum row cost is within $O(\sqrt{\log(2n)})$
+of the unrestricted minimum with probability at least $2/3$.
+The same guarantee holds separately for the sum of row costs with
+given nonnegative rational weights.
+\end{corollary}
+\begin{proof}
+For positive weights the stated guarantees relative to the
+minimum over orders follow from~\cite[Proposition~6.2]{Search}
+for the sum and~\cite[Corollary~1.3 and Proposition~2.3]{Search}
+for the maximum. In the latter case we use the equality
+$\min_\pi\max_x c(H_\pi(x))=\operatorname{td}_c(G)$ with weighted
+treedepth and the polynomial conversion of an elimination forest to
+an order of no greater maximum cost. Applying
+Theorems~\ref{thm:weighted} and~\ref{thm:point} to optimal
+unrestricted labelings increases the two factors by at most
+$20\,289$ and $8\,116\,000$, respectively.
+
+For the sum with zero weights put $\ell=\sum_x w_x c_x$. If
+$\ell=0$, any order suffices. Otherwise replace each $w_x$ by
+$w_x+\ell/(n c(V))$. Every labeling costs at least $\ell$ under
+the original weights and gains at most $\ell$ in cost under this
+change. Thus the approximation factor increases by at most two.
+\end{proof}
+
+\section*{Formalization and verification}
+The Lean formalization represents an order by distinct natural
+number ranks, with smaller ranks first. Membership of $v$ in
+$H_\pi(x)$ means that $x$ can reach $v$ after deleting the
+vertices earlier than $v$. In this model the theorems
+\texttt{weighted} and \texttt{one\_order} prove the existence
+assertions of Theorems~\ref{thm:weighted} and~\ref{thm:point}.
+The latter proof reuses the multiplicative weights estimate and
+the component search theorem of~\cite{Search}. The formalization
+also includes the lower bound from odd cliques. The running times
+and Corollary~\ref{cor:graph} have written proofs.
+
+OpenAI Codex developed the arguments, wrote the manuscript and
+implemented the Lean proofs and finite checks under the author's
+direction. No human has verified the results or their correspondence
+with the formal statements. The literature search does not establish
+priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

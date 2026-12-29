@@ -1,0 +1,162 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Hierarchy.barrier_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.barrier_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.barrier_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.barrier_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.barrier_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.best_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.best_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.best_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.best_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Stable.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.best_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.best_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.mass_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Light.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Stable.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.best_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.meanCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.GoodOrder.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.loss_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.loss_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Route.common_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hubs_hierarchical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.AllPaths.self_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.AllPaths.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hubs_allPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hubs_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.stable_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cheapest_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cheapest_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cheaper_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cyclicLabels_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cyclicLabels_allPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.clique_full_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.odd_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.pointwise_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Achieve.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Achieve.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Achieve.delete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Achieve.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cut_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.conflict_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reachCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reachCost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reachCost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reachCost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reachCost_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reachCost_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reachCost_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.roundCuts_of_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.bounded_reply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.ratio_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.restrict_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.restrict_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.restrict_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.outside_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.four_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.four_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Piece.excludes_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hit_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hood_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.sub_hood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hood_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hood_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Piece.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Together.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Together.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hubs_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.refine_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.follow_in_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.delete_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.pieces_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cut_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cut_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.sum_lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.test_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.one_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.budget_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.budget_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.budget_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.budget_paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.budget_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.shrink_317' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.prefixCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hubs_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.hubs_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Route.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Route.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Route.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Route.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Route.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.ClosedIn.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Piece.nest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Piece.eq_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.exists_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.retainedLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.initialLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.submodular_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.roundCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.Piece.cell_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.cell_conflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.price_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.price_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.mass_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.mass_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.pair_failure_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.four_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.two_outgoing' depends on axioms: [propext]
+'Hierarchy.Separated.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.price_mono_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.scale_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.connected_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.component_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.light_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.scale_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.run_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hierarchy.reply_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Hierarchy.Barrier
+Replayed Hierarchy.Best
+Replayed Hierarchy.Budget
+Replayed Hierarchy.Canonical
+Replayed Hierarchy.Choices
+Replayed Hierarchy.Clique
+Replayed Hierarchy.Combine
+Replayed Hierarchy.Cost
+Replayed Hierarchy.Cut
+Replayed Hierarchy.Floor
+Replayed Hierarchy.Four
+Replayed Hierarchy.Giants
+Replayed Hierarchy.Hit
+Replayed Hierarchy.Hood
+Replayed Hierarchy.Join
+Replayed Hierarchy.Loss
+Replayed Hierarchy.Main
+Replayed Hierarchy.OneOrder
+Replayed Hierarchy.Potential
+Replayed Hierarchy.Prefix
+Replayed Hierarchy.Price
+Replayed Hierarchy.Region
+Replayed Hierarchy.Retain
+Replayed Hierarchy.Round
+Replayed Hierarchy.Rows
+Replayed Hierarchy.Sampling
+Replayed Hierarchy.Scale
+Replayed Hierarchy.Scales
+Replayed Hierarchy.Search
+Replayed Hierarchy.Weighted
+Replayed Hierarchy.Weights
+31 modules with kernel replay, 129 axiom reports PASS

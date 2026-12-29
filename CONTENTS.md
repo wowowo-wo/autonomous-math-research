@@ -208,3 +208,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/022-triple-reports/paper
 One order costs at most 200 times the expected cost of any distribution on search orders, for every target simultaneously. This transfers weighted-average approximations to weighted treedepth. With a randomized separator algorithm the paper obtains an $O(\sqrt{\log(2n)})$ approximation with probability at least $2/3$.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/023-component-search/paper.pdf) · [Lean](lean/AutonomousMath/HubLabels/) · [Checks](computational/023-component-search/) · [日本語](research_notes/023-component-search/) · [Citation](preprints/023-component-search/CITATION.cff)
+
+## 024 · The cost of imposing an order on hub labels
+
+[The Cost of Hierarchy in Customizable Hub Labeling](preprints/024-customizable-hubs/)
+
+Every all-path hub labeling of a finite graph admits a hierarchy with weighted total price at most 20,289 times the input cost. A single order can keep every row within a factor of 8,116,000. The construction answers the average-size question of Blum and Storandt.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/024-customizable-hubs/paper.pdf) · [Lean](lean/AutonomousMath/Hierarchy/) · [Checks](computational/024-customizable-hubs/) · [日本語](research_notes/024-customizable-hubs/) · [Citation](preprints/024-customizable-hubs/CITATION.cff)

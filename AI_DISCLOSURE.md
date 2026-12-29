@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–023. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–024. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -20,7 +20,7 @@ The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006,
 
 Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.
 
-## Preprints 017–023
+## Preprints 017–024
 
 Ryo Fukano directed the research. OpenAI Codex developed the mathematical arguments, wrote the papers, formalized the results and implemented the checks. The papers identify related work, including prior results on coloring and fitting ranks. No independent human assessment of the proofs, correspondence, novelty or priority is recorded.
 
@@ -31,5 +31,6 @@ Ryo Fukano directed the research. OpenAI Codex developed the mathematical argume
 * [021](lean/AutonomousMath/HellyGap/) Codex developed the proofs and examples, wrote the paper and implemented the Lean library and finite checks. The Lean arguments use integer radii on graphs and a subdivision construction for the general diameter lower bound. The VC dimension and minor exclusion arguments have written proofs.
 * [022](lean/AutonomousMath/TripleReports/) Codex developed the arguments, wrote the paper and implemented the Lean proofs and finite checks. The formalization uses multiplicative inequalities and a transcript condition for the adaptive lower bound. The algorithmic complexity statements have written proofs.
 * [023](lean/AutonomousMath/HubLabels/) Codex developed the arguments, wrote the paper and implemented the Lean library and finite checks. The formalization uses reachability in a rank threshold graph and ancestor sets. The randomized separator guarantee and the running times have written arguments.
+* [024](lean/AutonomousMath/Hierarchy/) Codex developed the argument, wrote the manuscript and produced the Lean proofs and checks. The pointwise proof reuses the component search and weight updates of 023. Lean verifies the cost inequalities and an explicit list length. The complexity analysis is in the paper.
 
 The logs record a clean build, standard-axiom audits of selected declarations and kernel replay of each module. The independent finite checks do not certify the infinite families.
