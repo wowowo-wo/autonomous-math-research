@@ -248,3 +248,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/027-interval-linkage/pap
 A family of shift graphs with growing window lengths has asymptotic dimension at most one or infinite. The criterion uses ordinary colorings of the graphs of exact-length walks on the alphabet. For one scale, the iterated logarithm of the required palette is determined up to an additive constant independent of the alphabet and the window length.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/028-shift-graphs/paper.pdf) · [Lean](lean/AutonomousMath/ShiftGraphs/) · [Checks](computational/028-shift-graphs/) · [日本語](research_notes/028-shift-graphs/) · [Citation](preprints/028-shift-graphs/CITATION.cff)
+
+## 029 · Adaptive reconstruction of finite metrics
+
+[Adaptive Reconstruction of Finite Metrics](preprints/029-adaptive-reconstruction/)
+
+One randomized procedure recovers every metric on n labels and certifies the result. The expected number of queries is bounded in terms of the smallest realizing graph, allowing hidden vertices, and the fewest entries determining the input. The same order is necessary under prescribed budgets, even for approximation to within less than one twelfth of the diameter.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/029-adaptive-reconstruction/paper.pdf) · [Lean](lean/AutonomousMath/Recover/) · [Checks](computational/029-adaptive-reconstruction/) · [日本語](research_notes/029-adaptive-reconstruction/) · [Citation](preprints/029-adaptive-reconstruction/CITATION.cff)

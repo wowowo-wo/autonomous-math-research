@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–028. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–029. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -20,7 +20,7 @@ The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006,
 
 Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.
 
-## Preprints 017–028
+## Preprints 017–029
 
 Ryo Fukano directed the research. OpenAI Codex developed the mathematical arguments, wrote the papers, formalized the results and implemented the checks. The papers identify related work, including prior results on coloring and fitting ranks. No independent human assessment of the proofs, correspondence, novelty or priority is recorded.
 
@@ -36,5 +36,6 @@ Ryo Fukano directed the research. OpenAI Codex developed the mathematical argume
 * [026](lean/AutonomousMath/MergeRanks/) Codex developed the arguments and wrote the paper, formalization and finite checks. The scaled supremum argument and exact triple case overlap with 022. Lean covers the classification and the mathematical decoder. The complexity analysis is in the paper.
 * [027](lean/AutonomousMath/IntervalLink/) Codex developed the proofs, the displacement metric, the packing argument, the text, the Lean sources and the tests. The quotient and presentation lemmas adapt material from 020. The finite bounds cover arbitrary coefficient fields and any number of copies. The paper explains the asymptotic interpretation.
 * [028](lean/AutonomousMath/ShiftGraphs/) Codex prepared the results, paper, formal proofs and finite tests. The work builds on the word examples in 019 and on distributed coloring. The local theorem for balls and the connected example with Property A have written proofs. The Lean examples use cyclic layers.
+* [029](lean/AutonomousMath/Recover/) Codex prepared the proofs, manuscript and finite checks. The upper and lower bounds use the same Lean model of randomized queries. The extension to general random tapes and the additional conclusions on simultaneous parameter orders are written arguments.
 
 The logs record a clean build, standard-axiom audits of selected declarations and kernel replay of each module. The independent finite checks do not certify the infinite families.

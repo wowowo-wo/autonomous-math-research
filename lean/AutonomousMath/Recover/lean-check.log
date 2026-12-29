@@ -1,0 +1,274 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Recover.reconcile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Account.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Account.from_funds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Account.from_token' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Account.from_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.resume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.cache' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.one_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.unit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.small_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.exact_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.edge_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.card_probe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.card_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.card_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.card_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.card_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.mem_ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ask_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.known_ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.mem_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.read_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.known_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Known.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Full.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.AllMetric.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Known.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.unknown_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.unknown_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.first_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.Failed.absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.UpFail.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.LoFail.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.Failed.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.Upper.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.Lower.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.UpFail.wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.LoFail.wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.Failed.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.upper_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.lower_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.knownSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.networkSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.State.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.State.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Geo.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.hard_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.trial_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.hidden_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.pad_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.pad_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.old_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.pad_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.pad_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.has_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Gadget.routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Scheme.lift_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Scheme.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Trail.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Trail.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Reaches.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Reaches.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Realized.of_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Wire.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Path.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Route.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Route.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Route.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Route.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Route.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Route.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Network.Path.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.lottery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.reward_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.reward_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.probe_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeMixture.mean_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeMixture.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeMixture.mean_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.to_probe_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.probe_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.probe_lower_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeTree.lower_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeTree.card_trace_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeTree.first_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeTree.consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeTree.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Routing.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Routing.equal_of_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Routing.fits_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.model_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.card_models_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.card_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Trail.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Metric.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Trail.card_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Realized.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Cert.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Trail.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Realized.of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Metric.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Cert.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Realized.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.edges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.size_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.edges_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.size_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.adaptive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.pair_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.pair_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.err_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.err_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Protocol.Transcript.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Protocol.query_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.inspect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.total_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.premium_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.premium_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.commit_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.repr_ask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.exp_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.stop_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.learn_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.learn_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.normalized_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.normalized_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Dimensions.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Dimensions.tree_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.extended_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.extended_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.extended_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Dimensions.padded_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.Dimensions.cert_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.padded_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.symbols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Grid.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.scan_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.hit_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.save' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.stage_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.start_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.cost_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Restart.cost_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Plan.to_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.study' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeMixture.payoff_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ProbeMixture.payoff_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Protocol.tapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Protocol.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.incoming_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.sum_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ordinary_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.vertex_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.vertex_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.vertex_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.vertex_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ordinary_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ordinary_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.ordinary_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.vertex_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Phase.vertex_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Mass.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.Mass.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.linear_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recover.model_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Recover.Align
+Replayed Recover.Basic
+Replayed Recover.Budget
+Replayed Recover.Cache
+Replayed Recover.Cap
+Replayed Recover.Construct
+Replayed Recover.ConstructCert
+Replayed Recover.ConstructMetric
+Replayed Recover.ConstructPairs
+Replayed Recover.ConstructTable
+Replayed Recover.Force
+Replayed Recover.Game
+Replayed Recover.Geo
+Replayed Recover.GeoFail
+Replayed Recover.GeoRow
+Replayed Recover.GeoState
+Replayed Recover.Hard
+Replayed Recover.Hidden
+Replayed Recover.Host
+Replayed Recover.HostGrid
+Replayed Recover.HostRoutes
+Replayed Recover.HostScheme
+Replayed Recover.HostTrail
+Replayed Recover.HostWire
+Replayed Recover.Lottery
+Replayed Recover.Lower
+Replayed Recover.LowerProbe
+Replayed Recover.LowerProbePlan
+Replayed Recover.LowerProbeScale
+Replayed Recover.LowerProbeTree
+Replayed Recover.Main
+Replayed Recover.Model
+Replayed Recover.ModelCert
+Replayed Recover.ModelGraph
+Replayed Recover.Normalize
+Replayed Recover.Optimum
+Replayed Recover.Outer
+Replayed Recover.Pair
+Replayed Recover.Predictor
+Replayed Recover.Protocol
+Replayed Recover.Restart
+Replayed Recover.RowCost
+Replayed Recover.RowLoss
+Replayed Recover.Rows
+Replayed Recover.Scale
+Replayed Recover.ScaleCert
+Replayed Recover.ScalePad
+Replayed Recover.ScaleParam
+Replayed Recover.Scan
+Replayed Recover.Stage
+Replayed Recover.Strategy
+Replayed Recover.Study
+Replayed Recover.Tape
+Replayed Recover.Token
+Replayed Recover.TokenDrop
+Replayed Recover.Trial
+Replayed Recover.Upper
+Replayed Recover.Vertex
+Replayed Recover.VertexRead
+Replayed Recover.Weight
+Replayed Recover.WeightLinear
+Replayed Recover.WeightModels
+62 modules with kernel replay, 210 axiom reports PASS

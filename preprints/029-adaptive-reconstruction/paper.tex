@@ -1,0 +1,1299 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Adaptive Reconstruction of Finite Metrics}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\title{Adaptive Reconstruction of Finite Metrics}
+\author{Ryo Fukano}
+\date{Research note 029 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many entries of a distance matrix must we read to recover the
+entire metric? Let $s$ be the minimum number of entries that determine
+the metric uniquely, and let $k$ be the minimum number of edges in a
+weighted graph realizing the metric, allowing extra vertices.
+We give a randomized algorithm that always recovers the metric on
+$n$ labels using $O(\min\{n^2,\sqrt{nks}\})$ expected queries on each
+input. The algorithm knows neither parameter. For prescribed upper
+bounds $K,S$ with $256n\le K\le S\le n^2$, we prove a matching
+worst-case lower bound of order $\min\{n^2,\sqrt{nKS}\}$. It holds
+even for estimates with uniform error less than one twelfth of the
+diameter and success probability at least two thirds.
+\end{abstract}
+
+\section{Introduction}
+
+An unknown metric on $n$ labels is accessible by queries, each
+returning the distance between two specified labels. Suppose some
+list of $s$ distances determines the entire table. How many queries
+do we need to recover the metric when we do not know which $s$
+pairs suffice?
+
+For example, on a line it suffices to give the distances between
+consecutive points and the distance between the two extremes.
+The path through the points gives an upper bound for every entry.
+Subtracting the two end segments from the distance between the
+extremes gives the same lower bound. These measurements determine
+the metric even among competitors that need not lie on a line.
+We ask for a single procedure that works for all finite metrics,
+with a cost bound that depends on the metric it encounters.
+
+\begin{definition}\label{def:sizes}
+Let $d$ be a metric on a set $X$ of $n$ labels.
+A \emph{certificate} is a set $F\subseteq\binom X2$ such that any
+metric on $X$ agreeing with $d$ on $F$ equals $d$. Let $s(d)$ be the
+minimum size of a certificate.
+A \emph{realization} is a finite connected undirected graph with
+positive edge lengths whose vertex set contains $X$ and whose
+shortest path metric restricts to $d$ on $X$. Let $k(d)$ be the
+minimum number of edges in a realization.
+\end{definition}
+
+The two sizes satisfy
+\begin{equation}\label{eq:sizes}
+ n-1\le k(d)\le s(d)\le\binom n2.
+\end{equation}
+Indeed, a certificate is connected, since otherwise we could increase
+all distances between components by a common amount. Its shortest
+path metric agrees with the given edge lengths by the triangle
+inequality and hence equals $d$. The gap between the sizes can be
+large. A star with an extra center realizes an equilateral space
+using $n$ edges, but every pair is necessary in a certificate since
+one distance can be changed slightly in isolation.
+
+We count only queries. Answers are exact real numbers and the next
+query may depend on all previous answers. We allow unrestricted
+computation between queries.
+
+\begin{theorem}\label{th:upper}
+There is a randomized algorithm that, given $X$ and query access to
+any metric $d$ on $X$, always returns $d$ and a certificate consisting
+of queried pairs. On each input its expected query count is
+\[
+ O\left(\min\left\{n^2,\sqrt{n\,k(d)\,s(d)}\right\}\right).
+\]
+\end{theorem}
+
+The algorithm receives neither parameter. It has no graph or
+certificate to start with.
+For $s(d)=O(n)$ the bound is $O(n^{3/2})$. When $k(d)=O(n)$ and
+$s(d)$ is larger, the bound grows as $n\sqrt{s(d)}$, even if the
+short realization uses vertices at which queries are impossible.
+
+Our converse permits the algorithm to know the whole family of
+possible inputs. It applies to arbitrary real estimates, including
+ones that fail the triangle inequality.
+
+\begin{theorem}\label{th:lower}
+For integers $n\ge256$ and $256n\le K\le S\le n^2$, there is a finite
+family of metrics of diameter one on $n$ labels with
+$k(d)\le K$ and $s(d)\le S$. They have at most six distinct positive
+distances. Every randomized algorithm returning an estimate
+$\widehat d$ with
+\[
+ \Pr\{\|\widehat d-d\|_\infty<1/12\}\ge 2/3
+\]
+on each member uses at least
+\[
+ 10^{-5}\min\{n^2,\sqrt{nKS}\}
+\]
+queries in expectation on some member.
+\end{theorem}
+
+Thus the worst-case expected cost under the two budgets has the
+same order for exact reconstruction and for the stated approximation
+on diameter-one inputs. We also obtain the lower bound up to an
+absolute factor with $k(d)=\Theta(K)$ and $s(d)=\Theta(S)$ throughout
+the family, allowing more distance values
+(Corollary~\ref{cor:orders}).
+
+For algorithms that must find and measure a certificate, the optimal
+worst-case ratio of expected cost to $s(d)$ is $\Theta(\sqrt n)$.
+The upper bound follows from \eqref{eq:sizes} and
+Theorem~\ref{th:upper}. For the lower bound take $K=S=256n$ in
+Theorem~\ref{th:lower}. Given the measured certificate, shortest
+paths recover the entire metric without further queries.
+
+\paragraph{Related work.}
+For exact lengths on a fixed connected graph, Petrov
+\cite[Theorem~2.1]{Petrov} characterized uniqueness of extension.
+For feasible positive lengths on a finite graph, the condition at
+each missing pair is equality of the shortest path distance and
+\[
+ \max_P\left(2\max_{e\in P}d_e-\sum_{e\in P}d_e\right),
+\]
+where $P$ ranges over paths between the endpoints. The formulation
+in terms of pseudometrics gives the same uniqueness condition here.
+A distinct pseudometric extension could be averaged with the shortest
+path metric to give a distinct metric extension.
+Banakh and Majer \cite[Proposition~3.1]{BM} give the full interval
+of values available at one missing pair for graph pseudometrics.
+We need to select the measurements adaptively. In particular, we
+will need information about a failed bound even when very few
+measurements have been made.
+
+Under the promise of an unweighted graph on the labels, Kannan,
+Mathieu and Zhou \cite[\S1.2]{KMZ} studied reconstruction and
+verification of a proposed graph. Mathieu and Zhou
+\cite[Algorithm~1]{MZsimple} sample rows and test whether two vertices
+could be adjacent by comparing their distances to the sample.
+Buraczewski and Gawrychowski \cite[Theorem~1.1]{BG} give an
+$n^{4/3+o(1)}$ expected query bound for connected graphs of
+polylogarithmic maximum degree. A bound on $k(d)$ allows arbitrary
+degrees, positive real lengths and unobserved vertices. Even for
+a graph metric, a certificate in Definition~\ref{def:sizes}
+must exclude all competing metrics. For example, in a tree on the labels,
+every leaf pair is necessary. Its distance is strictly larger than
+the difference of the distances from any third vertex to the two
+leaves, so it can be decreased slightly in isolation.
+We use the versions linked in the bibliography for source locators.
+
+\paragraph{Ideas of the proofs.}
+We use a small realization to predict distances. For each possible
+graph, the total numbers of uses of its edges by shortest paths
+suffice to specify one linear map from lengths to distances.
+The reason is the comparison of aggregate flows in Bodwin's study
+of unique shortest paths \cite[discussion after Theorem~3.5]{Bodwin}.
+Here paths can tie. We only need their lengths.
+We assign weights to the maps so that a wrong prediction reduces
+the total weight substantially. Sampling the entries of successive
+predictions for each row then gives a table with few expected errors
+in each row separately.
+
+To verify this table we test upper bounds from short to long distances
+and lower bounds in reverse order. At a failed test on a correct
+prediction we can often detect an error by inspecting neighbors of
+the two endpoints. When no such error exists, we show that the pair
+either belongs to the certificate or lies one certificate edge away
+from an error. A separate test for a vertex with many neighbors
+keeps the cost of these inspections small. This is where the size of
+a certificate enters the proof.
+
+For the converse we use a grid of independent choices. Each distance
+query can test only one proposed value of one choice. For multiplicative
+approximation of graph distances, Mathieu and Zhou
+\cite[Theorem~16 and Appendix~C]{MZapprox} counted transcripts with
+few positive tests in a family indexed by permutations. We compare
+two executions differing in one choice. The main geometric requirement is to realize a block
+of $p$ choices with $O(p)$ edges while allowing it to contribute
+$\Theta(p^2)$ necessary measurements.
+
+\paragraph{Organization.}
+Section~\ref{sec:geo} gives the geometric argument for failed tests.
+In Section~\ref{sec:predict} we construct the predictions used in
+these tests. Section~\ref{sec:trial} combines the two arguments for
+fixed parameters. Section~\ref{sec:adapt} removes both guesses and
+proves Theorem~\ref{th:upper}. In Section~\ref{sec:lower} we construct
+the hard families and prove Theorem~\ref{th:lower}.
+
+\paragraph{Conventions and notation.}
+Throughout, $|X|=n\ge2$, $k=k(d)$ and $s=s(d)$. We write $xy$ for
+an unordered pair and $d_{xy}=d(x,y)$. Ordered pairs are written
+$(x,y)$. Diagonal entries are always known. We write $\log$ for
+the natural logarithm, $[p]=\{1,\ldots,p\}$ and all implicit constants are absolute.
+
+\section{What a failed test reveals}\label{sec:geo}
+
+Suppose we have some distances and would like to certify an upper or
+lower bound at another pair. When the bound is tight, a triangle
+attaining equality can be found at either prescribed endpoint.
+We first prove this by varying the distances from a single label.
+
+\subsection{Changing one row}
+
+Let $H$ be any graph on $X$ with lengths given by $d$.
+We say that $H$ implies a bound at $xy$ if the bound holds in
+every metric $e$ agreeing with $d$ on $H$. We do not require $H$
+to be connected.
+
+\begin{lemma}\label{lem:row}
+Let $x\ne y$. If $H$ implies $e_{xy}\le d_{xy}$, then some
+neighbor $w$ of $x$ in $H$ satisfies
+\[
+ d_{xy}=d_{xw}+d_{wy}.
+\]
+If $H$ implies $e_{xy}\ge d_{xy}$, then some such neighbor satisfies
+\[
+ d_{xy}=|d_{xw}-d_{wy}|.
+\]
+\end{lemma}
+
+\begin{proof}
+We can take $w=y$ if $xy\in H$. Otherwise, keep all distances
+off row and column $x$ unchanged. We claim that we can prescribe
+$e_{xy}=t$ for any $t>0$ satisfying
+\begin{equation}\label{eq:range}
+ |d_{xw}-d_{wy}|\le t\le d_{xw}+d_{wy}
+ \qquad(xw\in H).
+\end{equation}
+On the set $T$ consisting of $y$ and all neighbors of $x$, put
+$f(y)=t$ and $f(w)=d_{xw}$ at each neighbor. For $a,b\in T$,
+\[
+ |f(a)-f(b)|\le d_{ab}\le f(a)+f(b).
+\]
+For $u\ne x$ set $g(u)=\min_{a\in T}(f(a)+d_{au})$. Then $g$ is
+positive and extends $f$, and $|g(u)-g(v)|\le d_{uv}$. For minimizers
+$a,b$ at $u,v$ we also have
+\[
+ d_{uv}\le d_{ua}+d_{ab}+d_{bv}\le g(u)+g(v).
+\]
+Thus $e_{xu}=e_{ux}=g(u)$ gives the required metric. If all the
+upper inequalities in \eqref{eq:range} were strict at $t=d_{xy}$,
+we could increase $t$ slightly. If all the lower ones were strict,
+we could decrease it slightly. This proves both assertions, including
+the case of an empty neighborhood.
+\end{proof}
+
+Applied to a certificate $F$, Lemma~\ref{lem:row} gives both
+equalities at each $xy\notin F$ with the first leg in $F$.
+In particular, a pair at which either equality is impossible through
+a third point belongs to every certificate. In fact these pairs
+alone suffice.
+
+\begin{proposition}\label{prop:minimum}
+The unique minimum certificate consists of the pairs $xy$ for which
+at least one of the equations
+\[
+ d_{xy}=d_{xz}+d_{zy},\qquad d_{xy}=|d_{xz}-d_{zy}|
+\]
+has no solution $z\in X\setminus\{x,y\}$.
+\end{proposition}
+
+\begin{proof}
+Let $e$ agree with $d$ on the indicated pairs. Induction in increasing
+order of $d_{xy}$ gives $e_{xy}\le d_{xy}$, using the sum through $z$
+for every remaining pair. Now proceed in decreasing order. In the
+difference equation suppose, by symmetry, that
+$d_{xz}=d_{xy}+d_{zy}$. Then $e_{xz}\ge d_{xz}$ by induction, so
+$e_{xy}\ge e_{xz}-e_{zy}\ge d_{xy}$. Thus the indicated pairs
+suffice, and necessity follows from Lemma~\ref{lem:row}.
+\end{proof}
+
+Thus once the input has been determined by queries, we can extract
+the minimum certificate from the queried pairs at no further query
+cost.
+
+\subsection{Testing the entries of a prediction}
+
+Let $\cS$ be the nonempty set of all metrics consistent with the
+answers so far. An entry is \emph{known} if it is
+constant on $\cS$. A label is \emph{full} if its whole row is
+known, and \emph{incomplete} otherwise.
+Suppose we have a symmetric prediction $a$ with positive off-diagonal
+entries that agrees with all known entries. We do not assume that
+$a$ is a metric.
+
+For a graph $H$ of known pairs we first test whether $H$ implies
+$e_{xy}\le a_{xy}$ for each pair, in increasing order of $a_{xy}$.
+We then test $e_{xy}\ge a_{xy}$ in decreasing order of $a_{xy}$.
+Ties may be broken arbitrarily. Each implication can be checked by
+linear feasibility, including strict inequalities for positivity and
+the negation of the tested bound. If all tests pass, then
+$\cS=\{a\}$. If a test fails, it is useful to inspect the following
+entries.
+
+\begin{definition}\label{def:scan}
+Given lists $N_y\subseteq X$ of distinct labels for $y\in X$, define
+\[
+ Q(x,y)=\{(x,w):w\in N_y\}\cup\{(y,w):w\in N_x\}.
+\]
+For a fixed $d\in\cS$ we say that an error is \emph{visible at $xy$}
+if $a$ differs from $d$ on $Q(x,y)$.
+\end{definition}
+
+We use graphs $H$ containing all pairs with a full endpoint. Each
+incomplete $H$-neighbor of an incomplete label $y$ must belong to
+$N_y$. If the first failed test is at $xy$, then $xy\notin H$
+and neither endpoint is full. When no error is visible, $a_{yw}=d_{yw}$
+for every $H$-neighbor $w$ of $x$, since a full neighbor has no wrong
+entry. The same holds with $x,y$ interchanged.
+
+\begin{lemma}\label{lem:fail}
+Under these assumptions, suppose the first failed test is at $xy$.
+For every $d\in\cS$ and every certificate $F$ for $d$, at least
+one of the following holds.
+\begin{enumerate}
+\item An error is visible at $xy$.
+\item $a_{xy}\ne d_{xy}$.
+\item $xy\in F$.
+\item There exists $z$ with $xz\in F$ such that $xz$ is unknown
+and $a_{yz}\ne d_{yz}$.
+\end{enumerate}
+The assertion holds for either ordering of the endpoints.
+\end{lemma}
+
+\begin{proof}
+Suppose that the first three alternatives fail. By
+Lemma~\ref{lem:row} applied to $F$, we can choose $z\ne x,y$
+with $xz\in F$ and
+\[
+ d_{xy}=
+ \begin{cases}
+ d_{xz}+d_{zy}&\text{for an upper test},\\
+ |d_{xz}-d_{zy}|&\text{for a lower test}.
+ \end{cases}
+\]
+We will show that both legs have wrong predictions. It suffices to
+prove this for $xz$, since the argument uses only the equality and
+works also with $x,y$ interchanged.
+
+Suppose $a_{xz}=d_{xz}$ and put $t=d_{xy}=a_{xy}$.
+We apply Lemma~\ref{lem:row} to $H$ at $xz$, using a bound that
+has already passed. For the resulting neighbor $w$ put $u=d_{xw}>0$.
+We have $a_{yw}=d_{yw}$ by the absence of visible errors.
+
+\paragraph{Upper test.}
+Since $d_{xz}<t$, the upper test at $xz$ has passed.
+Thus $d_{xz}=u+d_{wz}$ for some $w$. Then
+$d_{yw}\le d_{yz}+d_{zw}=t-u<t$. The upper test at $yw$ has also
+passed. Every agreeing $e$ therefore satisfies
+$e_{xy}\le u+e_{wy}\le t$, a contradiction.
+
+\paragraph{Lower test.}
+If $d_{zy}=d_{xz}+t$, use the upper bound at $xz$, since all upper
+tests have passed. We get $d_{xz}=u+d_{wz}$ and hence
+$d_{yw}\ge d_{yz}-d_{wz}=t+u$.
+If $d_{xz}=d_{zy}+t$, we may use the earlier lower bound at $xz$.
+Either $d_{wz}=u+d_{xz}$, again giving $d_{yw}\ge t+u$, or
+$u=d_{xz}+d_{wz}$, giving $d_{yw}\le d_{yz}+d_{zw}=u-t$.
+
+Whenever $d_{yw}\ge t+u$, the lower test at $yw$ has passed
+since $a_{yw}>t$. Thus $e_{xy}\ge e_{yw}-u\ge t$.
+When $d_{yw}\le u-t$, we use the upper test at $yw$ to get
+$e_{xy}\ge u-e_{yw}\ge t$. Both contradict failure at $xy$.
+
+Thus $a_{xz}\ne d_{xz}$ and $a_{yz}\ne d_{yz}$. Since $a$ agrees
+with all known entries, $xz$ is unknown.
+\end{proof}
+
+\subsection{Limiting the number of neighbors}
+
+We need the conclusion of Lemma~\ref{lem:fail} while keeping
+$|Q(x,y)|$ small. The lists will record only known pairs at which
+a test has failed. During their construction the information
+$\cS$ and the prediction $a$ remain fixed.
+
+\begin{construction}\label{con:sweep}
+Fix a positive integer $D$. Start with all $N_y$ empty. In addition
+to the pairs with a full endpoint, include $xy$ in $H$ whenever
+$x\in N_y$ and $y\in N_x$. Find the first failed test for this $H$.
+If all tests pass, return $a$.
+
+If the failed pair $xy$ is unknown, stop at this pair. Otherwise
+orient the pair so that $x\notin N_y$. If $|N_y|=D$, stop at $y$.
+If there is room, insert $x$ into $N_y$, update $H$ and repeat
+the tests.
+\end{construction}
+
+The requested orientation exists since the failed pair is absent
+from $H$. The construction stops after at most $nD$ insertions. At an unknown
+pair we have the four alternatives of Lemma~\ref{lem:fail} and
+$|Q(x,y)|\le2D$. At a vertex $y$, the row of $y$ is incomplete,
+$|N_y|=D$, and every $x\in N_y$ is incomplete with $xy$ known.
+For each such $x$ the four alternatives hold at $xy$ in the order
+$(x,y)$. Indeed they held at insertion, and enlarging the lists
+can only add visible errors. After we make new queries we discard
+the lists and begin again with the new information.
+
+\section{Predictions from small realizations}\label{sec:predict}
+
+A failed test in Lemma~\ref{lem:fail} can lead to an error that
+we detect by a query, or to an error that remains hidden. We first
+construct predictions for which few batches of queries detect a
+mistake. We then sample individual entries to control the expected
+number of errors remaining in each row.
+
+\subsection{A finite list of linear maps}
+
+For fixed paths in a graph the path lengths are linear functions of
+the edge lengths. We need few enough maps to cover all possible
+shortest path distances, including ties.
+
+\begin{lemma}\label{lem:models}
+For every $1\le h\le n^2$ we can enumerate at most $n^{9h}$ linear
+maps $\R^h\to\R^{X\times X}$ whose images together contain every
+metric on $X$ admitting a realization with $h$ edges.
+\end{lemma}
+
+\begin{proof}
+A connected graph with $h$ edges has at most $h+1$ vertices.
+Allow $h$ extra vertices in addition to $X$ and describe the edges
+by a list of ordered endpoint pairs. There are at most
+$(n+h)^{2h}\le n^{6h}$ lists.
+
+For lists connecting all labels, consider systems of simple paths,
+one for each ordered pair of labels, empty on the diagonal. Record for each edge its
+\emph{load}, the number of chosen paths containing it. For each of
+the at most $(n^2+1)^h\le n^{3h}$ load vectors, keep any one path
+system with these loads if there is one. Its linear map gives the
+length of each of its paths.
+
+For a realization, start with any choice of shortest paths. At the
+given lengths the retained paths for the same
+loads have the same total length, namely the scalar product of the
+lengths with the loads. Each retained path has length at least the
+distance between its endpoints. Hence equality holds for every pair.
+This is the aggregate comparison of \cite[\S3]{Bodwin} applied to
+undirected lengths without requiring uniqueness of the paths.
+\end{proof}
+
+\subsection{Weight of the remaining metrics}
+
+Let $\cM$ be the set of metrics on $X$. For query histories we
+always use the full set $\cS\subseteq\cM$ consistent with the answers.
+In particular, the set of known entries depends only on $\cS$.
+Fix an integer $A$ with $2\le A\le n$ and $n\le A^4$.
+
+\begin{construction}\label{con:weight}
+For each map $M$ in Lemma~\ref{lem:models}, including every size
+$1\le h\le n^2$, let
+\[
+ V_M(\cS)=\{u\in\R^h:(Mu)_{xy}=0
+              \text{ at every entry known on }\cS\}.
+\]
+If $\operatorname{im}M$ meets $\cS$, give this map weight
+$n^{-18h}(4A)^{\dim V_M(\cS)}$. Otherwise give it weight zero.
+Let $w(\cS)$ be the sum over the list, retaining multiplicities.
+\end{construction}
+
+If $\cT\subseteq\cS$, every known entry on $\cS$ is known on
+$\cT$. Thus $w(\cT)\le w(\cS)$. For any $d\in\cS$ we have
+\begin{equation}\label{eq:mass}
+ n^{-18k(d)}\le w(\cS)\le1.
+\end{equation}
+The lower bound follows from one map containing $d$ in its image.
+For the upper bound, each size contributes at most
+$n^{9h}n^{-18h}(4A)^h\le n^{-6h}\le 1/n^2$, since $4A\le n^3$.
+
+Fix a coordinate and write $\cS_v$ for the metrics in $\cS$ taking
+value $v$ there. If $v\ne v'$, then
+\begin{equation}\label{eq:split}
+ w(\cS_v)+w(\cS_{v'})\le (1+\delta)w(\cS),
+ \qquad \delta=\frac{1}{4A}.
+\end{equation}
+Indeed, if a map contributes to both terms, choose a parameter vector
+for each answer. Their difference belongs to $V_M(\cS)$ but lies
+outside both new subspaces, since the queried coordinate becomes
+known. Each new weight is therefore at most $\delta$ times the old
+weight. For a map contributing to only one term, monotonicity
+suffices.
+
+We predict $v$ at this coordinate if
+$w(\cS_v)>(1-\delta)w(\cS)$. By \eqref{eq:split} there is at most
+one prediction. All known entries have predictions equal to their
+known values. Since the possible tables are metrics, predictions
+agree in the two orientations and are positive off the diagonal.
+
+These choices require only finite computations on the given real
+answers. In fact every prediction must be constant on
+$\operatorname{im}M\cap\cS$ for at least one map meeting $\cS$.
+Otherwise every map contributing to $w(\cS_v)$ also contributes
+for some other value, so the dimension argument in \eqref{eq:split}
+gives $w(\cS_v)\le\delta w(\cS)$. For each map we can test emptiness
+and constancy and recover the constant by linear elimination with
+strict and weak inequalities. This gives a finite list of candidates.
+For each candidate we can determine all entries known on $\cS_v$
+by the same method, then compute $w(\cS_v)$ by linear feasibility
+and ranks. The list of maps can be exponential in size.
+
+\subsection{Paying for mistakes}
+
+Fix integers $j\ge n$ and $16A^2\le D\le n$ for one trial.
+At the start and after every update, stop if the metric is
+determined or if $w(\cS)\le\beta$, where $\beta=A^{-(j+1)}$. In the latter case
+we may have to try a larger $j$. In fact
+\begin{equation}\label{eq:cutoff}
+ w(\cS)\le\beta\quad\Longrightarrow\quad
+ j<n+72k(d)\quad\text{for all }d\in\cS,
+\end{equation}
+since \eqref{eq:mass} gives
+$w(\cS)\ge n^{-18k(d)}\ge A^{-72k(d)}$.
+At an active state define the credit
+\[
+ R(\cS)=D\left(1+\frac{\log(w(\cS)/\beta)}{\log A}\right).
+\]
+Set $R=0$ at a stopping state. The credit is nonincreasing, and
+initially $R(\cM)\le D(j+2)$.
+
+\begin{lemma}\label{lem:drop}
+A query at an entry with no prediction decreases $R$ by at least
+one. If a batch of queries reveals any disagreement with a prediction
+made before the batch, the decrease is at least $D$.
+\end{lemma}
+
+\begin{proof}
+If the update stops the trial, the previous credit was at least $D$.
+Otherwise an entry without a prediction leaves weight at most
+$(1-\delta)w(\cS)$, and the decrease is at least
+\[
+ \frac{D\log(1/(1-\delta))}{\log A}
+ \ge \frac{D}{4A\log A}\ge1.
+\]
+For a disagreement, the weight remaining after the conflicting answer
+alone is at most $2\delta w(\cS)$ by \eqref{eq:split}. The full
+updated set is contained in this answer class even when later queries
+of the batch depend on earlier answers. Since $2\delta\le 1/A$, the
+decrease is at least $D$.
+\end{proof}
+
+\subsection{Selecting one prediction per row}
+
+The current prediction will keep changing during verification.
+For counting errors one certificate edge away we also need a fixed
+table $B$. We use a random earlier prediction for each row.
+
+\begin{construction}\label{con:learn}
+Process the rows in a fixed order, keeping all information from
+previous rows. Whenever an entry anywhere lacks a prediction, query
+such an entry and update until every entry has a prediction.
+For the current row $x$, record the current predicted row, draw a
+fresh uniform $y\in X$, and read $d_{xy}$. Update and repeat,
+again filling in any missing predictions before a draw.
+Let $m_t$ count the mistakes on the first $t$ draws for row $x$.
+End the row at the first time
+\begin{equation}\label{eq:rowstop}
+ t=D(1+m_t).
+\end{equation}
+Select one of the $t$ recorded rows uniformly for row $x$ of $B$.
+The trial stopping rules apply throughout this procedure.
+\end{construction}
+
+A draw counts as one query for the cost bound even if the entry is
+known. The difference $D(1+m_t)-t$ decreases by at most one per
+draw, and any mistake consumes at least $D$ credit by
+Lemma~\ref{lem:drop}. Thus we reach \eqref{eq:rowstop} or the trial
+stops earlier, with a deterministic bound on the number of draws.
+If $R_0,R_1$ denote the credit before and after processing the rows,
+each row costs at most $D$ draws plus $D$ per mistake, even if
+unfinished. Using the remaining credit drops to pay for queries
+without predictions gives a total cost of at most
+\begin{equation}\label{eq:learncost}
+ nD+R_0-R_1.
+\end{equation}
+
+We do not need $B$ to be symmetric. The next estimate applies to
+each row with its own fixed coefficient in the cost analysis.
+
+\begin{lemma}\label{lem:rowerrors}
+For $x\in X$ let $b_x=|\{y:B_{xy}\ne d_{xy}\}|$, setting $b_x=0$
+if the trial stops before $B$ is complete. Then $\E b_x\le4n/D$.
+\end{lemma}
+
+\begin{proof}
+Condition on reaching row $x$ and on its initial history. Let
+$p_i$ be the fraction of errors in the row recorded at draw $i$
+and $Z_i$ the indicator of a mistake on that draw. Conditionally on
+the history before the draw, $Z_i$ has mean $p_i$. Thus
+\[
+ \E[\exp(p_i/2-Z_i)\mid\text{history}]
+ =e^{p_i/2}(1-(1-e^{-1})p_i)\le1.
+\]
+Let $T$ be the number of draws until the row ends or the trial stops.
+Successive conditioning, with factors one after stopping, gives
+\[
+ \E Y\le1,\qquad
+ Y=\exp\left(\frac12\sum_{i=1}^T p_i-m_T\right).
+\]
+When the row ends by \eqref{eq:rowstop}, the expected number of
+errors in the selected row, given the recorded rows and draws, is
+\[
+ \frac{n}{T}\sum_{i=1}^T p_i
+ =\frac{2n}{D}\,\frac{m_T+\log Y}{1+m_T}
+ \le\frac{2n}{D}(1+Y).
+\]
+The same upper bound applies if we count zero errors on early
+termination. Taking expectations proves the claim.
+\end{proof}
+
+\section{Verification at a fixed scale}\label{sec:trial}
+
+We combine the predictions with the tests of Section~\ref{sec:geo}.
+Throughout verification we keep $B$ fixed, but recompute the current
+prediction $a$ after each batch of queries. The following estimate
+is the reason for using two parameters.
+
+\begin{proposition}\label{prop:trial}
+Let $2\le A\le n\le A^4$, $j\ge n$ and $16A^2\le D\le n$ be integers.
+There is a trial that always ends, either identifying the metric
+or establishing $j<n+72k(d)$ for every remaining metric. For each
+input $d$ and each certificate for $d$, let $F$ consist of both
+orientations of its pairs and put $f=|F|$. The expected number of
+queries is at most
+\begin{equation}\label{eq:trial}
+ 512\left(jD+\frac{n(n+f)}{D}\right).
+\end{equation}
+\end{proposition}
+
+We describe the trial and prove the bound together. The choices
+of queries will be independent of $F$. We fix the true input $d$
+and $F$ for the analysis.
+
+\subsection{Accounting for unknown pairs}
+
+Start with Construction~\ref{con:learn}. If the trial has not
+stopped, use the resulting $B$ throughout the rest of the trial.
+For each unknown ordered pair $(x,y)$ consider the following
+alternatives.
+\begin{equation}\label{eq:ordinary}
+ \begin{split}
+ &(x,y)\in F,\quad B_{xy}\ne d_{xy},\quad B_{yx}\ne d_{yx},\\
+ &\text{or}\quad (x,z)\in F\ \text{and}\ B_{zy}\ne d_{zy}
+                         \ \text{for some }z.
+ \end{split}
+\end{equation}
+Let $U$ be the number of unknown ordered pairs satisfying at least
+one condition in \eqref{eq:ordinary}. With
+$c_z=|\{x:(x,z)\in F\}|$ we have
+\begin{equation}\label{eq:countU}
+ U\le f+\sum_z(2+c_z)b_z,\qquad \sum_z c_z=f.
+\end{equation}
+Indeed a wrong prediction in row $z$ can be counted in either
+orientation, and once more for each certificate pair ending at $z$.
+
+For a test at a vertex we will also count
+\begin{align*}
+ V={}&|\{(x,y)\in F:xy\text{ is unknown}\}|\\
+    &+|\{(x,y)\in F:x,y\text{ are both incomplete}\}|.
+\end{align*}
+Both $U$ and $V$ are nonincreasing, and $V\le2f$. We will pay
+for verification using the potential
+\begin{equation}\label{eq:potential}
+ \Phi=100R+4U+100(n/D)V .
+\end{equation}
+All expectations for a batch below are conditional on the history
+at its start. We show that the expected decrease of $\Phi$ is at
+least the expected number of queries in that batch.
+
+\paragraph{Reconciling the predictions.}
+Whenever a prediction is missing, we query that entry. When predictions
+exist everywhere, let $a$ be the current prediction. If
+$a_{xy}\ne B_{xy}$ at some unknown ordered pair, we query $xy$.
+At such a disagreement the answer either contradicts $a$ or reveals
+an error of $B$ counted in $U$. Each query is paid for by
+Lemma~\ref{lem:drop} and \eqref{eq:potential}. We update after each
+query and repeat until $a$ agrees with $B$ at every unknown entry
+in both orientations.
+
+At this point we apply Construction~\ref{con:sweep}. If it returns
+$a$, we have identified the metric. Otherwise we choose a batch by
+one of the next two rules. We retain the prediction $a$ throughout
+the batch, update with all its answers, and return to the reconciliation
+step. As before we stop after any update that identifies the metric
+or reaches the weight threshold.
+
+\subsection{A failed test at an unknown pair}
+
+Suppose the sweep stops at an unknown pair $xy$. Query $xy$ and
+one uniformly chosen member of $Q(x,y)\cup\{(x,y)\}$. The batch
+costs at most two. If an error is visible, the expected decrease
+of $100R$ is at least $100D/(2D+1)$ by Lemma~\ref{lem:drop}.
+
+If no error is visible, Lemma~\ref{lem:fail} implies that $(x,y)$
+is counted in $U$. Indeed, a wrong entry of $a$ must be unknown
+and agrees there with $B$ in both orientations. In particular,
+when the fourth alternative of Lemma~\ref{lem:fail} holds we have
+$B_{zy}\ne d_{zy}$ and $(x,z)\in F$. Learning $xy$ thus decreases
+$4U$ by at least four.
+
+\subsection{A vertex with many neighbors}
+
+Suppose the sweep stops at $y$, and put $W=N_y$, so $|W|=D$.
+Choose an unknown entry of row $y$ to query in every case.
+The following three tests each have conditional expected cost at
+most three, including that query. We choose one of them uniformly.
+
+\begin{enumerate}
+\item Choose $x$ uniformly in $W$. With probability $1/D$ also
+read all entries in $Q(x,y)$.
+\item With probability $1/n$ read the whole row $y$. If this is
+done, form $Z=\{z:a_{yz}\ne d_{yz}\}$. When $D|Z|\le n$, also
+read all entries in $W\times Z$.
+\item Also read $d_{yv}$ at a uniformly chosen $v\in X$.
+\end{enumerate}
+
+The cost bound follows from $|Q(x,y)|\le2D$ in the first test and
+at most $2n$ additional entries in the second. To estimate progress,
+we consider $Z$ as fixed by the true input, whether or not the
+algorithm learns it.
+
+If an error is visible at $xy$ for at least half of $x\in W$,
+the first test, when chosen, finds an error with probability at
+least $1/(2D)$. Its expected decrease of $100R$ is at least 50.
+If $D|Z|>n$, the third test finds an error with probability
+$|Z|/n>1/D$, giving expected decrease at least 100.
+
+In the remaining case $D|Z|\le n$ and at least $D/2$ members
+$x\in W$ have no visible error at $xy$. Consider the second test
+when the full row is read. For each such $x$, the entry $xy$ is
+known and both endpoints were incomplete. If $(x,y)\in F$, the
+second summand of $V$ loses $(x,y)$ when $y$ becomes full.
+Otherwise, by Lemma~\ref{lem:fail} there is an unknown $(x,z)\in F$
+with $z\in Z$. We read this entry, so the first summand loses
+$(x,z)$. These decreases are distinct because their first coordinates
+are distinct. Consequently $V$ decreases by at least $D/2$.
+Accounting for the probability $1/n$ of reading the row, the second
+test when chosen decreases \eqref{eq:potential} in expectation by
+at least
+\[
+ \frac1n\cdot100\frac nD\cdot\frac D2=50.
+\]
+Thus in all cases the uniform choice gives expected decrease at
+least $50/3$, sufficient to pay the expected cost.
+
+\begin{proof}[Proof of Proposition~\ref{prop:trial}]
+During verification every batch determines at least one previously
+unknown entry. The trial therefore ends, and \eqref{eq:cutoff} gives
+the stated alternative at the threshold. Summing the conditional
+bounds shows that verification costs at most the expected initial
+value of $\Phi$. Combining \eqref{eq:learncost} and \eqref{eq:countU},
+and using $R_1\le R_0$, we obtain the total expected cost bound
+\begin{align*}
+ &nD+100D(j+2)+4f+4\sum_z(2+c_z)\E b_z+200(n/D)f\\
+ &\qquad\le nD+100D(j+2)+4f+(32n+216f)n/D
+\end{align*}
+by Lemma~\ref{lem:rowerrors}. This also covers early termination
+during row sampling. Since $j\ge n\ge2$ and $D\le n$, the last
+expression is at most \eqref{eq:trial}.
+\end{proof}
+
+\section{Choosing both parameters without advice}\label{sec:adapt}
+
+The two terms in \eqref{eq:trial} suggest choosing $D$ near
+$\sqrt{n(n+f)/j}$. We cannot observe $f$, but we can limit the
+cost of each trial. We use a different stopping condition for
+increasing $j$, since an expensive trial alone gives no evidence
+that the metric needs many realizing edges.
+
+\begin{construction}\label{con:adaptive}
+Set
+\[
+ A=\lfloor\sqrt{\lfloor\sqrt n\rfloor}\rfloor+1,\qquad
+ L=16A^2,\qquad j=n,\qquad D=L.
+\]
+If $j\ge n^2$ or $D>n$, read the entire table and finish.
+Otherwise start the trial of Proposition~\ref{prop:trial} from
+scratch, with fresh randomness and a cap of
+\[
+ B_0=65536\,jD
+\]
+queries. If it identifies the metric, return it. If it stops at the
+weight threshold without identifying the metric, double $j$ and
+reset $D=L$. If it would request a query beyond the cap, double
+$D$ at the same $j$. Repeat with the new parameters.
+\end{construction}
+
+We have $2\le A\le n$ and $n\le A^4$ since
+$\lfloor\sqrt n\rfloor+1\le A^2$. Also
+$L\le64\sqrt n\le256\sqrt n$ since $A\le2n^{1/4}$.
+There are finitely many trials on every branch. We keep a common
+cache of the answers, counting requests to this cache against the
+cap of the current trial while saving the actual query. Thus the
+trial behaves as if run on the same input in isolation. Since each
+metric agreeing with the queried pairs satisfies all constraints of
+the final trial, those pairs form a certificate.
+
+\subsection{The cost of successive trials}
+
+We bound all the trials at the same $j$, up to termination or the
+first increase of $j$. Fix $d$ and take $F$ to consist of both
+orientations of a minimum certificate. Put
+\[
+ a_0=n(n+2s),\qquad K_0=n+72k.
+\]
+By \eqref{eq:cutoff}, Construction~\ref{con:adaptive} can double
+$j$ only when $j<K_0$.
+
+\begin{lemma}\label{lem:stage}
+At fixed $j$, starting with a given $D\ge L$, the remaining expected
+cost before finishing or increasing $j$ is at most
+\[
+ H_j(jD),\qquad H_j(z)=65536\left(4\max\{\sqrt{ja_0},z\}-z\right).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $z=jD$ and $r=\sqrt{ja_0}$. At the stopping rule $j\ge n^2$
+or $D>n$,
+$n^2\le z$ and the claim holds. Otherwise argue backwards from the
+first $D>n$ in the doubling sequence. By Markov's inequality and
+\eqref{eq:trial}, the probability of exceeding the cap is at most
+\[
+ \min\left\{1,\frac{512(z+a_0/D)}{65536z}\right\}.
+\]
+The cost at the current trial is at most $65536z$, and the
+continuation at $2D$ has conditional expected cost at most
+$H_j(2z)$ by induction.
+
+If $2z\le r$, we have $65536z+H_j(2z)=H_j(z)$.
+Otherwise $a_0/D=r^2/z<4z$, and the expected continuation cost
+is at most
+\[
+ \frac{5\cdot512}{65536}\,H_j(2z)
+ = 5\cdot512\cdot6z\le32768z.
+\]
+This suffices since $H_j(z)\ge3\cdot65536z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+Let $u(j)=\sqrt{ja_0}+jL$. By Lemma~\ref{lem:stage}, the expected
+cost at a new $j$ is at most $2^{18}u(j)$, conditional on reaching
+it. To sum over the outer doublings, note that for $j\le K_0$,
+\[
+ \tfrac54u(j)\le u(2j)\le 2u(j)\le2u(K_0).
+\]
+Consequently, when $j<K_0$ the bound
+\[
+ C(j)=2^{20}\bigl(4\max\{2u(K_0),u(j)\}-u(j)\bigr)
+\]
+satisfies $C(j)-C(2j)\ge2^{18}u(j)$. When $j\ge K_0$ there is
+no further increase of $j$, and $C(j)\ge2^{18}u(j)$ always.
+By backwards induction the total expected cost is at most
+\[
+ C(n)\le2^{23}\left(\sqrt{K_0a_0}+K_0L\right).
+\]
+By \eqref{eq:sizes}, $K_0\le74k$, $a_0\le4ns$, and
+$k\sqrt n\le\sqrt{nks}$. With $L\le256\sqrt n$, the bound is
+at most $160000000000\sqrt{nks}$. The cache gives the additional
+bound $\binom n2$ on actual queries.
+\end{proof}
+
+One can also bound the upper tail without knowing the two sizes.
+For $0<\eps<1$, run $\lceil\log_2(1/\eps)\rceil$ independent copies
+in round-robin order, stopping with the first certified answer.
+Each copy finishes within twice its expected query bound with
+probability at least $1/2$. By sharing stored answers, the query
+count with probability at least $1-\eps$ is
+\[
+ O\left(\min\{n^2,\sqrt{nks}\,\lceil\log_2(1/\eps)\rceil\}\right).
+\]
+The answer is still exact on every branch.
+
+\section{Metrics requiring many queries}\label{sec:lower}
+
+We give each cell of a square grid an independent choice in each of
+several blocks. Two entries per choice will suffice for a certificate,
+but locating those entries requires searching the block. Extra
+vertices in a realization will let us vary the number of necessary
+measurements within a block without paying the same cost in edges.
+
+\subsection{A comparison of neighboring inputs}
+
+We first isolate the query argument. A family indexed by
+$u\in[p]^M$ may be given to the algorithm in advance. Assume that
+each query either has a public answer or can be answered from one
+test $u_i=b$, where the query specifies $i$ and $b$.
+
+\begin{lemma}\label{lem:testing}
+Suppose the tables of two vectors differing at just one coordinate
+have uniform distance at least $2\eta$. An adaptive randomized
+algorithm estimating the table with uniform error strictly below
+$\eta$ with probability at least $2/3$ on each vector uses at least
+$M(p-1)/6$ queries in expectation on some vector.
+\end{lemma}
+
+\begin{proof}
+Join two vectors if they differ at precisely one coordinate. Use
+the same random tape for executions on all vectors. For each edge
+$\{u,v\}$, both estimates are accurate with probability at least
+$1/3$. In that event their outputs differ, so some common query has
+different answers. Take the first such query. Its test must concern
+the changed coordinate, and exactly one of its two executions
+receives a negative result.
+
+Charge the edge to that negative test in that execution. In the
+execution on $u$, a negative test $u_i=b$ can receive a charge
+only from the edge to the vector obtained by replacing $u_i$ by $b$.
+Thus each queried pair in each execution receives at most one charge.
+There are $p^M M(p-1)/2$ edges. Taking expectations and dividing by
+$p^M$ gives the bound.
+\end{proof}
+
+\subsection{Distances in the grid and the blocks}
+
+Fix integers $h\ge1$, $f,p\ge2$ and $m\ge0$. We first specify the
+distances as integers, before dividing by the diameter. Here $f$
+counts blocks, independently of the notation for certificate size
+in Proposition~\ref{prop:trial}.
+
+\begin{construction}\label{con:grid}
+Use one label for each cell of $[h]^2$ and one \emph{marker} for
+each row and column. Add a root $R$, a center $o$, and $f$ disjoint
+blocks. Each block contains labels $V_i,H_i$ for $i\in[p]$ and an
+anchor $a$. We suppress the block index when considering one block.
+
+Distinct cells have distance 2 and each has distance 1 from $R$.
+A cell has distance 1 to each incident marker and 3 to all other
+markers. Distinct markers have distance 4 if parallel and 2 if
+perpendicular. The root has distance 2 to each marker. The distances
+to $o$ are
+\[
+\begin{array}{c|cccccc}
+ v &\text{cell}&R&\text{marker}& V_i&H_i&a\\ \hline
+ d_{ov}&3&2&2&1&2&3 .
+\end{array}
+\]
+Between different blocks and from $R$ or a marker to a block,
+take the sum of the distances to $o$.
+
+In one block, distinct labels of type $V$ have distance 1, as do
+distinct labels of type $H$. Set
+\[
+ d_{V_iH_j}=\begin{cases}3&i=j,\\2&i\ne j,\end{cases}
+ \qquad d_{aV_i}=2,\qquad d_{aH_i}=1.
+\]
+For each cell $x$ and block choose $i\in[p]$ independently of
+the other choices. In this block give $x$ the distances
+\begin{equation}\label{eq:choice}
+ \begin{array}{c|ccccc}
+ v& V_i&H_i& V_j\ (j\ne i)& H_j\ (j\ne i)&a\\ \hline
+ d_{xv}&2&5&3&4&4 .
+ \end{array}
+\end{equation}
+
+Finally add a hub $a_*$ and $m$ more labels called leaves.
+The $m+1$ new labels have mutual distance 2. Set
+$d_{oa_*}=3$ and $d_{ou}=1$ for each leaf $u$. Use sums through
+$o$ between new and old labels. The total number of labels is
+\begin{equation}\label{eq:countn}
+ n=h^2+2h+2+f(2p+1)+1+m.
+\end{equation}
+\end{construction}
+
+The distances $2,5$ in \eqref{eq:choice} differ by exactly
+$d_{V_iH_i}$. We verify that these choices can be made independently
+even when two cells choose the same index in a block.
+
+\begin{lemma}\label{lem:metric}
+Construction~\ref{con:grid} gives metrics of diameter 6. After
+division by 6, every algorithm satisfying the accuracy requirement
+of Theorem~\ref{th:lower} uses at least $h^2 f(p-1)/6$ queries in
+expectation on some member.
+\end{lemma}
+
+\begin{proof}
+Among cells, markers and $R$, the only possible violations have
+a side of length 3 or 4. A nonincident cell and marker have no
+common neighbor at unit distance. Parallel markers have disjoint
+sets of incident cells, and the distances from any cell to these
+markers sum to at least four. The other possible intermediates for
+a pair of parallel markers are at distance at least two from each.
+Within a block no label has distance one to both $V_i$ and $H_i$,
+which verifies the only nonautomatic inequality there.
+
+The specified radii satisfy
+$|d_{ou}-d_{ov}|\le d_{uv}\le d_{ou}+d_{ov}$ for every pair,
+as is seen directly from the tables. Apart from the cell-to-block
+distances the construction joins the parts at $o$ by sums. Thus
+we need only check triangles involving a cell and a block label.
+
+For a cell $x$ and two labels of a single block, their distances
+from $x$ sum to at least four. Within either type they differ by
+at most one. Between types the only difference exceeding two is
+at $V_i,H_i$ for the selected index, where it equals three.
+Differences with $d_{xa}=4$ are at most two for type $V$ and one
+for type $H$. For two labels of distinct blocks the distances from
+$x$ sum to at least the radii sum, since each is at least its
+corresponding radius. Their difference is at most three, and at
+most one if both radii are one.
+
+Fix a block label. Its distances to a cell and to a marker differ
+by at most one and sum to at least three. This also holds with $R$
+in place of the marker. Its distances to two cells differ by at most
+one and sum to at least four. The new hub and leaves attach by sums
+through $o$, so this completes the triangle checks. All radii are at most three, and anchors in two
+blocks have distance six.
+
+There are $M=h^2f$ independent indices. Each nonpublic answer in
+\eqref{eq:choice} tests one proposed value of one choice. Changing
+an index changes a distance by one before scaling. After division
+by six we may therefore apply Lemma~\ref{lem:testing} with
+$\eta=1/12$.
+\end{proof}
+
+\subsection{Measuring the metric and realizing it by a graph}
+
+The two descriptions use different parts of the table. To certify
+a cell's distances to a block, we use both selected entries of
+\eqref{eq:choice}. In a realization we can omit the longer one
+and realize almost all distances inside a block through extra
+vertices.
+
+\begin{lemma}\label{lem:descriptions}
+Let $n_0=n-1-m$ denote the number of labels before the final
+addition in Construction~\ref{con:grid}, and put
+$q=\lfloor\sqrt p\rfloor+1$. Every table in the construction
+satisfies
+\begin{align}
+ f p(p-1)\le s(d)&\le 18(n_0 f+fp^2+n_0)+2n+2m+m^2,
+       \label{eq:cert}\\
+ k(d)&\le 4h^2+2h+n+h^2f+f(8p+2q^2)+2m+1 .
+       \label{eq:edges}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We construct the two descriptions separately.
+
+\paragraph{Certificate.}
+On the old labels take all pairs incident to $o$, $R$ or any
+anchor, all marker pairs, cell incidences with markers, and all
+pairs within each block. For each cell and block include the two
+pairs $xV_i,xH_i$ for the selected $i$. Even counting both
+orientations, the number is at most
+\[
+ \begin{aligned}
+ &2\bigl((f+2)n_0+6h^2+f(2p+1)^2+2h^2f\bigr)\\
+ &\qquad\le18(n_0 f+fp^2+n_0).
+ \end{aligned}
+\]
+
+For a cell and a nonincident marker, the upper bound $1+2$ through
+$R$ agrees with the lower bound $4-1$ through the parallel marker
+incident to the cell. For two cells, use the upper bound through
+$R$ and the difference through a marker incident to exactly one
+of them. Between a block label $v$ and a marker or a label $w$
+of another block we have
+\[
+ d_{vw}=d_{vo}+d_{ow}=d_{aw}-d_{av},
+\]
+since $d_{av}+d_{vo}=3$ for the anchor $a$ of $v$'s block.
+Finally, if $j\ne i$ in \eqref{eq:choice}, the selected entries
+give
+\[
+ d_{xV_j}=2+1=5-2,\qquad d_{xH_j}=2+2=5-1.
+\]
+These sums and differences determine all remaining old entries.
+
+We also take every pair of new labels, the hub against every old
+label, and the leaves against $o$. This adds at most
+$2n+2m+m^2$ entries even with both orientations. For any old $x$
+and leaf $u$ we have
+$d_{xu}=d_{xo}+1=d_{xa_*}-2$.
+Conversely every unit pair within either type in a block is
+necessary by Proposition~\ref{prop:minimum}, since a sum through
+a third point is at least two. These pairs give the lower bound
+in \eqref{eq:cert}.
+
+\paragraph{Realization.}
+All edges between labels will have their prescribed lengths.
+Join $o$ to every old label other than itself. Join $R$ to each
+cell and marker, each cell to its incident markers, and each pair
+of perpendicular markers. Add the chosen $xV_i$ edges. Within
+each block join the anchor to every other label of that block.
+Give the $V$ labels in a block a common extra center with spokes
+of length $1/2$, and do the same separately for the $H$ labels.
+
+To realize the unequal-index distances between types, choose an
+injection $\alpha:[p]\to[q]^2$. In each block introduce separate
+vertices $v_{t,b},u_{t,b}$ for $t\in[2]$, $b\in[q]$. Add
+\[
+ \begin{array}{ll}
+ V_i v_{t,\alpha_t(i)},\quad H_i u_{t,\alpha_t(i)}
+        &\text{of length }1/2,\\
+ v_{t,b}u_{t,b'}\quad(b\ne b')&\text{of length }1 .
+ \end{array}
+\]
+For $i\ne j$ some coordinate differs, giving a path of length
+two from $V_i$ to $H_j$. Consider a path between labels with at
+least one interior vertex and with all interior vertices extra.
+Such a path stays within a single block. With no edge
+between extra vertices it joins labels of the same type and costs
+at least one. With exactly one such edge it joins labels of
+different types and unequal indices, at cost two. With two or more
+it costs at least three. Splitting every path at its labels, the
+triangle inequality now excludes all shortcuts.
+
+Same-index distances $d_{V_iH_i}=3$ are attained through $o$.
+The selected $V_i$ gives paths from $x$ of length $5$ to $H_i$,
+$4$ to $a$, $3$ to each other $V_j$ and $4$ to each other $H_j$.
+Within the grid, distances between cells, to nonincident markers
+and between parallel markers are attained through $R$. All
+remaining old distances follow from the direct edges or sums
+through $o$. For the final labels add $oa_*$, and join each leaf
+to both $o$ and $a_*$. Two leaves have a path of length two
+through $o$, and all required distances to old labels are attained
+through $o$. We may discard any component containing no labels.
+
+The grid edges apart from those at $o$ number $4h^2+2h$.
+There are at most $n$ edges from $o$ to old labels and $h^2f$
+chosen edges. Per block the anchor edges and the two stars cost
+$4p$ edges, and the code uses at most $4p+2q^2$ more.
+The last addition costs $2m+1$ edges. This gives \eqref{eq:edges}.
+\end{proof}
+
+\subsection{Fitting the two budgets}
+
+The number of blocks will be proportional to $K/n$. The size of
+each block is limited both by the number of labels and by the
+budget for the certificate.
+
+\begin{proof}[Proof of Theorem~\ref{th:lower}]
+Choose
+\begin{equation}\label{eq:parameters}
+ f=\left\lfloor\frac{K}{128n}\right\rfloor,\qquad
+ p=\min\left\{\left\lfloor\frac{n}{16f}\right\rfloor,
+               \left\lfloor\sqrt{\frac{S}{128f}}\right\rfloor\right\}.
+\end{equation}
+Then $2\le f\le n/128$, $128nf\le K\le256nf$ and $p\ge2$.
+In particular $16fp\le n$ and $128fp^2\le S$.
+Since rounding down loses at most a factor of two in either
+term for $p$, we also have
+\begin{equation}\label{eq:regimes}
+ n\le32fp\qquad\text{or}\qquad S\le512fp^2.
+\end{equation}
+
+Let $r=n-2-f(2p+1)$, $h=\lfloor\sqrt r\rfloor-1$ and
+$m=r-(h+1)^2$. Then \eqref{eq:countn} holds.
+Since $r\ge n-2-3fp\ge3n/4$ and $n\ge256$,
+we have $h\ge\sqrt n/4$ and $0\le m\le 2h+2\le4h$.
+Apply Construction~\ref{con:grid} with these parameters and divide
+all distances by six, which preserves both sizes.
+
+In Lemma~\ref{lem:descriptions}, $m^2\le16n$, $m\le n$ and
+$n_0\le n$. Thus by \eqref{eq:cert},
+\[
+ s(d)\le18(nf+fp^2)+38n\le S.
+\]
+Since $q^2\le4p$ and $16fp\le n$, \eqref{eq:edges} gives
+$k(d)\le nf+10n\le K$.
+
+If $n\le32fp$, then $n^2\le32nfp$. Otherwise,
+\eqref{eq:regimes} gives
+\[
+ nKS\le n(256nf)(512fp^2)\le(512nfp)^2.
+\]
+In both cases
+\[
+ \min\{n^2,\sqrt{nKS}\}\le512nfp
+ \le 16384 h^2 f(p-1)
+ \le 10^5\frac{h^2 f(p-1)}6.
+\]
+The result now follows from Lemma~\ref{lem:metric}. The positive
+distances belong to $\{1/6,2/6,\ldots,1\}$.
+\end{proof}
+
+\subsection{Prescribing the orders of both minima}
+
+When the lower bound is already quadratic, the certificate size of
+the preceding examples can be much smaller than $S$. We can also
+ensure that both minima have the prescribed orders by using a fixed
+additional metric with many independent distances.
+
+\begin{corollary}\label{cor:orders}
+For the same $n,K,S$ as in Theorem~\ref{th:lower}, there is a finite
+family of diameter-one metrics with
+\[
+ cK\le k(d)\le K,\qquad cS\le s(d)\le S
+\]
+for an absolute $c>0$. Under the same accuracy requirement, the
+worst-case expected query count is
+$\Omega(\min\{n^2,\sqrt{nKS}\})$.
+\end{corollary}
+
+\begin{proof}
+First suppose $K\le2^{18}n$. In \eqref{eq:parameters} we have
+$f\le2048$. If $n\le32fp$, then $S\le n^2\le1024 f^2p^2$.
+Thus in either case of \eqref{eq:regimes} we have $S=O(fp^2)$,
+and \eqref{eq:cert} gives $s(d)=\Omega(S)$. Also
+$k(d)\ge n-1=\Omega(K)$.
+
+For $K>2^{18}n$ reserve $t+1$ labels, where
+$t=\lfloor\sqrt K/8\rfloor$. On the other $n'=n-t-1\ge n/2$
+labels use the construction in the proof of Theorem~\ref{th:lower}
+before normalization, with budgets
+\[
+ S'=\left\lfloor S/1024\right\rfloor,\qquad
+ K'=\min\left\{\left\lfloor K/1024\right\rfloor,
+                \left\lfloor(n')^3/S'\right\rfloor\right\}.
+\]
+Indeed $S'\le (n')^2/256$ and $256n'\le K'\le S'$.
+Since $K'S'\le(n')^3$, the resulting $f,p$ satisfy
+$128 f S'\le(n')^2$. Even if $n'\le32fp$ this gives
+$S'\le8fp^2$. In particular $fp^2=\Omega(S)$.
+
+We give $t$ of the reserved labels fixed mutual distances in $(1,2)$
+requiring at least $\binom t2$ edges in any realization. Such a
+choice exists because the open box of all these distances consists
+of metrics. By Lemma~\ref{lem:models} the restrictions to the
+$\binom t2$ coordinates of all tables realizable with fewer edges
+lie in a finite union of proper linear subspaces. The box cannot
+be contained in this union.
+
+Give the last reserved label $b$ distance two to $o$. Each of the
+$t$ labels has distance one to both $o$ and $b$. This defines a
+metric on the reserved labels together with $o$. Join it to the old
+metric by sums through $o$. The diameter remains six and the new
+distances are public. Any realization of the whole space realizes
+the restriction to the $t$ labels, so $k(d)\ge\binom t2=\Omega(K)$.
+Using the complete graph on the reserved labels and $o$ adds at most
+$\binom{t+2}2\le K/8$ edges to the old realization.
+
+For a certificate, add all pairs in that complete graph and all pairs
+from $b$ to old labels. For an old label $x$ and any of the $t$
+labels $u$, we have $d_{xu}=d_{xo}+1=d_{xb}-1$. Hence
+$s(d)\le S'+K/8+n\le S$. All unit pairs within the old blocks
+are still necessary, since the minimum distance is one. This gives
+$s(d)=\Omega(S)$.
+
+After division by six, any query involving a reserved label can be
+answered without querying the old metric. Finally,
+\[
+ n'K'S'=\Omega\bigl(\min\{nKS,n^4\}\bigr),
+\]
+since each floor in the budgets loses at most a factor of two.
+Theorem~\ref{th:lower} on the old labels gives the claimed lower
+bound.
+\end{proof}
+
+\section*{Formal verification}
+
+The Lean namespace \texttt{Recover} includes proofs of Theorems~\ref{th:upper}
+and~\ref{th:lower} as \texttt{certified} and
+\texttt{lower\_bound}. Both use a well-founded query tree
+with real answers and finite random choices at each node. In the
+upper bound the tree returns the exact metric on every branch.
+The ordered pairs it queries certify that metric, with no repeats
+even in reverse order. Proposition~\ref{prop:minimum} is formalized
+as \texttt{certificate\_iff}, which tests coverage in either
+orientation. The proof uses a maximal system of neighbor lists.
+The insertion procedure in Section~\ref{sec:geo} describes how to
+obtain suitable lists. The formal cost counts only queries and
+makes no claim about the time needed to compute the next one.
+
+The lower bound uses the same tree model, with arbitrary estimates
+at the leaves. On a finite input family the proof preserves the
+output law and expected cost when passing to a common finite random
+tape. The indexed realizing graphs allow unused vertices, loops and
+repeated edges. Removing loops, keeping a shortest edge in each
+parallel class and restricting to the component containing the
+labels does not change the distances or increase the edge count.
+In the other direction a connected graph with $k$ edges has at most
+$k+1$ vertices and fits into the available slots.
+
+The argument for unrestricted random tapes, the high-probability
+bound and Corollary~\ref{cor:orders} are given in the text.
+The repository records the role of Codex in the research, writing
+and formal verification. The preprint has not been peer reviewed.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

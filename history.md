@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [029](preprints/029-adaptive-reconstruction/) on the query complexity of reconstructing a finite metric. The Lean proofs include restart rules, certificates, the realizing graphs for the lower bound and the reduction to a finite random tape. This GitHub preprint has no DOI.
+
 Added [028](preprints/028-shift-graphs/) on the classification of shift graph families by exact walk lengths. The Lean proofs include two constructions of two-colorings and linear diameter control. This GitHub preprint has no DOI.
 
 Added [027](preprints/027-interval-linkage/) on a graph preserving single linkage on every interval. The Lean proofs include the lower bound at stretch two and the transfer to arbitrary linear presentations, using the interleaving argument of 020. This GitHub preprint has no DOI.
