@@ -1,0 +1,929 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Derandomizing Component Search and Approximating Weighted Treedepth}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\td}{\operatorname{td}}
+\numberwithin{equation}{section}
+\title{Derandomizing Component Search and Approximating Weighted Treedepth}
+\author{Ryo Fukano}
+\date{Research note 023 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A query at a vertex of a graph either finds a hidden target or
+identifies the component containing it after deletion of the queried
+vertex. Queries have arbitrary positive costs, and the target itself
+must be queried. A search order specifies that we query the first
+vertex in the current component at each step. Given a distribution
+on orders, we construct one order whose cost for each target is at
+most 200 times its expected cost under the distribution. The
+construction takes polynomial time for an explicitly listed
+distribution with rational data. We use this result to convert an
+$\alpha$-approximation for minimizing a weighted average of search
+costs into a $400(\alpha+1)$-approximation for minimizing the maximum
+cost. In particular, using a randomized algorithm for balanced
+separators, we obtain a randomized polynomial-time
+$O(\sqrt{\log(2n)})$-approximation for weighted treedepth on
+$n$-vertex graphs.
+\end{abstract}
+
+\section{Introduction}
+An unknown vertex $x$ of an $n$-vertex graph $G=(V,E)$ is the target of
+a search. We are given the component containing $x$. In the current
+component we query a vertex $v$ at cost $c_v>0$. If $v=x$, the
+search ends. Otherwise we delete $v$ and learn which of the
+remaining components contains $x$. We continue in that component.
+We must query $x$ even when it is the only remaining vertex.
+On connected graphs this is the vertex query model for average-case
+graph search in~\cite[Section~2.1]{Szy}. Can we replace a randomized
+strategy by a deterministic one at a constant factor loss for
+every target simultaneously?
+
+A deterministic strategy can be specified by a total order $\pi$
+on the vertices. At each step we query the first vertex of the
+current component. Conversely, after a query the possible replies
+lead to disjoint subproblems, so we can list the first query and
+then concatenate orders for the subproblems. We write $a_\pi(x)$
+for the total cost when the target is $x$. Fixing all random choices
+in advance gives a distribution on orders.
+
+\subsection{One order for all targets}
+Suppose a randomized strategy has small expected cost for each
+target. Every order it uses may still be expensive for some target.
+For example, take $k$ disjoint stars with $k$ leaves each and join
+a new vertex $r$ to their centers. All costs are one. Choose one
+star uniformly at random. Put $r$ first in the order. In the
+chosen star put all leaves before the center, and in every other
+star put the center first. Each center has expected cost
+\[
+       \frac{1}{k}(k+2)+\left(1-\frac1k\right)2=3,
+\]
+but every order used has cost $k+2$ for one center. Putting all
+centers immediately after $r$ gives cost at most three for every
+target. We show that on any graph one can construct a new order
+with a simultaneous guarantee.
+
+\begin{theorem}\label{thm:round}
+Let $G=(V,E)$ be a finite graph with positive vertex costs $c$.
+For every distribution $\mu$ on vertex orders there is an order
+$\sigma$ such that
+\begin{equation}\label{eq:round}
+           a_\sigma(x)\le 200\,\E_{\pi\sim\mu} a_\pi(x)
+                 \qquad(x\in V).
+\end{equation}
+For rational costs and an explicit list of orders with rational
+probabilities, we can compute $\sigma$ in deterministic polynomial
+time.
+\end{theorem}
+
+On a clique with unit costs a uniformly random order has expected
+cost $(n+1)/2$ for every target. Each deterministic order has cost
+$n$ for its last vertex, so a universal constant in
+\eqref{eq:round} must be at least two.
+
+For trees with unit costs the constant two follows from Golinsky's
+rounding method as described by Sadeh, Kaplan and
+Zwick~\cite[Properties~1 and~3, Remark~1.5]{SKZ}. Each search tree
+gives a feasible point of their linear relaxation, with the depth
+variable at $x$ equal to $a_\pi(x)-1$. Rounding the average of
+these points gives a tree with at most $2\E_\pi(a_\pi(x)-1)$ strict
+ancestors of $x$ for every $x$. Adding the target preserves the
+factor two. In Theorem~\ref{thm:round} we allow cycles and
+nonuniform costs.
+
+\subsection{From average search cost to treedepth}
+For a target weight function $w$ with $w_x>0$ let
+\[
+ \OPT(w)=\min_\pi\sum_{x\in V} w_x a_\pi(x),
+ \qquad D=\min_\pi\max_{x\in V}a_\pi(x).
+\]
+Normalization by $\sum_x w_x$ has no effect on approximation ratios
+for the first objective. The second objective is weighted treedepth.
+Indeed, an elimination forest is a rooted forest on $V$ in which
+the endpoints of each edge of $G$ are comparable by ancestry.
+The weighted depth of the forest is the maximum sum of vertex
+costs on a path from a root to a leaf, including both endpoints.
+Weighted treedepth $\td_c(G)$ is the minimum such depth. We use
+the convention of~\cite[Definition~2.2]{DSSV} with positive real
+costs in place of integer weights.
+We prove $D=\td_c(G)$ in Section~\ref{sec:orders}.
+With unit costs and unit target weights the sum and maximum of
+depths are also studied as objectives on vertex partition
+trees~\cite[Sections~2 and~3]{HBBPT}.
+
+Each choice of $w$ asks for just one weighted sum. By changing the
+weights during the computation, we can obtain a distribution on
+orders with small expected cost for every vertex. We then apply
+Theorem~\ref{thm:round} to that distribution.
+
+\begin{theorem}\label{thm:reduce}
+Let $G$ have $n\ge1$ vertices with positive rational costs.
+Suppose that for each positive rational vector $w$ an oracle returns
+an order $\pi$ with
+\begin{equation}\label{eq:oracle}
+      \sum_{x\in V}w_x a_\pi(x)\le \alpha\,\OPT(w)
+\end{equation}
+for some $\alpha\ge1$ independent of $w$. With $n^2$ oracle calls
+and polynomial additional time, we can construct an elimination
+forest of weighted depth at most $400(\alpha+1)\td_c(G)$.
+\end{theorem}
+
+Szyfelbein~\cite[Theorems~3 and~4]{Szy} obtains an
+$O(\sqrt{\log n})$-approximation for the weighted sum on connected
+graphs of order $n\ge2$ from the minimum ratio vertex cut algorithm
+of Feige, Hajiaghayi and Lee~\cite[Section~3.6]{FHL}. Target weights and
+query costs are independent positive integers in this application.
+We can clear the denominators of each vector separately. For the
+randomized guarantee below, we compare the cost of a separator
+with that of a minimum balanced separator. We can then use the
+explicit success guarantee of Kolmogorov and
+Spalding-Jamieson~\cite[Theorem~1]{KSJ}.
+
+\begin{corollary}\label{cor:td}
+On graphs with $n\ge1$ vertices and positive rational vertex costs,
+there is a randomized polynomial-time algorithm that constructs an
+elimination forest of weighted depth
+$O(\sqrt{\log(2n)})\,\td_c(G)$ with probability at least $2/3$.
+\end{corollary}
+
+For unit costs this gives the same approximation ratio for
+treedepth. Anand~\cite[Theorem~1.3 and Section~7]{Anand} gives a
+polynomial-time $O(\log n)$-approximation for treedepth by rounding
+a relaxation for vertex separators. In Corollary~\ref{cor:td} we
+use randomness to construct the input to Theorem~\ref{thm:round}.
+Once we have the distribution, the passage to a single forest is
+deterministic.
+
+\subsection{Idea of the proof}
+Consider the search in a connected graph. We want to place a set
+of vertices first in our order and then recurse in each remaining
+component. To pay for the first queries, we compare each target's
+expected cost before and after restriction to its component.
+At a given cost scale $q$, we seek a deletion of cost $O(q)$
+after which every remaining target has saved at least $q/8$.
+
+Some connected sets may contain a target for which the expected
+cost of queries outside the set is less than $q/8$. We arrange that
+any two such sets intersect. Then at most one component after a
+deletion can still contain such a target. In each input order we
+follow this component for $q$ units of query cost. The component
+we reach depends on the order. Using the submodularity of minimum
+vertex cut costs, we find one deletion for which every vertex in
+the exceptional component belongs to the component reached by the
+random order with probability at least $3/4$. This probability
+suffices to double $q$ while preserving the intersection property.
+
+\noindent\textbf{Organization.}
+In Section~\ref{sec:orders} we use paths to bound the savings under
+restriction. In Section~\ref{sec:cuts} we choose the deletion
+at one scale. In Section~\ref{sec:scales} we combine the scales and
+sum the costs to prove Theorem~\ref{thm:round}.
+In Section~\ref{sec:weights} we prove Theorem~\ref{thm:reduce} by
+multiplicative weights. In Section~\ref{sec:separators} we construct
+the weighted sum oracle for Corollary~\ref{cor:td}.
+
+\noindent\textbf{Conventions and notation.}
+Graphs are finite, undirected and simple, with $n=|V|\ge1$.
+We identify a subset $U\subseteq V$ with $G[U]$ when referring to
+connectivity or deletion. A connected set is nonempty.
+For vertex weights $f$ we write $f(U)=\sum_{v\in U} f_v$.
+Expectations and probabilities concerning input orders are under
+$\mu$. All logarithms are natural. We use binary encodings of
+rational numbers for the algorithms.
+
+\section{Queries in induced subgraphs}\label{sec:orders}
+We first describe which vertices an order queries for a given
+target. This description relates the search cost to treedepth and
+lets us compare searches before and after a deletion.
+
+\begin{definition}\label{def:queries}
+For $x\in U\subseteq V$, let $H_\pi^U(x)$ be the set of vertices
+queried for target $x$ in $G[U]$ using the restriction of $\pi$.
+Write $H_\pi(x)=H_\pi^V(x)$. Thus $a_\pi(x)=c(H_\pi(x))$.
+\end{definition}
+
+Equivalently, we may scan $\pi$ from the beginning, skipping
+vertices outside the current component of $x$. Once a vertex has
+been skipped it remains outside that component.
+
+\begin{lemma}\label{lem:path}
+A vertex $v\in U$ belongs to $H_\pi^U(x)$ if and only if some
+path from $v$ to $x$ in $G[U]$ has $v$ first in $\pi$ among all
+its vertices. Paths of length zero are allowed.
+In particular, if $x\in U\subseteq N$, then
+$H_\pi^U(x)\subseteq H_\pi^N(x)$.
+\end{lemma}
+\begin{proof}
+When we reach $v$ in the scan, we may delete all earlier vertices,
+including those skipped. The search has ended if $x$ has already
+been deleted. Otherwise we query $v$ precisely when $v$ and $x$
+are in the same remaining component. This is the stated path
+condition, and every such path in $G[U]$ also lies in $G[N]$.
+\end{proof}
+
+The same path condition appears in customizable hub labeling.
+If we number $\pi$ in decreasing order of rank, then $H_\pi(x)$
+is the canonical hierarchical customizable hub label of $x$ in
+the terminology of Blum and
+Storandt~\cite[Section~2.1, following Definition~1]{BS}.
+
+The order for a search determines a forest with the same individual
+costs. In the reverse direction we only need upper bounds.
+
+\begin{proposition}\label{prop:forest}
+For positive vertex costs, $D=\td_c(G)$. Both conversions between
+orders and elimination forests can be performed in polynomial time.
+\end{proposition}
+\begin{proof}
+Given an order $\pi$, take the first vertex of each component as
+root. After deleting it, attach the trees constructed recursively in
+the remaining components to that root. No edge joins two of those
+components, so the result is an elimination forest. The vertices
+on the path from the root to $x$ are precisely $H_\pi(x)$.
+Thus $\td_c(G)\le D$.
+
+Conversely, let $\pi$ list the vertices of an elimination forest
+with each vertex before its strict descendants.
+For $v\in H_\pi(x)$ take a path as
+in Lemma~\ref{lem:path}. All its vertices are descendants of $v$,
+including $v$ itself. Indeed, the first edge leaving the subtree of
+$v$ would lead to a strict ancestor of $v$, which precedes $v$.
+Thus $a_\pi(x)$ is at most the cost of the forest path to $x$,
+and $D\le\td_c(G)$. Both constructions use only graph traversals
+and ordering.
+\end{proof}
+
+For the proof of Theorem~\ref{thm:round} we compare expected costs
+under restriction of the same random order. Put
+\[
+         b_x(U)=\E_\pi c(H_\pi^U(x))\qquad(x\in U).
+\]
+In one recursive call we will keep a connected set $N$ fixed.
+For $x\in U\subseteq N$ let
+\begin{equation}\label{eq:loss}
+ \ell_x(U)=\E_\pi c(H_\pi^N(x)\setminus U),
+ \qquad b_x(U)\le b_x(N)-\ell_x(U).
+\end{equation}
+The inequality follows from Lemma~\ref{lem:path}. A vertex inside
+$U$ may also cease to be queried if all its witnessing paths leave
+$U$. We will use only the savings from vertices outside $U$.
+
+\section{Choosing a deletion at one scale}\label{sec:cuts}
+A recursive call on $N$ may require several deletions.
+At a given stage let $W\subseteq N$ be the connected set in which
+we still have to choose vertices, and let $q>0$. We first describe
+how to detect a component that needs more work.
+
+\begin{definition}\label{def:critical}
+A connected set $U\subseteq W$ is \emph{critical} at scale $q$ if
+$\ell_x(U)<q/8$ for some $x\in U$. The reference set for $\ell_x$
+is $N$ throughout the call.
+\end{definition}
+
+Throughout this section suppose that
+\begin{equation}\label{eq:intersect}
+     \text{any two critical subsets of $W$ intersect.}
+\end{equation}
+For a set $S\subseteq W$ we test whether $W\setminus S$ has a
+critical component. If so, it is unique by \eqref{eq:intersect},
+and we denote it by $F(S)$. If there is none, we say that $F(S)$
+is undefined. Any two defined values of $F$ intersect. In
+particular, whenever both sides are defined,
+\begin{equation}\label{eq:nest}
+          S\subseteq T\quad\Longrightarrow\quad F(T)\subseteq F(S).
+\end{equation}
+Indeed, $F(T)$ is connected in $W\setminus S$ and meets $F(S)$.
+
+We will test only sets of cost at most $13q$. Whenever $F(S)$
+is undefined we may stop and use $S$ as the deletion. By
+\eqref{eq:loss}, for each remaining component $U$ and $x\in U$,
+\[
+                b_x(U)\le b_x(N)-q/8.
+\]
+We can test $S$ directly by finding the components and computing
+$\ell_x(U)$ for every vertex in each one.
+
+\subsection{Following the critical component in each order}
+If a critical component persists, we need a lower bound on the cost
+of searching for its vertices in $N$. We charge a total of $q$ to vertices
+chosen successively from critical components, allowing a fraction
+of the last vertex cost.
+
+\begin{construction}\label{con:prefix}
+For each order $\pi$ of positive probability start with
+$Q=\varnothing$. Test $Q$, stopping the entire construction with
+deletion $Q$ if $F(Q)$ is undefined. Otherwise take the first
+vertex $v$ of $F(Q)$ in $\pi$.
+If $c(Q)+c_v<q$, add $v$ to $Q$ and repeat the test.
+If $c(Q)+c_v\ge q$, record
+\[
+ Q_\pi=Q,\qquad
+ p^\pi_u=
+ \begin{cases}
+ c_u & u\in Q,\\
+ q-c(Q) & u=v,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+The last vertex $v$ is outside $Q_\pi$.
+\end{construction}
+
+Each repetition adds a new vertex, so the procedure terminates.
+Unless we have already obtained a deletion, for every $\pi$ in
+the support we have
+\begin{equation}\label{eq:prefix}
+ c(Q_\pi)<q,\qquad p^\pi(W)=q,\qquad
+ x\in F(Q_\pi)\ \Longrightarrow\ p^\pi(H_\pi^N(x))=q,
+\end{equation}
+where $0\le p^\pi_u\le c_u$ and $p^\pi_u=0$ outside $W$.
+Indeed, by \eqref{eq:nest}, every component visited for this
+$\pi$ contains $F(Q_\pi)$. Its first vertex is joined to $x$ by a
+path within that component. By Lemma~\ref{lem:path} each charged
+vertex belongs to $H_\pi^N(x)$. Counting only part of the last
+cost allows \eqref{eq:prefix} even if $c_v$ greatly exceeds $q$.
+
+\subsection{The minimum cost of separating two sets}
+To use \eqref{eq:prefix} at the next scale we need a single
+deletion for which every vertex in the remaining critical component
+belongs to $F(Q_\pi)$ with probability at least $3/4$. We will
+separate a tentative deletion $T$ from vertices that fail this
+condition and compare the cost of separation with the costs of
+the sets $Q_\pi$.
+
+Let $N_W[Z]$ be $Z$ together with its neighbors in $W$. For fixed
+$T\subseteq W$ and variable $B\subseteq W$ put
+\begin{equation}\label{eq:kappa}
+ Y_T(Z)=(N_W[Z]\cup T)\setminus Z,\qquad
+ \kappa_T(B)=\min_{Z\subseteq W\setminus B} c(Y_T(Z)).
+\end{equation}
+This is the minimum cost of a vertex set meeting every path in $W$
+from $T$ to $B$. One may delete endpoints, and the path of length
+zero at each vertex in $T\cap B$ must be met. Indeed, after deleting
+$Y_T(Z)$ every surviving vertex of $T$ lies in $Z$, with no way
+to leave $Z$. Conversely, after deleting any set $Y$ meeting all
+such paths, let $Z$ be the set reachable from $T\setminus Y$ in
+$W\setminus Y$. Then $Z\cap B=\varnothing$ and $Y_T(Z)\subseteq Y$.
+
+For the algorithm we compute a minimizer by one directed minimum
+cut. We replace each $v\in W$ by an arc $v^-\to v^+$ of capacity
+$c_v$ and each edge $uv$ by arcs $u^+\to v^-$ and $v^+\to u^-$.
+We join a source to each $v^-$ for $v\in T$, and each $v^+$ for
+$v\in B$ to a sink. All arcs other than the vertex arcs have
+capacity $1+c(W)$.
+A minimum cut uses only vertex arcs, since cutting all of them is
+feasible. The corresponding vertices meet every path from $T$ to $B$,
+and deleting the arcs of any such vertex set disconnects the
+terminals. Thus a minimum cut and the reachability construction
+give a minimizer in \eqref{eq:kappa}. We use the polynomial-time
+maximum flow algorithm with shortest augmenting paths and the cut
+obtained by residual reachability~\cite[Sections~10.3 and~10.6]{Erickson}.
+
+The next inequality will let us use the separate probabilities
+of excluding vertices of $B$, with no independence assumption.
+
+\begin{lemma}\label{lem:kappa}
+For every $T,B\subseteq W$ there are numbers $d_x\ge0$ for $x\in B$
+such that
+\[
+       \sum_{x\in B}d_x=\kappa_T(B),\qquad
+       \sum_{x\in L}d_x\le\kappa_T(L)\quad(L\subseteq B).
+\]
+\end{lemma}
+\begin{proof}
+Write $h(Z)=c(N_W[Z]\cup T)-c(Z)=c(Y_T(Z))$. The function $h$ is
+submodular. Indeed, $N_W[Z_1\cup Z_2]\cup T$ is the union of the
+two sets $N_W[Z_i]\cup T$, and $N_W[Z_1\cap Z_2]\cup T$ is contained
+in their intersection. Also $c$ is additive on disjoint sets.
+Taking minimizers $Z_i$ for $\kappa_T(B_i)$ gives
+\[
+\begin{aligned}
+ \kappa_T(B_1)+\kappa_T(B_2)
+   &\ge h(Z_1\cap Z_2)+h(Z_1\cup Z_2)\\
+   &\ge\kappa_T(B_1\cup B_2)+\kappa_T(B_1\cap B_2).
+\end{aligned}
+\]
+Here the intersection avoids $B_1\cup B_2$ and the union avoids
+$B_1\cap B_2$.
+
+List $B=\{x_1,\ldots,x_k\}$, let $B_i$ consist of its first $i$
+vertices, and set $d_{x_i}=\kappa_T(B_i)-\kappa_T(B_{i-1})$.
+These increments are nonnegative by \eqref{eq:kappa}, and
+$\kappa_T(\varnothing)=0$ by taking $Z=W$. When $x_i\in L$,
+submodularity applied to $B_{i-1}$ and $L\cap B_i$ gives
+\[
+       d_{x_i}\le\kappa_T(L\cap B_i)-\kappa_T(L\cap B_{i-1}).
+\]
+Summing proves both assertions.
+\end{proof}
+
+\subsection{Excluding vertices from a critical component}
+Assume that Construction~\ref{con:prefix} has produced all the
+sets $Q_\pi$. We use Lemma~\ref{lem:kappa} to enforce the required
+probabilities one vertex at a time.
+
+\begin{lemma}\label{lem:cut}
+Under \eqref{eq:intersect}, there is either
+a set $S$ with $c(S)\le13q$ for which $F(S)$ is undefined, or a
+set $R$ with $c(R)\le12q$ for which $F(R)$ is defined and
+\begin{equation}\label{eq:retain}
+     \Pr_\pi[x\in F(Q_\pi)]\ge 3/4\qquad(x\in F(R)).
+\end{equation}
+For rational data and an explicitly listed distribution we can
+find such a set in deterministic polynomial time.
+\end{lemma}
+\begin{proof}
+We test every proposed deletion and return it immediately if its
+critical component is undefined. In the rest of the proof we
+therefore suppose that every test gives a critical component.
+
+Process in any order the vertices $x\in W$ with
+$\Pr_\pi[x\notin F(Q_\pi)]>1/4$. Starting with $R=\varnothing$,
+maintain $c(R)\le12q$ and require $F(R)$ to avoid all processed
+vertices. If the next $x$ is already outside $F(R)$, keep $R$.
+Otherwise choose $Q_0$ among the sets $Q_\pi$ with
+$x\notin F(Q_0)$ and test
+\[
+                    T=R\cup Q_0,\qquad c(T)<13q.
+\]
+Let $B$ be the set processed so far, including $x$.
+By \eqref{eq:nest}, $F(T)\subseteq F(R)\cap F(Q_0)$, so $F(T)$
+avoids $B$. To return to the budget $12q$, we distinguish two
+cases.
+
+\noindent\textbf{Case 1.} $\kappa_T(B)\le12q$.
+Take a minimizer $Z$ in \eqref{eq:kappa} and test $Y=Y_T(Z)$.
+No edge of $W\setminus Y$ joins $Z$ to its complement. If $F(Y)$
+lies in $Z$, it avoids $B$. Otherwise $F(Y)$ is disjoint from $Z$
+and hence from $T$, since $T\setminus Z\subseteq Y$. It meets
+$F(T)$ by \eqref{eq:intersect} and is connected in $W\setminus T$,
+so $F(Y)\subseteq F(T)$. In either event we may replace $R$ by $Y$.
+
+\noindent\textbf{Case 2.} $\kappa_T(B)>12q$.
+With the numbers in Lemma~\ref{lem:kappa},
+\[
+ \E_\pi\kappa_T(B\setminus F(Q_\pi))
+   \ge \sum_{x\in B}d_x\Pr_\pi[x\notin F(Q_\pi)]
+   \ge \tfrac14\kappa_T(B)>3q.
+\]
+For each $Q=Q_\pi$ we can take $Z=F(Q)$ in \eqref{eq:kappa} with
+$B\setminus F(Q)$ in place of $B$. Every neighbor of $F(Q)$
+outside $F(Q)$ in $W$ belongs to $Q$. Thus
+\[
+     \kappa_T(B\setminus F(Q))\le c(Q)+c(T\setminus F(Q)).
+\]
+Since $c(Q)<q$, some $Q$ satisfies $c(T\setminus F(Q))>2q$.
+We find one by scanning the list of orders. Test
+\[
+              R'=Q\cup(T\cap F(Q)).
+\]
+Its cost is less than $q+13q-2q=12q$. By \eqref{eq:nest},
+$F(R')\subseteq F(Q)$, and therefore $F(R')$ avoids $T$.
+Since it meets $F(T)$, it lies in $F(T)$. We may replace $R$ by
+$R'$.
+
+Each update uses at most one minimum cut and a constant number
+of scans of the support and tests. At the end $F(R)$ avoids every
+vertex that would violate \eqref{eq:retain}.
+\end{proof}
+
+\section{Combining the scales}\label{sec:scales}
+We now specify the order of all vertices in a call on $N$.
+After a deletion we start new calls in each component where the
+savings in \eqref{eq:loss} are at least $q/8$. If one critical
+component remains, we continue there with the same reference set
+$N$ and twice the scale.
+
+\begin{construction}\label{con:order}
+In each connected component of $G$ start a call with that component
+as $N$. Within any call start with $W=N$ and $q=\min_{v\in N}c_v$.
+Use Construction~\ref{con:prefix} and, if needed,
+Lemma~\ref{lem:cut}.
+\begin{itemize}
+\item If the test of some $S$ gives no critical component, list $S$
+first. Follow it by the orders from new calls on all components of
+$W\setminus S$, and end the present call.
+\item Otherwise list the set $R$ of Lemma~\ref{lem:cut} first.
+Use new calls on all components of $W\setminus R$ other than
+$F(R)$. For $F(R)$ continue the present call with $W=F(R)$ and
+scale $2q$.
+\end{itemize}
+We concatenate the orders on distinct components. All choices
+within a deletion, between components and among eligible vertices
+or orders can be resolved by fixed input orderings.
+\end{construction}
+
+We verify \eqref{eq:intersect} at the initial scale and use
+\eqref{eq:retain} to preserve it when we double the scale.
+
+\begin{lemma}\label{lem:scales}
+In every call, \eqref{eq:intersect} holds at each scale reached.
+If we continue in $F(R)$ from scale $q$ to scale $2q$, then
+\begin{equation}\label{eq:survive}
+               b_x(N)\ge 3q/4\qquad(x\in F(R)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the initial scale the first vertex of $N$ in $\pi$ has cost
+at least $q$ and is queried for every target of $N$. Of any two
+disjoint connected subsets of $N$, one misses this vertex with
+probability at least $1/2$. Every target $x$ in that set $U$ has
+$\ell_x(U)\ge q/2$, so $U$ is not critical.
+
+Suppose we continue in $F(R)$ and let $x\in F(R)$. By
+\eqref{eq:prefix} and \eqref{eq:retain},
+\[
+       b_x(N)\ge \E_\pi p^\pi(H_\pi^N(x))\ge 3q/4.
+\]
+Now take two disjoint connected subsets of $F(R)$. Since
+$p^\pi(W)=q$, one of them, say $U$, satisfies
+$\E_\pi p^\pi(U)\le q/2$. For every $x\in U$ we have
+\[
+  \ell_x(U)\ge
+   \E_\pi p^\pi(H_\pi^N(x))-\E_\pi p^\pi(U)
+       \ge 3q/4-q/2=(2q)/8.
+\]
+Hence $U$ is not critical at the next scale.
+\end{proof}
+
+We can now bound the number of scales and the cost paid on the
+way to each recursive call.
+
+\begin{proof}[Proof of Theorem~\ref{thm:round}]
+Since $b_x(N)\le c(N)$, by \eqref{eq:survive} the number of scales
+in a call is
+\[
+             O\left(\log\frac{2c(N)}{\min_{v\in N}c_v}\right).
+\]
+This also bounds the number of steps when $R$ is empty.
+Each component $U$ passed to a new call is noncritical at the
+current scale. It is a proper subset of $N$, since
+$\ell_x(N)=0$ for every $x\in N$. Hence the recursion terminates.
+
+We prove by induction on $|N|$ that the order constructed in $N$
+costs at most $200b_x(N)$ for each $x\in N$. When we reach scale
+$q$, the total cost of deletions in the same call at earlier
+scales is less than $12q$, by geometric summation. At scale $q$
+we delete vertices of total cost at most $13q$. Once two components
+are separated, queries in one have no cost for targets in the other.
+
+If $x$ belongs to a component $U$ passed to a new call at scale
+$q$, the cost for $x$ in $N$ is therefore at most
+\[
+       25q+200b_x(U)
+       \le 25q+200(b_x(N)-q/8)=200b_x(N),
+\]
+by induction and \eqref{eq:loss}. If $x$ is itself deleted at
+scale $q$, its cost is at most $25q$. At the initial scale
+$b_x(N)\ge c_x\ge q$, and at any later scale
+$b_x(N)\ge 3q/8$ by \eqref{eq:survive} at scale $q/2$.
+Both suffice. Applying the bound in the initial components proves
+\eqref{eq:round}.
+
+Each call deletes at least one vertex outside its recursive calls.
+Indeed, without a deletion the connected set $N$ would remain
+critical at every scale, contradicting termination. Thus there are
+at most $n$ calls. At each scale Construction~\ref{con:prefix}
+uses at most $n+1$ tests per input order, and Lemma~\ref{lem:cut}
+uses at most $n$ updates. We compute query sets by graph traversal.
+Multiplying costs and probabilities by their respective common
+denominators allows all sums and comparisons to use integers,
+keeping track of the probability denominator. These denominators
+have bit lengths at most the sums of the input bit lengths.
+Both the number of scales and the bit lengths of the capacities
+in the cut construction are polynomial in the input length.
+This proves the running time claim.
+\end{proof}
+
+\section{Minimizing the maximum by reweighting targets}\label{sec:weights}
+Theorem~\ref{thm:round} applies to any explicit distribution.
+To control the maximum cost we now construct a uniform distribution
+on a list of $n^2$ orders. We use a multiplicative weights update
+as in~\cite[Section~2]{AHK}, increasing a target's weight according
+to its search cost. We give the estimates for this choice of update.
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduce}]
+Put $C=c(V)$ and $t=n^2$. We have
+\begin{equation}\label{eq:width}
+      C\le nD,\qquad 0<a_\pi(x)\le C.
+\end{equation}
+Indeed $D\ge\max_x c_x$ because each target must be queried.
+Starting with $w_{1,x}=1$, in round $j$ obtain an order $\pi_j$
+satisfying \eqref{eq:oracle} for $w_j$. Put
+\[
+   a_{j,x}=a_{\pi_j}(x),\qquad
+   w_{j+1,x}=w_{j,x}(1+a_{j,x}/C)
+                   \quad(1\le j\le t).
+\]
+Writing $M_j=\sum_x w_{j,x}$ and comparing with an order of
+maximum cost $D$, we get
+\[
+   \sum_x w_{j,x}a_{j,x}\le \alpha\OPT(w_j)\le\alpha D M_j,
+   \qquad M_{j+1}\le(1+\alpha D/C)M_j .
+\]
+For $0\le u\le1$ we have $\log(1+u)\ge u/2$, and for all
+$u\ge0$ we have $\log(1+u)\le u$. Since $M_1=n$, for each target
+$x$ we obtain
+\[
+ \frac{1}{2C}\sum_{j=1}^t a_{j,x}
+   \le\log w_{t+1,x}
+   \le\log M_{t+1}
+   \le\log n+t\alpha D/C .
+\]
+By \eqref{eq:width} and $\log n\le n$,
+\[
+       \frac1t\sum_{j=1}^t a_{j,x}
+        \le 2\alpha D+\frac{2C\log n}{n^2}\le 2(\alpha+1)D .
+\]
+Applying Theorem~\ref{thm:round} to the uniform distribution on the
+list, counting repetitions, and then Proposition~\ref{prop:forest}
+gives the claimed forest.
+
+Scaling all costs by a common denominator preserves $a_{j,x}/C$.
+With integer costs the weight after $j$ updates has denominator
+$C^j$ and numerator at most $(2C)^j$ before reduction. Thus even
+the last oracle input has polynomial bit length. Neither $D$ nor
+$\alpha$ is needed by the algorithm.
+\end{proof}
+
+A randomized oracle need only satisfy \eqref{eq:oracle} with
+probability at least $2/3$ on each fixed input. In each round
+we can use independent trials and retain the valid order of least
+weighted cost, using an arbitrary order if all trials are invalid.
+For $0<\delta<1$, with
+$\lceil\log(n^2/\delta)/\log 3\rceil$ trials the conditional
+probability of failure in that round, given all earlier outcomes,
+is at most $\delta/n^2$. A union bound gives success probability
+at least $1-\delta$ using $O(n^2\log(2n/\delta))$ oracle calls.
+
+\section{A weighted sum oracle from vertex separators}\label{sec:separators}
+To apply Theorem~\ref{thm:reduce}, we need an order satisfying
+\eqref{eq:oracle} for arbitrary positive rational $c$ and $w$. Szyfelbein
+reduces this problem to minimum ratio vertex cut
+in~\cite[Theorem~4]{Szy} and~\cite[Theorem~4.2]{SzyLong}.
+We first give a comparison with a balanced separator that suffices
+for the same recursion. We then show how to obtain this comparison
+with a specified success probability using only polynomially bounded
+integer costs in the separator algorithm.
+
+\subsection{Charging the queries of a separator}
+In a connected set $W$ write $m=w(W)$. A vertex separator is a
+partition $W=A\sqcup B\sqcup S$ with no edge between $A$ and $B$.
+We allow empty sides and require $S\ne\varnothing$. Put
+\[
+  \rho_W(A,B,S)=\frac{c(S)}{w(A\cup S)w(B\cup S)},\qquad
+  K(W)=\min_Y c(Y),
+\]
+where the minimum is over sets $Y\subseteq W$ such that every
+component of $W\setminus Y$ has weight at most $m/2$.
+
+Feige, Hajiaghayi and Lee
+\cite[Theorem~3.12 in the author's copy]{FHL} give a polynomial-time
+$O(\sqrt{\log |W|})$-approximation to the minimum of $\rho_W$ for
+$|W|\ge2$. In their notation the capacity function $\pi_1$ is $c$
+and the demand weights $\pi_2$ are $w$, so the support of $\pi_2$
+is $W$. They allow a side of weight zero. In a connected graph,
+a separator of finite ratio must have $S\ne\varnothing$.
+
+We will use the following elementary grouping twice. If the
+components of $W\setminus Y$ each have weight at most $2m/3$, we
+can group them into two sides with
+\begin{equation}\label{eq:group}
+         w(A),w(B)\le 2m/3,\qquad
+         \rho_W(A,B,Y)\le 9 c(Y)/m^2.
+\end{equation}
+If their total weight is at most $2m/3$, one side can be empty.
+Otherwise use any component of weight at least $m/3$ as one side,
+if such a component exists. If all are smaller, accumulate components
+until their weight first reaches $m/3$. In each case both factors
+in the denominator are at least $m/3$. In particular, taking $Y$
+attaining $K(W)$ gives $\min \rho_W\le 9K(W)/m^2$.
+
+The following argument uses the contribution of a query in an
+optimal decision tree as in~\cite[Lemma~1]{Szy}. We compare each
+separator directly with those contributions along a nested sequence
+of recursive calls.
+
+\begin{lemma}\label{lem:charge}
+Starting in each connected component, construct an order recursively.
+In a call on $W$, list a separator $S$ first in arbitrary order and
+recurse on the components of $W\setminus S$. Suppose that the
+separator in each call satisfies
+\begin{equation}\label{eq:compare}
+        \rho_W(A,B,S)\le f\,K(W)/w(W)^2
+\end{equation}
+for some common $f\ge1$. The resulting order has weighted cost at
+most $2f\,\OPT(w)$.
+\end{lemma}
+\begin{proof}
+Fix an optimal order $\pi^*$ for the weighted sum and put
+\[
+ d_v=\sum_{x:\,v\in H_{\pi^*}(x)}w_x,\qquad
+ \OPT(w)=\sum_{v\in V}c_v d_v .
+\]
+For a call on $W$ put $m=w(W)$ and $Y=\{v\in W:d_v\ge m/2\}$.
+In every component $U$ of $W\setminus Y$ the first vertex $v$
+in $\pi^*$ belongs to $H_{\pi^*}(x)$ for every $x\in U$, by
+Lemma~\ref{lem:path}. Thus $w(U)\le d_v<m/2$ and $K(W)\le c(Y)$.
+
+Order the two sides so that $w(A)\ge w(B)$. Only targets in $W$
+can incur queries in $S$. By \eqref{eq:compare} the weighted cost
+of these queries is at most
+\[
+     m c(S)
+       \le f\,\frac{w(A\cup S)w(B\cup S)}{m}c(Y)
+       \le f\,(m-w(A))\sum_{v\in Y}c_v .
+\]
+For each fixed $v$ the calls with $v\in Y$ are nested. At the
+first such call $m\le2d_v$. Each subsequent call in this sequence
+is contained in one of the two sides of its predecessor, so its
+weight is at most $w(A)$ for that predecessor. Hence the sum of
+$m-w(A)$ over these calls is at most $2d_v$ by telescoping.
+Summing over $v$ proves the bound.
+\end{proof}
+
+In particular, an $s$-approximation for the minimum of $\rho_W$
+in every call satisfies \eqref{eq:compare} with $f=9s$ by
+\eqref{eq:group}. We thus obtain an $18s$-approximation for the
+weighted sum, recovering the dependence on $s$ in
+\cite[Theorem~4]{Szy}.
+
+\subsection{Simulating target weights by pendant vertices}
+It remains to obtain \eqref{eq:compare} with
+$f=O(\sqrt{\log(2n)})$ and controlled failure probability.
+We use the following specialization of
+Kolmogorov and Spalding-Jamieson~\cite[Theorem~1]{KSJ}, with
+balance parameter $1/3$ and a fixed positive constant for their
+running time parameter $\varepsilon$.
+
+On a graph with $N$ vertices and polynomially bounded nonnegative
+integer costs on vertices and edges, partition the vertices into
+$A',B',S'$. The cost of the partition is the cost of $S'$ plus
+the cost of the edges from $A'$ to $B'$. Let $L$ be the minimum
+such cost subject to $|A'|,|B'|\le 2N/3$. Their randomized
+polynomial-time algorithm returns, with high probability, a
+partition with
+\begin{equation}\label{eq:ksj}
+     |A'|,|B'|\le (1-\beta)N,\qquad
+     \text{cost}\le K_0\sqrt{\log N}\,L
+\end{equation}
+for absolute constants $\beta>0$ and $K_0$. We use only a success
+probability of at least $2/3$ for sufficiently large $N$.
+
+We encode target weights by numbers of vertices. To keep the costs
+of the auxiliary graph small we try each possible value of the
+largest cost in a minimum balanced separator.
+
+\begin{proposition}\label{prop:sep}
+For an $n$-vertex graph and positive rational $c,w$, one can
+construct in randomized polynomial time an order of weighted cost
+$O(\sqrt{\log(2n)})\,\OPT(w)$ with probability at least $2/3$.
+\end{proposition}
+\begin{proof}
+We give the construction in a connected set $W$ with $m=w(W)$,
+then verify \eqref{eq:compare} and bound the failure probability
+over the recursion. Here $n$ always refers to the original graph.
+We handle a singleton by taking $S=W$.
+
+\noindent\textbf{Step 1. Construct candidate separators.}
+We include one deterministic candidate by removing vertices in
+order of nondecreasing $c_v$ until all remaining components have
+weight at most $m/2$. We group them as in \eqref{eq:group}.
+If $Y$ attains $K(W)$ and
+$H=\max_{v\in Y}c_v$, this procedure stops by the time all vertices
+of cost at most $H$ have been removed. Its cost is therefore at
+most $nH\le nK(W)$ and its ratio is at most $9nK(W)/m^2$.
+
+For the random candidates, we form a star for each $v\in W$
+with center $v$ and
+\[
+             k_v=\left\lceil n^2w_v/m\right\rceil
+\]
+vertices including its center. We retain the original edges
+between centers. The number of vertices is
+$N=\sum_{v\in W}k_v$, with $n^2\le N\le n^2+n$.
+For each guess $h\in\{c_v:v\in W\}$ we assign to each center the cost
+\[
+             \bar c_v=\min\{n^6,\lceil n c_v/h\rceil\}.
+\]
+Every new pendant vertex and every edge has cost $n^6$. All these
+costs are at most $N^3$. We run $\lceil\log(3n)/\log 3\rceil$
+independent trials of the algorithm for \eqref{eq:ksj} at each
+guess. Whenever a trial gives a partition that deletes no edge
+or new vertex, we restrict its parts to the centers and include
+the resulting separator as a candidate if $S\ne\varnothing$.
+We use the candidate minimizing $\rho_W$, computed with the
+original $c$ and $w$.
+
+\noindent\textbf{Step 2. Bound the ratio for the guess $h=H$.}
+On removing the centers in $Y$, every remaining component is
+either a single new vertex or the union of the stars over some
+component $U$ of $W\setminus Y$. Such a union has size
+\[
+             \sum_{v\in U}k_v\le n^2/2+n\le 2N/3
+                    \qquad(n\ge6).
+\]
+By \eqref{eq:group} with unit weights we can group the components
+into two sides of size at most $2N/3$. Hence
+\begin{equation}\label{eq:guess}
+      L\le \bar c(Y)\le n K(W)/H+n
+             \le 2n K(W)/H\le 2n^2 .
+\end{equation}
+The last two inequalities use $H\le K(W)\le nH$.
+
+For all sufficiently large $n$, on success in \eqref{eq:ksj}
+the cost is strictly below $n^6$ by \eqref{eq:guess}. No edge or
+new vertex is deleted, and the cap $n^6$ is inactive at the deleted
+centers. At least one center is deleted by connectivity and
+balance. For the projected separator we obtain
+\[
+      c(S)\le (H/n)\bar c(S)
+            \le 2K_0\sqrt{\log N}\,K(W).
+\]
+The stars of centers in $A$ lie entirely in $A'$, and likewise
+for $B$. In particular
+\[
+       w(A)\le \frac{m}{n^2}|A'|
+        \le m(1-\beta)(1+1/n)\le m(1-\beta/2)
+\]
+for sufficiently large $n$, and the same holds for $w(B)$.
+Both factors in the denominator of $\rho_W$ are therefore at least
+$\beta m/2$. This proves \eqref{eq:compare} with
+$f=O(\sqrt{\log(2n)})$ for the candidate of least ratio.
+For bounded $n$ the deterministic candidate suffices after increasing
+the absolute constant. The algorithm needs no cutoff or knowledge
+of $\beta$ or $K_0$.
+
+\noindent\textbf{Step 3. Bound the probability of failure.}
+Conditional on the preceding calls, for sufficiently large $n$
+the probability that every trial for $H$ fails in the current call
+is at most $3^{-\lceil\log(3n)/\log 3\rceil}\le 1/(3n)$.
+Each call removes at least one vertex, so there are at most $n$
+calls. With probability at least $2/3$, \eqref{eq:compare} holds
+throughout, and Lemma~\ref{lem:charge} gives the claimed bound.
+There are at most $n$ guesses per call and all auxiliary graphs
+and rational calculations have polynomial size.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:td}]
+Use Proposition~\ref{prop:sep} as the oracle in
+Theorem~\ref{thm:reduce} with the amplification of
+Section~\ref{sec:weights} and $\delta=1/3$.
+\end{proof}
+
+\section*{Formalization}
+In the Lean formalization, an order is an injective function
+$r\colon V\to\mathbb N$, with lower ranks first. The cost for $x$
+is the sum of $c_v$ over vertices $v$ reachable from $x$ in the
+subgraph induced by $\{u:r(u)\ge r(v)\}$, as in
+Lemma~\ref{lem:path}. The theorem \texttt{component\_search}
+proves the existence assertion of Theorem~\ref{thm:round} in this
+model, with positive real costs and a finite distribution. Input
+ranks may even have ties, in which case every vertex satisfying
+the reachability condition counts. The output ranks are distinct.
+
+For $\alpha\ge1$ and any list of $n^2$ replies satisfying
+\eqref{eq:oracle} at the successive weights in
+Section~\ref{sec:weights},
+\texttt{round\_transcript} proves that one order satisfies both
+\eqref{eq:round} for the uniform distribution on the list and the
+$400(\alpha+1)D$ bound for every target.
+
+The theorem \texttt{forest\_iff} equates the depth bound in the
+ancestor-set description of forests with the bound on the maximum
+search cost in the rank model. For a recursive splitting order,
+\texttt{Dissection.answer} proves Lemma~\ref{lem:charge} from a
+certificate of the ratio inequalities. The certificate allows a
+disconnected side to be separated into components at zero cost.
+Theorem \texttt{separator\_transfer} applies the bound directly to a
+transcript carrying such certificates.
+
+The operational interpretation of queries, the implementations,
+the running times, the probability estimates and the application
+of the separator result~\cite[Theorem~1]{KSJ} in
+Corollary~\ref{cor:td} are outside the formalization.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out the mathematical exploration, developed
+the arguments, wrote the manuscript and implemented the Lean proofs
+and finite checks under the author's direction.
+No human has verified the results or their correspondence with the
+formal statements. The literature search does not establish priority.
+
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

@@ -200,3 +200,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/021-helly-gap/paper.pdf)
 Given the two shortest distances in each labeled triple, accurate within a factor $Q$, one estimator recovers the metric within the sharp factor $\sqrt{Q^6+Q^2}$ for all $Q\ge1$ and $n\ge5$. A truncation is exactly recoverable at $Q=1$. Its optimal error, modulus of continuity and sampling cost change at the same threshold.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/022-triple-reports/paper.pdf) · [Lean](lean/AutonomousMath/TripleReports/) · [Checks](computational/022-triple-reports/) · [日本語](research_notes/022-triple-reports/) · [Citation](preprints/022-triple-reports/CITATION.cff)
+
+## 023 · Component search and weighted treedepth
+
+[Derandomizing Component Search and Approximating Weighted Treedepth](preprints/023-component-search/)
+
+One order costs at most 200 times the expected cost of any distribution on search orders, for every target simultaneously. This transfers weighted-average approximations to weighted treedepth. With a randomized separator algorithm the paper obtains an $O(\sqrt{\log(2n)})$ approximation with probability at least $2/3$.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/023-component-search/paper.pdf) · [Lean](lean/AutonomousMath/HubLabels/) · [Checks](computational/023-component-search/) · [日本語](research_notes/023-component-search/) · [Citation](preprints/023-component-search/CITATION.cff)

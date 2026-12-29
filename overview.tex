@@ -167,8 +167,18 @@ knows $Q$ can do strictly better at high noise than any estimator
 exact at $Q=1$. The transition also determines when an optimal
 fixed sample can omit a triple.
 
+\clearpage
+\section*{023 \quad Searching for a vertex in a graph}
+A query either finds the target or reveals its component after the
+queried vertex is removed. We construct one search order whose cost
+at each target is at most 200 times the expected cost of a given
+distribution. This converts weighted-average guarantees to bounds
+on the maximum cost. Using a randomized separator algorithm gives
+an $O(\sqrt{\log(2n)})$ approximation to weighted treedepth with
+success probability at least $2/3$.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--022. Lean 4.36.0 checked the formal statements of 001--002 and 006--022.
+OpenAI Codex researched and wrote papers 006--015 and 017--023. Lean 4.36.0 checked the formal statements of 001--002 and 006--023.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}

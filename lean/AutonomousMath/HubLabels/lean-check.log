@@ -1,0 +1,97 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'HubLabels.meanCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.GoodOrder.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.loss_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.loss_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Dissection.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Dissection.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.replies_of_splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.separator_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reachCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reachCost_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reachCost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reachCost_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reachCost_submodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reachCost_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reachCost_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.roundCuts_of_nbr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.price_le_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.exists_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.transcript_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reply_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.transcript_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.mem_anc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.threshold_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.ancestor_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.ancestor_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.order_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.forest_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.forest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.hood_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.sub_hood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.hood_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.hood_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Piece.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Together.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Together.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.hubs_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.refine_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.follow_in_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.delete_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.pieces_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Split.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Split.local_hubs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Split.side_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Split.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.price_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Split.save' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.prefixCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.hubs_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.hubs_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Route.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Route.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Route.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Route.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Route.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.ClosedIn.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Piece.nest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Piece.eq_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.exists_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.retainedLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.initialLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.submodular_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.roundCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.Separated.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.price_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.scale_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.scale_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.connected_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.component_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.round_transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.demand_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.total_demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.run_replies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HubLabels.reply_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed HubLabels.Budget
+Replayed HubLabels.Charge
+Replayed HubLabels.Cut
+Replayed HubLabels.Depth
+Replayed HubLabels.Forest
+Replayed HubLabels.Hood
+Replayed HubLabels.Join
+Replayed HubLabels.Main
+Replayed HubLabels.Pay
+Replayed HubLabels.Potential
+Replayed HubLabels.Prefix
+Replayed HubLabels.Price
+Replayed HubLabels.Region
+Replayed HubLabels.Retain
+Replayed HubLabels.Round
+Replayed HubLabels.Scale
+Replayed HubLabels.Scales
+Replayed HubLabels.Search
+Replayed HubLabels.Separator
+Replayed HubLabels.Weights
+20 modules with kernel replay, 75 axiom reports PASS

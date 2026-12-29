@@ -28,10 +28,11 @@
 | 020 · 連結成分の近似に必要な関係式の数と係数体 | [PDF](preprints/020-component-costs/paper.pdf) | [解説](research_notes/020-component-costs/) | [CITATION.cff](preprints/020-component-costs/CITATION.cff) |
 | 021 · グラフの球の共通部分と Helly ギャップ | [PDF](preprints/021-helly-gap/paper.pdf) | [解説](research_notes/021-helly-gap/) | [CITATION.cff](preprints/021-helly-gap/CITATION.cff) |
 | 022 · 三点の合併時刻からの距離復元 | [PDF](preprints/022-triple-reports/paper.pdf) | [解説](research_notes/022-triple-reports/) | [CITATION.cff](preprints/022-triple-reports/CITATION.cff) |
+| 023 · グラフ上の探索と重み付き木深度 | [PDF](preprints/023-component-search/paper.pdf) | [解説](research_notes/023-component-search/) | [CITATION.cff](preprints/023-component-search/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜022 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜023 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -53,13 +54,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011、013、016〜022 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜022 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016〜023 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜023 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜022 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜023 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -80,6 +81,7 @@ python verify.py 001 --lean /path/to/lean
 | [020](preprints/020-component-costs/) | 定理1.1の距離条件、定理1.2の費用差と系7.1の表現次元を確認する。定理1.4で極限値を標数で分類する部分は論文で証明した。 |
 | [021](preprints/021-helly-gap/) | 整数半径の二つの規模評価と反例、例外が一球の場合の比較を検証。VC 次元とマイナー除外による評価は論文に証明を掲載。 |
 | [022](preprints/022-triple-reports/) | 最適な復元倍率、誤差の上限が未知の場合、連続性と観測数を検証。有限アルゴリズムと計算量は論文に証明を掲載。 |
+| [023](preprints/023-component-search/) | 全頂点同時の費用保証、消去森との同値、重み更新と分離集合による近似率の移行を検証。計算量と外部定理に基づくランダム化近似は論文中の証明。 |
 
 ## 研究を追加・改訂する
 
