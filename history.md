@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [032](preprints/032-metric-completions/) on the stability of metric completions. The paper gives a formula for the Hausdorff distance and sharp bounds for errors on an observation graph. This GitHub preprint has no DOI.
+
 Added [031](preprints/031-steiner-forests/) on estimating Steiner forest costs from minimum spanning trees at several thresholds. The proofs give matching orders for the upper and lower bounds on uncertainty. This GitHub preprint has no DOI.
 
 Added [030](preprints/030-average-hyperbolicity/) on the sharp square root estimate for average hyperbolicity. The finite proofs include a bound on the size of the hierarchy and examples showing sharpness of the exponent. This GitHub preprint has no DOI.

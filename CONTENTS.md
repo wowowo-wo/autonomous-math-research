@@ -272,3 +272,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/030-average-hyperbolicit
 Given the length of every demand and a minimum spanning tree on the endpoints of demands at least as long as each threshold, the greatest ratio of compatible optimal costs is of order log n / log log n. Even a perfect matching with a unique tree at each level can realize this uncertainty. The upper bound gives a nearly linear randomized estimator in the distance query model.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/031-steiner-forests/paper.pdf) · [Lean](lean/AutonomousMath/LevelTrees/) · [Checks](computational/031-steiner-forests/) · [日本語](research_notes/031-steiner-forests/) · [Citation](preprints/031-steiner-forests/CITATION.cff)
+
+## 032 · Stability of metric completions
+
+[Stability of Metric Completions from Interval Data](preprints/032-metric-completions/)
+
+The Hausdorff distance between two families of metric completions equals the largest change in a coordinatewise infimum or supremum. On a finite graph the sharp amplification factor is the length of a longest induced path for exact data and of a longest simple path for intervals. A minimax estimate can satisfy every observation without increasing its error.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/032-metric-completions/paper.pdf) · [Lean](lean/AutonomousMath/CompletionSets/) · [Checks](computational/032-metric-completions/) · [日本語](research_notes/032-metric-completions/) · [Citation](preprints/032-metric-completions/CITATION.cff)

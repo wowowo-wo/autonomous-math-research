@@ -1,0 +1,965 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Stability of Metric Completions from Interval Data}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\dGH}{d_{\mathrm{GH}}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ex}{exc}
+\DeclareMathOperator{\dis}{dis}
+\numberwithin{equation}{section}
+\title{Stability of Metric Completions\\from Interval Data}
+\author{Ryo Fukano}
+\date{Research note 032 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose we know intervals for some distances on a labeled set.
+How far does the set of all completing metrics move when the
+observations change? We prove that its Hausdorff distance in the
+sup norm equals the largest change in a coordinatewise infimum or
+supremum of the completions. A single metric realizes all the required
+error bounds, even when the lower envelope violates the triangle
+inequality. We give the greatest nearest completion and characterize
+the weights for which the same distance formula holds. We also
+determine the sharp Lipschitz constant in terms of the observation
+graph. On a finite graph this is the length of a longest induced path
+for exact data and of a longest simple path for interval data.
+Finally, a minimax estimate can itself satisfy the observations
+without any increase in radius.
+\end{abstract}
+
+\section{Introduction}
+
+Consider three points with $d(1,2)=1$ and both other distances
+at most one. Either free distance can be arbitrarily small, but their sum
+is at least one. Thus the table of infima is
+not a metric. It is less clear whether the infima and suprema can
+nevertheless tell us how close a given metric is to satisfying all
+the observations at once.
+
+Let $X$ be a nonempty set. By a \emph{completion family} we mean
+the nonempty set $\F$ of all metrics on $X$ satisfying given closed
+interval constraints on individual pairs. Some pairs may be
+unconstrained. We write
+\begin{equation}\label{eq:env}
+ L_{\F}(x,y)=\inf_{q\in\F}q(x,y),\qquad
+ U_{\F}(x,y)=\sup_{q\in\F}q(x,y).
+\end{equation}
+These are the exact envelopes. An input interval may be wider than
+the interval between these two numbers. We allow infinite $X$ and
+assume for now that each $U_{\F}(x,y)$ is finite. This holds, for
+example, if the pairs with finite upper bounds form a connected
+graph.
+
+We use the sup distance $\norm{d-q}=\sup_{x,y}|d(x,y)-q(x,y)|$,
+which may be infinite. Write $\dist(d,\F)=\inf_{q\in\F}\norm{d-q}$.
+The directed excess $\ex(\F,\G)$ is the supremum of $\dist(d,\G)$
+over $d\in\F$, and $\dH(\F,\G)$ is the larger of the two directed
+excesses.
+
+\begin{theorem}\label{th:main}
+Let $\F,\G$ be completion families on the same set, with pointwise
+finite upper envelopes. For every metric $d$,
+\begin{equation}\label{eq:point}
+ \dist(d,\F)=\sup_{x,y\in X}
+ \max\{0,L_{\F}(x,y)-d(x,y),d(x,y)-U_{\F}(x,y)\}.
+\end{equation}
+At finite distance there is a greatest nearest completion, and
+this choice is $2$-Lipschitz in $d$. Moreover,
+\begin{equation}\label{eq:haus}
+ \dH(\F,\G)=
+ \max\bigl\{\norm{L_{\F}-L_{\G}},\norm{U_{\F}-U_{\G}}\bigr\}.
+\end{equation}
+The two families may be specified on different observation graphs.
+\end{theorem}
+
+A nearest completion in \eqref{eq:point} is a member of $\F$ at the
+indicated distance. Greatest refers to pointwise order.
+For an arbitrary table $d$ the right side of \eqref{eq:point}
+is a lower bound. Equality uses the triangle inequalities for $d$. We prove more generally that
+one can use error bounds $c_x+c_y$ with a separate nonnegative
+allowance at each point, subject to a separation condition on
+infinite sets. A formula with at most one shortcut gives
+the greatest completion within these bounds. At a prescribed
+uniform error $r$ this formula is $1$-Lipschitz on the closed
+$r$-neighborhood of the family.
+
+The distinction between the envelopes in \eqref{eq:haus} and
+the original observations matters even for exact data. On a path
+of $m$ unit edges, increasing each length by $\epsilon$ increases
+the greatest distance between the endpoints by $m\epsilon$.
+An exact observation between the endpoints limits this change to
+$\epsilon$ if all readings change by at most $\epsilon$.
+
+\paragraph{Perturbing the observations.}
+Let $H\subseteq E\subseteq\binom X2$. We observe a closed interval
+$[\ell_e,u_e]$ on each edge of $E$, with
+$0\le\ell_e\le u_e<\infty$ and $u_e>0$. On an edge in $H$ we
+require $\ell_e=u_e$. Elsewhere in $E$ we allow arbitrary such
+intervals, including singletons. The values on $H$ may change from
+one data set to the other. Write $\D$ for a data set and $\F(\D)$
+for its completion family. We compare only feasible data, so the
+families are nonempty.
+
+An $E$-path will mean a finite simple path in $(X,E)$.
+For fixed $\delta_e\ge0$ let
+\begin{equation}\label{eq:pathconstant}
+ K(\delta)=\sup_P\sum_{e\in P}\delta_e,
+\end{equation}
+where $P$ ranges over $E$-paths with no $H$-edge between
+nonconsecutive vertices. In particular, this excludes an $H$-edge
+joining the endpoints of a path of length at least two. We include
+the empty path with sum zero.
+
+\begin{theorem}\label{th:condition}
+For fixed $X,E,H,\delta$, the supremum of
+$\dH(\F(\D),\F(\D'))$ over all feasible data sets on this pattern
+with
+\[
+    \max\{|\ell_e-\ell'_e|,|u_e-u'_e|\}\le\delta_e
+    \qquad(e\in E)
+\]
+is $K(\delta)$. No connectivity assumption is required. When
+$(X,E)$ is connected, the supremum of
+$\norm{U_{\F(\D)}-U_{\F(\D')}}$ is also $K(\delta)$.
+\end{theorem}
+
+For unit $\delta_e$ this is the sharp Lipschitz constant for
+the map from the interval endpoints in the sup norm to the family
+of completions in Hausdorff distance. Indeed, $K$ is homogeneous,
+so the upper bound follows by taking all $\delta_e$ equal to the
+finite sup distance between the input tables. On a finite graph it is the
+number of edges in a longest induced path when $H=E$, and in a
+longest simple path when $H=\varnothing$. On a complete graph with
+$n\ge2$ vertices these numbers are $1$ and $n-1$.
+For finite sets we also characterize the simultaneous bounds
+on individual distances that hold for all such perturbations.
+
+\paragraph{Related work.}
+For finite connected graphs with exact data, Gu\'enoche, Leclerc and
+Makarenkov \cite[Proposition~2.1]{GLM} state the criterion for
+completion by minimum path lengths. Dovgoshey, Martio and Vuorinen
+\cite[Theorem~2.2 and Proposition~3.3]{DMV} treat arbitrary graphs
+and pseudometrics, including the cycle criterion and the greatest
+extension on a connected graph. Petrov \cite[Theorem~2.1 and
+(2.10)]{Petrov} characterizes uniqueness by paths.
+Banakh and Majer \cite[pp.~2--3 and Proposition~3.1]{BM} give the
+lower bound for a missing entry and show how to prescribe any value
+between its bounds for a graph pseudometric.
+
+For finite interval data, the cycle test and the construction by
+upper path lengths occur in Bandyapadhyay et al.\
+\cite[Lemma~2.4]{BLS}. Fan \cite[Lemma~5]{Fan} gives path
+inequalities for the feasible error bounds in a repair of a
+partially specified table. For a partial table with $h$ missing pairs and
+no violated triangle on specified entries, Fan
+\cite[Theorem~3]{Fan} obtains a pseudometric completion after
+increasing at most $5.174h$ specified entries. In Theorem~\ref{th:condition} we quantify over two feasible
+data sets and every metric realizing the first one. In the
+terminology of \cite[(4)--(5)]{Camacho} the uniform Lipschitz
+constant is a Hoffman constant for a set-valued map.
+
+Metric nearness concerns the correction of a given dissimilarity
+matrix. Brickell et al.\ \cite[(2.8)--(2.9) and Lemma~4.1]{BDST}
+treat the maximum absolute change and give a greatest solution
+when only decreases are permitted. Tang, Jiang and Wang
+\cite[(1.1)]{Tang} study weighted norms. In our problem the
+input to the nearest-point map is already a metric, and the
+target consists of all metrics satisfying the observations.
+We ask when the coordinatewise distances to the exact intervals
+give the full distance to this target.
+
+\paragraph{Organization.}
+Section~\ref{sec:projection} proves Theorem~\ref{th:main} and gives
+a way to compute the envelopes. In Section~\ref{sec:weights} we
+characterize the weights for which the theorem's distance formulas
+remain valid. Section~\ref{sec:pattern} gives the criterion for
+simultaneous error bounds and derives Theorem~\ref{th:condition}.
+In Section~\ref{sec:center} we find a minimax center satisfying the
+observations. Section~\ref{sec:corr} applies \eqref{eq:haus} to two
+families on different sets using a single correspondence.
+
+\paragraph{Conventions and notation.}
+A metric is finite valued and separates distinct points.
+A pseudometric need not separate points. Unless specified otherwise,
+families consist of metrics. We write $d_{xy}$ for $d(x,y)$, and
+use subscripts $xy$ for entries of any symmetric table. Envelopes
+are zero on the diagonal. We use the order on tables given by
+entrywise comparison. All suprema of nonnegative errors over an
+empty index set are zero, and we take $\inf\varnothing=+\infty$. Numbered references use the versions in
+the bibliography.
+
+\section{From individual intervals to a single completion}\label{sec:projection}
+
+We first isolate the inequalities relating the envelopes. They will
+let us impose new upper bounds on every pair while retaining all
+the old lower bounds. In this section the same arguments apply if
+we take all pseudometrics satisfying the constraints.
+
+For a completion family $\F$ with finite upper entries, abbreviate
+its envelopes by $L,U$. By closedness of the intervals, $\F$
+consists of all metrics between $L$ and $U$. The upper envelope
+belongs to $\F$, since for every member $q$,
+$q_{xy}\le U_{xz}+U_{zy}$. In the case of metrics $U$ separates
+points because it dominates each member.
+For the lower envelope we have
+\begin{equation}\label{eq:mixed}
+ L_{xy}\le U_{xa}+L_{ab}+U_{by}
+ \qquad(x,y,a,b\in X).
+\end{equation}
+Indeed, take the infimum of $q_{xy}\le U_{xa}+q_{ab}+U_{by}$
+over the family.
+
+\subsection{The greatest correction within prescribed bounds}
+
+Fix a pseudometric $d$ on $X$ and numbers $c_x\ge0$. We allow a
+change of at most $c_x+c_y$ at the pair $xy$. The necessary
+coordinate inequalities are
+\begin{equation}\label{eq:pass}
+       L_{xy}-c_x-c_y\le d_{xy}\le U_{xy}+c_x+c_y.
+\end{equation}
+To construct the greatest correction, we may first travel using
+$U$, then take one step at cost $d_{ab}+c_a+c_b$, and finish
+using $U$ again.
+
+\begin{theorem}\label{th:transfer}
+Assume \eqref{eq:pass} and define
+\begin{equation}\label{eq:shortcut}
+ p_{xy}=\min\left\{U_{xy},\
+     \inf_{a,b\in X}\bigl(U_{xa}+d_{ab}+c_a+c_b+U_{by}\bigr)\right\}.
+\end{equation}
+Then $p$ is the greatest pseudometric satisfying
+\[
+                 L\le p\le U,\qquad |p_{xy}-d_{xy}|\le c_x+c_y.
+\]
+If $U$ is a metric and $c_a+c_b\ge\eta>0$ for distinct $a,b$,
+then $p$ is a metric. The same holds when $X$ is finite and
+both $U$ and $d$ are metrics, even if some allowances vanish.
+\end{theorem}
+\begin{proof}
+Write $s_{ab}=d_{ab}+c_a+c_b$. The key point is that
+\begin{equation}\label{eq:compress}
+                  s_{ab}+U_{bu}+s_{uv}\ge s_{av}.
+\end{equation}
+Indeed, $c_b+U_{bu}+c_u\ge d_{bu}$ by \eqref{eq:pass},
+and $d_{ab}+d_{bu}+d_{uv}\ge d_{av}$.
+
+Consider any two costs from \eqref{eq:shortcut}, the first from
+$x$ to $z$ and the second from $z$ to $y$. If both use only $U$,
+their sum is at least $U_{xy}$. If only one uses an $s$-step,
+we combine the two adjacent $U$-terms by the triangle inequality.
+If both use $s$-steps, we use \eqref{eq:compress} to obtain
+\[
+ \begin{aligned}
+ &(U_{xa}+s_{ab}+U_{bz})+(U_{zu}+s_{uv}+U_{vy})\\
+ &\hspace{18mm}\ge U_{xa}+s_{ab}+U_{bu}+s_{uv}+U_{vy}
+ \ge U_{xa}+s_{av}+U_{vy}.
+ \end{aligned}
+\]
+In every case $p_{xy}$ is at most the sum. Taking the two infima
+gives the triangle inequality for $p$. Symmetry, nonnegativity and
+the zero diagonal follow from \eqref{eq:shortcut}.
+
+Each candidate in \eqref{eq:shortcut} is at least $L_{xy}$ by
+\eqref{eq:mixed} and $s_{ab}\ge L_{ab}$. Also
+\[
+ U_{xa}+s_{ab}+U_{by}
+ \ge d_{xa}+d_{ab}+d_{by}-c_x-c_y
+ \ge d_{xy}-c_x-c_y.
+\]
+The direct cost $U_{xy}$ satisfies the same lower bound. Taking
+$a=x,b=y$ gives $p_{xy}\le s_{xy}$. Conversely, any admissible
+pseudometric is at most every candidate in \eqref{eq:shortcut}
+by its own triangle inequalities. This proves maximality.
+
+A step with $a=b$ costs, together with its two outside terms,
+at least $U_{xy}$. Under the positive lower bound on the other
+allowances we obtain $p_{xy}\ge\min\{U_{xy},\eta\}$. For finite
+$X$ and separating $d$ we may instead take the minimum of $d_{ab}$
+over distinct pairs, with nothing to check on a singleton.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Any approximation within $r$ satisfies \eqref{eq:pass} with
+$c_x=r/2$. Conversely, for $r>0$ these inequalities suffice by
+Theorem~\ref{th:transfer}. For $r=0$ they say $L\le d\le U$, so
+$d$ itself is feasible. This proves \eqref{eq:point} also when
+the right side is infinite.
+
+For fixed $r\ge0$ let $P_r(d)$ denote \eqref{eq:shortcut} with
+$c_x=r/2$, on the domain $\dist(d,\F)\le r$. It is the greatest
+member of $\F$ within $r$ of $d$. Every term in the formula
+changes by at most $\norm{d-d'}+|r-r'|$ when the inputs change
+from $(d,r)$ to $(d',r')$. Hence
+\[
+         \norm{P_r(d)-P_{r'}(d')}\le \norm{d-d'}+|r-r'|.
+\]
+In particular $P_r$ is $1$-Lipschitz. The choice
+$r=\dist(d,\F)$ gives the greatest nearest completion. It is
+$2$-Lipschitz since distance to a fixed family is $1$-Lipschitz.
+
+Finally take the supremum of \eqref{eq:point} over $d$ in a
+second family. With the source written first we obtain
+\begin{equation}\label{eq:excess}
+ \ex(\F,\G)=\sup_{x,y}
+   \max\{0,U_\F(x,y)-U_\G(x,y),L_\G(x,y)-L_\F(x,y)\}.
+\end{equation}
+Taking the larger of the two excesses gives \eqref{eq:haus}.
+\end{proof}
+
+The factor two is sharp for the greatest nearest choice.
+On three points fix $q_{12}=1$ and bound the other distances by
+five. For the equilateral inputs of sides two and three, the
+nearest distances are one and two, respectively. In the order
+$12,13,23$, the greatest nearest completions are
+$(1,3,3)$ and $(1,5,5)$. These triples are feasible and attain
+the available upper bounds on the last two entries.
+
+\paragraph{Geodesics.}
+The map $\F\mapsto(L_\F,U_\F)$ in \eqref{eq:haus} has convex
+image. Indeed, for $0\le t\le1$ form the two entrywise combinations
+$L_t=(1-t)L_\F+tL_\G$ and $U_t=(1-t)U_\F+tU_\G$. The full family
+between $L_t$ and $U_t$ contains every mixture $(1-t)d+tq$ with
+$d\in\F$ and $q\in\G$. Taking infima and suprema of the mixtures
+in each entry separately shows that the two bounds are exact.
+At finite Hausdorff distance this gives a constant-speed geodesic
+of completion families.
+
+\subsection{Computing the envelopes from the readings}
+
+For a connected observation graph, the exact envelopes in
+Theorem~\ref{th:main} can be found from the interval endpoints.
+We give the calculation to distinguish the problem of prescribing
+one distance from simultaneous transfer in Theorem~\ref{th:transfer}.
+
+\begin{proposition}\label{prop:read}
+Suppose $(X,E)$ is connected and the interval data on $E$ are
+feasible. Then $U$ is the infimum of finite path lengths with
+edge lengths $u_e$, and
+\begin{equation}\label{eq:lower}
+ L_{xy}=\sup\bigl(\{0\}\cup
+ \{\ell_{ab}-U_{ax}-U_{yb}:ab\in E\}\bigr),
+\end{equation}
+where both orders of each edge are used.
+\end{proposition}
+\begin{proof}
+Every completion is bounded by the path infimum. The latter
+satisfies the triangle inequality by concatenation and lies
+below the upper readings on $E$. It dominates every feasible
+table, so it respects the lower readings and separates points if
+required. This proves the formula for $U$.
+
+Every completion satisfies the lower bound in \eqref{eq:lower}.
+Fix distinct $x,y$, and take $t$ between its right side and $U_{xy}$,
+including the endpoints, with $t>0$ required for metrics.
+In the complete graph with lengths $U$, change the cost of the
+edge $xy$ to $t$. The new path distances are
+\[
+ q_{ab}=\min\{U_{ab},\,U_{ax}+t+U_{yb},\,U_{ay}+t+U_{xb}\}.
+\]
+Indeed, a simple path uses $xy$ at most once, so its length is
+at least the minimum by the triangle inequality for $U$.
+Conversely each term bounds the cost of the indicated walk from
+above. These distances separate points when $U$ does and $t>0$.
+We have $q_{xy}=t$ and $q_{ab}\ge\ell_{ab}$ on every measured pair. Thus every such $t$
+is feasible, proving \eqref{eq:lower} even when the infimum is zero.
+For $x=y$ both sides vanish since $\ell_{ab}\le U_{ab}$.
+\end{proof}
+
+For finite $X$ both envelopes take $O(|X|^3)$ arithmetic operations.
+After computing $U$ by all-pairs shortest paths, first maximize
+$\ell_{ab}-U_{ax}$ over the neighbors $a$ of $b$ for each $b,x$.
+Subtract $U_{yb}$ and maximize over $b$ to get \eqref{eq:lower},
+including zero in the last maximum. Similarly, \eqref{eq:shortcut}
+takes cubic time by minimizing first over $a$ for each $x,b$, then
+over $b$ for each $x,y$. A singleton needs no calculation.
+
+\section{Which weights allow coordinatewise testing?}\label{sec:weights}
+
+Theorem~\ref{th:transfer} uses allowances that are sums of two
+vertex contributions. We show that this form is necessary even if
+we ask only for the Hausdorff formula. On an infinite set, requiring
+metrics to separate points adds one more condition.
+
+Let $w_{xy}=w_{yx}>0$ be finite for distinct $x,y$, and write
+\[
+              \|f\|_w=\sup_{x\ne y}|f_{xy}|/w_{xy}.
+\]
+Use the corresponding distances on tables and families. The
+weighted versions of \eqref{eq:point} and \eqref{eq:excess}
+divide each coordinate error by $w_{xy}$ and omit the diagonal.
+In \eqref{eq:haus} use $\|\cdot\|_w$ on the right as well.
+
+\begin{theorem}\label{th:weights}
+For metrics on $X$ and completion families with pointwise finite
+upper envelopes, each of the weighted formulas \eqref{eq:point},
+\eqref{eq:excess} and \eqref{eq:haus} holds universally if and
+only if
+\begin{equation}\label{eq:weights}
+ w_{xy}=c_x+c_y\quad(x\ne y),\qquad c_x\ge0,\qquad
+ \inf_{x\ne y}w_{xy}>0 .
+\end{equation}
+The last inequality is automatic for finite $X$ and is omitted
+for families of pseudometrics with pseudometric inputs. In either
+setting, the same condition characterizes the following transfer
+property. Whenever two families have lower and upper envelopes
+differing by at most $w_{xy}$ on each distinct pair $xy$, every
+member of the first admits a member of the second within these
+bounds.
+\end{theorem}
+\begin{proof}
+Under \eqref{eq:weights} we apply Theorem~\ref{th:transfer} with
+allowances $r c_x$ at any positive finite weighted error $r$.
+This proves the point formula as in Theorem~\ref{th:main}.
+The other formulas follow by taking suprema. For the transfer
+property take $r=1$ and any member of the first family as input
+to the construction for the second. For pseudometrics we need no
+separation estimate. It remains to prove necessity.
+
+\paragraph{Tests with one or two prescribed pairs.}
+We will compare two boxes $\F_0,\F_1$ in which at most two disjoint
+pairs have prescribed lengths. All other intervals are $[1,B]$.
+Take all prescribed lengths in $[1,B]$. The exact endpoints for
+every free pair are $1,B$ in each box. Indeed, we can set all free
+lengths equal to $B$. To attain one on a chosen free pair, assign
+each label the height of its prescribed distance, or one if there
+is none. Lower the two selected heights to one. The maximum of
+the two heights on each distinct pair defines an ultrametric.
+It realizes every prescribed length since at least one endpoint
+of each prescribed pair retains its original height.
+
+Suppose the prescribed lengths change by at most their weights.
+If any of the three formulas or the transfer property holds, then each $d\in\F_0$ is
+at weighted distance at most one from $\F_1$. Thus for every
+$\epsilon>0$ there is $q\in\F_1$ with
+$|q_{xy}-d_{xy}|\le(1+\epsilon)w_{xy}$. This implication uses
+only the endpoint calculation for these boxes.
+
+Take three distinct labels $a,b,c$ in this order on a line, with
+successive gaps $M$. We use $M$ greater than one plus every
+weight on the chosen labels and put $B=20M$. The old metric
+$d$ has these line distances and distance $B$ on every pair
+involving an additional label. Prescribe only $ab$, with value
+$M$ in $\F_0$ and $M-w_{ab}$ in $\F_1$. By the triangle inequality,
+\[
+  2M-(1+\epsilon)w_{ac}\le q_{ac}
+       \le M-w_{ab}+M+(1+\epsilon)w_{bc}.
+\]
+Hence $w_{ab}\le w_{ac}+w_{bc}$.
+
+Next take four distinct labels $a,b,c,z$ in order on the line
+with the same choice of gaps and cap. The two readings are
+\[
+\begin{array}{c|cc}
+       &az&bc\\ \hline
+ \F_0 &3M &M\\
+ \F_1 &3M+w_{az}&M-w_{bc}.
+\end{array}
+\]
+The path $a,b,c,z$ gives
+\[
+ 3M+w_{az}\le q_{ab}+q_{bc}+q_{cz}
+ \le 3M-w_{bc}+(1+\epsilon)(w_{ab}+w_{cz}).
+\]
+Letting $\epsilon$ decrease to zero and permuting the four labels
+gives
+\begin{equation}\label{eq:matching}
+         w_{az}+w_{bc}=w_{ab}+w_{cz}=w_{ac}+w_{bz}.
+\end{equation}
+
+For $|X|\ge3$ set
+\[
+           c_x=\tfrac12(w_{xy}+w_{xz}-w_{yz})
+\]
+using two other distinct points. The triangle inequalities give
+$c_x\ge0$. Changing one auxiliary point leaves the value unchanged
+by \eqref{eq:matching}. Any two auxiliary pairs are connected by
+such changes, with no change needed for a three-point set. Using
+the same third point for $x,y$ gives $c_x+c_y=w_{xy}$. For a
+two-point set split the weight equally. The singleton case is
+vacuous.
+
+\paragraph{Separation on infinite sets.}
+Suppose $w_{xy}=c_x+c_y$ but the infimum of the weights is zero.
+For every $\epsilon>0$ there are infinitely many points $u$
+with $0<c_u<\epsilon$. Indeed, at most one $c_u$ vanishes and a
+finite nonempty set of positive values has positive minimum. Choose distinct points $x,y$ with
+$c_x,c_y>0$ and disjoint sequences of other distinct points
+$a_i,b_i$ with positive allowances and $c_{a_i}+c_{b_i}\to0$.
+
+Let $U$ be the tree metric with an edge $xy$ of length one,
+leaves $a_i$ at $x$ and $b_i$ at $y$ of lengths $c_{a_i}$ and
+$c_{b_i}$, respectively, and all remaining points attached to
+$x$ by unit edges. Let $d$ be the metric with off-diagonal
+entries $d_{uv}=w_{uv}$. The triangle inequality follows from
+$c_z\ge0$ for each $z$.
+
+Put $V=\max\{U,d\}$, again a metric, and take the families of all
+metrics bounded above by $V$ and by $U$, respectively. Their lower
+envelopes vanish by scaling. The weighted distance between their
+upper envelopes is at most one. Yet $d$ belongs to the first family
+and is at infinite weighted distance from the second. Otherwise
+some metric $q\le U$ would satisfy $\|q-d\|_w\le K<\infty$, giving
+\[
+ q_{xy}\le q_{x a_i}+q_{a_i b_i}+q_{b_i y}
+ \le (2+K)(c_{a_i}+c_{b_i})\longrightarrow0 .
+\]
+This contradicts separation and rules out all four properties.
+\end{proof}
+
+\paragraph{Relative error.}
+The endpoint comparison can fail by an unbounded amount in the sup
+distance between logarithms of off-diagonal entries. Fix $0<\delta<1$
+and take four points $a,b,c,z$ on a line with gaps $s,1,s$ where
+$0<s<1/4$. Prescribe $az=1+2s$ and $bc=1$ in the first box.
+In the second prescribe
+\[
+       az=(1+\delta)(1+2s),\qquad bc=1/(1+\delta).
+\]
+The four remaining intervals are $[s,10]$ in both boxes. These
+endpoints are exact, by joining the two segments at a chosen pair
+by an edge of length $s$, or setting all four free distances to ten.
+The endpoints therefore change by a factor at most $1+\delta$.
+But any completion $q$ of the second box satisfies
+\[
+       q_{ab}+q_{cz}\ge (1+\delta)(1+2s)-1/(1+\delta).
+\]
+In the first box the line metric has both entries equal to $s$.
+Thus the Hausdorff distance for the logarithmic error tends to
+infinity as $s$ tends to zero.
+
+\section{Perturbations on a fixed observation graph}\label{sec:pattern}
+
+We now bound the changes of completions directly from perturbations
+of the readings on $H\subseteq E\subseteq\binom X2$. We do not
+assume that the upper envelopes are finite. For each observed edge
+$e$ let $\delta_e$ bound the change of either endpoint as in
+Theorem~\ref{th:condition}. For each pair $f$ of distinct points
+let $b_f\ge0$ be a proposed bound on the change of its distance.
+All these numbers are finite.
+
+\begin{definition}\label{def:budget}
+The bounds $b$ are \emph{valid} if, for every two feasible data
+sets $\D,\D'$ with the prescribed perturbation bounds and every
+$d\in\F(\D)$, there exists $q\in\F(\D')$ such that
+$|q_f-d_f|\le b_f$ for every pair $f$.
+\end{definition}
+
+On a cycle, a constraint from an observation may require a change
+of as much as $\delta_e$. An edge on which we use a bound from
+$d$ can absorb up to $b_f$ of the change. We have to account for
+every possible division of a cycle between these two uses.
+
+\begin{theorem}\label{th:budget}
+Suppose $X$ is finite. Then $b$ is valid if and only if
+\begin{equation}\label{eq:single}
+                 b_e\ge\delta_e\qquad(e\in E)
+\end{equation}
+and the following cycle inequalities hold. Take any simple cycle
+$C$ in the complete graph on $X$ having no chord in $H$.
+For every partition of its edges into $O,T$ with
+$O\subseteq E$, $T\cap H=\varnothing$ and $T\ne\varnothing$,
+we require
+\begin{equation}\label{eq:cycle}
+               \sum_{e\in O}\delta_e\le\sum_{f\in T} b_f .
+\end{equation}
+\end{theorem}
+\begin{proof}
+We first prove sufficiency, using the interval cycle criterion
+of \cite[Lemma~2.4]{BLS}. For each pair $f$ form the interval
+\begin{equation}\label{eq:intersection}
+ I_f=[\max\{0,d_f-b_f\},d_f+b_f]\cap
+ \begin{cases}
+   [\ell'_f,u'_f] & f\in E,\\
+   [0,\infty) & f\notin E .
+ \end{cases}
+\end{equation}
+Each intersection is nonempty by \eqref{eq:single} and $d\in\F(\D)$,
+and its upper endpoint is positive. On $H$ it is a singleton.
+
+Write $l_f,v_f$ for the lower and upper endpoints of $I_f$. A
+violating cycle is a simple cycle with some edge $e$ satisfying
+\begin{equation}\label{eq:violate}
+                    l_e>\sum_{f\in C\setminus\{e\}} v_f .
+\end{equation}
+In the absence of such a cycle, the path distances with edge
+lengths $v_f$ lie in the intervals $I_f$. Indeed, a simple path
+between the endpoints of $e$ either uses just $e$ or gives a cycle
+with $e$. Its cost is at least $l_e$ in either case. The direct
+edge gives the upper bound. Since $X$ is finite and the upper
+endpoints are positive, the path distances separate points.
+
+Suppose there is a violating cycle, and choose one with the
+fewest edges. It has no chord in $H$. To see this, let a chord
+in $H$ have exact length $t$ in \eqref{eq:intersection}. Take
+the arc between its endpoints that avoids the edge $e$ in
+\eqref{eq:violate}. If $t$ exceeds the sum of the $v_f$ on this
+arc, the arc and chord give a shorter violation. Otherwise we may
+replace the arc by the chord in \eqref{eq:violate}, again obtaining
+a shorter violation. Compare the use of an exact chord in the proof
+of \cite[Claim~3.3]{BLS}.
+
+For the bound on each edge used in \eqref{eq:violate}, put the
+edge in $O$ if this bound comes from $\D'$, giving this choice
+priority on $H$. Put the other edges in $T$. The offending lower
+bound is positive, so on an edge in $T$ the bound used is exactly
+$d_e-b_e$ at the offending edge or $d_f+b_f$ elsewhere. We have
+$T\ne\varnothing$ since $\D'$ is feasible. On an edge in $O$ we
+use $\ell'_e\le d_e+\delta_e$ or $u'_f\ge d_f-\delta_f$.
+Consequently,
+\[
+  l_e-\sum_{f\in C\setminus\{e\}}v_f
+  \le d_e-\sum_{f\in C\setminus\{e\}}d_f
+                  +\sum_{f\in O}\delta_f-\sum_{f\in T} b_f\le0
+\]
+by the triangle inequality and \eqref{eq:cycle}. This contradicts
+\eqref{eq:violate}.
+
+For necessity of \eqref{eq:single}, start with all distances equal
+to a positive $M>\delta_e$ off the diagonal. Increase just $d_e$
+by $\delta_e$ and prescribe all observed values exactly in each data
+set. Both tables are metrics and every transfer must change $e$ by
+$\delta_e$.
+
+To prove \eqref{eq:cycle}, cut the given cycle at one edge $f\in T$.
+Place the resulting path on a line with each successive gap equal
+to $M>1+\sum_{e\in O}\delta_e$. In the new line shorten the gap
+at each $e\in O$ by $\delta_e$, leaving the other gaps unchanged.
+Prescribe the lengths on $O$ exactly in both data sets. For all other
+observed pairs among these vertices, use the same wide interval
+$[0,B]$ in both data sets, with $B$ larger than the original path
+length. This is allowed since $T$ avoids $H$ and there is no chord
+in $H$. Set every distance involving another vertex equal to $B$
+off the diagonal, and prescribe it exactly when observed. The two
+line metrics extend by these constant distances, proving separate
+feasibility.
+
+For any transfer $q$ of the old line metric $d$ to the new data,
+\[
+ d_f-b_f\le q_f
+ \le d_f-\sum_{e\in O}\delta_e+\sum_{g\in T\setminus\{f\}}b_g.
+\]
+Here the first inequality uses the budget at the removed edge
+and the second uses the path through the other edges. This gives
+\eqref{eq:cycle}.
+\end{proof}
+
+Equivalently, in \eqref{eq:cycle} we may delete one edge $f\in T$
+and test the resulting simple path from one endpoint of $f$ to
+the other. There must be no $H$-edge joining nonconsecutive
+vertices of this path, and the sum of $\delta_e$ on its $O$-edges
+minus the sum of $b_e$ on its remaining $T$-edges must be at most
+$b_f$. Conversely, closing any such path of length at least two
+with $f$ assigned to $T$ gives a cycle of the required kind.
+
+\subsection{A single bound on all changes}
+
+Taking $b_f=r$ in Theorem~\ref{th:budget} reduces the cycle
+inequalities to the paths in \eqref{eq:pathconstant}. For an
+infinite set the same comparison applies to each finite cycle.
+We must also check that a path infimum gives a metric.
+
+\begin{proof}[Proof of Theorem~\ref{th:condition}]
+Suppose first that $r=K(\delta)$ is finite. If $r=0$, then all
+$\delta_e$ vanish by the one-edge paths and the data agree.
+Otherwise \eqref{eq:single} holds for $b_f=r$. Given a partition
+of a cycle as in Theorem~\ref{th:budget}, cut the cycle at the
+edges of $T$. Each remaining run of edges in $O$ is an $E$-path
+of the kind in \eqref{eq:pathconstant}. Indeed, an $H$-edge
+joining nonconsecutive vertices would be a chord of the cycle,
+except possibly when a single edge of $T$ joins the ends of the
+run. That edge lies outside $H$. There are at most $|T|$ runs, so
+\[
+                \sum_{e\in O}\delta_e\le |T|r.
+\]
+This is \eqref{eq:cycle}. The proof of Theorem~\ref{th:budget}
+rules out every finite violating cycle.
+
+For arbitrary $X$ take the infimum of finite path lengths for the
+upper bounds in \eqref{eq:intersection}. As before the result
+lies in the intervals. Fix one metric $d'\in\F(\D')$. On a path
+from $x$ to $y$, either some upper bound comes from $d_f+r$, or all
+come from $\D'$. In the first case the path costs at least $r$ and
+in the second at least $d'_{xy}$. The path infimum is therefore
+positive for distinct points. This proves validity of the uniform
+bound $r$, hence the Hausdorff upper estimate in both directions.
+
+For the reverse inequality take any nonempty path $P$ in
+\eqref{eq:pathconstant} with endpoints $x,y$. Use the two line
+metrics in the necessity proof of Theorem~\ref{th:budget}, now
+shortening every edge of $P$ by its $\delta_e$. All chords,
+including $xy$ for a path of at least two edges, are outside $H$.
+The construction works for any number of additional vertices.
+The old metric $d$ realizes the full path length between $x,y$,
+whereas every new completion $q$ satisfies
+\[
+                 q_{xy}\le d_{xy}-\sum_{e\in P}\delta_e .
+\]
+Taking the supremum over paths proves the claimed sharpness, also
+when $K(\delta)=\infty$.
+
+If $(X,E)$ is connected, each family has its greatest completion
+by Proposition~\ref{prop:read}. The last line construction gives
+the same lower bound on the change of its $xy$ entry. For the upper
+bound, transfer the first greatest completion to the second family
+and compare it there with the second greatest completion. Interchanging
+the two gives the opposite inequality.
+\end{proof}
+
+For a family of overlapping subsets with identified points and
+exact distances within each subset, $H=E$ is a union of cliques.
+An induced path meets any one clique in at most two consecutive
+vertices, so its length is at most the number of subsets. This is
+attained by a chain of two-point subsets.
+
+\section{A minimax center consistent with the data}\label{sec:center}
+
+Suppose we want a single estimate of an unknown member of $\F$.
+A center of radius $r$ is a metric $q$ with
+$\norm{q-d}\le r$ for every $d\in\F$. Equivalently,
+\begin{equation}\label{eq:centerbox}
+                        U-r\le q\le L+r .
+\end{equation}
+Here the lower envelope appears in the upper bound. We will show
+that for a completion family we may also require $q\in\F$.
+
+In this section let $\F$ first be any nonempty family of metrics,
+with $L,U$ as in \eqref{eq:env}, $U$ pointwise finite and
+$A=\norm{U-L}<\infty$. We write $D_r$ for the infimum of path
+lengths in the complete graph with lengths $L_{xy}+r$ on distinct
+pairs, and set $D_r(x,x)=0$. We use finite paths throughout.
+
+\begin{theorem}\label{th:center}
+For $r\ge0$ a center of radius $r$ exists if and only if
+$D_r\ge U-r$. When this holds, $D_r$ is the greatest center,
+and the greatest center between $L$ and $U$ is
+\begin{equation}\label{eq:consistent}
+                       C_r=\min\{U,D_r\}.
+\end{equation}
+The least radius is
+\begin{equation}\label{eq:radius}
+ R=\sup_{x_0,\ldots,x_k}
+ \frac{U_{x_0x_k}-\sum_{i=1}^k L_{x_{i-1}x_i}}{k+1},
+\end{equation}
+where the supremum is over simple paths with $k\ge1$ and
+$R=0$ for a singleton. In particular, if $\F$ is a completion
+family, a minimax center can be chosen in $\F$.
+\end{theorem}
+\begin{proof}
+Every metric below $L+r$ is at most $D_r$ by
+the triangle inequality. Conversely, $D_r\le L+r$ and $D_r$ is
+a pseudometric. For $r>0$ its off-diagonal entries are at least
+$r$. If $r=0$ and $D_r\ge U$, we have $D_r=L=U$. Thus the
+criterion holds and $D_r$ is the greatest center when it holds.
+
+Suppose now that $D_r\ge U-r$. We first show $D_r\ge L$.
+For a path from $x$ to $y$ starting with $xz$, its length is at
+least
+\[
+          L_{xz}+r+D_r(z,y)\ge L_{xz}+U_{zy}\ge L_{xy},
+\]
+by \eqref{eq:mixed}, which holds for any such family.
+This gives both bounds $L\le C_r\le U$, and $C_r$ also satisfies
+\eqref{eq:centerbox}. A minimum of two metrics can fail the triangle
+inequality, so it remains to verify this property for $C_r$.
+
+For distinct $x,z,y$ we have
+\begin{equation}\label{eq:mixcenter}
+                 D_r(x,y)\le U_{xz}+D_r(z,y).
+\end{equation}
+Indeed, take a path from $z$ to $y$ beginning with $za$. Replace
+the first step by $xa$. If $x=a$ we omit it, and otherwise
+$L_{xa}+r\le U_{xz}+L_{za}+r$. Taking infima proves
+\eqref{eq:mixcenter}. This inequality and its reverse-order
+counterpart handle the two mixed choices of terms in
+$C_r(x,z)+C_r(z,y)$. The remaining choices follow from the
+triangle inequalities for $U,D_r$. Positivity is immediate, and
+a center below $U$ is bounded by $C_r$ by maximality of $D_r$.
+
+Finally $D_r\ge U-r$ means precisely that every simple path
+satisfies
+\[
+         U_{x_0x_k}\le \sum_{i=1}^k L_{x_{i-1}x_i}+(k+1)r .
+\]
+Repeated vertices can be removed without increasing length.
+The numerator in \eqref{eq:radius} is at most $kA$ by the
+triangle inequality for $U$, so $R$ is finite. All the inequalities
+hold at the supremum $R$. For a completion family,
+$L\le C_R\le U$ gives $C_R\in\F$. In fact, clipping $D_R$
+at $U$ only decreases or preserves the entrywise errors, since
+every member of $\F$ lies below $U$.
+\end{proof}
+
+\paragraph{Sharp bounds in terms of width.}
+For $n=|X|\ge2$ finite, \eqref{eq:radius} gives
+\begin{equation}\label{eq:width}
+                   \frac A2\le R\le\frac{n-1}{n}A .
+\end{equation}
+The lower bound uses a single edge and the upper bound uses
+$k\le n-1$. When every interval is $[1,2]$, the equilateral metric
+of side $3/2$ attains the lower bound. For the other extreme, on
+$\{0,\ldots,n-1\}$ prescribe
+\[
+                 |i-j|-1\le d_{ij}\le |i-j|\qquad(i\ne j).
+\]
+The line with unit gaps realizes every upper endpoint. Shortening
+any one gap to a positive $\epsilon<1$ still gives a feasible
+metric, and every pair spanning that gap approaches its lower
+endpoint as $\epsilon$ decreases to zero. Thus $A=1$. The path
+through the points in increasing order gives $(n-1)/n$ in
+\eqref{eq:radius}.
+
+The finite formula can be evaluated without listing simple paths.
+For $k=1,\ldots,n-1$ compute the least sum of the $L$ entries
+along walks of $k$ edges between each pair. One extension by a
+single edge takes $O(n^3)$ operations for all endpoints. Allowing
+repetitions cannot increase the maximum in \eqref{eq:radius},
+since deleting a loop decreases the denominator and cannot
+decrease a positive numerator. A closed walk has nonpositive
+numerator. This gives an $O(n^4)$ algorithm once $L,U$ are known.
+
+\section{One correspondence for two families}\label{sec:corr}
+
+To compare completion families $\F,\G$ on two nonempty sets $X,Y$,
+we use a correspondence $S\subseteq X\times Y$, a relation whose
+two projections are surjective. Assume the upper envelopes are
+pointwise finite.
+For $d\in\F$ and $q\in\G$ put
+\[
+ \dis_S(d,q)=\sup_{(x,y),(x',y')\in S}|d_{xx'}-q_{yy'}|.
+\]
+For a single pair of finite spaces, half the minimum distortion over $S$
+is the Gromov--Hausdorff distance
+\cite[Theorem~7.3.25]{BBI}. See also \cite[Definition~2.2 and
+Proposition~2.3]{Fukano}.
+
+Here we require the same $S$ for the entire comparison. The
+counterpart of an individual completion may depend on that
+completion. Define
+\[
+ \Delta_S(\F,\G)=
+ \max\left\{
+ \sup_{d\in\F}\inf_{q\in\G}\dis_S(d,q),\
+ \sup_{q\in\G}\inf_{d\in\F}\dis_S(d,q)\right\}.
+\]
+The two numbers attached to each pair of labels suffice to compute
+this quantity.
+
+\begin{theorem}\label{th:corr}
+For every correspondence $S$ we have
+\begin{equation}\label{eq:corr}
+ \Delta_S(\F,\G)=\sup_{(x,y),(x',y')\in S}
+ \max\bigl\{|L_\F(x,x')-L_\G(y,y')|,
+            |U_\F(x,x')-U_\G(y,y')|\bigr\}.
+\end{equation}
+If $\Delta_S$ is finite, every completion has a counterpart in
+the other family within this bound. For finite $X,Y$
+\[
+                  \tfrac12\min_S\Delta_S(\F,\G)
+\]
+is a metric on these families modulo relabeling, equal to
+$\dGH$ for singleton families.
+\end{theorem}
+\begin{proof}
+Write $r$ for the right side of \eqref{eq:corr}. A comparison in
+both directions within error $t$ implies that corresponding suprema
+and infima differ by at most $t$. Applying this for
+$t>\Delta_S(\F,\G)$ gives $r\le\Delta_S(\F,\G)$, which also
+holds when $\Delta_S$ is infinite. Thus it remains to consider
+$r<\infty$.
+
+If $r>0$, fix $d\in\F$. Pull it back to a pseudometric on $S$
+by the projection to $X$. Pull back $L_\G,U_\G$ by the projection
+to $Y$. These tables satisfy \eqref{eq:mixed} and \eqref{eq:pass}
+for $c=r/2$ at every point of $S$. By the proof of
+Theorem~\ref{th:transfer}, the table $p$ in \eqref{eq:shortcut}
+is a pseudometric on $S$ within $r$ of the first pullback and lies
+between the two pulled-back envelopes. Entries with identical
+$Y$-labels are zero, so $p$ descends to a pseudometric $q$ on $Y$
+by the triangle inequality. Moreover
+$q_{yy'}\ge\min\{U_\G(y,y'),r\}$, which gives separation.
+Thus $q\in\G$ and $\dis_S(d,q)\le r$. The other direction follows
+by interchanging the projections.
+
+If $r=0$, the equality of the upper entries and separation in
+both upper metrics imply that $S$ is the graph of a bijection.
+The equality of the envelopes then identifies the two full
+families under this relabeling. This proves \eqref{eq:corr},
+including the assertion about counterparts.
+
+When $X,Y$ are finite there are only finitely many correspondences.
+Taking inverse
+relations gives symmetry and composing correspondences gives the
+triangle inequality, by adding the two entrywise errors in
+\eqref{eq:corr}. The zero case gives separation modulo relabeling.
+The singleton assertion follows from the formula for $\dGH$.
+\end{proof}
+
+For finite sets the cost in \eqref{eq:corr} is a network comparison.
+Chowdhury and M\'emoli \cite[Definitions~2.2.5 and 2.2.7]{CM}
+use scalar edge values. For values $(L,U)$ in the sup plane we
+can equally use the $Z$-Gromov--Wasserstein distance of Bauer et al.\
+\cite[Definition~11]{BNNM} at exponent infinity, taking $Z$ to be
+that plane and minimizing over both full-support vertex measures.
+Indeed, a coupling has a correspondence as support, and each finite
+correspondence supports a probability positive at every member.
+Its essential supremum of pairwise errors is the maximum over the
+correspondence. The factor $1/2$ in that distance agrees with the
+one here. Theorem~\ref{th:corr} interprets this comparison of
+arrays by transfer of actual completions.
+
+\paragraph{Allowing different correspondences.}
+If we instead take the Hausdorff distance between the sets of
+unlabeled spaces in $\dGH$, the result can be zero even when
+the common correspondence costs a positive amount. On three points
+let $\F$ be as in the first example of the introduction and let
+$\G$ impose in addition $d_{13}\ge1/2$. At least one of $d_{13}$
+and $d_{23}$ is at least $1/2$ since $d_{12}=1$. Interchanging
+$1,2$ if necessary shows that the unlabeled images agree.
+
+Both upper envelopes are equilateral of side one. Thus a
+nonbijective correspondence costs at least one in \eqref{eq:corr}.
+The three lower entries are $1,0,0$ and $1,1/2,0$, respectively.
+No bijection has error less than $1/2$, and the identity attains
+it. The common-correspondence distance is therefore $1/4$.
+
+\paragraph{Verification and scope.}
+The accompanying Lean development treats transfer at a prescribed
+error for metrics with exact envelopes, including the projection
+bounds in Theorem~\ref{th:main} and the weighted transfer criterion
+in Theorem~\ref{th:weights}. It uses the path formulation of
+Theorem~\ref{th:budget} and the uniform bounds in
+Theorem~\ref{th:condition}. It also treats the minimax radius and
+sharp width bounds in Section~\ref{sec:center} and the fixed
+correspondence test in Theorem~\ref{th:corr}. The running times
+and the comparison with network distances are separate written
+arguments.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

@@ -41,6 +41,7 @@ jobs:
           - {result: "029", version: "4.36.0", flag: "--lean", mathlib: Recover}
           - {result: "030", version: "4.36.0", flag: "--lean", mathlib: MeanTree}
           - {result: "031", version: "4.36.0", flag: "--lean", mathlib: LevelTrees}
+          - {result: "032", version: "4.36.0", flag: "--lean", mathlib: CompletionSets}
     steps:
       - uses: actions/checkout@v4
         with:
