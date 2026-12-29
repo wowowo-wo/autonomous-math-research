@@ -1,0 +1,104 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'MergeRanks.Stable.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.block_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mem_chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.chunk_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.chunk_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Blocks.chunk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Blocks.refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.RefinesOn.card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Blocks.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.few_iff_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Same.succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.add_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.exclude_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.exclude_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.few_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.extension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.recover_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Few.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Few.insert_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Few.insert_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.few_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Blocks.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Blocks.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Keep.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.keep_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Addition.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Keep.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.times_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.eligible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.first_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.price_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.chunk_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.sum_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.captured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mass_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.IsMetric.symm_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.SameReports.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.SameReports.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Recovers.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.partition_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.partition_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.BoundedRecovery.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.factor_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.ultra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.ultra_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.recovers_sqrt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.raised_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.raised_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Recovers.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Square.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mergeTime_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mergeTime_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mergeTime_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.sameReports_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.recovers_iff_estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.separates_of_binary_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.separates_of_ultra_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Separates.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.small_mass' depends on axioms: [propext, Quot.sound]
+'MergeRanks.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mem_pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.adjoin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.accept_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.partition_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.ultra_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.full_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.mem_hood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Keep.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.Enough.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.large_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MergeRanks.extra_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed MergeRanks.Basic
+Replayed MergeRanks.Blocks
+Replayed MergeRanks.Decode
+Replayed MergeRanks.Delete
+Replayed MergeRanks.Exclude
+Replayed MergeRanks.Extension
+Replayed MergeRanks.Floyd
+Replayed MergeRanks.Grow
+Replayed MergeRanks.Isolated
+Replayed MergeRanks.Keep
+Replayed MergeRanks.Lengths
+Replayed MergeRanks.Main
+Replayed MergeRanks.Mass
+Replayed MergeRanks.Metric
+Replayed MergeRanks.MetricTimes
+Replayed MergeRanks.Necessity
+Replayed MergeRanks.Numbers
+Replayed MergeRanks.Read
+Replayed MergeRanks.Selection
+Replayed MergeRanks.Square
+Replayed MergeRanks.Top
+Replayed MergeRanks.Witness
+22 modules with kernel replay, 80 axiom reports PASS

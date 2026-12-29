@@ -31,10 +31,11 @@
 | 023 · グラフ上の探索と重み付き木深度 | [PDF](preprints/023-component-search/paper.pdf) | [解説](research_notes/023-component-search/) | [CITATION.cff](preprints/023-component-search/CITATION.cff) |
 | 024 · 距離検索と階層型ハブラベル | [PDF](preprints/024-customizable-hubs/paper.pdf) | [解説](research_notes/024-customizable-hubs/) | [CITATION.cff](preprints/024-customizable-hubs/CITATION.cff) |
 | 025 · 平面配置と距離の加法誤差 | [PDF](preprints/025-planar-fitting/paper.pdf) | [解説](research_notes/025-planar-fitting/) | [CITATION.cff](preprints/025-planar-fitting/CITATION.cff) |
+| 026 · 合流時刻の選択と距離の復元 | [PDF](preprints/026-merge-ranks/paper.pdf) | [解説](research_notes/026-merge-ranks/) | [CITATION.cff](preprints/026-merge-ranks/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜025 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜026 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -56,13 +57,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011、013、016〜025 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜025 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016〜026 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜026 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜025 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜026 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -86,6 +87,7 @@ python verify.py 001 --lean /path/to/lean
 | [023](preprints/023-component-search/) | 全頂点同時の費用保証、消去森との同値、重み更新と分離集合による近似率の移行を検証。計算量と外部定理に基づくランダム化近似は論文中の証明。 |
 | [024](preprints/024-customizable-hubs/) | 重み付き総費用、全頂点同時の定数倍保証、順序のリスト長、奇数完全グラフの下界を検証。実行時間と先行研究との比較は論文で扱う。 |
 | [025](preprints/025-planar-fitting/) | 有理数の距離表に対し、任意の整合的な符号選択での実行可能性、誤差ゼロの判定、試行回数の上界、最初の成功時の誤差保証を検証。グラフの処理とビット計算量は原稿で証明。 |
+| [026](preprints/026-merge-ranks/) | 選択した順位、分割の識別、最適倍率の必要十分条件と超距離の一意性を検証。観測表からの復元手順も検証済み。最小全域木との対応と計算量は原稿で証明。 |
 
 ## 研究を追加・改訂する
 

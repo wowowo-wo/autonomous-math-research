@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [026](preprints/026-merge-ranks/) on recovery from selected merge times on all samples of one size. The partition criterion, optimal factor and explicit decoder are formalized. The paper describes the overlap with 022. This GitHub preprint has no DOI.
+
 Added [025](preprints/025-planar-fitting/) on constant-factor approximation of the least maximum additive error in planar distance fitting. The proof uses four-label comparisons and a closed walk bound. This GitHub preprint has no DOI.
 
 Added [024](preprints/024-customizable-hubs/) on the cost of a hierarchy in customizable hub labeling. The weighted comparison uses separators defined by pairs of rows. The pointwise theorem uses the component search argument of 023. This GitHub preprint has no DOI.

@@ -224,3 +224,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/024-customizable-hubs/pa
 A deterministic polynomial-time algorithm fits a complete rational distance table in the Euclidean plane. Its maximum additive error is at most a constant times the best possible error. The proof controls the accumulated error of all consistent sign choices on every closed walk.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/025-planar-fitting/paper.pdf) · [Lean](lean/AutonomousMath/PlaneFit/) · [Checks](computational/025-planar-fitting/) · [日本語](research_notes/025-planar-fitting/) · [Citation](preprints/025-planar-fitting/CITATION.cff)
+
+## 026 · Selecting merge times on samples of one size
+
+[Which Merge Times Determine a Finite Metric up to Bounded Error?](preprints/026-merge-ranks/)
+
+Observing selected merge times on every labeled sample of one fixed size permits bounded recovery exactly when the corresponding comparisons distinguish all partitions. A numerical criterion decides when this holds. The optimal factor is then the square root of two. This extends the exact triple case of 022 to arbitrary sample sizes and choices of entries.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/026-merge-ranks/paper.pdf) · [Lean](lean/AutonomousMath/MergeRanks/) · [Checks](computational/026-merge-ranks/) · [日本語](research_notes/026-merge-ranks/) · [Citation](preprints/026-merge-ranks/CITATION.cff)

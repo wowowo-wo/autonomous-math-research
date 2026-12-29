@@ -1,0 +1,642 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Which Merge Times Determine a Finite Metric up to Bounded Error?}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{\Delta_k}
+\newcommand{\hit}{\operatorname{hit}}
+\newcommand{\R}{\mathbb R}
+\numberwithin{equation}{section}
+\title{Which Merge Times Determine a Finite Metric\\up to Bounded Error?}
+\author{Ryo Fukano}
+\date{Research note 026 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix $k\ge3$. On each labeled $k$-point subset of a finite metric
+space we observe selected entries in the sorted list of edge
+lengths of a minimum spanning tree. We characterize the selections that
+permit recovery of every distance within a bounded factor.
+It suffices to check whether the observations distinguish
+ultrametrics whose nonzero distances belong to $\{1,2\}$.
+We give a numerical criterion and a polynomial-time algorithm
+attaining the optimal factor $\sqrt2$ for every successful selection.
+The full lists suffice exactly when the number of
+labels is at least $2k-1$. At this threshold one needs only
+$1+\lceil\log_2(k-1)\rceil$ entries per subset, and fewer
+entries cannot suffice.
+\end{abstract}
+
+\section{Introduction}
+
+A minimum spanning tree on three points records the two shortest
+of their three distances. If we know these two numbers on every
+labeled triple, without knowing which pairs realize them, we can
+recover the metric within a factor of $\sqrt2$ on five or more
+labels~\cite[Theorem~1.1]{Triples}. What happens if we observe
+larger subsets instead? As the sample size grows, which entries
+of the sorted list of edge lengths do we need to observe?
+
+Let $V$ be a set of $n$ labels, $3\le k\le n$, and let $d$ be a
+metric on $V$. For a $k$-element subset $S$, list the edge lengths
+of a minimum spanning tree on $S$ in nondecreasing order, with
+multiplicities. Write $\tau_u^d(S)$ for entry $k-u$ of this list,
+where $1\le u\le k-1$. Equivalently, $\tau_u^d(S)$ is the first
+threshold at which joining pairs at distance at most the threshold
+leaves at most $u$ components in $S$. We justify this equivalence
+in Section~\ref{sec:tests}. Thus $u=k-1$ gives the first merge
+time and $u=1$ the last. This indexing lets us compare component
+counts directly with the selected indices.
+
+We choose a set of indices $\U\subseteq\{1,\ldots,k-1\}$ and
+observe the exact numbers
+\[
+                \tau_u^d(S),\qquad S\in\binom Vk,\quad u\in\U.
+\]
+We call the table of these numbers the report. The same indices are
+used for every sample. We say that recovery
+within a factor $K\ge1$ is possible if a rule assigns to each such
+table a metric $\widehat d$ on $V$ satisfying
+\[
+       d_{xy}/K\le\widehat d_{xy}\le Kd_{xy}\qquad(x,y\in V)
+\]
+for every metric $d$ giving that table. A bounded factor may depend
+on $n,k,\U$ but must work for all metrics on the labels.
+
+The obstruction to bounded recovery can always be witnessed by
+two partitions. For a partition $\Pi$ of $V$, let
+$\hit_\Pi(S)$ be the number of its parts meeting $S$.
+Write $u\prec v$ if $u<v$ are consecutive in the increasing
+list of $\U$. Define
+\begin{equation}\label{eq:gap}
+ \D(\U)=\max\left(\{0\}\cup
+   \left\{(v-2u)\left\lfloor\frac{k-3}{u-1}\right\rfloor
+           \ \middle|\ 2\le u\prec v\right\}\right).
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For $3\le k\le n$ the following are equivalent.
+\begin{enumerate}
+\item[\textup{(1)}] Recovery within a bounded factor is possible.
+\item[\textup{(2)}] Every partition $\Pi$ of $V$ is determined by
+the answers to $\hit_\Pi(S)\le u$ for all $S\in\binom Vk$ and
+$u\in\U$.
+\item[\textup{(3)}] We have
+\[
+        \{1,2,k-1\}\subseteq\U,\qquad n\ge 2k-1+\D(\U).
+\]
+\end{enumerate}
+Whenever these conditions hold, the optimal factor is $\sqrt2$.
+An estimator attaining it uses polynomially many arithmetic operations
+and comparisons in the size of the table, with the constant $\sqrt2$
+available. The observations also determine each ultrametric uniquely
+among ultrametrics.
+\end{theorem}
+
+Condition \textup{(2)} is equivalent to exact determination among
+ultrametrics with nonzero distances in $\{1,2\}$. Indeed, distance
+at most one is an equivalence relation in such a metric. Conversely,
+a partition gives distance one within parts on distinct labels and
+two between parts. Its merge time at index $u$ is one precisely
+when the sample meets at most $u$ parts.
+
+For $k=6$, the first, penultimate and last merge times give
+$\U=\{1,2,5\}$. The gap from $2$ to $5$ adds three labels to the
+minimum of eleven for full lists. At $n=13$, take parts of sizes
+$2,2,3,3,3$ and exchange one label in each of the two smallest
+parts. A six-element sample whose count changes meets one of these
+two parts before the exchange and both afterwards, or conversely.
+In either partition the sample then meets at least three parts,
+since $2+3<6$. Both counts therefore lie between three and five,
+so the tests cannot distinguish the partitions.
+At $n=14$ the same three observations on every sample suffice
+for all metrics. Adding the index $4$ instead removes the gap and
+allows recovery already at $n=11$.
+
+\paragraph{Idea of the proof.}
+At a fixed distance threshold let $G$ be the graph of pairs whose
+distance is at most that threshold. An affirmative answer at $u$
+means that the subgraph induced by the sample has at most $u$
+components. Even knowing the component partition of $G$ would not
+suffice to answer this question. For example, the ends of a path of
+length two become disconnected when its middle vertex is omitted.
+
+We use the tests on $k$ vertices to infer tests on $k+1$ vertices.
+We can then rule out a proposed edge if adding one endpoint to a
+sample containing the other increases the component count across an
+observed index. Together with a test for independent sets, this
+leaves one difficulty. Two isolated vertices can pass both tests.
+We detect them by counting how many labels occur in samples extending
+a common set of $k-2$ vertices. Under condition \textup{(3)}, every
+surviving pair is an edge or has a common neighbor. For a distance
+threshold $t$, this places the pair at distance at most $2t$.
+
+\paragraph{Related work.}
+The lists are the finite death times in degree zero of the
+Vietoris--Rips filtration with edges entering at their lengths.
+Solomon, Wagner and Bendich~\cite[Problems~1--3]{SWB} ask what can
+be recovered from topological invariants of labeled subsets.
+In their Theorem~14, persistence of the $m$-skeleta on all
+subsets of sizes $k,k-1,\ldots,k-m-1$ determines the isometry
+type for $k\ge m+2$ and $m\ge1$. Their Theorem~20 gives stability
+under covering and closure hypotheses. Even for $m=1$ their
+persistence data include cycle births. We use only component
+mergers and one sample size.
+
+For triples, the first theorem of~\cite{Triples} gives the optimal
+factor $\sqrt{Q^6+Q^2}$ for $n\ge5$ when both entries are known
+within a multiplicative factor $Q\ge1$. This includes the case
+$k=3$, $\U=\{1,2\}$, $Q=1$ of Theorem~\ref{thm:main}.
+We study how the choice of entries affects exact reports for general
+$k$. The error in our theorem comes entirely from ambiguity in those
+reports.
+
+The quantity $\hit_\Pi(S)$ is the rank of $S$ in a partition
+matroid with capacity one per part. Chakrabarty and Liao
+\cite[Section~1, Theorem~1]{CL} learn a partition with $O(n)$ queries
+returning this number on subsets of their choice. Here the subsets
+all have size $k$ and the answers are comparisons with selected
+integers. The related graph reconstruction results of
+Bastide et al.~\cite{B}, Kluk, La and Piecyk~\cite{KLP} and
+Black et al.~\cite{BMSX} will be used for comparison in
+Section~\ref{sec:tests}. Numbered references to these papers and
+to~\cite{CL,SWB} refer to the arXiv versions in the bibliography.
+
+\paragraph{Organization.}
+Section~\ref{sec:parts} derives the numerical restrictions from
+pairs of indistinguishable partitions. In Section~\ref{sec:tests}
+we describe the tests that exclude candidate edges.
+Section~\ref{sec:square} proves that they leave only pairs at graph
+distance at most two. In Section~\ref{sec:metric} we construct a
+metric estimate and deduce the bounds on the number of entries in
+Corollary~\ref{cor:counts}.
+
+\paragraph{Conventions and notation.}
+We write $d_{xy}=d(x,y)$, and use $xy$ for an unordered pair of
+distinct labels. All graphs are finite, simple and undirected.
+For a graph $G$ we write $c_G(S)$ for the number of
+components of $G[S]$, $N_G[x]$ for the closed neighborhood of $x$,
+and $G^2$ for the graph joining distinct vertices at graph distance
+at most two. We write $S+x$ for $S\cup\{x\}$ and $S-x$ for
+$S\setminus\{x\}$.
+
+\section{Which partitions are indistinguishable?}\label{sec:parts}
+
+To prove necessity, we may vary the distance between parts while
+preserving all within-part distances. This turns any ambiguity of
+the partition tests into an unbounded ratio between metrics.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, necessity]
+\noindent\textbf{\textup{(1)} $\Rightarrow$ \textup{(2)}.}
+For each partition take distance one within a part on distinct
+labels and $L>1$ between different parts. Each sample reports one
+at index $u$ if it meets at most $u$ parts, and $L$ otherwise.
+Two different partitions with identical answers would have identical
+reports for every $L$. Some pair would have distances one and $L$
+in the two metrics. A common estimate within factor $K$ would require
+$L/K\le K$, impossible for $L>K^2$.
+
+\medskip
+\noindent\textbf{\textup{(2)} $\Rightarrow$ \textup{(3)}.}
+If $n\le2k-2$, split the labels into two nonempty parts of size at
+most $k-1$ each. Every sample meets both parts, and permuting two
+labels in different parts can change the partition. Thus $n\ge2k-1$
+is necessary.
+
+To see why $1$ is required, compare the one-part partition with
+any two-part partition. To see why $k-1$ is required, start with
+all singletons and merge two of them. Only counts $k$ and $k-1$
+can then differ. For $k\ge4$ start instead with two singletons
+and one part containing all other labels. Merging the singletons
+changes only counts of three to two, so $2$ is required as well.
+
+Consider consecutive $u\prec v$ with $u\ge2$ and $v>2u$. Set
+\[
+       h=\left\lfloor\frac{k-3}{u-1}\right\rfloor,\qquad
+       a=k-1-(u-1)h\ge2 .
+\]
+Take two parts of size $a$ and $v-2$ parts of size $h$. The
+total number of labels is
+\[
+                N=2a+(v-2)h=2k-2+(v-2u)h .
+\]
+Exchange one label from each of the first two parts.
+If the count changes on a sample, the smaller count occurs when
+that sample meets exactly one of the two parts. A count at most
+$u$ would then allow at most $a+(u-1)h=k-1$ labels. Hence both
+counts lie in $\{u+1,\ldots,v\}$ and give identical comparisons
+with every index in $\U$.
+
+Since $a\ge2$, the exchange changes the relation between a moved
+label and a label left in its original part. Restrict both partitions
+to a common subset of any size from $k$ to $N$ containing
+this pair. Every remaining sample still gives identical answers.
+Consequently $n\ge2k-1+(v-2u)h$ for each such gap, proving
+\textup{(3)}.
+\end{proof}
+
+\section{Component tests on labeled samples}\label{sec:tests}
+
+We now pass from distances to graphs. For each $t\ge0$ let
+$G^d(t)$ have an edge $xy$ when $d_{xy}\le t$. If $S$ has
+size $k$, then
+\begin{equation}\label{eq:threshold}
+          \tau_u^d(S)\le t
+       \quad\Longleftrightarrow\quad c_{G^d(t)}(S)\le u.
+\end{equation}
+Indeed, delete the edges longer than $t$ from a minimum spanning
+tree on $S$. If an edge of $G^d(t)[S]$ joined two remaining trees,
+its insertion would create a cycle in the original tree with a
+strictly longer edge. Exchanging the two edges would lower the
+total weight. Thus the remaining trees span the threshold
+components, and the number of edges retained is
+$k-c_{G^d(t)}(S)$. This also proves that the sorted list is
+independent of the choice of minimum spanning tree.
+
+Fix a graph $G$ on $V$, possibly disconnected. Say that $S$ is
+positive at $u$ if $c_G(S)\le u$. We know these answers on all
+$k$-sets at the indices in $\U$. We first show how to infer the
+same answers on larger samples. For $u=1$ this is the connectivity
+criterion of Bastide et al.~\cite[Section~6, Observation~1]{B}.
+
+\begin{lemma}\label{lem:delete}
+Let $u\ge1$ and $|S|\ge u+2$. Then $S$ is positive at $u$ if and
+only if at least $u+1$ of the sets $S-z$, $z\in S$, are positive
+at $u$.
+\end{lemma}
+\begin{proof}
+Suppose $S$ is positive at $u$. Start with one vertex from each
+component of $G[S]$ and grow this set by adding one vertex at a
+time adjacent to a vertex already present. Every intermediate set
+has at most $u$ components. At size $u+1$ every deletion leaves
+at most $u$ components.
+
+Suppose at least $u+1$ deletions work for the current set $T$.
+When we attach $x$ to $y\in T$, every successful deletion except
+possibly that of $y$ still works, since the edge $xy$ survives.
+Deleting $x$ also works. This proves the assertion by induction.
+
+Conversely, if $G[S]$ has more than $u$ components, a successful
+deletion is possible only with exactly $u+1$ components and only
+by removing an isolated vertex. As $|S|\ge u+2$, at most $u$ of
+these components are singletons.
+\end{proof}
+
+Since every selected $u$ is at most $k-1$, we can apply
+Lemma~\ref{lem:delete} to all $(k+1)$-sets. For a metric, the
+corresponding merge time on a $(k+1)$-set is the $(u+1)$st
+smallest of the times at index $u$ on its one-vertex deletions.
+
+\paragraph{What connectivity alone gives.}
+If $G$ is connected and $n\ge2k-1$, the argument of Kluk, La and
+Piecyk~\cite[Proposition~3, Definition~3 and Lemma~5]{KLP}
+gives a graph $H$ with $G\subseteq H\subseteq G^2$ from just the
+connected $k$-sets. They exclude $xy$ if some connected $k$-set
+containing $y$ but not $x$ becomes disconnected whenever any vertex
+other than $y$ is replaced by $x$, or vice versa.
+For any nonedge $xy$ that remains, the components containing
+$x$ and $y$ after removal of all their common neighbors have
+total size at most $2k-2$, counting a shared component once.
+If there were no common neighbor, connectedness would give size
+$n$. In the present problem $G^d(t)$ need not be connected.
+A component with fewer than $k$ vertices contributes no connected
+$k$-set, regardless of its edges.
+
+\paragraph{Adding one vertex.}
+Bastide et al.~\cite[proof of Theorem~6]{B} use sets that are
+connected until an isolated vertex is added. Black et
+al.~\cite[proof of Lemma~2.3]{BMSX} compare component counts before
+and after an insertion to test for neighbors. More precisely, if
+$x\notin S$ has neighbors in $r$ components of $G[S]$, then
+\[
+                   c_G(S+x)=c_G(S)+1-r .
+\]
+Thus an increase is equivalent to having no neighbor in $S$.
+Equality of the counts detects only $r=1$ and would miss a vertex
+joining several components. With selected indices, we can detect
+an increase when the count crosses an observed index.
+
+When an increase goes undetected, we will also need to count
+the labels in positive extensions of one fixed set. For
+$T\in\binom V{k-2}$ define
+\[
+ E_u(T)=\bigcup\left\{S\in\binom Vk\ \middle|\
+                       T\subseteq S,\ c_G(S)\le u\right\}.
+\]
+For $u\ge2$ put $h_u=\lfloor(k-3)/(u-1)\rfloor$.
+
+\begin{construction}\label{con:graph}
+Given the comparisons for $G$, include $xy$ in $H$ unless at
+least one of the following tests excludes it.
+\begin{enumerate}
+\item[\textup{(i)}] A $k$-set containing $x,y$ is independent.
+\item[\textup{(ii)}] For some $u\in\U$ a $k$-set $S$ containing
+$y$ but not $x$ satisfies
+\[
+                     c_G(S)\le u<c_G(S+x),
+\]
+or the same holds with $x,y$ exchanged.
+\item[\textup{(iii)}] For some $u\in\U$ with $u\ge2$, no $k$-set
+containing $x,y$ is positive at $u$, and there is a $(k-2)$-set
+$T$ disjoint from $\{x,y\}$ with
+\[
+                         |E_u(T)|> k-3+h_u .
+\]
+\end{enumerate}
+\end{construction}
+
+Under condition \textup{(3)} we can perform all three tests.
+For \textup{(i)} an independent $k$-set is one that fails the
+comparison at $k-1$. For \textup{(ii)} we use
+Lemma~\ref{lem:delete}. Both parts of \textup{(iii)} use only
+the given $k$-sets.
+
+\paragraph{Two isolated vertices.}
+Consider $k=6$, $\U=\{1,2,5\}$ and a graph on fourteen vertices
+consisting of isolated $x,y$ and three disjoint cliques of size four.
+Its largest independent set has size five. A six-element sample
+containing $y$ but not $x$ meets two or three cliques and therefore
+has three or four components. Adding $x$ increases this to four or
+five, which changes none of the selected answers. Thus neither
+\textup{(i)} nor \textup{(ii)} excludes $xy$.
+
+For \textup{(iii)} take $u=2$ and let $T$ be one whole clique.
+Every sample containing both isolated vertices has at least three
+components. Yet $T$ can be extended by any two vertices of either
+other clique while keeping the count at two. Hence
+$|E_2(T)|=12>6=k-3+h_2$, and we exclude $xy$.
+
+\section{Recovering edges up to paths of length two}\label{sec:square}
+
+We prove that Construction~\ref{con:graph} always retains the true
+edges. Conversely, if a pair with disjoint closed neighborhoods
+passes the first two tests, the numerical bound on $n$ leaves only
+the situation illustrated by the two isolated vertices.
+
+\begin{proposition}\label{prop:square}
+Assume condition \textup{(3)} of Theorem~\ref{thm:main}. For every
+graph $G$ the graph $H$ of Construction~\ref{con:graph} satisfies
+\[
+                           G\subseteq H\subseteq G^2.
+\]
+\end{proposition}
+\begin{proof}
+We use the following elementary fact several times. In a collection
+of components one can choose a vertex in each, then increase the
+total number of chosen vertices one at a time, keeping the chosen
+set in each component connected. At every step it suffices to add
+a neighbor of the current set in an unfinished component. We may
+also start with both ends of a prescribed edge in one component.
+
+\medskip
+\noindent\textbf{The inclusion $G\subseteq H$.}
+Suppose $xy$ is an edge of $G$. An independent set cannot contain
+both ends, and adding $x$ to a set containing $y$ cannot increase
+its component count. It remains to check \textup{(iii)}.
+
+Fix $u\in\U$, $u\ge2$, such that no $k$-set through $x,y$ is
+positive at $u$. Let $P$ be their component in $G$.
+The union of $P$ and any at most $u-1$ other components has at
+most $k-1$ vertices. Otherwise, starting with the edge $xy$ and
+one vertex in each of the other components, we could grow a
+positive $k$-set through $x,y$. The initial size is at most
+$u+1\le k$.
+
+Take a $(k-2)$-set $T$ disjoint from $\{x,y\}$. It meets at least
+$u$ components outside $P$, since $|T\cup\{x,y\}|=k$. If it has
+a positive extension, it therefore meets exactly $u$ components,
+all outside $P$. Every positive extension stays inside their union.
+The largest $u-1$ of these components have total size at most
+$k-3$, since $|P|\ge2$. The remaining component has size at
+most $\lfloor(k-3)/(u-1)\rfloor=h_u$. Thus
+$|E_u(T)|\le k-3+h_u$ and \textup{(iii)} also keeps the edge.
+
+\medskip
+\noindent\textbf{The inclusion $H\subseteq G^2$.}
+Suppose $xy\in H$ and $N_G[x]\cap N_G[y]=\varnothing$.
+After exchanging $x,y$ if necessary, put
+\[
+          a=|N_G[x]|\le |N_G[y]|,\qquad W=V\setminus N_G[x].
+\]
+Since $2a\le n$ and $n\ge2k-1$, we have $|W|\ge k$.
+Every $k$-set in $W$ containing $y$ gains a component on adding
+$x$. By \textup{(ii)}, no such set has exactly $u$ components
+for any $u\in\U$.
+
+Write $b=c_G(W)$. If $b\ge k-1$, we could choose representatives
+of $k-1$ components, including $y$ in its component, and add $x$
+to get an independent $k$-set. This contradicts \textup{(i)}.
+If $b=1$, we could grow a connected $k$-set through $y$ in $W$,
+contrary to $1\in\U$. Thus $2\le b<k-1$.
+Since $2,k-1\in\U$, there are consecutive indices $u\prec v$
+with $2\le u\le b<v$. In fact $b>u$, since otherwise we could
+grow a $k$-set through $y$ meeting all $u$ components in connected
+sets.
+
+Let $s$ be the size of the component of $y$ in $G[W]$. It contains
+$N_G[y]$, so $s\ge a$. Let $T$ be the union of the $u-1$ largest
+other components and put $m=|T|$. We have
+\begin{equation}\label{eq:space}
+                       a\le s,\qquad s+m\le k-1 .
+\end{equation}
+Indeed, if $s+m\ge k$, a sample of size $k$ through $y$ could
+be grown in these $u$ components with exactly $u$ components.
+
+Since $b>u$, we may let $p$ be the largest size among the
+$b-u$ components outside $T$ and the component of $y$. Each
+component in $T$ has at least $p$ vertices. Consequently
+\begin{equation}\label{eq:mass}
+              (u-1)p\le m,\qquad n\le a+s+m+(b-u)p.
+\end{equation}
+By \eqref{eq:space} and \eqref{eq:mass},
+$a\le s\le k-1-(u-1)p$. Using also $b\le v-1$, we obtain
+\begin{align}
+ n&\le a+k-1+(v-1-u)p \notag\\
+  &\le 2k-2+(v-2u)p .\label{eq:count}
+\end{align}
+Since $n\ge2k-1$, necessarily $v>2u$. By condition \textup{(3)}
+we have $n\ge2k-1+(v-2u)h_u$. Comparing with
+\eqref{eq:count} gives $p>h_u$. Hence
+\[
+               k-3<(u-1)p\le m\le k-1-s\le k-2 .
+\]
+All quantities are integers, so
+\begin{equation}\label{eq:equal}
+                a=s=1,\qquad m=(u-1)p=k-2 .
+\end{equation}
+
+By \eqref{eq:equal}, $x,y$ are isolated in $G$. Each of the $u-1$
+components in $T$ has size $p$, and all remaining components
+have size at most $p$. A $k$-set containing $x,y$ with at most
+$u$ components would have to fit $k-2$ vertices in at most
+$u-2$ other components. This is impossible since
+$(u-2)p<k-2$.
+
+Finally there is a component $P$ of size $p$ outside
+$T\cup\{x,y\}$. Since $p>h_u\ge1$, every $z\in P$ has a neighbor
+$w\in P$. The set $T\cup\{z,w\}$ has size $k$ and exactly $u$
+components. Therefore $T\cup P\subseteq E_u(T)$ and
+\[
+                |E_u(T)|\ge k-2+p>k-3+h_u .
+\]
+Test \textup{(iii)} excludes $xy$, the final contradiction.
+\end{proof}
+
+\section{Optimal metric estimates}\label{sec:metric}
+
+The comparison graph of Proposition~\ref{prop:square} need not
+identify every edge. The triangle inequality converts the remaining
+uncertainty into a factor of two for each distance. We first use
+this to compare all metrics with a common report, then give an
+explicit estimator using only the entries of the report.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, sufficiency and optimality]
+\noindent\textbf{\textup{(3)} $\Rightarrow$ \textup{(1)}.}
+For a realizable report let $\mathcal M$ be the nonempty family
+of metrics giving it. For each $t\ge0$, \eqref{eq:threshold} gives
+the same comparisons for all $d\in\mathcal M$. Thus the graph
+$H(t)$ of Construction~\ref{con:graph} satisfies
+\begin{equation}\label{eq:common}
+        G^d(t)\subseteq H(t)\subseteq G^d(t)^2
+                        \qquad(d\in\mathcal M).
+\end{equation}
+For $d,e\in\mathcal M$ take $t=d_{xy}$ with $x\ne y$. The
+pair $xy$ belongs to $H(t)$, so $e_{xy}\le2d_{xy}$ by the
+triangle inequality along a path of at most two edges.
+
+As in the estimation argument of~\cite[Section~3]{Triples}, define
+\[
+                m_{xy}=\frac{1}{\sqrt2}\sup_{e\in\mathcal M}e_{xy}.
+\]
+For each $d\in\mathcal M$ this gives
+$d_{xy}/\sqrt2\le m_{xy}\le\sqrt2\,d_{xy}$. In particular the
+suprema are finite. They preserve the triangle inequality because
+$e_{xz}\le e_{xy}+e_{yz}\le\sqrt2(m_{xy}+m_{yz})$ for each $e$.
+Thus $m$ is a metric attaining the required factor.
+
+\medskip
+\noindent\textbf{The explicit estimator.}
+For $x\ne y$ take $a_{xy}$ to be the least reported time $t$ at
+which $xy\in H(t)$. All tests depend only on comparisons of
+reported times with $t$, including equality. They are constant
+between successive distinct times and take their new values at the
+left endpoint. Below the first reported time every $k$-set fails
+at $k-1$, so test \textup{(i)} excludes every pair. At the last
+reported time all samples are connected and no test excludes a
+pair. Consequently $a_{xy}$ exists and is the earliest nonnegative
+threshold at which $xy\in H(t)$.
+
+For any $d\in\mathcal M$, applying \eqref{eq:common} at
+$t=d_{xy}$ and $t=a_{xy}$ gives
+\begin{equation}\label{eq:length}
+                       d_{xy}/2\le a_{xy}\le d_{xy}.
+\end{equation}
+Take shortest path distances $b_{xy}$ in the complete graph with
+edge lengths $a_{xy}$. By \eqref{eq:length}, the direct edge
+gives $b_{xy}\le d_{xy}$. For any path $x=x_0,\ldots,x_\ell=y$,
+\[
+          \sum_{j=1}^{\ell}a_{x_{j-1}x_j}
+         \ge \frac12\sum_{j=1}^{\ell}d_{x_{j-1}x_j}
+         \ge \frac12 d_{xy}.
+\]
+Hence $\widehat d=\sqrt2\,b$ is a metric within the optimal factor
+claimed in the theorem.
+
+There are at most $|\U|\binom nk$ thresholds to inspect.
+At each threshold Lemma~\ref{lem:delete} requires only the
+$\binom n{k+1}\le n\binom nk$ enlarged samples and their
+one-vertex deletions. To compute all the unions $E_u(T)$, insert
+each positive $k$-set into the union for each of its $\binom k2$
+subsets of size $k-2$. Unions with no insertions are empty.
+Testing all pairs against these sets and computing shortest paths
+take polynomially many operations in $n$ and the table size.
+Under \textup{(3)} the table has at least $n$ entries. For rational
+input, clearing denominators by their product gives integers of
+polynomial bit length, and each shortest distance uses at most
+$n-1$ edges. Thus the computation also takes polynomial bit time
+with the common factor $\sqrt2$ represented symbolically.
+
+\medskip
+\noindent\textbf{Optimality and ultrametrics.}
+Start with all distances one on distinct labels and increase a
+single distance to two. This is still a metric. Every $k$-set
+remains connected at threshold one because $k\ge3$, so every
+reported time is one in both metrics. If a common estimate has
+factor $K$, the exceptional distance requires $2/K\le K$. This
+proves optimality.
+
+Finally, for an ultrametric $d$ the graph $G^d(t)$ is a disjoint
+union of cliques. It equals its square, so \eqref{eq:common}
+determines it exactly for every $t$. In this case the unscaled
+array $a$ itself gives $d$ off the diagonal.
+\end{proof}
+
+We conclude by spelling out how the choice of entries changes
+the smallest permissible number of labels.
+
+\begin{corollary}\label{cor:counts}
+For the full lists, recovery is possible exactly when $n\ge2k-1$.
+At $n=2k-1$ the minimum number of entries per sample is
+\[
+                         1+\lceil\log_2(k-1)\rceil .
+\]
+For $k\ge5$ the first, penultimate and last merge times suffice
+exactly when $n\ge(k-3)^2+5$.
+\end{corollary}
+\begin{proof}
+For full lists $\D(\U)=0$. At $n=2k-1$ every successful
+selection starts at $1$, includes $2$ and ends at $k-1$.
+Since $h_u\ge1$ whenever $2\le u<k-1$, each successive index
+is at most twice its predecessor. A list of length $r$ can thus
+reach at most $2^{r-1}$. Taking all powers of two up to $k-1$
+and adjoining $k-1$ if necessary attains the bound. In particular
+if $k=2^j+1$, the only shortest list is $1,2,4,\ldots,2^j$.
+
+For $\U=\{1,2,k-1\}$ with $k\ge5$, \eqref{eq:gap} gives
+$\D(\U)=(k-5)(k-3)$. Adding $2k-1$ yields $(k-3)^2+5$.
+\end{proof}
+
+\section*{Formalization and verification}
+
+The Lean formalization defines merge times by component counts.
+It uses colorings constant on edges to express the tests on an
+induced subgraph. The maximum number of colors used in such a
+coloring equals the number of components. The theorem
+\texttt{sameReports\_iff} identifies equality of the tests at all
+thresholds with equality of the selected merge times.
+
+In \texttt{accept\_iff} the tests in Construction~\ref{con:graph}
+are expressed in terms of the answers on $k$-sets alone.
+By \texttt{Enough.square}, if two graphs give the same answers
+under condition \textup{(3)}, each edge of one belongs to the
+square of the other. The theorems \texttt{partition\_criterion},
+\texttt{selection} and \texttt{ultra\_iff} give the numerical
+criterion for partition recovery, the optimal metric guarantee
+and the criterion for uniqueness among ultrametrics, respectively.
+One existence proof uses the scaled supremum. For the explicit
+estimator, \texttt{price\_bounds} proves \eqref{eq:length}, and
+\texttt{decode} verifies the metric and the approximation guarantee
+after the Floyd--Warshall updates in any pivot order covering all
+vertices. The minimum spanning tree interpretation and the
+polynomial running time have written proofs.
+
+OpenAI Codex developed the arguments, wrote the manuscript and
+implemented the Lean proofs and finite checks under the author's
+direction. This preprint has not been peer reviewed. No human has
+verified the results or their correspondence with the formal
+statements. The literature search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

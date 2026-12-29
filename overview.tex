@@ -197,8 +197,19 @@ in the other coordinate. A bound on the sum of the signed
 differences along every closed walk lets us use any consistent
 choice of signs.
 
+\section*{026 \quad Which merge times determine a metric?}
+On each labeled sample of $k$ points, record selected times
+at which clusters merge as the distance threshold grows.
+We characterize the choices of entries that allow recovery
+of all distances within a bounded factor. It suffices to test
+whether the same observations distinguish partitions.
+A numerical criterion gives the required number of labels.
+Whenever recovery is possible, its optimal factor is $\sqrt{2}$
+and the same data determine every ultrametric uniquely among
+ultrametrics.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--025. Lean 4.36.0 checked the formal statements of 001--002 and 006--025.
+OpenAI Codex researched and wrote papers 006--015 and 017--026. Lean 4.36.0 checked the formal statements of 001--002 and 006--026.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}
