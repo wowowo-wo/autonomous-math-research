@@ -1,0 +1,1113 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Single Linkage on Every Interval of an Ordered Metric Space}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\numberwithin{equation}{section}
+\title{Single Linkage on Every Interval\\of an Ordered Metric Space}
+\author{Ryo Fukano}
+\date{Research note 027 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given an ordered $n$-point metric space, we seek one graph whose
+restriction to each interval preserves all single linkage merger
+times within a factor $q$. Edges retain their metric lengths.
+We prove that the worst-case minimum number of edges is
+$\Theta_q(n\log n\log\log n)$ for fixed $1<q\le2$ and
+$\Theta_q(n\log n)$ for fixed $q>2$. Exact preservation can
+require all pairs. At stretch two we construct a metric in which
+$\Omega(n\log n\log\log n)$ pairs are individually necessary.
+We obtain the same worst-case orders for the number of relations
+in finite linear presentations approximating zero-dimensional
+persistence over any field. Here the interval is unchanged and
+the interleaving factor in scale is $\sqrt q$.
+\end{abstract}
+
+\section{Introduction}
+
+A minimum spanning tree suffices to recover all the clusters
+formed by single linkage on a finite metric space~\cite{GR}.
+Suppose the points are observations in time order and we want the
+clusters on a time interval chosen after the tree is built. Even
+removing the last observation can disconnect the tree. For
+example, on $a<b<c$ with distances $\rho(a,c)=\rho(b,c)=1$ and
+$\rho(a,b)=2$, the minimum spanning tree loses both edges when
+restricted to $[a,b]$.
+
+How many edges suffice if we may choose them knowing both the
+metric and the order, but must use the same graph on every
+interval? We allow the order to be arbitrary. The cost is the
+number of distinct edges stored, each with its original length.
+
+Let $(V,\rho)$ be a metric space with $n$ linearly ordered points
+and let $G$ be its complete graph. For a spanning subgraph
+$H=(V,E)$, an interval $I$ and distinct $x,y\in I$, define
+\[
+ h_H(I;x,y)=\min_{P:x\leadsto y\text{ in }H[I]}
+                   \ \max_{uv\in P}\rho(u,v).
+\]
+The minimum is $+\infty$ if there is no such path. In particular
+$h_G(I;x,y)$ is the first threshold at which $x$ and $y$ belong to
+the same single linkage cluster of $I$. We say that $H$ has
+\emph{stretch at most $q$} if
+\begin{equation}\label{eq:stretch}
+         h_G(I;x,y)\le h_H(I;x,y)\le q\,h_G(I;x,y)
+\end{equation}
+for every interval and every such pair. The first inequality
+holds for any subgraph.
+
+Let $f(n,q)$ be the maximum over ordered $n$-point metric spaces of
+the minimum number of edges in a graph satisfying
+\eqref{eq:stretch}. We determine the order of $f(n,q)$ for every
+fixed $q\ge1$.
+
+\begin{theorem}\label{thm:main}
+For exact preservation $f(n,1)=\binom n2$. For each fixed $q>1$,
+\[
+ f(n,q)=
+ \begin{cases}
+   \Theta_q(n\log n\log\log n) & 1<q\le2,\\
+   \Theta_q(n\log n) & q>2.
+ \end{cases}
+\]
+\end{theorem}
+
+The extra factor $\log\log n$ is necessary even at $q=2$.
+Our lower bounds count individual pairs $x<y$ such that every
+admissible graph must contain $xy$. They also apply when we allow
+a different representation of the clusters. At each interval and
+scale take the vector space with the clusters as basis, with maps
+induced by inclusion as the interval or scale grows. This is
+unreduced zero-dimensional persistence. Over every field, the
+worst-case minimum number of relations in a finite presentation
+of a module $\lambda$-interleaved with this one in scale has
+the orders of Theorem~\ref{thm:main} at $q=\lambda^2$.
+Here $\lambda\ge1$ is fixed. Each interleaving map multiplies the
+scale by $\lambda$ and leaves the interval unchanged. We allow
+arbitrary interleaving maps and any finite number of auxiliary
+generators. For $b$ copies, the worst-case bounds acquire the factor $b$
+even when a relation may mix all copies.
+
+\paragraph{Why the threshold is two.}
+We can check \eqref{eq:stretch} by connecting each pair $x<y$
+within its own span $[x,y]$, using edges of length at most
+$q\rho(x,y)$. This suffices because each edge of an optimal path
+in a larger interval can then be replaced inside that interval.
+
+Suppose we split the order in two. Let $x$ be in the left half
+and $y$ in the right half, with $\rho(x,y)\le t$. If $x$ has
+a neighbor $b$ in the right half with $b\le y$ and
+$\rho(x,b)\le t$, then $\rho(b,y)\le2t$. For $q>2$ we can
+allow small increases in these bounds. This lets us replace
+$x$ by a nearby representative between $x$ and the cut and use
+one crossing edge for many pairs. We serve all pairs across
+the cut with $O_q(n)$ edges, then recurse on the two halves.
+
+At stretch two even a small increase in the bound $2t$ can
+matter. In the lower bound we assign slightly different costs
+to changes of different bits of a binary word. For each proposed
+edge we select a sum of bits that distinguishes its endpoints.
+In its span, every other edge within the allowed distance
+preserves the sum. We use the same bits at several scales, with
+an integer coordinate at each scale to record their changes.
+For the matching upper bound we count edges at geometric scales
+by measuring how the components at the two ends of an interval
+grow. At each threshold the number of edges is controlled by
+the growth of metric balls over $O_q(\log\log n)$ consecutive
+scales.
+
+\paragraph{Related work.}
+Local geometric spanners also use a single graph restricted to
+many ranges. Abam and Borouny~\cite{AB} introduced this problem
+for geometric regions. See Ashur and Har-Peled~\cite[Section~1
+and Definition~1]{AH} for the restriction convention.
+Their path cost is the sum of lengths. In an equilateral metric
+the path through the labels in order preserves every merger time
+exactly, whereas a bound below two on the ratio of the sum of
+lengths to the direct distance requires all pairs.
+
+For prefixes alone, $O_q(n)$ edges suffice at fixed $q>1$.
+Gu, Gupta and Kumar~\cite[Theorem~1.2 and Section~5 of the
+arXiv version]{GGK} analyze an online algorithm of Imase and
+Waxman~\cite{IW}. For $0<\eps\le1$ the algorithm attaches each
+new point to a closest earlier point. It then replaces a tree
+edge by a new edge whenever the replacement preserves the tree
+and reduces the length of the edge by a factor greater than
+$1+\eps$. The total number of swaps is at most $n\log_{1+\eps}4$.
+At the end of each round every edge on the tree path from $x$
+to $y$ has length at most $(1+\eps)\rho(x,y)$. Otherwise
+inserting $xy$ would allow a further swap. Thus the union of
+the successive trees gives the prefix bound with
+$\eps=\min\{1,q-1\}$. See also Megow et al.~\cite{MSVW} on
+recourse for online spanning trees.
+
+Our graphs are the $1$-skeleta of the interlevel-Rips
+trifiltration of Benjamin et al.~\cite[Definitions~S4
+and~S7]{BGRAH} for distinct time labels. At $(I,t)$ this
+filtration consists of the simplices of diameter at most $t$
+on the labels in $I$. In the related
+construction of Kim and M\'emoli~\cite[Definition~2.21 and
+Figure~3]{KM} the vertex set is fixed and the dissimilarity
+between a pair is minimized over times in the interval.
+For a single Vietoris--Rips filtration, McCabe~\cite[Theorems~3.3
+and~3.8]{McC} proves size lower bounds for approximating
+simplicial functors using positive-dimensional homology. In
+degree zero a tree suffices on one fixed interval. Here the
+lower bounds arise from requiring all the intervals together.
+
+For Euclidean point clouds with distinct time labels, the
+interlevel offsets of Alonso et al.~\cite[Definition~1.2]{AKLLR}
+at radius $r$ give the same component partitions and maps at
+scale $2r$, since two closed balls meet exactly when the centers are
+at distance at most $2r$. They give size and equivalence results
+for geometric models of the full trifiltration
+\cite[Theorems~4.9 and~6.1]{AKLLR}. Our metric and order can be
+chosen independently, and we approximate only the components.
+
+For exact zero-dimensional persistence of filtered graphs,
+Morozov and Scoccola~\cite[Lemma~16, Definition~17 and
+Theorem~23]{MS} give minimal presentations by deleting edges
+and contracting others. See also Luo, Morozov and
+Scoccola~\cite[Lemma~3.1, Definition~3.2 and Theorem~3.8]{LMS}.
+An edge is deletable when its ends are already connected without
+it at its birth grade. We use this criterion on each interval
+at a fixed threshold.
+
+The optimization over interleaved modules is the interval
+case of~\cite[Definition~2.2]{ComponentCosts}. By
+\cite[Proposition~2.3]{ComponentCosts} it suffices to work with
+relations on the original labels. This is a form of
+shift-dimension~\cite[Definition~3.1 of the arXiv version]{CCS}
+for the subspaces of relations, with a multiplicative shift in
+one coordinate. We determine the worst-case cost when the
+observed subsets are all intervals.
+
+\paragraph{Organization.}
+Section~\ref{sec:forced} proves the exact bound and the lower
+bound valid for every finite stretch. Section~\ref{sec:mass}
+counts edges for $1<q\le2$. Section~\ref{sec:two} constructs
+the matching examples at two. Section~\ref{sec:above} gives the
+construction above two, completing Theorem~\ref{thm:main}.
+The final section transfers the bounds to linear presentations.
+
+\paragraph{Conventions and notation.}
+All graphs are finite, simple and undirected. We write $xy$ for
+an unordered pair, $[x,y]=\{z\in V:x\le z\le y\}$ for $x\le y$,
+and $G_t$ for the graph on $V$ of pairs of length at most $t$.
+All intervals are nonempty. Logarithms are natural unless a base
+is specified. Constants in $\Theta_q$ may depend on $q$ and are
+independent of the aspect ratio of the metric.
+
+\section{Pairs forced by their spans}\label{sec:forced}
+
+The retained edge set $E$ satisfies \eqref{eq:stretch} on all
+intervals if and only if for every $x<y$ its edges of length at
+most $q\rho(x,y)$ connect $x$ to $y$ within $[x,y]$. Necessity
+follows by taking $I=[x,y]$ in \eqref{eq:stretch}, since the
+complete graph contains $xy$. For sufficiency, replace the edges
+of a path attaining $h_G(I;x,y)$ by the paths guaranteed on
+their spans. The resulting walk lies in $I$ and has bottleneck
+at most $q\,h_G(I;x,y)$. We say that $E$ \emph{serves} the
+pair at stretch $q$ when it meets this condition.
+
+Equivalently, every cut of $[x,y]$ separating $x$ from $y$ must
+contain a crossing edge of $E$ of length at most $q\rho(x,y)$.
+Indeed, if these short edges fail to connect $x$ to $y$, the
+component of $x$ gives a cut with no such crossing. We will
+often use cuts with only one possible crossing edge.
+
+\begin{definition}\label{def:forced}
+A pair $x<y$ is \emph{forced at stretch $q$} if deleting $xy$
+disconnects $x$ from $y$ in $G_{q\rho(x,y)}[x,y]$.
+Here $G_t[x,y]$ denotes the graph induced on $[x,y]$.
+\end{definition}
+
+Every set of edges serving all pairs at stretch $q$ contains
+every forced pair. Conversely, when a pair is not forced, the
+complete graph minus that edge serves every pair. One way to
+prove that $xy$ is forced is to show that
+\begin{equation}\label{eq:interior}
+             \rho(x,z)>q\rho(x,y)\qquad(x<z<y).
+\end{equation}
+Then $x$ has no other possible neighbor in $[x,y]$.
+
+\paragraph{Exact preservation.}
+Order the labels $0,\ldots,n-1$ as integers and take
+\[
+                    \rho(x,y)=2-\frac{|x-y|}{n+1}
+                    \qquad(x\ne y).
+\]
+The off-diagonal distances lie strictly between one and two, so
+the triangle inequality holds. They decrease strictly with the
+gap between labels. By \eqref{eq:interior} every pair is forced
+at stretch one, giving $f(n,1)=\binom n2$ since the complete
+graph always suffices.
+
+\paragraph{A lower bound at every finite stretch.}
+We can satisfy \eqref{eq:interior} for many pairs even under the
+strong triangle inequality
+$\rho(x,z)\le\max\{\rho(x,y),\rho(y,z)\}$ of an ultrametric.
+We use residue classes modulo powers of two, so that consecutive
+members of a class lie in different subclasses at the next level.
+
+\begin{proposition}\label{prop:ultra}
+Let $q\ge1$ and let $h\ge0$ be an integer with $2^h\le n$.
+There is an ordered ultrametric on $n$ labels with at least
+$nh-(2^h-1)$ forced pairs at stretch $q$.
+\end{proposition}
+\begin{proof}
+On $0,\ldots,n-1$ define $\rho$ as the maximum of the discrete
+metric of side one and the functions $d_i$, $0\le i\le h$, given by
+\[
+ d_i(x,y)=
+ \begin{cases}
+  0 & x\equiv y\pmod{2^i},\\
+  (q+1)^{h-i} & \text{otherwise}.
+ \end{cases}
+\]
+If $x,z$ belong to different residue classes, then $y$ cannot
+be in the same class as both $x$ and $z$. Hence each $d_i$
+satisfies the strong triangle inequality. Their maximum with the
+discrete metric is an ultrametric.
+
+Take $0\le k<h$ and $y=x+2^k<n$. The first partition separating
+$x$ from $y$ occurs at $i=k+1$, so
+$\rho(x,y)=(q+1)^{h-k-1}$. For $x<z<y$ we have
+$0<z-x<2^k$. In particular $x,z$ are already separated
+modulo $2^k$ and
+\[
+                 \rho(x,z)\ge(q+1)^{h-k}>q\rho(x,y).
+\]
+Thus all the proposed pairs are forced. There are $n-2^k$
+choices of $x$ for gap $2^k$, and
+$\sum_{k=0}^{h-1}(n-2^k)=nh-(2^h-1)$.
+\end{proof}
+
+Taking $h=\lfloor\log_2 n\rfloor$ gives $\Omega(n\log n)$
+forced pairs. Indeed each of these $h$ gaps gives at least
+$n/2$ pairs. The next two sections show why the worst case
+for general metrics grows faster when $1<q\le2$.
+
+\section{Counting edges by the growth of components}\label{sec:mass}
+
+At one threshold we can identify exactly the edges needed to
+preserve every interval partition. We will do so at a finite
+geometric sequence of thresholds. The issue is to bound the
+total number of edges without using the length of this sequence,
+which may depend on the aspect ratio.
+
+\begin{proposition}\label{prop:mass}
+For $1<q\le2$ and $n\ge2$,
+\[
+     f(n,q)\le 10 n\log n
+              \left\lceil\frac{\log(10\log(100n))}{\log q}\right\rceil .
+\]
+\end{proposition}
+
+\subsection{A choice of edges at each threshold}
+
+For $t>0$ call an edge $xy$ of $G_t$ with $x<y$ \emph{required
+at $t$} if it is a bridge in $G_t[x,y]$. This tests connectivity
+without $xy$ at the common threshold $t$, whereas
+Definition~\ref{def:forced} uses $q\rho(x,y)$ for the particular
+edge. A cut separating $x$ and $y$ in $[x,y]$ and crossed by no
+other edge of $G_t[x,y]$ witnesses that $xy$ is required.
+
+Every subgraph of $G_t$ preserving the components on each interval
+must contain these bridges. They also suffice. Indeed, take a cut
+of an interval crossed by some edge of $G_t$. Among the edges
+crossing it, choose one whose span has the fewest labels. No
+other edge crossing the cut lies in that span. The chosen edge
+is therefore required. This proves that the required edges
+cross every cut crossed by $G_t$ in the interval, and hence
+preserve its components.
+
+Let $s$ be the least positive distance and put $t_j=sq^j$
+for $j\ge0$. Choose $J$ so that $t_J$ is at least the diameter.
+At each $t=t_j$, $0\le j\le J$, retain the required edges
+satisfying
+\begin{equation}\label{eq:band}
+                  t/q<\rho(x,y)\le t .
+\end{equation}
+If $xy$ is required at $t$, the same cut witnesses that it was
+required at the first grid threshold at least $\rho(x,y)$.
+This first threshold satisfies \eqref{eq:band}, including when
+it is $s$. Consequently the union of the retained edges
+preserves the components on every interval at every grid
+threshold. Rounding each $\rho(x,y)$ up to the grid multiplies it
+by less than $q$. The union therefore serves all pairs at
+stretch $q$.
+
+\subsection{An increase at one of the endpoints}
+
+Fix $t=t_j$. When an interval grows, its component containing a
+fixed endpoint $x$ can only grow. To compare this growth across
+different thresholds we include nearby points from the whole
+space and give distant points less weight.
+
+For an interval $I$ containing $x$, write $C_x(I)$ for the
+component of $x$ in $G_t[I]$. Define
+\begin{align*}
+ A_x(I)&=\{z\in V:\rho(u,z)\le t/10
+                     \text{ for some }u\in C_x(I)\},\\
+ M_x(I)&=\sum_{z\in A_x(I)} e^{-\rho(x,z)/t}.
+\end{align*}
+In particular $M_x(I)$ is positive and nondecreasing as $I$
+grows. We compare the two ends of a retained edge immediately
+before its span is complete.
+
+\begin{lemma}\label{lem:gain}
+Let $xy$, $x<y$, be retained at $t$, and put $I=[x,y]$.
+Then
+\[
+ \max\left\{\frac{M_x(I)}{M_x(I\setminus\{y\})},
+             \frac{M_y(I)}{M_y(I\setminus\{x\})}\right\}\ge1+e^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Let $I_x=I\setminus\{y\}$ and $I_y=I\setminus\{x\}$.
+The sets $A_x(I_x)$ and $A_y(I_y)$ are disjoint. Otherwise
+some $u\in C_x(I_x)$ and $v\in C_y(I_y)$ would be at distance
+at most $t/5$. We could then connect $x$ to $y$ in $G_t[I]$
+without $xy$, since $\rho(x,y)>t/q\ge t/2$.
+
+Both sets lie in $A_x(I)$ because $xy$ joins the components.
+For every $z\in V$ the triangle inequality gives
+\[
+              e^{-\rho(x,z)/t}\ge e^{-1}e^{-\rho(y,z)/t}.
+\]
+It follows that $M_x(I)\ge M_x(I_x)+e^{-1}M_y(I_y)$.
+When $M_x(I_x)\le M_y(I_y)$ the ratio at $x$ is at least
+$1+e^{-1}$. Otherwise we exchange the endpoints and get the
+same bound at $y$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mass}]
+By Lemma~\ref{lem:gain} we may assign each edge retained at $t$
+to an endpoint whose mass grows by a factor of at least $1+e^{-1}$.
+Fix an endpoint $x$ and a direction, say to the right.
+In the sequence of intervals starting at $x$ and growing one
+point at a time, each of the $m$ edges assigned to
+$x$ from that direction increases $\log M_x$ by at least
+$\log(1+e^{-1})\ge 31/100$. For the numerical inequality,
+$e^v\ge1+v$ gives
+\[
+ (1+e^{-1})e^{-31/100}
+ \ge \bigl(1+(63/64)^{64}\bigr)(6369/6400)^{64}>1 .
+\]
+
+Let $b_x(r)$ be the number of labels in the closed ball of
+radius $r$ around $x$. Put
+\[
+          K=\left\lceil\frac{\log(10\log(100n))}{\log q}\right\rceil,
+          \qquad R=tq^K/10 .
+\]
+Every interval $I$ containing $x$ satisfies
+\[
+       e^{-1/10}b_x(t/10)\le M_x(I)\le b_x(R)+1/100 .
+\]
+Indeed, all points of the smaller ball contribute, and every
+point outside the larger ball has weight at most $1/(100n)$
+since $R\ge t\log(100n)$. Using $b_x(R)\ge1$ gives
+\[
+       \frac{31}{100}m\le
+       \log b_x(R)-\log b_x(t/10)+\frac{11}{100}.
+\]
+For $m\ge1$ we can absorb the last term into $(11/100)m$.
+Thus $m\le 5(\log b_x(R)-\log b_x(t/10))$, also true for $m=0$.
+The argument for intervals growing to the left is identical.
+
+Write $f_x(j)=\log b_x(t_j/10)$ for $j\ge0$. Counting both
+directions, the total at $t_j$ is at most
+$10\sum_x(f_x(j+K)-f_x(j))$. Since $0\le f_x(j)\le\log n$,
+\[
+  \sum_{j=0}^J(f_x(j+K)-f_x(j))
+       =\sum_{j=0}^{K-1}(f_x(J+1+j)-f_x(j))
+       \le K\log n .
+\]
+Summing over $x$ proves the proposition.
+\end{proof}
+
+\section{Many forced pairs at stretch two}\label{sec:two}
+
+For the lower bound we need the same labels to participate in
+many forced pairs at several scales. We use a word of bits shared
+by all scales. A change in one bit determines the length of a
+proposed edge and which other edges could replace it. The
+construction below uses integer displacements to define a metric
+directly on the words.
+
+\begin{proposition}\label{prop:lower}
+Put $b=\lfloor\log_2 n\rfloor$. If $b\ge3\cdot16^4$, some
+ordered metric on $n$ points has at least
+\[
+                    \frac{n b\lfloor\log_2 b\rfloor}{33792}
+\]
+forced pairs at stretch two. The same pairs are forced at every
+stretch $q\in[1,2]$.
+\end{proposition}
+
+\subsection{Shifts and words}
+
+We devote one integer coordinate at each scale to recording
+changes in the bits. We choose the increments so that no short
+nonzero combination can leave this coordinate unchanged.
+
+\begin{lemma}\label{lem:shifts}
+For positive integers $d,R$, put $M=2(4d+1)^R$. There exist
+integers $1\le a_s\le M$, $0\le s<2d$, such that
+\begin{equation}\label{eq:shifts}
+ z\in\Z^{2d},\qquad \sum_s |z_s|\le R,\qquad \sum_s z_s a_s=0
+                 \quad\Longrightarrow\quad z=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every vector in the indicated $\ell_1$ ball is a sum of $R$
+terms, each a signed coordinate vector or zero. There are at
+most $(4d+1)^R$ such vectors. Choose the shifts one at a time.
+At each step we require that if the partial sum for one of these
+vectors vanishes, all its coefficients at the indices chosen so
+far vanish. For a vector with nonzero coefficient at the new
+index, at most one choice of the new shift would give zero.
+Vectors with zero coefficient there impose no further restriction.
+Fewer than $M$ values are forbidden at each step.
+\end{proof}
+
+Fix positive integers $L,d$. We use $L$ stages, indexed by
+$0\le i<L$, and $2d$ bits, indexed by $0\le s<2d$. Choose the
+shifts of Lemma~\ref{lem:shifts} for $R=4^{L+2}$. A point $x$
+is a word of the form
+\[
+   (K_0,O_0),\ldots,(K_{L-1},O_{L-1}),
+                    \ \beta_0,\ldots,\beta_{2d-1},
+\]
+where $0\le K_i<2d$, $0\le O_i<2M$ are integers and
+$\beta_s\in\{0,1\}$. We use lexicographic order, comparing the
+index $K_i$ before the offset $O_i$ in each letter. We write
+$K_i(x),O_i(x),\beta_s(x)$ for these entries. The number of
+words is
+\begin{equation}\label{eq:words}
+                       m=(4dM)^L\,2^{2d}.
+\end{equation}
+We distinguish the two halves of the alphabet by putting
+$S_i(x)=0$ for $K_i(x)<d$ and $S_i(x)=1$ otherwise.
+Call these halves the rows and the columns.
+
+\begin{definition}\label{def:move}
+A \emph{move} $x\to y$ at stage $\ell$ of type $s$ changes a row
+to a column in letter $\ell$, increases $K_\ell$ by $s+1$ and
+$O_\ell$ by $a_s$, and changes $\beta_s$ from zero to one.
+All other entries are fixed. Both words must lie in the specified
+ranges.
+\end{definition}
+
+Every move has $x<y$. Its type can be read off from the difference
+of the two indices in the changed letter. For instance, at $d=3$
+a change from row $1$ to column $5$ uses type $3$. Inside the
+span of this move, the index in that letter can increase by at
+most four. More generally no move at the same stage within
+$[x,y]$ can have type larger than $s$.
+
+\begin{lemma}\label{lem:move-count}
+At least $mLd/16$ unordered pairs of words are the endpoints
+of moves.
+\end{lemma}
+\begin{proof}
+Take a word $w$, a stage $\ell$ and an integer $0\le j<d$.
+Replace $K_\ell(w)$ and $O_\ell(w)$ by their residues modulo
+$d$ and $M$, respectively. If the new index is $i$, put
+$s=d+j-i-1$. Set bit $s$ to zero. From the resulting word $x$
+make the move to column $d+j$. The new offset is at most
+$(M-1)+M<2M$, so this gives a valid word $y$.
+
+Given $x\to y$, the changed letter determines $\ell$, the
+terminal column determines $j$, and the index change determines
+$s$. To recover $w$ it suffices to specify which half contained
+each of the original index and offset, and the original bit $s$.
+Thus there are at most eight preimages of each directed move.
+Even counting both orientations of a stored pair gives at most
+sixteen preimages among the $mLd$ choices.
+\end{proof}
+
+\subsection{The cost of a displacement}
+
+We now assign a distance between any two words. The coefficients
+in a displacement will be signed integers. At each stage we bound
+the sum of the costs of the changes there, counting their absolute
+multiplicities. The distance uses the largest of these stage costs.
+
+For a pair $x,y$ write $\Delta F=F(y)-F(x)$ for any coordinate
+function $F$. Say that an integer matrix
+$z=(z_{is})_{0\le i<L,\,0\le s<2d}$ represents the displacement
+from $x$ to $y$ if
+\begin{equation}\label{eq:diff}
+ \begin{aligned}
+  \Delta S_i &= \sum_s z_{is},&
+  \Delta K_i &= \sum_s (s+1)z_{is},\\
+  \Delta O_i &= \sum_s a_s z_{is},&
+  \Delta\beta_s &= \sum_i z_{is}.
+ \end{aligned}
+\end{equation}
+In particular, a move at stage $\ell$ of type $s$ has a
+representation with a single one at $(\ell,s)$ and zeros
+elsewhere. Conversely any such representation describes this
+move. The equation for $\Delta S_\ell$ requires a change from
+a row to a column.
+
+Put
+\begin{equation}\label{eq:prices}
+ A=3^{2d+1},\qquad e_s=3^{2d-s},\qquad
+ p_{is}=4^i(A+e_s),\qquad C=4^{L+2}A .
+\end{equation}
+For each matrix $z$ define $B_i(z)=\sum_s |z_{is}|p_{is}$.
+We take
+\begin{equation}\label{eq:wordmetric}
+ \rho(x,y)=
+ \min\bigl(\{C\}\cup
+ \{\max_i B_i(z):z\text{ represents the displacement from }x\text{ to }y\}\bigr).
+\end{equation}
+The bound $C$ gives a finite value even if there is no
+representation. A minimum exists since all costs are nonnegative
+integers.
+
+\begin{lemma}\label{lem:wordmetric}
+Equation~\eqref{eq:wordmetric} defines a metric. A move $x\to y$
+at stage $\ell$ of type $s$ has distance at most $p_{\ell s}$.
+\end{lemma}
+\begin{proof}
+The zero matrix represents the displacement from a word to
+itself. Since every $p_{is}$ and $C$ are positive, distance zero
+requires the zero matrix, hence equality in every coordinate.
+Negating a matrix reverses the displacement and preserves all its
+stage costs. For the triangle inequality, suppose
+$\rho(x,y)+\rho(y,w)<C$, since otherwise the bound by $C$ suffices.
+Choose minimizing matrices for $x,y$ and $y,w$. By
+\eqref{eq:diff} their sum represents the displacement from $x$
+to $w$. Its cost at each stage is at most the sum of the two
+distances. For a move, use the matrix with a single one.
+\end{proof}
+
+\subsection{A cut in the span of a move}
+
+Consider a move $x\to y$ at stage $\ell$ of type $s$. The
+integer-valued function
+\[
+                 T_s(w)=\sum_{j\ge s}\beta_j(w)
+\]
+increases by one from $x$ to $y$. The crucial fact is that the
+only short edge in $[x,y]$ on which this function can increase
+is the move itself.
+
+\begin{lemma}\label{lem:rise}
+Let $x\to y$ be a move at stage $\ell$ of type $s$.
+If $u,v\in[x,y]$, $\rho(u,v)\le2\rho(x,y)$ and $T_s(u)<T_s(v)$,
+then $u=x$ and $v=y$.
+\end{lemma}
+\begin{proof}
+We first show that any short displacement inside the span is
+supported at stage $\ell$. We then use the increase of $T_s$
+to determine its type and direction.
+
+\medskip
+\noindent\textbf{Step 1. Only stage $\ell$ contributes.}
+By \eqref{eq:prices} we have $2e_s<A$, so Lemma~\ref{lem:wordmetric}
+gives
+\[
+       \rho(u,v)\le2p_{\ell s}<4^{\ell+1}A\le C .
+\]
+Hence a matrix $z$ represents the displacement from $u$ to $v$
+with $B_i(z)\le2p_{\ell s}$ for each $i$.
+At $i>\ell$ a single nonzero coefficient would cost at least
+$4^{\ell+1}A$.
+
+At $i<\ell$ all words in $[x,y]$ agree in letter $i$ by
+lexicographic order. Thus $\sum_j a_j z_{ij}=0$ by the equation
+for $\Delta O_i$ in \eqref{eq:diff}. Moreover
+\[
+       A\sum_j|z_{ij}|\le B_i(z)<C=RA .
+\]
+Equation~\eqref{eq:shifts} now gives $z_{ij}=0$ for all $j$.
+
+\medskip
+\noindent\textbf{Step 2. The displacement is one forward move.}
+Write $c_j=z_{\ell j}$. By Step~1 and \eqref{eq:diff},
+$c_j=\beta_j(v)-\beta_j(u)$, so $\sum_{j\ge s}c_j>0$.
+Dividing the bound on $B_\ell(z)$ by $4^\ell$ gives
+\begin{equation}\label{eq:expense}
+         \sum_j |c_j|(A+e_j)\le2(A+e_s)<3A .
+\end{equation}
+In particular $\sum_j|c_j|\le2$. Choose $t\ge s$ with $c_t>0$.
+Any nonzero coefficient at $j<s$ would contribute, together
+with $c_t$, at least $2A+e_j+e_t>2(A+e_s)$, since
+$e_j\ge3e_s$. This contradicts \eqref{eq:expense}. Therefore
+\[
+       S_\ell(v)-S_\ell(u)=\sum_j c_j=\sum_{j\ge s}c_j>0 .
+\]
+The left side is at most one. Hence
+$2\sum_{c_j<0}|c_j|=\sum_j|c_j|-1\le1$.
+By integrality all coefficients are nonnegative, so $c_t=1$
+and every other coefficient is zero. Thus $u\to v$ is a move
+at stage $\ell$ of type $t\ge s$.
+
+\medskip
+\noindent\textbf{Step 3. The order determines the endpoints.}
+The common prefix before stage $\ell$ and the inclusions
+$u,v\in[x,y]$ imply
+\[
+ t+1=K_\ell(v)-K_\ell(u)
+     \le K_\ell(y)-K_\ell(x)=s+1 .
+\]
+Hence $t=s$. The two moves have the same increments in every
+index, offset and bit. If $x<u$, adding this common vector
+of increments preserves the first strict comparison in
+lexicographic order, giving $y<v$. Thus $x=u$, and then
+$y=v$.
+\end{proof}
+
+Every path from $x$ to $y$ must have a step on which $T_s$
+increases. By Lemma~\ref{lem:rise}, if the path stays in
+$[x,y]$ and all its edges have length at most $2\rho(x,y)$,
+it uses $xy$. Consequently every move gives a forced pair at
+stretch two.
+
+\subsection{Choosing the parameters for a given size}
+
+There are $L$ stages and $2d$ bits. To obtain the desired
+number of pairs we need $d$ of order $\log n$ and $L$ of order
+$\log\log n$. The shifts use a large alphabet, so we first
+bound its contribution to the word length in bits.
+
+\begin{lemma}\label{lem:space}
+If $d=16^{L+3}$, then the number $m$ in \eqref{eq:words}
+satisfies $m\le2^{3d}$.
+\end{lemma}
+\begin{proof}
+Since $M=2(4d+1)^R$ and $R=4^{L+2}$, we have
+\[
+        4dM\le(8d)^{R+1},\qquad 8d=2^{4(L+3)+3}.
+\]
+Using $L+1\le2^L$ and $R+1\le2R$ yields
+\[
+ \begin{aligned}
+    L\log_2(4dM)
+    &\le (4(L+3)+3)(R+1)L\\
+    &\le (16\cdot2^L)(2R\cdot2^L)
+     =512\cdot16^L\le d .
+ \end{aligned}
+\]
+The final $2d$ bits give the asserted bound.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+Let $j=\lfloor\log_{16}(b/3)\rfloor$, $L=j-3$ and $d=16^j$.
+Then $L\ge1$, $3d\le b<48d$, and
+\[
+          \lfloor\log_2 b\rfloor
+             \le 4(j+1)+2=4L+18\le22L .
+\]
+By Lemma~\ref{lem:space} we have $m\le2^{3d}\le2^b\le n$.
+
+Take $\lfloor n/m\rfloor$ consecutive copies of the ordered
+words and, if needed, an initial segment of one further copy.
+Use the metric \eqref{eq:wordmetric} within each copy and
+distance $C$ between copies. This gives a metric since all
+within-copy distances are at most $C$. A move in any full copy
+remains forced because its span is unchanged.
+
+The full copies contain at least $n/2$ labels. By
+Lemma~\ref{lem:move-count} the number of forced pairs is at least
+\[
+        \frac{nLd}{32}
+        \ge \frac{n b\lfloor\log_2 b\rfloor}{32\cdot48\cdot22}.
+\]
+Decreasing the stretch preserves every obstruction.
+\end{proof}
+
+\section{Pairs across a cut at stretch above two}\label{above:section}\label{sec:above}
+
+For fixed $q>2$, we can serve all pairs crossing a given cut with
+a linear number of edges. The order matters in the
+choice of a crossing edge. For a pair $x<y$ we must reach this
+edge using only the suffix on the left starting at $x$ and the
+prefix on the right ending at $y$. We first count the edges for
+one cut, then split the order recursively.
+
+\begin{proposition}\label{above:bound}
+Let $(V,\rho)$ be an ordered metric space with $n\ge 2$ points,
+let $q>2$, and put $\delta=\min\{q-2,1\}$. There is a set $E$
+of at most
+\[
+  2000\,\frac{\log(2/\delta)}{\delta}\,n\log n
+\]
+edges such that every $x<y$ has a path in $[x,y]$ using edges
+of $E$ of length at most $q\rho(x,y)$.
+\end{proposition}
+
+We will attain stretch $2+\delta$. Put
+\[
+  z=\delta/8,\qquad p=1+z,\qquad
+  L=\left\lceil\frac{\log(60/z)}{\log p}\right\rceil .
+\]
+For a cut of a list $S$ into consecutive parts $A,B$, the same
+estimate will count edges within $A$, within $B$, and across
+the cut. In all three applications we use packing numbers of
+the entire list $S$.
+
+\subsection{Packing numbers at two radii}
+
+For $r>0$ let $P_S(r)$ be the largest size of a subset of $S$
+whose distinct points have mutual distances greater than $r$.
+To bound the number of edges at scale $t>0$, we use the difference
+\[
+  D_S(t)=P_S(zt/3)-P_S(20t).
+\]
+We can use this difference to count separated points if each
+has a neighbor in a suitable range of distances.
+
+\begin{lemma}\label{above:pack}
+Suppose $X\subseteq S$ has mutual distances greater than $zt$.
+If each $x\in X$ has a point $w_x\in S$ with
+$zt<\rho(x,w_x)\le 8t$, then $|X|\le 2D_S(t)$.
+\end{lemma}
+
+\begin{proof}
+Choose a set $C$ attaining $P_S(20t)$ and extend it to a set
+$F\subseteq S$ maximal under inclusion with mutual distances
+greater than $zt/3$. For each $v\in S$ choose $f(v)\in F$ with
+$\rho(v,f(v))\le zt/3$, which is possible by maximality. The
+map $f$ is injective on $X$, since two points mapped to the same
+center are at distance at most $2zt/3$.
+
+At most $|F\setminus C|$ points $x\in X$ satisfy $f(x)\notin C$.
+For each remaining $x$, we have
+\[
+  0<\rho(f(x),f(w_x))\le 8t+2zt/3<10t.
+\]
+The strict lower bound follows from $\rho(x,w_x)>zt$.
+Hence $f(w_x)\in F\setminus C$. Two distinct centers in $C$
+cannot both be within $10t$ of the same point. Thus $x\mapsto
+f(w_x)$ is injective on the remaining points as well. Consequently
+$|X|\le 2(|F|-|C|)\le 2D_S(t)$.
+\end{proof}
+
+For a geometric sequence $t_i=t_0p^i$ with $t_0>0$, we have
+$zt_{i+L}/3\ge 20t_i$. Since $P_S$ is nonincreasing,
+\begin{equation}\label{above:sum}
+ \sum_{i=1}^N D_S(t_i)
+ \le \sum_{i=1}^N \bigl(P_S(zt_i/3)-P_S(zt_{i+L}/3)\bigr)
+ \le L|S|.
+\end{equation}
+Indeed, only the first $L$ terms of the positive sum can remain
+after cancellation.
+
+For comparison, let $G_s$ consist of all pairs at distance at
+most $s$. In a minimum spanning tree of $S$, the edges of length
+at most $8t$ span the components of $G_{8t}[S]$ by the exchange
+property. One can bound $|X|$ by doubling these tree edges and
+taking an Euler tour of each component. Even after truncating
+lengths at $zt$, successive first visits to points of $X$ in
+cyclic order cost at least $zt$ each. If the component contains
+just one $x\in X$, the path to $w_x$ alone costs at least $zt$.
+With Lemma~\ref{above:pack} we can sum over scales by
+\eqref{above:sum} without estimating the contribution of each
+tree edge.
+
+\subsection{Connecting short pairs in every prefix}
+
+Consider an ordered sublist $U$ of $S$. For each point other than
+the first, keep an edge to a nearest earlier point of $U$,
+breaking ties arbitrarily. We use these same edges at every scale.
+At a single scale, only a few additional edges are needed to
+preserve the components simultaneously on all prefixes.
+
+\begin{lemma}\label{above:prefix}
+Let $t>0$ and $zt\le s\le 4t$. In addition to the nearest predecessor edges,
+at most $2D_S(t)$ edges of $U$ suffice to connect every pair at
+distance at most $s$ in every prefix of $U$ by a path in that
+prefix with all edge lengths at most $s$.
+\end{lemma}
+
+\begin{proof}
+From each $v\in U$, follow the nearest predecessor edges toward
+earlier points as long as their lengths are at most $s$. Write
+$f(v)$ for the point where we stop. The path to $f(v)$ lies in
+every prefix containing $v$. The possible stopping points, called
+roots, are precisely those points with no predecessor within
+distance $s$. Distinct roots are therefore at distance greater
+than $s$.
+
+For each edge $uv$ of $G_s[U]$ with $f(u)\ne f(v)$, consider
+an edge between the roots $f(u),f(v)$ labeled by the original
+pair $uv$. Process the labels in order of the later endpoint of
+$uv$ in $U$, breaking ties arbitrarily. Initially every root is
+in its own class. Whenever the two roots belong to different
+classes, keep the original edge $uv$ and unite the classes.
+
+For any prefix, the labels processed through its last point are
+exactly those with both original endpoints in the prefix. Each
+union connects its two roots by the paths from $u,v$ to their
+roots and the retained edge $uv$. All these paths lie in the
+prefix. Thus every edge of $G_s$ in the prefix has its endpoints
+connected there, including edges whose endpoints have the same
+root.
+
+We keep at most as many additional edges as there are roots
+incident to a label. From each such root $a$ there is a walk
+in $G_s[U]$ to another root, obtained from the two predecessor
+paths and the edge giving the label. The first point $w$ on the
+walk outside the closed ball of radius $s$ about $a$ satisfies
+\[
+  zt\le s<\rho(a,w)\le 2s\le 8t.
+\]
+Lemma~\ref{above:pack} applied to the incident roots gives the
+claim.
+\end{proof}
+
+\subsection{Choosing the crossing edges}
+
+Let $S$ consist of two consecutive nonempty lists $A,B$, in
+that order. We read each list from the cut outward, so a prefix
+of the reversed list $A$ is a suffix in the original order.
+For a crossing pair $x\in A$, $y\in B$, both parts of $[x,y]$
+are now prefixes in these orders.
+
+\begin{lemma}\label{above:cut}
+At most $(1+6L)|S|$ edges suffice to give every crossing pair
+$x,y$ a path in $[x,y]$ with all edge lengths at most
+$(2+\delta)\rho(x,y)$.
+\end{lemma}
+
+\begin{proof}
+Keep the nearest predecessor edges on both lists, at a cost of
+at most $|S|$ edges. Choose $t_0>0$ below the minimum crossing
+distance and $N$ so that $t_N=t_0p^N$ is at least the maximum
+crossing distance. At level $i=1,\ldots,N$, put
+\[
+  r=t_{i-1},\qquad t=t_i=pr,\qquad s=(2+2z)t .
+\]
+We assume inductively that all crossing pairs at distance at
+most $r$ already have the claimed paths. This holds vacuously
+at the first level.
+
+Since $zt\le s\le 4t$, we may apply Lemma~\ref{above:prefix}
+to each side at threshold $s$, adding at most $4D_S(t)$ edges
+in total. For the crossing edges, scan $A$ from the cut outward.
+Assign each point $x$ to an earlier representative $a$ within
+distance $zt$ if possible. Otherwise declare $x$ a representative
+and assign it to itself. Thus $x\le a$ in the original order,
+and distinct representatives are at distance greater than $zt$.
+
+For each representative $a$, choose the first $b$ in $B$ with
+$\rho(a,b)\le (1+z)t$, if such a point exists. Keep $ab$ if
+$\rho(a,b)>r$. Since $z(1+z)\le 1$, every retained pair satisfies
+\[
+  zt\le r<\rho(a,b)\le (1+z)t\le 8t .
+\]
+Applying Lemma~\ref{above:pack} to the representatives contributing
+edges, with their chosen points $b$ as witnesses, bounds the
+number of crossing edges added at this level by $2D_S(t)$.
+
+Now take $x\in A$ and $y\in B$ with $r<\rho(x,y)\le t$.
+For the representative $a$ of $x$,
+$\rho(a,y)\le zt+t$, so its chosen point $b$ exists and
+$x\le a<b\le y$. We have
+\[
+  \rho(x,a)\le zt,\qquad
+  \rho(b,y)\le \rho(b,a)+\rho(a,x)+\rho(x,y)
+      \le (2+2z)t=s.
+\]
+By Lemma~\ref{above:prefix}, we can connect $x$ to $a$ in
+the suffix of $A$ starting at $x$, and $b$ to $y$ in the prefix
+of $B$ ending at $y$, using edges of length at most $s$.
+For the middle connection we use $ab$ if retained, in which case
+its length is at most $s$. Otherwise $\rho(a,b)\le r$, so by
+induction there is a path in $[a,b]$ with edge lengths at most
+$(2+\delta)r$. Since
+\[
+  s=(2+2z)(1+z)r\le (2+8z)r=(2+\delta)r,
+\]
+all three connections lie in $[x,y]$ and meet the required
+bound. This completes the induction. The edge count follows
+from \eqref{above:sum}, since we add at most $6D_S(t_i)$ edges
+at level $i$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{above:bound}]
+Starting with $V$, split each list of size $m\ge 2$ into two
+consecutive parts of sizes $\lfloor m/2\rfloor$ and
+$\lceil m/2\rceil$. Apply Lemma~\ref{above:cut} at each split.
+Every pair is served at the split that first separates its
+endpoints. The lists at a given depth are disjoint, so the total
+number of edges is at most
+\[
+  (1+6L)n\left\lceil\frac{\log n}{\log 2}\right\rceil .
+\]
+To estimate $L$, use $0<\delta\le1$ and $480\le 2^9$ to obtain
+\[
+  \log(1+z)\ge \frac{\delta}{8+\delta}\ge\frac{\delta}{9},
+  \qquad \log(60/z)=\log(480/\delta)\le9\log(2/\delta).
+\]
+Thus $L\le 1+81\log(2/\delta)/\delta$. Since
+$\log(2/\delta)/\delta\ge\log 2\ge1/2$, we have
+$1+6L\le500\log(2/\delta)/\delta$. Also
+$\lceil\log n/\log 2\rceil\le4\log n$ for $n\ge2$.
+The result follows since $2+\delta\le q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Section~\ref{sec:forced} gives the exact value for $q=1$.
+For $1<q\le2$, Propositions~\ref{prop:mass} and~\ref{prop:lower}
+give the upper and lower bounds. For $q>2$ combine
+Proposition~\ref{above:bound} with Proposition~\ref{prop:ultra}
+at $h=\lfloor\log_2 n\rfloor$.
+\end{proof}
+
+\section{Relations in zero-dimensional persistence}\label{sec:relations}
+
+Fix a field $K$ and an integer $b\ge1$. At $(I,t)$ put a copy of
+$K^b$ on every component of $G_t[I]$. If $I\subseteq J$ and
+$t\le u$, send each copy by the identity into the summand of
+its containing component at $(J,u)$, adding contributions.
+The resulting module $M_b$ is a direct sum of $b$ copies of
+unreduced zero-dimensional persistence. A presentation may
+mix those copies.
+
+A finite presentation assigns each generator and each linear
+relation a birth grade. Both are active from birth onwards in
+the product order. The value at each grade is the vector space on
+the active generators modulo the span of the active relations.
+Only generators active at the birth of a relation may occur in it.
+The maps are induced by inclusion.
+
+For $\lambda\ge1$ let $N[\lambda](I,t)=N(I,\lambda t)$,
+with the corresponding maps. A scale $\lambda$-interleaving
+consists of natural maps $M_b\to N[\lambda]$ and
+$N\to M_b[\lambda]$ whose shifted composites are the two
+structure maps to the shifts by $\lambda^2$.
+Let $r_b(\lambda)$ be the minimum number of relations in any
+finite presentation of any such $N$. We impose no bound on
+the number of generators.
+
+\begin{theorem}\label{thm:linear}
+For any ordered finite metric space and $q=\lambda^2$, let $p$
+count the pairs forced at stretch $q$ and let $e$ be the minimum
+number of edges satisfying \eqref{eq:stretch} on this space. Then
+\[
+                 bp\ \le\ r_b(\lambda)\ \le\ be .
+\]
+More precisely, each forced pair $x<y$ requires at least $b$
+relations with birth interval $[x,y]$. Consequently the worst-case
+minimum on $n$ points is $b\binom n2$ for $\lambda=1$. It is
+$\Theta_\lambda(bn\log n\log\log n)$ for $1<\lambda\le\sqrt2$
+and $\Theta_\lambda(bn\log n)$ for $\lambda>\sqrt2$.
+The bounds are uniform over all fields and all $b$.
+\end{theorem}
+
+\begin{proof}
+In $(K^b)^I$ write $D(I,t)$ for the span of
+$e_x(v)-e_y(v)$ for $xy$ in $G_t[I]$ and $v\in K^b$, where
+$e_x$ inserts a vector at $x$. Summing on components gives
+\[
+                  M_b(I,t)=(K^b)^I/D(I,t).
+\]
+Indeed, edge differences telescope along paths, so the kernel
+contains precisely the vectors summing to zero in each component.
+Extend vectors by zero on the other labels.
+
+We recall the presentation criterion of~\cite[Proposition~2.3]{ComponentCosts}.
+A presentation with at most $r$ relations exists exactly when a
+list of at most $r$ vectors, each born at an interval and a scale,
+generates subspaces $A(I,t)$ by the active vectors such that
+\begin{equation}\label{eq:sandwich}
+        A(I,t)\subseteq D(I,t)\subseteq A(I,qt)
+        \quad\text{for every } I,t .
+\end{equation}
+The passage from a presentation to the list preserves the birth
+interval of every relation.
+
+To see this, let $W$ be the free space on the generators of
+the presented module $N$. For each generator born at $(J,s)$,
+lift its image under $N\to M_b[\lambda]$ to $(K^b)^J$.
+Together these choices give a linear map $T:W\to (K^b)^V$.
+By naturality it induces the given map on every active
+generator at every subsequent grade. Apply $T$ to each
+relation born at $(J,s)$ and list its image at $(J,\lambda s)$.
+This proves the first inclusion in~\eqref{eq:sandwich}.
+
+At each singleton at scale zero, lift the images of the $b$
+coordinate generators under $M_b\to N[\lambda]$ to the active
+part of $W$. This gives $U:(K^b)^V\to W$. We have $TU=1$
+since the composite is the identity there and the original
+singleton has zero relation space. At $(I,t)$ naturality gives
+that $U$ sends $D(I,t)$ into the span of the relations of $N$
+active at $(I,\lambda t)$. Applying $T$ gives the second inclusion.
+Conversely, given the list, present
+$N(I,t)=(K^b)^I/A(I,\lambda t)$ by dividing the birth scales
+by $\lambda$. Both interleaving maps are induced by the identity
+on representatives by~\eqref{eq:sandwich}.
+
+Each retained edge $xy$, $x<y$, supplies the $b$ coordinate
+differences at $([x,y],\rho(x,y))$. The paths supplied by
+\eqref{eq:stretch} give the second inclusion by telescoping.
+This proves the upper bound.
+
+Fix a forced pair $x<y$. Take $I=[x,y]$, $t=\rho(x,y)$ and
+let $S$ be the component of $x$ after removing $xy$ from
+$G_{qt}[I]$. The map summing coordinates on $S$ sends $D(I,t)$
+onto $K^b$ since $y\notin S$. It kills every vector in $A(I,qt)$
+generated on proper subintervals. Indeed, no proper subinterval
+contains both endpoints, so every edge difference available
+there at scale $qt$ sums to zero on $S$. By
+\eqref{eq:sandwich}, at least $b$ vectors born on $I$ must be
+active by scale $qt$. Distinct pairs have distinct spans.
+Our lower bounds for Theorem~\ref{thm:main} count forced pairs
+in all three cases, which gives the asserted worst-case bounds.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The accompanying Lean development proves the finite bounds
+underlying both theorems. It represents connectivity by testing
+binary colorings and counts a stored pair in either orientation.
+The proofs of the interleaving criterion adapt the corresponding
+modules from~\cite{ComponentCosts}. The lower bounds for presentations use
+the number of relations at each forced interval after lifting.
+The formal cost statements concern the total number of relations.
+The component interpretation of the quotient, the asymptotic
+notation and the comparisons with earlier work are explained
+in the text. Independent finite computations check the two
+constructions and the behavior of a small displacement metric.
+
+OpenAI Codex carried out the research, writing, implementation
+and checks under the author's direction. No human has verified
+the proofs or the correspondence between the formal statements
+and the paper. This preprint has not been peer reviewed.
+The literature search does not establish priority.
+
+
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

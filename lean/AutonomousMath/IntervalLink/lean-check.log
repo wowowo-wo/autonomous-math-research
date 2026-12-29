@@ -1,0 +1,210 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'IntervalLink.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.ultra_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.above_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.linear_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.linear_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.linear_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.linear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.frame_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.quotient_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.seg_le' depends on axioms: [propext]
+'IntervalLink.Linear.points_eq' depends on axioms: [propext]
+'IntervalLink.Linear.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.trivial_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.cost_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.Diff.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.Diff.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.Diff.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.Fits.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.Fits.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.Fits.eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.hasCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.cost_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.cost_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.dist_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.pow_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.depth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.window_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.large_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.bridges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.grid_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.grid_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.ceil_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.sum_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.le_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.capacity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.antitone_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.pack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.prefix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.restrict_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Cut.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.tail_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.tail_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.cost_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.rho_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.rise_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.move_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.Frame.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.lift_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.lift_sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.lift_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.lift_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.short_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.short_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.exclude_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.one_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.hits_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.lower_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.small_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.Stable.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.mem_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.near_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.size_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.size_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.log_size_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.score_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.score_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.span_of_le' depends on axioms: [propext]
+'IntervalLink.Mass.mem_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.Required.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.retained_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.grid_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.grid_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Mass.span_swap' depends on axioms: [propext]
+'IntervalLink.Mass.span_left' depends on axioms: [propext]
+'IntervalLink.Mass.span_right' depends on axioms: [propext]
+'IntervalLink.Mass.prior_self' depends on axioms: [propext]
+'IntervalLink.Mass.prior_sub' depends on axioms: [propext]
+'IntervalLink.Mass.prior_other' depends on axioms: [propext]
+'IntervalLink.Mass.paid_of_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Serves.hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Wall.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Forced.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.generated_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.substitute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.sandwich_of_presented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.presented_of_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.presentation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.Levels.project_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.Levels.project_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.Levels.project_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.ShiftMap.onClasses_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.Filtration.transition_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.Filtration.transition_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.Filtration.transition_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.QuotientShift.representatives_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.QuotientShift.descend_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.shiftMap_iff_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.ShiftMap.composite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.interleaved_iff_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Serves.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Repeat.ix_block' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Repeat.point_block' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Repeat.block_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Repeat.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Repeat.project_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Repeat.copied_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Repeat.block_point' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Repeat.forced_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Repeat.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.generator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.generated_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.read_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.forced_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.budget_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Serves.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.mem_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.graph_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Linear.graph_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.base_pos' depends on axioms: [propext]
+'IntervalLink.Word.price_pos' depends on axioms: [propext]
+'IntervalLink.Word.extra_lt' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Word.extra_gap' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Word.short_price' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Word.short_cap' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Word.letter_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.key_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.step_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.early_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.late_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.shifts_size' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Word.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.tally_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.bit_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.bit_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.bit_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.bit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.hits_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.forced_of_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.card_orderedEdges_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Forced.mem_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.span_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.span_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.hits_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.exact_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.ext' depends on axioms: [Quot.sound]
+'IntervalLink.Word.code_inj' depends on axioms: [propext, Quot.sound]
+'IntervalLink.Word.lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.letter_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalLink.Word.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed IntervalLink.Basic
+Replayed IntervalLink.Bounds
+Replayed IntervalLink.Budgets
+Replayed IntervalLink.Components
+Replayed IntervalLink.Cost
+Replayed IntervalLink.CutAcross
+Replayed IntervalLink.CutBalanced
+Replayed IntervalLink.CutBound
+Replayed IntervalLink.CutBridge
+Replayed IntervalLink.CutContract
+Replayed IntervalLink.CutGrid
+Replayed IntervalLink.CutPack
+Replayed IntervalLink.CutPrefix
+Replayed IntervalLink.CutStep
+Replayed IntervalLink.Force
+Replayed IntervalLink.Interleaving
+Replayed IntervalLink.Level
+Replayed IntervalLink.Lower
+Replayed IntervalLink.Main
+Replayed IntervalLink.Mass
+Replayed IntervalLink.MassBase
+Replayed IntervalLink.MassCount
+Replayed IntervalLink.MassGrid
+Replayed IntervalLink.MassGrowth
+Replayed IntervalLink.Move
+Replayed IntervalLink.Obstruction
+Replayed IntervalLink.Presentation
+Replayed IntervalLink.Quotients
+Replayed IntervalLink.Repeat
+Replayed IntervalLink.Rows
+Replayed IntervalLink.RowsLower
+Replayed IntervalLink.RowsUpper
+Replayed IntervalLink.Scale
+Replayed IntervalLink.Shifts
+Replayed IntervalLink.ShiftsScale
+Replayed IntervalLink.Tally
+Replayed IntervalLink.Ultra
+Replayed IntervalLink.UltraExact
+Replayed IntervalLink.Words
+39 modules with kernel replay, 169 axiom reports PASS

@@ -232,3 +232,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/025-planar-fitting/paper
 Observing selected merge times on every labeled sample of one fixed size permits bounded recovery exactly when the corresponding comparisons distinguish all partitions. A numerical criterion decides when this holds. The optimal factor is then the square root of two. This extends the exact triple case of 022 to arbitrary sample sizes and choices of entries.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/026-merge-ranks/paper.pdf) · [Lean](lean/AutonomousMath/MergeRanks/) · [Checks](computational/026-merge-ranks/) · [日本語](research_notes/026-merge-ranks/) · [Citation](preprints/026-merge-ranks/CITATION.cff)
+
+## 027 · Single linkage on every interval
+
+[Single Linkage on Every Interval of an Ordered Metric Space](preprints/027-interval-linkage/)
+
+Single linkage on any one interval needs only a tree. A single graph serving every interval can require all pairs for exact recovery. The optimal worst-case size at fixed stretch above one is of order n log n log log n through stretch two, and n log n above two. The same transition holds for relations in interleaved linear presentations, with the square of the scale factor in place of the stretch.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/027-interval-linkage/paper.pdf) · [Lean](lean/AutonomousMath/IntervalLink/) · [Checks](computational/027-interval-linkage/) · [日本語](research_notes/027-interval-linkage/) · [Citation](preprints/027-interval-linkage/CITATION.cff)

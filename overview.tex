@@ -208,8 +208,18 @@ Whenever recovery is possible, its optimal factor is $\sqrt{2}$
 and the same data determine every ultrametric uniquely among
 ultrametrics.
 
+\section*{027 \quad Single linkage on every interval}
+Which edges should we retain to recover clusters on every interval
+of a time series? If a fixed factor $q>1$ is allowed in all merger
+times, the optimal worst-case number of edges has order
+$n\log n\log\log n$ for $q\le 2$ and $n\log n$ for $q>2$.
+The threshold also appears for linear presentations of
+zero-dimensional persistence. At scale interleaving factor
+$\sqrt q$, every individually necessary pair forces at least
+one relation on the interval between its endpoints.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--026. Lean 4.36.0 checked the formal statements of 001--002 and 006--026.
+OpenAI Codex researched and wrote papers 006--015 and 017--027. Lean 4.36.0 checked the formal statements of 001--002 and 006--027.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}
