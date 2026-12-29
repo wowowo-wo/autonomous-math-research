@@ -1,0 +1,980 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Equivariant Quasiflats in Spaces with Barycenters}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\La}{\Lambda}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\bm}{d_{\mathrm{BM}}}
+\numberwithin{equation}{section}
+\title{Equivariant Quasiflats in Spaces\\with Barycenters}
+\author{Ryo Fukano}
+\date{Research note 034 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer a question of Abbott, Hagen, Petyt and Zalloum.
+For every uniformly proper isometric action on a metric space
+with barycenters, each free abelian subgroup of rank $n$
+preserves a quasiflat with constants depending only on $n$.
+The sharp universal infimum of the multiplicative constant
+is $n^{1/4}$ in the symmetric quasi-isometry inequalities.
+In the norm given by stable translation lengths, we construct
+equivariant embeddings of arbitrarily fine lattices with
+bi-Lipschitz constant arbitrarily close to one.
+We average periodic maps along arithmetic progressions,
+improving their bounds in one direction at a time.
+All averages are finite and the space may be incomplete.
+For a proper cocompact action on a proper space we obtain
+a normed flat preserved by the given subgroup.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose a group $G$ acts by isometries on a metric space $X$.
+If a subgroup $H$ is isomorphic to $\Z^n$, when does $H$
+preserve a subspace quasi-isometric to Euclidean $n$-space?
+Can the constants be chosen independently of $H$?
+Abbott, Hagen, Petyt and Zalloum \cite[Question~6.2]{AHPZ}
+asked this for $n>1$ and uniformly proper actions on spaces
+with barycenters. We answer their question affirmatively.
+
+We recall the two hypotheses in their question. We allow
+equivariance of the barycenters just for the group in the
+statement under consideration.
+
+\begin{definition}[{\cite[Definitions~2.1 and~2.8]{AHPZ}}]\label{def:action}
+The action is \emph{uniformly proper} if for every $R>0$,
+\[
+            \sup_{x\in X}\#\{g\in G:d(x,gx)\le R\}<\infty.
+\]
+The space has \emph{$G$-equivariant barycenters} if for
+each integer $m\ge1$ there is a symmetric $G$-equivariant map
+$b_m:X^m\to X$ with $b_m(x,\ldots,x)=x$ and
+\begin{equation}\label{eq:bar}
+ d\big(b_m(x_1,\ldots,x_m),b_m(y_1,\ldots,y_m)\big)
+       \le \frac1m\sum_{i=1}^m d(x_i,y_i).
+\end{equation}
+A space \emph{with barycenters} has these maps equivariantly
+for its full isometry group.
+\end{definition}
+
+A $(\lambda,C)$-quasi-isometry $f:Y\to Z$, where $\lambda\ge1$
+and $C\ge0$, has image within distance $C$ of every point
+of $Z$ and satisfies
+\begin{equation}\label{eq:qi}
+ \lambda^{-1}d(y,y')-C\le d(f(y),f(y'))
+                   \le \lambda d(y,y')+C
+\end{equation}
+for all $y,y'\in Y$. We say $f$ is $\lambda$-bi-Lipschitz if
+it satisfies \eqref{eq:qi} with $C=0$, with no density
+requirement. A quasiflat in $X$ is a subspace quasi-isometric
+to a Euclidean space in the induced metric.
+We obtain the following stronger form of the requested
+$(\lambda,\lambda)$-quasi-isometry.
+
+\begin{theorem}\label{th:answer}
+Let $G$ act uniformly properly on a space $X$ with
+$G$-equivariant barycenters. Let $H\le G$ be isomorphic
+to $\Z^n$ with $n\ge1$. For all $\lambda>n^{1/4}$ and
+$\delta>0$ there is a nonempty $H$-invariant subspace
+$Y\subseteq X$ admitting an $H$-equivariant
+$\lambda$-bi-Lipschitz map to Euclidean $\R^n$ with
+$\delta$-dense image. Here $H$ acts on $\R^n$ by translations
+through a lattice of full rank.
+
+For each $n$ there is such an action for which
+$\lambda\ge n^{1/4}$ for every map from a nonempty
+$H$-invariant subspace to Euclidean $\R^n$ satisfying
+\eqref{eq:qi}, even without equivariance and with arbitrary
+finite $C$.
+\end{theorem}
+
+In particular, choosing $\delta=\lambda$ gives a
+$(\lambda,\lambda)$-quasi-isometry. For a map in the other
+direction, take preimages of points within distance $\delta$
+and use exact preimages on the image. This gives a surjection
+with the same multiplicative constant and additive error at
+most $2\lambda\delta$.
+
+The coordinates of the translation lattice may depend on the
+action. To see why a chosen system of generators can be
+misleading, consider the action of $\Z^2$ on the plane by
+translations. For each positive integer $N$ the vectors
+$(N,1),(N+1,1)$ form a basis of $\Z^2$. Both have length at
+least $N$, while their difference has length one.
+Question~6.1 of \cite{AHPZ} concerns uniform undistortion
+of subgroups. Our conclusion measures distances on an invariant
+subspace in the ambient metric and gives no comparison uniform
+over prescribed generating sets.
+
+\paragraph{The stable norm.}
+Identify $H$ with $\La=\Z^n$. Write $ax$ for the image
+of $x$ under $a\in\La$ and put
+\begin{equation}\label{eq:length}
+                       \tau(a)=\inf_{x\in X}d(x,ax).
+\end{equation}
+By \cite[Lemma~2.7]{AHPZ}, $\tau(a)$ is the stable translation
+length $\lim_{k\to\infty}d(x,(ka)x)/k$. We include the
+argument for the equivariance in Definition~\ref{def:action}.
+Under uniform properness $\tau$ extends to a norm on
+$V=\La\otimes_{\Z}\R$, the \emph{stable norm}.
+The key result gives two-sided metric bounds on every
+refinement of $\La$ before any choice of Euclidean coordinates.
+
+\begin{theorem}\label{th:grid}
+Let $\La=\Z^n$ act uniformly properly on a space $X$ with
+$\La$-equivariant barycenters. For every integer $q\ge1$
+and $0<\eps\le1/2$ there is a map $F:\La\to X$ with
+\begin{equation}\label{eq:period}
+               F(u+qa)=aF(u)\qquad (u,a\in\La)
+\end{equation}
+such that, for all $u,v\in\La$,
+\begin{equation}\label{eq:grid}
+ (1-\eps)\frac{\tau(v)}q
+ \ \le\ d(F(u),F(u+v))\
+ \le\ \left(1+\frac{\eps}{q}\right)\frac{\tau(v)}q.
+\end{equation}
+\end{theorem}
+
+Thus $u/q\mapsto F(u)$ embeds $q^{-1}\La$ equivariantly
+in $X$. Even when $q=1$ this gives a single point at which
+the displacements of \emph{all} lattice elements are within
+a factor $1+\eps$ of their infima. The general case provides
+arbitrarily fine nets in the stable norm.
+We show that the infimum in \eqref{eq:qi} for an individual
+action is the square root of the Banach--Mazur distance from
+the stable norm to Euclidean space.
+
+\paragraph{Previous results and method.}
+For cyclic subgroups Abbott, Hagen, Petyt and Zalloum
+\cite[Proposition~2.12]{AHPZ} construct invariant quasi-axes
+with constants $(1+\eps,\eps)$. For proper cobounded actions,
+their Proposition~2.13 gives an equivariant map
+$f:\ell_1^n\to X$ satisfying
+$d(f(x),f(y))\le(1+\eps)|x-y|_1+\eps$.
+The generators act on $\ell_1^n$ by translations through
+$\tau(e_i)e_i$. Their Lemma~2.14 gives
+$\tau(v)\ge c(n,\alpha,T)|v|_1$ for $v\in\La$, with
+$c(n,\alpha,T)>0$, assuming $\tau(v)>\alpha>0$ for
+$v\ne0$ and $\max_i\tau(e_i)\le T$.
+In the setting of hierarchically hyperbolic groups,
+Azuelos and Hagen \cite[Definition~2.30 and Corollary~7.5]{AH}
+obtain invariant quasiflats for virtually abelian subgroups
+with constants depending only on the hierarchical structure.
+They also show that any two points of the quasiflat can be
+joined by a hierarchy path in a uniform neighborhood of it.
+
+Our starting point is the cyclic averaging estimate of
+Descombes and Lang \cite[Proposition~4.2]{DL} and its use for
+several commuting elements in the proof of
+\cite[Proposition~2.13]{AHPZ}. We apply it to an entire map
+satisfying \eqref{eq:period}. Averaging the values on
+$u,u+v,\ldots,u+(qm-1)v$ improves the upper bound in one
+direction $v$ simultaneously for all starting points $u$. Bounds already obtained
+in other directions persist. We show that it suffices to treat
+a finite set of directions, and then obtain the lower bound
+by comparing $q$ consecutive steps with a lattice translation.
+The argument takes place in $X$ and uses no compatibility
+between barycenters of different arities.
+
+For a proper cocompact action on a proper space, Descombes
+and Lang \cite[Theorem~1.2]{DL} prove a flat torus theorem
+assuming an invariant reversible conical geodesic bicombing
+that agrees on subsegments. They average over lattice cubes
+to improve equivariance while preserving a Lipschitz bound
+\cite[Section~6]{DL}. Our maps are equivariant at every stage.
+In Section~\ref{sec:exact} we obtain an invariant isometric
+flat under the barycenter hypothesis, also for finitely
+generated virtually abelian subgroups.
+
+\paragraph{Organization.}
+Section~\ref{sec:average} proves the estimates in finitely
+many directions and establishes the properties of $\tau$.
+In Section~\ref{sec:refine} we prove Theorem~\ref{th:grid}
+and give a direct lattice construction with quasi-isometry
+constant $2\sqrt n$. Section~\ref{sec:sharp} determines the
+optimal infimum and proves Theorem~\ref{th:answer}.
+Section~\ref{sec:exact} treats finite extensions and the passage
+to exact flats.
+
+\paragraph{Conventions and notation.}
+All spaces are nonempty, all actions are by isometries, and
+$n\ge1$. We use additive notation for $\La$, with standard
+basis $e_1,\ldots,e_n$. We write $\ell_p^n$ for $\R^n$ with its usual
+$\ell_p$ norm $|\,\cdot\,|_p$. A set is $\delta$-dense if every point is
+within distance $\delta$ of some member. For references
+with a linked arXiv version we use its numbering.
+
+\section{Averaging in finitely many directions}\label{sec:average}
+
+For now we only assume an action of $\La$ on a space $X$
+with $\La$-equivariant barycenters. We will use uniform
+properness to select a finite set of directions in
+Section~\ref{sec:refine}. To control the increments in any
+given finite set, it suffices that $\La/q\La$ is finite.
+
+For an integer $q\ge1$ and a map $F:\La\to X$ satisfying
+\eqref{eq:period}, put
+\[
+                D_F(v)=\sup_{u\in\La}d(F(u),F(u+v)).
+\]
+This supremum is a maximum over the representatives
+$u\in\{0,\ldots,q-1\}^n$. Indeed, adding $qa$ to $u$
+acts on both images by the same isometry.
+The triangle inequality gives $D_F(v+w)\le D_F(v)+D_F(w)$.
+
+\begin{lemma}\label{lem:finite}
+Given an integer $q\ge1$, a finite set $E\subset\La$ and
+$\delta>0$, there is a map $F:\La\to X$ satisfying
+\eqref{eq:period} and
+\[
+                 D_F(v)\le \tau(v)/q+\delta\qquad(v\in E).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $o\in X$. For the initial map take
+$F(u)=\lfloor u/q\rfloor o$ with the floor taken in each
+coordinate. This satisfies \eqref{eq:period}. To improve the
+bound in direction $v$, choose $M=qm$ with $m$ a positive
+integer to be specified and define
+\[
+                F'(u)=b_M\big((F(u+iv))_{i=0}^{M-1}\big).
+\]
+By equivariance, $F'$ still satisfies \eqref{eq:period}.
+For any $w\in\La$, comparing terms with the same index gives
+\[
+ d(F'(u),F'(u+w))
+  \le \frac1M\sum_{i=0}^{M-1}d(F(u+iv),F(u+w+iv))
+  \le D_F(w).
+\]
+In direction $v$, symmetry allows us to match the $M-1$
+common terms. Only the endpoints contribute, so
+\begin{equation}\label{eq:cyclic}
+   M d(F'(u),F'(u+v))
+     \le d(F(u),F(u+Mv))
+     = d(F(u),(mv)F(u)).
+\end{equation}
+
+Choose $x\in X$ with $d(x,vx)\le\tau(v)+\delta/2$.
+Let $L$ be the maximum of $d(x,F(u))$ over the chosen
+representatives. For each such $u$,
+\[
+ d(F(u),(mv)F(u))\le 2L+d(x,(mv)x)
+              \le 2L+m\big(\tau(v)+\delta/2\big).
+\]
+Taking $m>4L/\delta$ in \eqref{eq:cyclic} gives
+$D_{F'}(v)\le\tau(v)/q+\delta$. Since $D_{F'}(w)\le D_F(w)$
+for every $w$, we can repeat this operation for the remaining
+directions of $E$.
+\end{proof}
+
+For $q=1$ the maps in \eqref{eq:period} are precisely orbit
+maps. In this case Lemma~\ref{lem:finite} gives a point $y=F(0)$
+with
+\begin{equation}\label{eq:sim}
+                d(y,vy)\le\tau(v)+\delta\qquad(v\in E).
+\end{equation}
+Besides the stable length gap of
+\cite[Proposition~2.9]{AHPZ}, we obtain finiteness of all
+balls for $\tau$.
+
+\begin{proposition}\label{prop:length}
+For any such action of $\La$, the function $\tau$ is symmetric
+and subadditive, and for $v\in\La$ and $x\in X$ we have
+\begin{equation}\label{eq:stable}
+ \tau(kv)=|k|\tau(v)\quad(k\in\Z),\qquad
+ \lim_{m\to\infty}\frac{d(x,(mv)x)}m=\tau(v).
+\end{equation}
+The following are equivalent.
+\begin{enumerate}
+ \item The action is uniformly proper.
+ \item The set $\{v\in\La:\tau(v)\le R\}$ is finite for every $R>0$.
+ \item $\tau$ extends to a norm on $V$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Symmetry follows from $d(x,(-v)x)=d(vx,x)$.
+Taking $E=\{v,w\}$ in \eqref{eq:sim}, we have
+\[
+ \tau(v+w)\le d(y,(v+w)y)
+      \le d(y,vy)+d(y,wy)\le\tau(v)+\tau(w)+2\delta .
+\]
+Letting $\delta\downarrow0$ gives subadditivity.
+For $m\ge1$ put $y=b_m((iv)x:0\le i<m)$, where $(iv)x$
+denotes the translate by $iv$. By the cyclic comparison
+in \eqref{eq:cyclic} applied to the orbit map,
+\[
+              m\tau(v)\le m d(y,vy)\le d(x,(mv)x).
+\]
+Taking the infimum over $x$ and using subadditivity gives
+$\tau(mv)=m\tau(v)$. This also proves integer homogeneity,
+since $\tau(0)=0$. For the limit observe that for every $z\in X$,
+\[
+  \tau(v)\le\frac{d(x,(mv)x)}m
+            \le d(z,vz)+\frac{2d(x,z)}m.
+\]
+Take the upper limit and then the infimum over $z$.
+
+\noindent\textup{(1) $\Rightarrow$ (2).}
+Each finite subset of the ball of radius $R$ moves a common
+point by at most $R+1$ by \eqref{eq:sim}. Uniform properness
+bounds the size of every such subset by the same integer.
+
+\noindent\textup{(2) $\Rightarrow$ (3).}
+Extend $\tau$ to the rational span of $\La$ by setting
+$\norm{v/m}=\tau(v)/m$ for integers $m>0$.
+By homogeneity and subadditivity this is a seminorm, with
+\begin{equation}\label{eq:box}
+       \norm{z}\le \sum_{i=1}^n |z_i|\tau(e_i)\le S|z|_\infty,
+            \qquad S=\sum_{i=1}^n\tau(e_i).
+\end{equation}
+It therefore extends uniquely by continuity to a seminorm
+on $V$. If $z\ne0$ and $\norm{z}=0$, then for every
+integer $m\ge1$, by \eqref{eq:box},
+\[
+      \tau(\lfloor mz\rfloor)
+      \le \norm{\lfloor mz\rfloor-mz} + m\norm{z}\le S.
+\]
+The integer vectors $\lfloor mz\rfloor$ are unbounded, contrary
+to (2).
+
+\noindent\textup{(3) $\Rightarrow$ (1).}
+A bounded ball for a norm on $V$ meets $\La$ in finitely
+many points. For every $x$, the elements moving $x$ by
+at most $R$ belong to the same ball $\{\tau\le R\}$.
+\end{proof}
+
+\section{Embeddings of the refined lattices}\label{sec:refine}
+
+We now assume uniform properness. We first pass from a
+finite ball of directions to the whole lattice and complete
+the proof of Theorem~\ref{th:grid}. Then we use a second
+finite ball to choose Euclidean coordinates. Both arguments
+use the same elementary division of a lattice vector.
+
+Given $v\in\La$ and an integer $k\ge1$, take
+$w=\lfloor v/k\rfloor$ and $z=v-kw$. By \eqref{eq:box},
+\begin{equation}\label{eq:division}
+   v=kw+z,\qquad |z|_\infty\le k,\qquad
+   \tau(z)\le kS,\qquad k\tau(w)\le\tau(v)+kS .
+\end{equation}
+We can write $z$ as the sum of $k$ vectors in $\{0,1\}^n$
+by using a one in coordinate $i$ of the first $z_i$ vectors.
+Thus a bound on the cost of one step in that cube also bounds
+the cost of the remainder.
+
+\begin{proof}[Proof of Theorem~\ref{th:grid}]
+We first control short increments, then long ones, and finally
+use the period for the lower bound.
+
+\paragraph{Step 1. Short increments.}
+Put
+\[
+        \eta=\frac{\eps}{q},\qquad
+        R=\frac{6(S+1)}{\eta},\qquad
+        E=\{v\in\La:\tau(v)\le R\}.
+\]
+By Proposition~\ref{prop:length}, $E$ is finite and every
+nonzero $v\in E$ has positive length. Take $\delta>0$ with
+\[
+            q\delta\le1,\qquad q\delta\le\eta\tau(v)
+                             \quad(0\ne v\in E).
+\]
+Apply Lemma~\ref{lem:finite} to obtain $F$ satisfying
+\eqref{eq:period}. Since $D_F(0)=0$, for $v\in E$ we have both
+\begin{equation}\label{eq:short}
+     qD_F(v)\le(1+\eta)\tau(v),\qquad
+     qD_F(v)\le\tau(v)+1 .
+\end{equation}
+
+\paragraph{Step 2. Long increments.}
+Suppose $t=\tau(v)>R$. Take $k=\lceil2t/R\rceil$, so
+$2t\le kR\le3t$. In \eqref{eq:division},
+\[
+                    \tau(w)\le t/k+S\le R/2+S\le R.
+\]
+Also, every $b\in\{0,1\}^n$ has $\tau(b)\le S\le R$.
+For the $k$ steps equal to $w$ and the $k$ steps summing to
+$z$, use the second estimate in \eqref{eq:short}. We obtain
+\begin{align*}
+ qD_F(v)
+   &\le k(\tau(w)+1)+k(S+1)\\
+   &\le t+2k(S+1)
+    \le t+\frac{6t(S+1)}{R}=(1+\eta)t .
+\end{align*}
+This proves the upper estimate in all directions.
+
+\paragraph{Step 3. Completing a period.}
+The $q$ consecutive steps from $u$ to $u+qv$ join
+$F(u)$ to $vF(u)$. Bounding the last $q-1$ steps from above,
+we get
+\begin{align*}
+ d(F(u),F(u+v))
+ &\ge\tau(v)-(q-1)D_F(v)\\
+ &\ge\left(1-\frac{q-1}{q}\eps\right)\frac{\tau(v)}q
+ \ge(1-\eps)\frac{\tau(v)}q .\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Uniform coordinates from a finite ball}
+
+To answer the existence question with explicit constants
+one can work entirely on the lattice. The following argument
+uses the determinant in the fixed basis of $\La$. The columns
+we choose may generate a proper sublattice.
+
+\begin{lemma}\label{lem:frame}
+Put $B=1000(S+1)$. There is a nonsingular integer matrix $W$
+such that, writing $c(v)=W^{-1}v$, we have
+\begin{equation}\label{eq:frame}
+        B |c(v)|_\infty\le \tfrac32\tau(v),\qquad
+        \tau(v)\le B|c(v)|_1\qquad(v\in\La).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $W$ of maximum absolute determinant among matrices
+whose columns are lattice vectors of $\tau$-length at most $B$.
+There are only finitely many choices and the identity is one
+of them. Replacing column $i$ by $v$ multiplies the determinant
+by $c_i(v)$, so
+\[
+                 \tau(v)\le B\quad\Longrightarrow\quad
+                 |c_i(v)|\le1 .
+\]
+Also $v=Wc(v)$ and each $c_i(v)$ is rational. Clearing
+denominators and using the triangle inequality for $\tau$
+gives $\tau(v)\le B|c(v)|_1$.
+
+If $0<t=\tau(v)\le B/5$, put $m=\lfloor B/t\rfloor$.
+Since $mt\le B$ and $m\ge4B/(5t)$, we have
+\begin{equation}\label{eq:shortframe}
+                     B|c_i(v)|\le B/m\le 5t/4 .
+\end{equation}
+The same estimate holds at zero. For $t>B/5$ put
+$k=\lfloor10t/B\rfloor+1$, so $k\le15t/B$.
+In \eqref{eq:division} we have
+$\tau(w)\le t/k+S\le B/10+S\le B/5$.
+Apply \eqref{eq:shortframe} to $w$ and to each basis vector.
+Then
+\begin{align*}
+ B|c_i(v)|
+ &\le kB|c_i(w)|+\sum_j |z_j|B|c_i(e_j)|\\
+ &\le \tfrac54\big(k\tau(w)+kS\big)
+ \le \tfrac54(t+2kS)
+ \le \tfrac54(1+30S/B)t\le\tfrac32t .\qedhere
+\end{align*}
+\end{proof}
+
+We can now obtain arbitrary density in the conclusion of
+Theorem~\ref{th:answer} with an elementary bound on $\lambda$.
+
+\begin{proposition}\label{prop:elementary}
+Under the assumptions of Theorem~\ref{th:grid}, for each
+$\delta>0$ there is a nonempty invariant subspace $Y$ and
+a $2\sqrt n$-bi-Lipschitz map $\psi:Y\to\ell_2^n$
+with $\delta$-dense image. There is an additive map
+$T:\La\to\R^n$ with $T(\La)\supseteq B\La$ for some $B>0$
+such that
+$\psi(ay)=\psi(y)+T(a)$ for $a\in\La$ and $y\in Y$.
+\end{proposition}
+
+\begin{proof}
+With $B$ as in Lemma~\ref{lem:frame}, choose an integer
+$q\ge B\sqrt n/\delta$ and take $F$ as in
+Theorem~\ref{th:grid} with $\eps=1/8$. On the invariant
+set $Y=F(\La)$ define
+\[
+                        \psi(F(u))=\frac{B}{q}c(u).
+\]
+The lower bound in \eqref{eq:grid} gives injectivity of $F$,
+so $\psi$ is well defined. Under $a\in\La$ its value changes by $T(a)=Bc(a)$.
+Moreover $c(Wz)=z$ for every $z\in\La$. Thus $T(\La)$
+contains $B\La$ and $\psi(Y)$ contains $(B/q)\La$.
+The latter grid is $B\sqrt n/q$-dense in Euclidean space.
+
+For $y=F(u)$ and $y'=F(u+v)$, put $s=\tau(v)/q$. By
+\eqref{eq:frame} and the usual comparisons of $\ell_p$ norms,
+\[
+ \frac{s}{\sqrt n}\le|\psi(y')-\psi(y)|_2
+   \le\tfrac32\sqrt n\,s,\qquad
+       \tfrac78s\le d(y,y')\le\tfrac98s .
+\]
+Hence $\psi$ is $2\sqrt n$-bi-Lipschitz.
+\end{proof}
+
+With $\delta=2\sqrt n$ this already gives a
+$(2\sqrt n,2\sqrt n)$-quasi-isometry as in
+\cite[Question~6.2]{AHPZ}.
+
+\section{The optimal Euclidean constant}\label{sec:sharp}
+
+For the sharp dependence on $n$ we use the geometry of the
+unit ball of the stable norm. We will also see why choosing
+a different invariant subspace cannot improve the infimum.
+Every such subspace contains an entire orbit, and its distances
+along lattice rays determine the norm.
+
+\subsection{The infimum for an individual action}
+
+For the stable norm space $V$ we use the multiplicative
+Banach--Mazur distance
+\[
+  \bm(V,\ell_2^n)=\inf_{J:V\to\ell_2^n}\norm{J}\,\norm{J^{-1}},
+\]
+where $J$ ranges over linear isomorphisms and the norms are
+operator norms. The square root in the next statement accounts
+for our convention in \eqref{eq:qi}, which bounds both expansion
+and contraction by $\lambda$.
+
+\begin{proposition}\label{prop:inf}
+In the setting of Theorem~\ref{th:grid}, put
+$\lambda_0=\bm(V,\ell_2^n)^{1/2}$.
+For each $\lambda>\lambda_0$ and $\delta>0$ there is an
+invariant subspace with an equivariant $\lambda$-bi-Lipschitz
+map to $\ell_2^n$ with $\delta$-dense image, as in
+Theorem~\ref{th:answer}.
+Conversely, if a map of any nonempty invariant subspace into
+$\ell_2^n$ satisfies \eqref{eq:qi} with $C<\infty$, then
+$\lambda\ge\lambda_0$.
+\end{proposition}
+
+\begin{proof}
+Choose $\lambda_0<\rho<\lambda$. By rescaling a linear
+isomorphism of distortion less than $\rho^2$ to equalize its
+norm and inverse norm, we can arrange that
+\begin{equation}\label{eq:balanced}
+            \rho^{-1}\norm{x}\le |Jx|_2\le\rho\norm{x}
+                        \qquad (x\in V).
+\end{equation}
+Take $\eps\in(0,1/2]$ so small that
+$\rho/(1-\eps)\le\lambda$, and choose $q$ so large that
+$\rho S/q\le\delta$. Use $F$ from Theorem~\ref{th:grid} and set
+\[
+                    \psi(F(u))=J(u/q).
+\]
+The inequalities \eqref{eq:grid} and \eqref{eq:balanced}
+give the required bi-Lipschitz bound, since
+$\rho(1+\eps/q)\le\rho/(1-\eps)$. By \eqref{eq:box},
+every $x\in V$ satisfies
+$\norm{x-\lfloor qx\rfloor/q}\le S/q$, giving the density.
+Equivariance holds for the action by translations through $J\La$.
+
+For the converse we rescale an orbit and use ordinary
+differentiability in finite dimensions. For comparison, the
+passage from finer and finer nets to linear embeddings in
+general Banach targets is discussed in
+\cite[Section~1, pp.~1--2]{GNS}.
+Suppose $f:Y\to\ell_2^n$ satisfies \eqref{eq:qi} and fix
+$y\in Y$. For $u\in\Q^n$ and $j$ sufficiently large define
+\[
+                f_j(u)=\frac{f((j!\,u)y)-f(y)}{j!}.
+\]
+For any fixed $u,v\in\Q^n$, the isometric action and
+\eqref{eq:stable} give
+\[
+            \lim_{j\to\infty}
+            \frac{d((j!\,u)y,(j!\,v)y)}{j!}
+                   =\norm{u-v}.
+\]
+Indeed, for a common denominator $m$ this is the stable
+length limit along multiples $j!/m$ of $m(u-v)$, divided
+by $m$.
+
+It follows that the sequence $f_j(u)$ is bounded for each $u$.
+By a diagonal subsequence we obtain a limit on $\Q^n$.
+Since $C/j!\to0$, this limit extends by continuity to
+$g:V\to\ell_2^n$ with
+\[
+ \lambda^{-1}\norm{u-v}\le |g(u)-g(v)|_2\le\lambda\norm{u-v}.
+\]
+In linear coordinates $g$ is Euclidean Lipschitz. By
+Rademacher's theorem \cite[Chapter~2, Theorem~1.4]{Simon}
+each component of $g$ is differentiable almost everywhere.
+At a common point of differentiability the derivative $T$
+satisfies
+\[
+                \lambda^{-1}\norm{v}
+                 \le |Tv|_2\le\lambda\norm{v}
+                        \qquad(v\in V)
+\]
+by taking directional difference quotients. Thus $T$ is a
+linear isomorphism of distortion at most $\lambda^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:answer}]
+The action of $G$ restricts to a uniformly proper action of
+$H\cong\La$ with equivariant barycenters. By John's theorem
+for symmetric convex bodies \cite[Lecture~3, Theorem~3.1 and
+the argument following (3.4)]{Ball}, the unit ball $K$ of
+$V$ admits an ellipsoid $\mathcal E$ centered at zero with
+\[
+                       \mathcal E\subseteq K
+                                    \subseteq\sqrt n\,\mathcal E.
+\]
+Mapping $\mathcal E$ linearly onto the Euclidean unit ball
+gives $\bm(V,\ell_2^n)\le\sqrt n$. Now apply
+Proposition~\ref{prop:inf}.
+
+For sharpness take the translation action of $\Z^n$ on
+$\ell_\infty^n$. This action is uniformly proper, and the
+stable norm is the sup norm. The space has barycenters even
+for the full isometry group. Indeed it is injective, since
+real-valued $1$-Lipschitz maps extend from any subspace and
+we can extend each coordinate separately. Apply
+\cite[Lemma~2.4]{AHPZ}.
+
+The Banach--Mazur distance from the cube to the Euclidean
+ball is $\sqrt n$ \cite[Lecture~3]{Ball}. To see the lower
+bound directly, suppose a linear map $T$ satisfies
+$\lambda^{-1}|x|_\infty\le|Tx|_2\le\lambda|x|_\infty$.
+Averaging over signs gives
+\[
+ \frac n{\lambda^2}\le\sum_{i=1}^n |Te_i|_2^2
+        =2^{-n}\sum_{\sigma\in\{-1,1\}^n}|T\sigma|_2^2
+        \le\lambda^2 .
+\]
+The converse in Proposition~\ref{prop:inf} therefore requires
+$\lambda\ge n^{1/4}$ even with arbitrary finite additive error.
+\end{proof}
+
+\subsection{Failure of attainment for a Euclidean stable norm}
+
+Proposition~\ref{prop:inf} gives an infimum. We show that
+even when the stable norm is Euclidean, the multiplicative
+constant one can fail for every invariant subspace.
+
+\begin{example}\label{ex:shift}
+Let $E=\ell_2(\Z)$ with unit vectors $e_j'$ and bilateral
+shift $Ue_j'=e_{j+1}'$. Put $T(w)=Uw+e_0'$.
+On $X=\R^n\times E$ use the norm
+\[
+             \norm{(u,w)}_X
+               =\sqrt{|u|_2^2+\norm{w}_2^2}+\norm{w}_2 .
+\]
+This norm is complete and strictly convex, being the sum of a
+Hilbert norm and a continuous seminorm. Isometries preserve
+the unique midpoints, hence by iteration and continuity all
+finite arithmetic means. These means give barycenters.
+
+The action $a(u,w)=(u+a,T^{a_1}w)$ of $\La$ is isometric
+and uniformly proper by the first coordinate projection.
+Since $\norm{T^m0}_2=\sqrt{|m|}$ and
+$\abs{\norm{T^mw-w}_2-\sqrt{|m|}}\le2\norm{w}_2$,
+for fixed $x=(u,w)$ and $0\ne v\in\La$ we have
+\begin{equation}\label{eq:shift}
+            d(x,(kv)x)
+          = k|v|_2+\sqrt{k|v_1|}+O_{x,v}(1)
+               \qquad(k\to\infty).
+\end{equation}
+Indeed, the Hilbert norm in the first summand differs from
+$k|v|_2$ by $O_{x,v}(1)$, as seen by subtracting squares.
+In particular the stable norm is Euclidean.
+
+Suppose an invariant subspace containing $x$ admits a map
+to $\ell_2^n$ preserving all distances up to bounded additive
+error. For $n\ge2$, take the images $P,Q,R,S'$ of the translates
+of $x$ by $0,ke_1,k(e_1+e_2),ke_2$, in this order. In Euclidean
+space the sum of the squares of the diagonals is at most the
+sum of the squares of the sides, since the difference of the
+latter and the former is $|P+R-Q-S'|_2^2$. But by
+\eqref{eq:shift} the two diagonals have length
+$\sqrt2\,k+\sqrt k+O(1)$, while the sides have lengths
+$k+\sqrt k+O(1)$ and $k+O(1)$, each twice. Hence the sums of
+squared lengths are respectively
+\[
+        4k^2+4\sqrt2\,k^{3/2}+O(k)
+        \quad\text{and}\quad 4k^2+4k^{3/2}+O(k),
+\]
+a contradiction. For $n=1$, the three translates by $0,k,2k$
+would give a triple in the line with largest distance
+$2k+\sqrt{2k}+O(1)$ and remaining distances summing to
+$2k+2\sqrt k+O(1)$, which is also impossible.
+\end{example}
+
+\section{Finite extensions and invariant flats}\label{sec:exact}
+
+The lattice approximation retains the prescribed action under
+finite extensions. The denominator $q$ in Theorem~\ref{th:grid}
+is useful here. After taking $q$ divisible by a fixed integer,
+we can average over the finite quotient without moving off the
+refined lattice. In the proper cocompact setting we can then
+pass to an isometric embedding.
+
+\subsection{Equivariance under a finite extension}
+
+Let $\Gamma$ contain $\La\cong\Z^n$ as a normal subgroup of
+index $h<\infty$. This includes every infinite finitely generated
+virtually abelian group. Indeed, one can take the intersection
+of the conjugates of a free abelian subgroup of finite index.
+Assume $\Gamma$ acts on a space $X$ with $\Gamma$-equivariant
+barycenters and the action of $\La$ is uniformly proper.
+Use the stable norm on $V$.
+
+\begin{proposition}\label{prop:extend}
+The translation action of $\La$ on $V$ extends to an affine
+isometric action of $\Gamma$ with the following properties.
+For every positive integer $q$ divisible by $h$, the lattice
+$\La_q=q^{-1}\La$ is invariant. For each such $q$ and
+$0<\eps\le1/2$, there is a $\Gamma$-equivariant map
+$f:\La_q\to X$ satisfying
+\begin{equation}\label{eq:fullgrid}
+ (1-\eps)\norm{x-y}\le d(f(x),f(y))
+               \le(1+\eps/q)\norm{x-y}
+                     \qquad(x,y\in\La_q).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $g\in\Gamma$ let $L_g$ be the linear extension of its
+conjugation action on $\La$. By \eqref{eq:length},
+$\tau(gag^{-1})=\tau(a)$, so $L_g$ is an isometry of $V$.
+Choose a set $T$ of representatives of $\Gamma/\La$ and
+write $r(g)$ for the representative of $g\La$. Define
+\[
+ a(g,t)=gt\,r(gt)^{-1}\in\La,\qquad
+ c(g)=\frac1h\sum_{t\in T}a(g,t)\in\La_h.
+\]
+The identity
+\[
+             a(gk,t)=L_g a(k,t)+a(g,r(kt))
+\]
+and the permutation $t\mapsto r(kt)$ of $T$ give
+$c(gk)=L_gc(k)+c(g)$. Thus $gx=L_gx+c(g)$ defines an action.
+It extends the translations since $c(a)=a$ for $a\in\La$,
+and preserves $\La_q$ whenever $h$ divides $q$.
+
+Take the map $f_0:\La_q\to X$ given by $f_0(u/q)=F(u)$ in
+Theorem~\ref{th:grid}. It is $\La$-equivariant. Put
+\begin{equation}\label{eq:average}
+                 f(x)=b_h\big((t f_0(t^{-1}x))_{t\in T}\big).
+\end{equation}
+Each entry depends only on $t\La$, and left multiplication
+permutes the cosets. Hence $f$ is $\Gamma$-equivariant.
+Matching the entries with the same index for $x$ and $y$
+preserves the upper estimate in \eqref{eq:fullgrid}, since
+$t$ acts isometrically on both spaces. For the lower estimate
+use Step~3 of the proof of Theorem~\ref{th:grid} on the map
+$u\mapsto f(u/q)$, which satisfies \eqref{eq:period}.
+\end{proof}
+
+The conclusion of Proposition~\ref{prop:inf} therefore holds
+with $\Gamma$-equivariance for an affine isometric action on
+Euclidean space. In fact the linear parts $L_g$ form a finite
+group since they factor through $\Gamma/\La$. Average the
+quadratic form $|Jx|_2^2$ of \eqref{eq:balanced} over this
+group. The resulting Euclidean norm is invariant under the
+linear parts and still satisfies \eqref{eq:balanced}.
+The lower bound on the infimum only needs the subgroup $\La$.
+
+\subsection{A map on the real span}
+
+One can also parametrize a quasiflat by all of $V$ with an
+arbitrarily small additive error. Rounding points in a fixed
+basis respects translations by $\La$, but the linear parts
+of the action need not preserve that rounding. The resulting
+parametrization need not be continuous.
+
+\begin{corollary}\label{cor:whole}
+For every $0<\eps\le1/2$ there is a $\Gamma$-equivariant
+map $\Phi:V\to X$ with
+\begin{equation}\label{eq:whole}
+ (1-\eps)\norm{x-y}-\eps
+      \le d(\Phi(x),\Phi(y))
+      \le (1+\eps)\norm{x-y}+\eps .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Choose $q$ divisible by $h$ with $r=S/q\le\eps/8$.
+Let $f$ be as in Proposition~\ref{prop:extend} and set
+$\pi x=\lfloor qx\rfloor/q$. Then $\norm{\pi x-x}\le r$.
+Use \eqref{eq:average} on all of $V$ with $f\circ\pi$ in
+place of $f_0$. This is possible since $f\circ\pi$ is
+$\La$-equivariant. The result $\Phi$ is $\Gamma$-equivariant
+and takes the form
+\[
+           \Phi(x)=b_h\big((f(t\pi(t^{-1}x)))_{t\in T}\big).
+\]
+Each point $t\pi(t^{-1}x)$ is at most $r$ from $x$, hence
+at most $2r$ from $\pi x$. By comparison with the constant
+tuple at $f(\pi x)$,
+\[
+            d(\Phi(x),f(\pi x))\le 2r(1+\eps/q).
+\]
+The lower bound in \eqref{eq:fullgrid} now gives
+\[
+ d(\Phi(x),\Phi(y))\ge
+   (1-\eps)(\norm{x-y}-2r)-4r(1+\eps/q)
+       \ge(1-\eps)\norm{x-y}-8r .
+\]
+Matching terms with the same index directly gives the upper
+bound $(1+\eps/q)(\norm{x-y}+2r)$. These imply
+\eqref{eq:whole}.
+\end{proof}
+
+\subsection{Exact flats under a proper cocompact action}
+
+If $\eps$ tends to zero in Corollary~\ref{cor:whole}, the
+images of the origin need not stay bounded. We now use a
+larger group of isometries to keep them bounded while retaining
+equivariance under the given subgroup.
+
+Recall that a space is proper if its closed balls are compact.
+An action is proper if $\{g:d(x,gx)\le R\}$ is finite for
+each $x$ and $R>0$, and cobounded if some orbit is coarsely
+dense. In a proper space coboundedness is equivalent to
+cocompactness.
+
+\begin{theorem}\label{th:exact}
+Let $G$ act properly and coboundedly on $X$ with
+$G$-equivariant barycenters, and let $\La\triangleleft\Gamma
+\le G$ with $\La\cong\Z^n$ of finite index in $\Gamma$.
+For every $x\in X$ there is a constant $C_x$ such that
+\begin{equation}\label{eq:orbit}
+           \tau(a)\le d(x,ax)\le\tau(a)+C_x
+                                \qquad(a\in\La).
+\end{equation}
+If $X$ is proper, there is a $\Gamma$-equivariant isometric
+embedding of the stable norm space $V$ into $X$ for the action
+of Proposition~\ref{prop:extend}.
+\end{theorem}
+
+\begin{proof}
+Fix $x\in X$ and take $R$ such that $Gx$ is $R$-dense.
+For each $y$ choose $g\in G$ with $d(gy,x)\le R$.
+Then $d(x,gsg^{-1}x)\le 2R+d(y,sy)$ for every $s\in G$.
+By properness this implies uniform properness.
+
+Take maps $\Phi_j$ as in Corollary~\ref{cor:whole} with
+$\eps_j\to0$. We use the conjugation argument of
+Descombes and Lang \cite[Lemma~4.3 and proof of
+Proposition~6.2]{DL}. Choose $g_j\in G$ with
+$d(g_j\Phi_j(0),x)\le R$. For each $s$ in a finite generating
+set of $\Gamma$,
+\[
+     d(x,g_jsg_j^{-1}x)
+        \le 2R+d(\Phi_j(0),\Phi_j(s0))
+        \le 2R+2\norm{s0}+1 .
+\]
+By properness we can pass to a subsequence on which all these
+conjugates are constant. After renumbering, each $g_1^{-1}g_j$
+centralizes $\Gamma$. Replacing $\Phi_j$ by
+$g_1^{-1}g_j\Phi_j$ therefore preserves equivariance and
+\eqref{eq:whole}. Now $d(x,\Phi_j(0))\le D$ for a fixed $D$.
+Consequently
+\[
+         d(x,ax)\le 2D+\lim_{j\to\infty}
+                         d(\Phi_j(0),\Phi_j(a))=2D+\tau(a).
+\]
+The other inequality in \eqref{eq:orbit} follows from
+\eqref{eq:length}.
+
+If $X$ is proper, for each rational point $v\in\Q^n$ the
+sequence $\Phi_j(v)$ lies in a compact ball. A diagonal
+subsequence converges on all these points. They form a
+$\Gamma$-invariant set by the construction of the affine action.
+The limit is equivariant and preserves distances by
+\eqref{eq:whole}. It extends to $V$ by completeness of $X$.
+\end{proof}
+
+Suppose $G$ acts properly and cocompactly on a proper space
+$X$ and preserves a conical geodesic bicombing. This means that we have a choice of
+constant-speed geodesics $\sigma_{xy}:[0,1]\to X$ from $x$ to
+$y$, commuting with $G$ and satisfying
+\[
+ d(\sigma_{xy}(t),\sigma_{x'y'}(t))
+       \le (1-t)d(x,x')+t d(y,y').
+\]
+By Descombes \cite[Proposition~1.2 and Theorem~2.1]{D},
+$X$ has $G$-equivariant barycenters. Indeed, the passage to
+a reversible conical bicombing in that proposition commutes
+with $G$, as it uses limits of iterated midpoints and dyadic
+interpolation. Thus Theorem~\ref{th:exact} applies without
+requiring the chosen geodesics to agree on subsegments.
+
+In this setting Descombes and Lang
+\cite[Propositions~4.2 and~4.4]{DL} show that all $a\in\La$
+attain $\tau(a)$ at a common point. This also gives
+\eqref{eq:orbit} by the triangle inequality.
+By Descombes \cite[Theorem~3.4]{D}, if $\R^n$ embeds
+quasi-isometrically in $X$, then some normed $n$-space
+embeds isometrically in $X$. As discussed in
+\cite[Introduction, p.~4]{DL}, that argument leaves the action
+on the flat unspecified. In Theorem~\ref{th:exact} the given
+subgroup preserves the flat.
+
+Properness of $X$ in Theorem~\ref{th:exact} cannot be
+replaced by completeness, even for $\Gamma=G=\La$ acting
+properly and coboundedly.
+
+\begin{example}
+Let $\Delta$ be the set of probability vectors in $\ell_1(\Z)$.
+On $X=\R^n\times\Delta$ take the distance
+\[
+  d((u,p),(v,r))=
+    \sqrt{|u-v|_2^2+\norm{p-r}_2^2}+\norm{p-r}_1 .
+\]
+This is the restriction of a strictly convex norm equivalent
+to the product norm, since $\norm{w}_2\le\norm{w}_1$ and
+the first term is a Hilbert norm. The set $X$ is closed and
+convex, hence complete and with barycenters as in
+Example~\ref{ex:shift}. Each fiber over $\R^n$ is bounded
+and contains the infinite separated set of unit vectors.
+
+With $U$ the bilateral shift, the action
+$a(u,p)=(u+a,U^{a_1}p)$ is proper and cobounded and has
+Euclidean stable norm, by boundedness of the fibers.
+For every $x=(u,p)$ we have
+\[
+  d(x,(ke_1)x)-k
+   =\sqrt{k^2+\norm{U^kp-p}_2^2}-k+\norm{U^kp-p}_1
+   \longrightarrow 2 .
+\]
+Indeed, $\norm{U^kp-p}_1\to2$ by disjointness of supports
+for finitely supported probabilities and then approximation
+in $\ell_1$. Thus no equivariant map from the stable norm space
+has additive error strictly less than two.
+\end{example}
+
+\paragraph{Verification and scope.}
+The accompanying Lean development starts with the action of
+$\Z^n$ and proves Lemma~\ref{lem:finite}, the length identities
+\eqref{eq:stable}, the equivalence of uniform properness and
+finite length balls, Theorem~\ref{th:grid} and the invariant
+subspace conclusion of Proposition~\ref{prop:elementary}.
+This gives the affirmative answer to
+\cite[Question~6.2]{AHPZ} with constant $2\sqrt n$.
+Lean also verifies the linear estimate $n\le\lambda^4$ by
+averaging over signs. Extension of the stable length to the
+real span, the passage from quasi-isometries to linear maps,
+the sharp universal infimum and the results on finite
+extensions and exact flats are proved here in the text.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,59 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Quasiflats.Frame.Good.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Size.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Frame.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Frame.Good.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Frame.Good.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Cube.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Cube.fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.tau_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.tau_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.Period.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.euclid_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.quasiflat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.finite_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Size.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.mean_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.mean_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.mean_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.divide' depends on axioms: [propext, Quot.sound]
+'Quasiflats.Size.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Size.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Size.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Cube.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Cube.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.proper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.all_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.subadd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quasiflats.Action.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Quasiflats.Action
+Replayed Quasiflats.Coordinates
+Replayed Quasiflats.CoordinatesLinear
+Replayed Quasiflats.Cube
+Replayed Quasiflats.Displacement
+Replayed Quasiflats.Embedding
+Replayed Quasiflats.Euclidean
+Replayed Quasiflats.Global
+Replayed Quasiflats.Invariant
+Replayed Quasiflats.Length
+Replayed Quasiflats.Main
+Replayed Quasiflats.Mean
+Replayed Quasiflats.Net
+Replayed Quasiflats.Rounding
+Replayed Quasiflats.Signs
+Replayed Quasiflats.Size
+Replayed Quasiflats.Stable
+Replayed Quasiflats.Translation
+18 modules with kernel replay, 39 axiom reports PASS

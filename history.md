@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [034](preprints/034-equivariant-quasiflats/) on equivariant quasiflats for uniformly proper actions with barycenters. Finite averages give equivariant grids at every refinement. This GitHub preprint has no DOI.
+
 Added [033](preprints/033-tropical-rank/) on the tropical rank of ordinary sums and the injective hulls of metric products. The infimal assignment error adds for sum products and takes the maximum for maximum products. This GitHub preprint has no DOI.
 
 Added [032](preprints/032-metric-completions/) on the stability of metric completions. The paper gives a formula for the Hausdorff distance and sharp bounds for errors on an observation graph. This GitHub preprint has no DOI.

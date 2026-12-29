@@ -43,6 +43,7 @@ jobs:
           - {result: "031", version: "4.36.0", flag: "--lean", mathlib: LevelTrees}
           - {result: "032", version: "4.36.0", flag: "--lean", mathlib: CompletionSets}
           - {result: "033", version: "4.36.0", flag: "--lean", mathlib: SumRank}
+          - {result: "034", version: "4.36.0", flag: "--lean", mathlib: Quasiflats}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -288,3 +288,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/032-metric-completions/p
 The tropical rank of an ordinary entrywise sum is bounded in terms of the two ranks. Exponential growth is necessary, even for the sum of a two-valued matrix and its transpose. For unbounded metric spaces, the injective hull of a sum product has finite asymptotic rank precisely when both products with a line have hulls of finite asymptotic rank.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/033-tropical-rank/paper.pdf) · [Lean](lean/AutonomousMath/SumRank/) · [Checks](computational/033-tropical-rank/) · [日本語](research_notes/033-tropical-rank/) · [Citation](preprints/033-tropical-rank/CITATION.cff)
+
+## 034 · Equivariant quasiflats
+
+[Equivariant Quasiflats in Spaces with Barycenters](preprints/034-equivariant-quasiflats/)
+
+For uniformly proper actions with equivariant barycenters, every free abelian subgroup of rank n preserves a quasiflat with constants depending only on n. The sharp universal infimum in the symmetric inequalities is the fourth root of n. Finite averaging gives arbitrarily fine almost isometric grids in the stable norm.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/034-equivariant-quasiflats/paper.pdf) · [Lean](lean/AutonomousMath/Quasiflats/) · [Checks](computational/034-equivariant-quasiflats/) · [日本語](research_notes/034-equivariant-quasiflats/) · [Citation](preprints/034-equivariant-quasiflats/CITATION.cff)
