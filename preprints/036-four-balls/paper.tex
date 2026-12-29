@@ -1,0 +1,823 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Ball Intersections and Three-Dimensional Flats}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\li}{\ell_1}
+\newcommand{\linf}{\ell_\infty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\numberwithin{equation}{section}
+\title{Ball Intersections and Three-Dimensional Flats}
+\author{Ryo Fukano}
+\date{Research note 036 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose that three balls in a metric space intersect after a uniform
+additive enlargement whenever the distance between any two centers
+is at most the sum of their radii. We prove that the corresponding
+property fails for four balls precisely when some asymptotic cone
+contains an isometric copy of $\ell_1^3$ with the following property.
+In each coordinate cube of side $s$, the four vertices with an even
+number of upper coordinates have circumradius $3s/2$ in the ambient
+cone. The copy admits a Lipschitz retraction with optimal universal
+constant $3/2$. For unbounded spaces the asymptotic Jung constant
+for sets of at most four points is either $1/2$ or $3/4$. We obtain
+both conclusions by comparing the four-ball error with the gap
+between the infimum of the distance sum and the maximum pairing length.
+\end{abstract}
+
+\section{Introduction}
+
+Let $X$ be a nonempty metric space. A family of closed balls
+$B(a_i,r_i)$ has \emph{compatible radii} if $d(a_i,a_j)\le r_i+r_j$
+for all $i,j$. By Aronszajn and Panitchpakdi
+\cite[Section~2, Theorems~2--4]{AP}, all such families intersect if and
+only if $X$ is injective, meaning that every $1$-Lipschitz map into
+$X$ from a subset of any metric space extends to the whole space with
+the same bound. For finite families in a complete space, it suffices
+to test four balls \cite[Theorem~1.2(i)]{MP}.
+
+Three balls behave differently. In $\li^3$, the coordinatewise
+median lies between each pair of points of a triple. Consequently
+every compatible triple of balls intersects
+\cite[Proposition~2.1]{MP}. Yet the four vertices
+\begin{equation}\label{eq:unit}
+ (0,0,0),\quad (0,1,1),\quad (1,0,1),\quad (1,1,0)
+\end{equation}
+have diameter $2$ and circumradius $3/2$. Indeed, the distances
+from any point to these vertices sum to at least $6$, and the
+cube center is at distance $3/2$ from each. Chalopin et al.\
+\cite[Example~5.12]{Helly} use the same parity construction and
+sum of distances in the cubic grid.\footnote{For the coordinates
+$\pm2n$ in that example the centers differ in two coordinates,
+so their pairwise distance is $8n$ and one takes radius $4n$.}
+Scaling \eqref{eq:unit} gives compatible quadruples for which
+arbitrarily large additive enlargements are necessary.
+
+We ask whether this example accounts for every such failure of
+four-ball intersection in a space where a bounded enlargement
+suffices for triples. For a nonempty finite family
+$\B=(B(a_i,r_i))_{i\in I}$ with compatible radii, put
+\begin{equation}\label{eq:errors}
+ t(\B)=\inf_{x\in X}\max_{i\in I}(d(x,a_i)-r_i)_+,\qquad
+ D_m(X)=\sup_{1\le |I|\le m}t(\B),
+\end{equation}
+where $u_+=\max\{u,0\}$ and the supremum is over all such families.
+Thus every enlargement by $h>D_m(X)$ suffices for these families.
+In a complete space, $D_m(X)=0$ implies exact intersection for
+$m\ge3$ by Miesch and Pav\'on \cite[Theorem~1.1]{MP}.
+
+The circumradius of a nonempty bounded set $A\subset X$ is
+$\rad_X A=\inf_{x\in X}\sup_{a\in A}d(x,a)$. The ambient space
+matters here. For example, $\li^3$ embeds isometrically into
+$\linf^4$ by taking four signed sums of the coordinates, one from
+each antipodal pair of signs. In $\linf^4$ every compatible family
+intersects coordinatewise, so the image of \eqref{eq:unit} has
+circumradius $1$ there.
+
+We allow varying basepoints in an asymptotic cone, that is, a
+pointed ultralimit of $X$ with distances divided by numbers tending
+to infinity. A vertex of an axis-parallel cube is \emph{even} if an
+even number of its coordinates are upper endpoints. Our first
+result recovers the ambient circumradii simultaneously on all cubes
+in a single flat.
+
+\begin{theorem}\label{th:flat}
+Suppose $D_3(X)<\infty$. Then $D_4(X)=\infty$ if and only if some
+asymptotic cone $Y$ of $X$ admits an isometric embedding
+$F:\li^3\to Y$ such that
+\[
+ \rad_Y F(A)=3s/2
+\]
+whenever $A$ consists of the four even vertices of an axis-parallel
+cube of side $s>0$. In that case one can choose $Y$ and $F$ so that
+there is a $3/2$-Lipschitz retraction of $Y$ onto $F(\li^3)$.
+No smaller constant works in general, even with the choice of both
+the cone and the embedding.
+\end{theorem}
+
+To compare equal and unequal radii, define
+\[
+ E_4(X)=\sup_{1\le |A|\le4}
+ \left(\rad_X A-\tfrac12\diam A\right).
+\]
+This is the restriction of $D_4$ to equal radii, since the least
+common compatible radius is $\diam A/2$. For unbounded $X$ define
+\[
+ J_4(X)=\lim_{T\to\infty}
+ \sup_{\substack{A\subset X,\ 1\le |A|\le4\\\diam A\ge T}}
+       \frac{\rad_X A}{\diam A}.
+\]
+The suprema are nonincreasing in $T>0$ and lie in $[1/2,1]$. We prove that
+only two values of the limit occur under the triple hypothesis.
+
+\begin{theorem}\label{th:jung}
+For every metric space $X$,
+\begin{equation}\label{eq:compare}
+ E_4(X)\le D_4(X)\le E_4(X)+\tfrac{21}{2}D_3(X).
+\end{equation}
+If $X$ is unbounded and $D_3(X)<\infty$, then
+\[
+ J_4(X)=
+ \begin{cases}
+  1/2 & \text{if } D_4(X)<\infty,\\
+  3/4 & \text{if } D_4(X)=\infty.
+ \end{cases}
+\]
+\end{theorem}
+
+\paragraph{The linear case.}
+For a real Banach space, $E_4=0$ characterizes $L^1$-preduals
+\cite[Theorem~2.7]{DL}. See also Papini \cite[Section~5]{Papini},
+who uses twice our radius to diameter ratio. In $\li^3$ the supremum of this ratio
+over all bounded sets of positive diameter is $3/4$. Indeed,
+Dol'nikov \cite[p.~788]{Dol} proved that the corresponding
+supremum for $\li^n$ equals $n/(n+1)$ precisely when a Hadamard
+matrix of order $n+1$ exists. For $n=3$ one can append a column
+of ones to the four sign vectors with product $1$.
+
+In fact the Banach space dichotomy follows from known results.
+By scaling, $D_3<\infty$ implies $D_3=0$, so compatible triples
+intersect. If compatible quadruples also intersect, then every
+set of at most four points has radius half its diameter. Otherwise,
+in the proof of \cite[Theorem~7.5, p.~62]{Lima78}, Lima invokes
+\cite[Corollary~4.5]{Lima77} in the following form. For each
+$0<\eps<1$ there is a linear map $U:\li^3\to X$ and a projection
+$Q$ onto its image such that
+\[
+ (1-\eps)\|u\|_1\le\|Uu\|\le(1+\eps)\|u\|_1,\qquad
+ \|Q\|\le1+\eps.
+\]
+Applying $U^{-1}Q$ to any ambient center shows that the images
+of \eqref{eq:unit} have radius to diameter ratio at least
+$3(1-\eps)/(4(1+\eps)^2)$. The arithmetic mean of four points
+gives the upper bound $3/4$, and scaling gives the same ratios at
+arbitrarily large diameters.
+
+\paragraph{The metric argument.}
+For a quadruple $a=(a_1,\ldots,a_4)$, let
+\begin{equation}\label{eq:pairing}
+ L(a)=\inf_{x\in X}\sum_{i=1}^4 d(x,a_i),\qquad
+ M(a)=\max_{ij\mid kl}
+       \bigl(d(a_i,a_j)+d(a_k,a_l)\bigr),
+\end{equation}
+where $ij\mid kl$ ranges over the three pairings of the indices.
+The triangle inequality gives $M(a)\le L(a)$. This is the pairing
+bound for the median problem, attributed to Gerstel and Zaks in
+the graph setting by B\'en\'eteau et al.\
+\cite[Section~4.1, Lemma~20]{BCCV}.
+
+We show that the supremum of $t(\B)$ at these four centers differs
+from $(L(a)-M(a))/4$ by at most $3D_3$. If the gap $L(a)-M(a)$ is
+large, we construct four new points like the vertices in
+\eqref{eq:unit}, at scale close to $(L(a)-M(a))/2$. The key
+estimate bounds the sum of distances to the new points from
+\emph{every} point of $X$. It gives a lower bound for the
+circumradius and also lets us construct cubic grids by prescribing
+four distances at each grid point. In a connected modular graph
+this construction gives an isometric grid of side
+$(L(a)-M(a))/2$ with unit steps.
+
+\paragraph{Organization.}
+Section~\ref{sec:median} compares compatible radii of equal total
+and derives the estimate in terms of \eqref{eq:pairing}.
+Section~\ref{sec:tetra} constructs the four points and proves
+Theorem~\ref{th:jung}. Section~\ref{sec:grid} extends the four
+points to a grid. In Section~\ref{sec:cone} we rescale the grids
+and the four distance functions together to prove
+Theorem~\ref{th:flat}.
+
+\paragraph{Conventions and notation.}
+All spaces are nonempty. Radii are finite and nonnegative.
+We allow repetitions, so families of fewer than $m$ balls can be
+padded to size $m$. We omit the space from $D_m$ and $E_4$ when
+it is clear. The spaces $\li^n$ and $\linf^n$ are $\R^n$ with the
+sum and maximum norms, respectively. We use the vertex metric
+on connected graphs.
+
+\section{Four radii and the median problem}\label{sec:median}
+
+Fix $a=(a_1,\ldots,a_4)$ and write $d_{ij}=d(a_i,a_j)$,
+$L=L(a)$ and $M=M(a)$ as in \eqref{eq:pairing}. We first show why
+the total of the radii suffices to estimate $t(\B)$. For this we
+vary the radii along a path on which each move requires only one
+intersection of three balls.
+
+We say that $x$ \emph{meets} a family of balls to error $e\ge0$
+if $d(x,a_i)\le r_i+e$ for each ball. At fixed centers we also say
+that $x$ meets the vector of radii. Call $h\ge0$ a \emph{triple
+bound} if every compatible triple can be met to error $h$.
+
+\begin{lemma}\label{lem:transfer}
+Let $h$ be a triple bound and $v,w$ two compatible radius
+vectors at $a$ with the same sum. If some point meets $v$ to
+error $e$, then some point meets $w$ to error $e+3h$.
+\end{lemma}
+\begin{proof}
+On the hyperplane $\sum_i v_i=S$ we use the coordinates
+$c_j=v_1+v_j$ for $j=2,3,4$. Indeed, $2v_1=c_2+c_3+c_4-S$.
+The six pair inequalities for distinct indices become
+\begin{equation}\label{eq:intervals}
+ d_{1j}\le c_j\le S-d_{kl},\qquad
+ \{j,k,l\}=\{2,3,4\}.
+\end{equation}
+Changing one $c_j$ at a time gives a polygonal path from $v$ to
+$w$ with at most three segments satisfying \eqref{eq:intervals}.
+The entries of the radius vector may become negative. If so, we
+discard the portion before the last return to the nonnegative
+orthant. At that return some entry is zero, say the $i$th,
+so $a_i$ meets the vector exactly by \eqref{eq:intervals}.
+
+On each remaining segment two radii decrease by the same
+amount $t$ and the other two increase by $t$, since the change
+in $v_1$ is half the change in $c_j$. Suppose $z$ meets the
+initial vector to error $e'$, and let $v'$ be the final vector
+and $i,j$ the indices of the decreased radii. The balls
+\[
+ B(z,t),\qquad B(a_i,v'_i+e'),\qquad B(a_j,v'_j+e')
+\]
+are compatible by the bounds at $z$ and the compatibility of
+$v'$. A point meeting them to error $h$ meets the two decreased
+radii to error $e'+h$. Since its distance to $z$ is at most $t+h$,
+the same holds for the two increased radii. Thus each segment
+costs at most $h$ in additional error.
+\end{proof}
+
+In particular we can start from the four distances to a point
+nearly minimizing their sum. This gives a formula up to additive
+error $3D_3$ for any choice of compatible radii.
+
+\begin{proposition}\label{prop:median}
+For every compatible family $\B$ at the four centers $a$,
+\begin{equation}\label{eq:median}
+ 0\le t(\B)-\tfrac14\Bigl(L-\sum_i r_i\Bigr)_+\le 3D_3 .
+\end{equation}
+The least compatible sum of radii is $M$. Consequently
+\begin{equation}\label{eq:gap}
+ \tfrac14\sup_{a\in X^4}(L(a)-M(a))\le D_4\le
+ \tfrac14\sup_{a\in X^4}(L(a)-M(a))+3D_3 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $x$ meets the radii to error $e$, then
+$L\le\sum_i d(x,a_i)\le\sum_i r_i+4e$.
+For the upper bound assume $D_3<\infty$. Given
+$\alpha>(L-\sum_i r_i)_+/4$, choose $x$ with
+$\sum_i d(x,a_i)<\sum_i(r_i+\alpha)$. Increase one of the
+distances to reach the total $\sum_i(r_i+\alpha)$. The resulting
+vector is compatible and $x$ meets it exactly. By
+Lemma~\ref{lem:transfer} with $w_i=r_i+\alpha$,
+$t(\B)\le\alpha+3h$ for every $h>D_3$. Taking infima gives
+\eqref{eq:median}.
+
+Any compatible total is at least $M$ by adding pair inequalities.
+For $S=M$, choose the midpoints in \eqref{eq:intervals}.
+After relabeling assume $M=d_{12}+d_{34}$. For each ordered pair
+$(i,j)$ matched in this pairing, with complementary pair $\{k,l\}$,
+the resulting vector satisfies
+\[
+ 4v_i=2d_{ij}+d_{ik}+d_{il}-d_{jk}-d_{jl}\ge0
+\]
+by the triangle inequality. This proves feasibility at total $M$.
+Taking suprema in \eqref{eq:median} now gives \eqref{eq:gap}.
+\end{proof}
+
+To estimate $L$ from above we first choose a point using three
+of the four centers. For a triple
+$x,y,z$, the \emph{tripod radii} are the unique numbers whose
+pairwise sums are the three pairwise distances. At $x$ the
+radius is
+\begin{equation}\label{eq:tripod}
+ \tfrac12\bigl(d(x,y)+d(x,z)-d(y,z)\bigr),
+\end{equation}
+and the other two are obtained by permutation. These radii are
+nonnegative by the triangle inequality, so a triple bound applies.
+
+\begin{corollary}\label{cor:upper}
+If $D$ is the diameter of $a$ and $m=\min_{i<j}d_{ij}$, then
+\[
+ \rad_X\{a_1,a_2,a_3,a_4\}
+ \le D/2+m/4+4D_3\le 3D/4+4D_3.
+\]
+\end{corollary}
+\begin{proof}
+We may assume $D_3<\infty$ and $d_{12}=m$. Take a point meeting
+the tripod radii for $a_1,a_2,a_3$ to error $h>D_3$. The three
+distances sum to at most
+$(m+d_{13}+d_{23})/2+3h\le D+m/2+3h$.
+At least one of the first two distances is at most $m/2+h$, so
+the fourth is at most $D+m/2+h$. Thus $L\le2D+m+4h$.
+Applying \eqref{eq:median} with all radii $D/2$ and letting
+$h\downarrow D_3$ gives the bound.
+\end{proof}
+
+\section{Four points of large circumradius}\label{sec:tetra}
+
+Corollary~\ref{cor:upper} bounds the ratio in Theorem~\ref{th:jung}
+at large diameters. To approach $3/4$ when $D_4=\infty$, we
+start with a quadruple having large $L-M$. The new quadruple may
+have much smaller diameter than the original one. Its scale
+depends on the gap alone once a triple bound is fixed.
+
+\begin{lemma}\label{lem:tetra}
+Let $h$ be a triple bound. Suppose some point has sum of distances
+to $a_1,\ldots,a_4$ at most $L+h$. For every $s\ge0$ with
+$2s+6h\le L-M$, there are points $b_1,\ldots,b_4\in X$ satisfying
+\begin{equation}\label{eq:tetra}
+ d(b_i,b_j)\le 2s+4h,\qquad
+ \sum_{i=1}^4 d(y,b_i)\ge 6s-16h\quad(y\in X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first adjust the given point $x$ to make three tripod radii at
+$x$ small. At each stage put
+\[
+ d_i=d(x,a_i),\qquad S=\sum_i d_i,\qquad
+ s_{ij}=\tfrac12(d_i+d_j-d_{ij}).
+\]
+For $j=2,3,4$ in turn replace $x$ by a point meeting the tripod
+radii of $x,a_1,a_j$ to error $h$. The move has length at most
+$s_{1j}+h$, and the new distances to $a_1,a_j$ are at most
+$d_1-s_{1j}+h$ and $d_j-s_{1j}+h$. Each other distance increases
+by at most $s_{1j}+h$. Thus $S$ increases by at most $4h$, the
+new $s_{1j}$ is at most $h$, and each other $s_{1l}$ increases
+by at most $h$. At the final point,
+\begin{equation}\label{eq:adjust}
+ L\le S\le L+13h,\qquad s_{1j}\le3h\quad(j=2,3,4).
+\end{equation}
+
+For $\{i,j,l\}=\{2,3,4\}$ we retain the excess $S-L$ in the
+pairing estimate. Since
+\[
+ s_{ij}+s_{1l}=\tfrac12(S-d_{ij}-d_{1l})
+ \ge s+3h+\tfrac12(S-L),
+\]
+we have $s_{ij}\ge s+(S-L)/2$. To bound $d_i$ from below
+for $i>1$, evaluate the median objective at $a_i$. We obtain
+\[
+ L\le\sum_{j\ne i}d_{ij}
+ =S+2d_i-2\sum_{j\ne i}s_{ij}
+ \le S+2d_i-4s-2(S-L).
+\]
+In particular $d_i\ge2s+(S-L)/2\ge2s$.
+
+We now choose a point $p_{ij}=p_{ji}$ for each pair in
+$\{2,3,4\}$ by meeting
+\[
+ B(x,s),\qquad B(a_i,d_i-s),\qquad B(a_j,d_j-s)
+\]
+to error $h$. The radii are compatible since $s_{ij}\ge s$.
+Set $b_1=x$. For $\{i,j,l\}=\{2,3,4\}$ choose $b_i$ meeting
+\[
+ B(p_{ij},s+h),\qquad B(p_{il},s+h),\qquad B(a_i,d_i-2s)
+\]
+to error $h$. The first two balls contain $x$. For the other
+pairs we have, for instance,
+$d(p_{ij},a_i)\le d_i-s+h=(s+h)+(d_i-2s)$.
+
+Comparing $b_i,b_j$ via $p_{ij}$ gives $d(b_i,b_j)\le2s+4h$
+for $i,j>1$, and $d(x,b_i)\le2s+3h$. Finally,
+$d(a_i,b_i)\le d_i-2s+h$ for $i>1$, so by \eqref{eq:adjust},
+\[
+ \sum_i d(y,b_i)\ge L-\sum_i d(a_i,b_i)
+ \ge L-S+6s-3h\ge6s-16h
+\]
+for every $y\in X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:jung}]
+The inequality $E_4\le D_4$ follows by taking equal radii.
+For the other inequality in \eqref{eq:compare}, assume
+$D_3<\infty$ and fix $h>D_3$. For a quadruple $a$ put
+$k=(L(a)-M(a))/2$. If $k\ge3h$, we may use $s=k-3h$
+in Lemma~\ref{lem:tetra}, since $h>0$. For the set $A$ of
+the four resulting points,
+\begin{equation}\label{eq:almost}
+ \rad_X A\ge 3s/2-4h,\qquad \diam A\le2s+4h.
+\end{equation}
+Hence $E_4\ge s/2-6h=k/2-15h/2$. The bound
+$E_4\ge k/2-15h/2$ is automatic when $k<3h$. Taking the
+supremum over $a$ and using \eqref{eq:gap} gives
+$D_4\le E_4+15h/2+3D_3$. This proves \eqref{eq:compare} by
+letting $h\downarrow D_3$.
+
+Suppose $X$ is unbounded and $D_3<\infty$. If $D_4<\infty$,
+then $\diam A/2\le\rad_X A\le\diam A/2+D_4$ whenever
+$1\le |A|\le4$, giving $J_4=1/2$. Otherwise $k$ is unbounded
+by \eqref{eq:gap}. With $h$ fixed we can take $s\to\infty$ in
+\eqref{eq:almost}. Since $\rad_X A\le\diam A$, these diameters
+tend to infinity, and the ratios have lower limit at least $3/4$.
+Corollary~\ref{cor:upper} gives $J_4\le3/4$.
+\end{proof}
+
+\section{Cubic grids with prescribed corner distances}\label{sec:grid}
+
+The lower bound in \eqref{eq:tetra} applies at every point of
+$X$. We use it to prescribe distances to the $b_i$ by imposing
+only upper bounds. These four distances then control distances
+between arbitrary grid points.
+
+Write $v_1,\ldots,v_4$ for the vertices in \eqref{eq:unit}
+multiplied by $s$, in the indicated order. On $[0,s]^3$ the
+functions $f_i(u)=\|u-v_i\|_1$ are affine. For $u=(x,y,z)$,
+\[
+ (f_1,f_2,f_3,f_4)(u)
+ =(x+y+z,\,2s+x-y-z,\,2s+y-x-z,\,2s+z-x-y).
+\]
+Their linear parts and the negatives of these linear parts give
+all eight sign patterns. Thus
+\begin{equation}\label{eq:signs}
+ \sum_i f_i(u)=6s,\qquad
+ \max_i |f_i(u)-f_i(v)|=\|u-v\|_1 .
+\end{equation}
+
+\begin{lemma}\label{lem:grid}
+Let $h$ be a triple bound and let $s>0$. Suppose $b_1,\ldots,b_4$
+satisfy \eqref{eq:tetra}. For every positive integer $q$, put
+$l=s/q$. There is a map $z:\{0,l,\ldots,ql\}^3\to X$ such that
+for all grid points $u,v$ and all $i$,
+\begin{align}
+ |d(z(u),b_i)-f_i(u)|&\le 100q^2 h,\label{eq:labels}\\
+ |d(z(u),z(v))-\|u-v\|_1|&\le 200q^2 h.\label{eq:grid}
+\end{align}
+\end{lemma}
+\begin{proof}
+Construct $z$ in increasing order of the level
+$k=\|u\|_1/l$. A predecessor $w$ of $u$ is obtained by decreasing
+a positive coordinate by $l$. With $E_k=kh$ and $F_k=(4+k^2)h$,
+we require
+\begin{equation}\label{eq:stage}
+ d(z(u),b_i)\le f_i(u)+F_k,\qquad
+ d(z(u),z(w))\le l+E_k
+\end{equation}
+for all $i$ and all predecessors $w$. At level zero we may take
+$z(0)=b_1$ by \eqref{eq:tetra}.
+
+Suppose $k\ge1$. We specify one ball for each of the three
+coordinate positions. If the coordinate is positive, use a ball
+at the image of the corresponding predecessor of radius $l+E_{k-1}$.
+If the coordinate is zero, use the unique $i\in\{2,3,4\}$ for
+which $v_i$ has zero in that position and take
+$B(b_i,f_i(u)+F_{k-1})$.
+
+These balls are compatible. Two distinct predecessors have a
+common predecessor, so their images are at distance at most
+$2(l+E_{k-1})$. Two balls at $b_i,b_j$ satisfy the pair inequality
+by $f_i(u)+f_j(u)\ge2s$, \eqref{eq:tetra} and $F_{k-1}\ge4h$.
+For a mixed pair, \eqref{eq:stage} at $w$ gives
+$d(z(w),b_i)\le f_i(w)+F_{k-1}\le f_i(u)+l+F_{k-1}$.
+
+Choose $z(u)$ meeting the three balls to error $h$. This gives
+the edge bounds in \eqref{eq:stage} and the required bounds for
+the selected $b_i$. For each omitted $i$ some positive coordinate
+of $u$ corresponds to a zero coordinate of $v_i$. For that
+predecessor $w$ we have $f_i(w)=f_i(u)-l$, so
+\[
+ d(z(u),b_i)\le l+E_k+f_i(w)+F_{k-1}
+ \le f_i(u)+F_k
+\]
+since $F_k-F_{k-1}=(2k-1)h\ge E_k$. This completes the induction.
+
+Subtracting the three other upper bounds in \eqref{eq:stage}
+from the sum bound in \eqref{eq:tetra} gives
+$d(z(u),b_i)\ge f_i(u)-16h-3F_k$ by \eqref{eq:signs}.
+As $k\le3q$, we have $16h+3F_k\le100q^2h$, giving
+\eqref{eq:labels}. The second identity in \eqref{eq:signs} and
+the reverse triangle inequality now give the lower bound in
+\eqref{eq:grid}. A shortest grid path has at most $3q$ edges,
+so the upper bound follows by summing the edge inequalities
+with total error at most $9q^2h$.
+\end{proof}
+
+\subsection{Exact grids in modular graphs}
+
+The estimates have an exact form when the constructions can be
+performed with $h=0$. A \emph{median} of three points lies on all
+three metric intervals between them, where
+$[x,y]=\{z:d(x,z)+d(z,y)=d(x,y)\}$. A space is \emph{modular}
+if each triple admits a median. By \cite[Proposition~2.1]{MP},
+exact intersection for compatible triples is equivalent to
+modularity together with intersection for compatible pairs.
+
+For the vertex metric of a connected modular graph we need
+only integer radii. The distances from a median to the three
+centers are exactly the tripod radii \eqref{eq:tripod}, hence
+integers. Among three compatible radii at most one can fall
+below its tripod radius. If the deficit is $t$, then the other
+two exceed their tripod radii by at least $t$. Moving $t$ edges
+from the median along a shortest path toward the deficient
+center therefore gives a common point for integer radii.
+
+For comparison, Chalopin et al.\ \cite[Theorem~9.6]{CCHO}
+characterize hyperbolicity of weakly modular graphs by uniform
+bounds on the sides of metric triangles and on the sizes of
+isometric square grids. Their proof of \cite[Proposition~9.10]{CCHO}
+also uses induction on the sum of grid coordinates and distances
+to corners. For the three-dimensional grids here we need a
+condition on distances from vertices outside the grid as well.
+
+\begin{corollary}\label{cor:grid}
+In a connected modular graph,
+$\sup_{a\in X^4}(L(a)-M(a))/2$ equals the supremum of the
+integers $s\ge0$ for which there is an isometric copy of
+$\{0,\ldots,s\}^3$ with the sum metric whose four even corners
+$b_i$ satisfy $\sum_i d(y,b_i)\ge6s$ at every vertex $y$
+of the graph. At $s=0$ the four corners coincide.
+\end{corollary}
+\begin{proof}
+The infimum $L(a)$ is attained since the objective has
+nonnegative integer values. At a minimizer, using the notation
+of Lemma~\ref{lem:tetra},
+\[
+ s=\tfrac12(L(a)-M(a))
+   =\min_{\{i,j,l\}=\{2,3,4\}}(s_{ij}+s_{1l})
+\]
+is an integer, since each $s_{ij}$ is a tripod radius.
+For $s>0$, apply the construction of Lemma~\ref{lem:tetra}
+with $h=0$ and then that of Lemma~\ref{lem:grid} with $h=0$
+and $q=s$. All radii used are integers, and the exact labels in
+\eqref{eq:labels} identify $z(v_i)=b_i$. For the converse, the
+given corners have $M=4s$ and $L=6s$, the latter by evaluating
+at any corner and using the assumed lower bound.
+\end{proof}
+
+In a proper geodesic modular space the same argument yields an
+entire isometric sum cube of side $s=(L-M)/2$ for each quadruple.
+Indeed closed bounded balls are compact, so $L$ is attained.
+For $s>0$, fix the $b_i$ from Lemma~\ref{lem:tetra} with $h=0$
+and use $q=2^n$ in Lemma~\ref{lem:grid}. All images lie in the
+compact ball $B(b_1,3s)$. A diagonal subsequence gives an isometry
+on the union of the dyadic grids, which extends by completeness
+to $[0,s]^3$.
+
+\section{A flat in an asymptotic cone}\label{sec:cone}
+
+To obtain an entire flat when $D_4=\infty$, we take grids whose
+sides tend to infinity and divide the distances by scales much
+larger than the errors in \eqref{eq:grid}. We also take limits of
+the four distance functions after subtracting their predicted
+values at the cube center. Their sum will control the circumradii
+in the cone.
+
+Fix a nonprincipal ultrafilter $\omega$ on $\N$. Given basepoints
+$o_n\in X$ and positive scales $\lambda_n\to\infty$, the asymptotic
+cone $Y=\lim_\omega(X,d/\lambda_n,o_n)$ consists of sequences
+$(y_n)$ with $d(y_n,o_n)/\lambda_n$ bounded, modulo distance zero
+for the pseudometric
+\[
+ d_Y([y_n],[y'_n])=\lim_\omega d(y_n,y'_n)/\lambda_n.
+\]
+One may equally require boundedness on a set in $\omega$, replacing
+terms elsewhere by $o_n$.
+
+The linear parts of the four functions in \eqref{eq:signs} define
+\[
+ \varphi(x,y,z)=(x+y+z,x-y-z,y-x-z,z-x-y).
+\]
+Write
+\[
+ H=\{w\in\linf^4:\textstyle\sum_i w_i\ge0\},\qquad
+ V=\{w\in\linf^4:\textstyle\sum_i w_i=0\}.
+\]
+By \eqref{eq:signs}, $\varphi$ is a linear isometry from $\li^3$
+onto $V$. We will extend these four coordinates to the whole
+cone with values in $H$.
+
+\begin{proposition}\label{prop:cone}
+If $D_3(X)<\infty$ and $D_4(X)=\infty$, there are an asymptotic
+cone $Y$ of $X$, an isometric embedding $F:\li^3\to Y$ and a
+$1$-Lipschitz map $P:Y\to H$ such that $P\circ F=\varphi$.
+\end{proposition}
+\begin{proof}
+Fix $h>D_3$. By \eqref{eq:gap} and Lemma~\ref{lem:tetra} we can
+realize \eqref{eq:tetra} at any prescribed side $s>0$. For each
+integer $n\ge1$, take
+\[
+ q_n=2n^2,\qquad l_n=200q_n^2h+1,\qquad
+ s_n=q_n l_n,\qquad \lambda_n=n l_n .
+\]
+Let $b_{i,n}$ be the four points at side $s_n$, and $z_n$ a grid
+map as in Lemma~\ref{lem:grid} with step $l_n$. Both errors in
+\eqref{eq:labels} and \eqref{eq:grid} are at most $l_n$.
+
+Let $c_n$ be the center of $[0,s_n]^3$ and set $o_n=z_n(c_n)$.
+After centering and rescaling the grid occupies $[-n,n]^3$ with
+step $1/n$. For $u\in[-n,n]^3$ let $F_n(u)$ be $z_n$ evaluated
+at $c_n+\lambda_n u$ rounded down to the grid in each coordinate.
+Outside the cube set $F_n(u)=o_n$. For $u,v\in[-n,n]^3$, rounding
+changes each point by at most $3l_n$ in the sum norm. Thus
+\begin{align}
+ \left|\frac{d(F_n(u),F_n(v))}{\lambda_n}-\|u-v\|_1\right|
+ &\le 7/n,\label{eq:scaled}\\
+ \left|\frac{d(F_n(u),b_{i,n})-3s_n/2}{\lambda_n}
+                 -\varphi_i(u)\right|
+ &\le 4/n.\label{eq:support}
+\end{align}
+Here we used $f_i(c_n)=3s_n/2$ for the functions at side $s_n$.
+
+Since $F_n(0)=o_n$, it follows from \eqref{eq:scaled} that
+$F(u)=[F_n(u)]$ is well defined and isometric. For $y=[y_n]$ put
+\[
+ P_i(y)=\lim_\omega\frac{d(y_n,b_{i,n})-3s_n/2}{\lambda_n}.
+\]
+The expressions inside the limits are bounded at $o_n$ by
+\eqref{eq:support}, hence also at $y_n$ by the triangle
+inequality. The same inequality gives well-defined $1$-Lipschitz
+functions with $P_i(F(u))=\varphi_i(u)$ by \eqref{eq:support}.
+Their sum is nonnegative by \eqref{eq:tetra}, since
+$16h/\lambda_n\to0$. Thus $P=(P_i)$ takes values in $H$.
+\end{proof}
+
+The mesh can also be adapted to a given sequence of divisors.
+In particular, the obstruction does not depend on which rates
+of rescaling we allow.
+
+\begin{corollary}\label{cor:scale}
+Suppose $D_3(X)<\infty$ and $D_4(X)=\infty$. For any positive
+sequence $\lambda_n\to\infty$ there are basepoints $o_n$ such that
+the conclusion of Proposition~\ref{prop:cone} holds in
+$\lim_\omega(X,d/\lambda_n,o_n)$ for every nonprincipal $\omega$.
+\end{corollary}
+\begin{proof}
+For $h>D_3$ let $N=N(n)$ be the largest integer in $[0,n]$ with
+\[
+ N\bigl(200(2N^2)^2h+1\bigr)\le\lambda_n .
+\]
+Then $N(n)\to\infty$, since every fixed positive integer is
+eventually eligible. Whenever $N>0$ take $q=2N^2$,
+$l=\lambda_n/N$ and $s=ql=2N\lambda_n$. Both grid errors are at
+most $l$. As in Proposition~\ref{prop:cone}, use the image of the
+grid center as $o_n$, choosing any basepoint when $N=0$.
+On $[-N,N]^3$ the estimates \eqref{eq:scaled} and \eqref{eq:support}
+now hold with $7/N$ and $4/N$. The same argument applies for
+every nonprincipal ultrafilter.
+\end{proof}
+
+\subsection{Circumradii and the retraction}
+
+The half-space condition on $P$ suffices to compute the
+circumradii even for axis-parallel rectangular boxes. The
+retraction uses the projection from $\linf^4$ onto $V$. Its
+norm $3/2$ is the classical relative projection constant of $V$
+in $\linf^4$ \cite[discussion after Theorem~1.1]{Kobos}.
+More generally, Rieffel \cite[Theorem~1.5]{Rieffel} identified the
+Lipschitz extension constant of a finite-dimensional Banach space
+with its absolute projection constant. Here the lower bound must
+hold despite the freedom to choose the flat and the cone.
+
+\begin{proof}[Proof of Theorem~\ref{th:flat} except for optimality]
+Suppose $D_4=\infty$ and take $Y,F,P$ from
+Proposition~\ref{prop:cone}. Consider an axis-parallel box with
+center $c$ and positive side lengths $s_1,s_2,s_3$. Write
+$\rho=(s_1+s_2+s_3)/2$ and order the four even corners $u_i$
+as in \eqref{eq:unit}. Then
+$\varphi_i(u_i)=\varphi_i(c)-\rho$. For every $y\in Y$,
+\begin{equation}\label{eq:ambient}
+ \sum_i d_Y(y,F(u_i))
+ \ge \sum_i \bigl(P_i(y)-\varphi_i(u_i)\bigr)\ge4\rho.
+\end{equation}
+The point $F(c)$ is at distance $\rho$ from each corner, so the
+ambient circumradius is $\rho$, in particular $3s/2$ for cubes
+of side $s$.
+
+Let $\one=(1,1,1,1)$ and define
+$\pi(w)=w-\frac14(\sum_i w_i)\one$. The absolute row sums are
+$3/2$, so $\pi:\linf^4\to V$ has norm $3/2$. The map
+$F\circ\varphi^{-1}\circ\pi\circ P$ is the required retraction
+because $P\circ F=\varphi$. In fact the same retraction bound
+holds for any isometric copy of $\li^3$ in any metric space.
+Indeed, given any isometric embedding $F:\li^3\to Y$,
+one can replace $P$ in this composition by the $1$-Lipschitz
+extension into $\linf^4$ given by
+\[
+ \widetilde P_i(y)=\inf_{u\in\li^3}
+     \bigl(\varphi_i(u)+d_Y(y,F(u))\bigr).
+\]
+The infimum is bounded below by $-d_Y(y,F(0))$ and equals
+$\varphi_i(v)$ at $y=F(v)$ by the triangle inequality.
+The extra condition $P(Y)\subset H$ serves to prove
+\eqref{eq:ambient}.
+
+Conversely suppose $D_4<\infty$. Let four balls with centers
+$[a_{i,n}]$ and radii $r_i$ be compatible in any asymptotic
+cone. Then
+\[
+ \delta_n=\max_{i,j}
+ \bigl(d(a_{i,n},a_{j,n})/\lambda_n-r_i-r_j\bigr)_+
+ \quad\text{satisfies}\quad \lim_\omega\delta_n=0.
+\]
+In $(X,d/\lambda_n)$ the radii $r_i+\delta_n$ are compatible.
+We can therefore find $y_n$ meeting them to error
+$(D_4+1)/\lambda_n$. The inequality at the first center bounds
+$d(y_n,o_n)/\lambda_n$ on a set in $\omega$, so $[y_n]$ belongs
+to all four original balls. In particular the four even corners
+of any isometrically embedded sum cube of side $s$ have ambient
+circumradius at most $s$, excluding the asserted flat.
+\end{proof}
+
+\subsection{Optimality over all cones and embeddings}
+
+We take $X=H$ with the maximum metric. For a compatible triple
+with centers $c_j\in H$ and radii $r_j$, let
+$w_i=\min_j((c_j)_i+r_j)$. This gives a common point in $\linf^4$
+since $(c_k)_i-r_k\le(c_j)_i+r_j$ for every $j,k$. One index $j$
+realizes at least two minima. In these coordinates the change
+from $c_j$ is $r_j$, and in each of the remaining coordinates it
+is at least $-r_j$. Thus $w\in H$ and $D_3(H)=0$. Taking
+$F=\varphi$ and $P$ the identity of $H$ in \eqref{eq:ambient}
+shows $D_4(H)=\infty$ by varying the side of the cube.
+
+We first show that the target of a retraction onto a copy of
+$\li^3$ in $H$ is always a translate of the same hyperplane.
+
+\begin{lemma}\label{lem:rigid}
+Every isometric embedding $T:\li^3\to H$ has image $T(0)+V$.
+\end{lemma}
+\begin{proof}
+Fix $R>0$ and take four pairs $\pm Rv$, one for each antipodal pair
+of vectors in $\{-1,1\}^3$. Each pair has distance $6R$, whereas
+all distances between different pairs are strictly smaller.
+For each pair choose a coordinate in $\linf^4$ attaining the
+distance between the images. These coordinates are distinct.
+Indeed, for two intervals of length $6R$ the distance from the
+lesser left endpoint to the greater right endpoint is at least
+$6R$, contradicting the strict bound on cross distances if the
+two pairs use the same coordinate.
+
+Along a sequence $R\to\infty$ the choices and orientations of
+the coordinates are constant. Orient each chosen coordinate so
+that $Rv$ has the larger value, and subtract its value at $T(0)$.
+Then the values at $T(\pm Rv)$ are $\pm3R$, since each endpoint
+has distance $3R$ from $T(0)$. At $T(u)$ the value $t$ satisfies,
+for $R>\|u\|_\infty$,
+\[
+ 3R-t\le\|Rv-u\|_1=3R-v\cdot u,\qquad
+ t+3R\le\|u+Rv\|_1=3R+v\cdot u.
+\]
+Thus $t=v\cdot u$ in this coordinate. It follows that $T$ is
+affine. A three-dimensional affine plane in $H$ must be parallel
+to $V$, since the coordinate sum is bounded below on it.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:flat}]
+Let $r$ be any retraction of $H$ onto $p+V\subset H$. Write
+$r(p+\one)=p+w$ with $w\in V$. Some $w_i\le0$. Choose $v\in V$
+with $v_i=3$ and the other entries $-1$. Then
+\[
+ \|(p+\one)-(p+v)\|_\infty=2,\qquad
+ \|r(p+\one)-r(p+v)\|_\infty=\|w-v\|_\infty\ge3.
+\]
+By Lemma~\ref{lem:rigid}, this lower bound on the Lipschitz
+constant applies to every copy of $\li^3$ in $H$.
+
+Finally, translate the rescaled basepoint of any cone of $H$ to
+zero at each stage. We obtain the half-spaces
+$\{w:\sum_i w_i\ge -c_n\}$ where $c_n=\sum_i(o_n)_i/\lambda_n$.
+Taking coordinatewise ultralimits identifies the cone isometrically
+with $\{w:\sum_i w_i\ge-c\}$ if $c=\lim_\omega c_n<\infty$,
+and with all of $\linf^4$ if $c=\infty$. Indeed, any $w$ in the
+stated limit space is represented by
+$w+\tfrac14(-c_n-\sum_i w_i)_+\one$. A translate of $H$ has
+the same retraction bound, and in $\linf^4$ the four compatible
+balls of radius $s$ always intersect. Thus no choice of cone
+and flat with the required circumradii improves the constant.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The accompanying Lean development treats the median estimates,
+the construction in Lemma~\ref{lem:tetra}, Theorem~\ref{th:jung}
+and Lemma~\ref{lem:grid}. For asymptotic cones taken as metric quotients,
+it proves Proposition~\ref{prop:cone}, Corollary~\ref{cor:scale},
+the retraction bound, the radius formula for rectangular boxes
+and the converse using intersection of four compatible balls
+in every cone when $D_4<\infty$. The formal definition of $D_m$
+takes the infimum of all admissible uniform bounds.
+This equals \eqref{eq:errors} because every larger bound suffices
+for each family. The exact variants for modular graphs and proper
+geodesic spaces and the optimality argument are proved here
+in the text.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [036](preprints/036-four-balls/) on the obstruction to passing from three balls to four. A flat with a prescribed radius condition occurs at every prescribed sequence of diverging scales when the four-ball property fails. This GitHub preprint has no DOI.
+
 Added [035](preprints/035-clone-weights/) on assigning weights to similar items. The bounds are uniform in the sample size, and even randomized approximation requires quadratically many distance queries on the equilateral input. This GitHub preprint has no DOI.
 
 Added [034](preprints/034-equivariant-quasiflats/) on equivariant quasiflats for uniformly proper actions with barycenters. Finite averages give equivariant grids at every refinement. This GitHub preprint has no DOI.

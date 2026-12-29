@@ -304,3 +304,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/034-equivariant-quasifla
 A single-linkage rule gives positive weights with Lipschitz bounds independent of both the sample size and the number of near duplicates. The sharp locality coefficients for this rule are 1 for one insertion, 2 for one center and 3 for any number of centers. Approximating all weights takes quadratically many distance queries even on ultrametrics.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/035-clone-weights/paper.pdf) · [Lean](lean/AutonomousMath/RobustWeights/) · [Checks](computational/035-clone-weights/) · [日本語](research_notes/035-clone-weights/) · [Citation](preprints/035-clone-weights/CITATION.cff)
+
+## 036 · Ball intersections and three-dimensional flats
+
+[Ball Intersections and Three-Dimensional Flats](preprints/036-four-balls/)
+
+Suppose compatible triples of balls meet after a bounded enlargement. The analogous assertion for four balls fails precisely when an asymptotic cone contains a copy of the three-dimensional sum norm space with an extremal radius condition. The asymptotic Jung constant for four points is then 3/4 instead of 1/2.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/036-four-balls/paper.pdf) · [Lean](lean/AutonomousMath/FourBalls/) · [Checks](computational/036-four-balls/) · [日本語](research_notes/036-four-balls/) · [Citation](preprints/036-four-balls/CITATION.cff)

@@ -1,0 +1,113 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FourBalls.Four.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.flat_in_cone_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.flat_in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.four_in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Frame.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.cone_flat_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.cone_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Cone.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.cone_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Frame.frame_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Frame.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Frame.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.prescribed_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.ultra_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Cone.dist_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Cone.Terminal.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Cone.Terminal.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.diam_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Compatible.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.radius_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.diameter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.no_tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.excess_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Extraction.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.tetrahedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.pairing_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.equal_to_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.threshold_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.four_le_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.large_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.Labels.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.Layer.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.radius_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Grid.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.half_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.large_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.large_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.jung_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.near_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.median_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.median_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.ratios_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.le_jung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.half_le_jung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.jung_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Flat.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Flat.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Flat.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Flat.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Compatible.pairing_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.least_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.scalar_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.scalar_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.tripod_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.diameter_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.diameter_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.equal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.threshold_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.equal_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Transfer.Stage.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Transfer.Stage.swap23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Transfer.Stage.swap24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourBalls.Transfer.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed FourBalls.Basic
+Replayed FourBalls.Cone
+Replayed FourBalls.ConeFlat
+Replayed FourBalls.ConeFour
+Replayed FourBalls.ConeFrame
+Replayed FourBalls.ConeScale
+Replayed FourBalls.ConeSpace
+Replayed FourBalls.ConeSupport
+Replayed FourBalls.Diameter
+Replayed FourBalls.Dichotomy
+Replayed FourBalls.Excess
+Replayed FourBalls.Extract
+Replayed FourBalls.ExtractCenter
+Replayed FourBalls.Gap
+Replayed FourBalls.Grid
+Replayed FourBalls.GridLarge
+Replayed FourBalls.GridLayers
+Replayed FourBalls.GridMetric
+Replayed FourBalls.GridPoint
+Replayed FourBalls.GridStage
+Replayed FourBalls.Jung
+Replayed FourBalls.Main
+Replayed FourBalls.Median
+Replayed FourBalls.Ratios
+Replayed FourBalls.Retract
+Replayed FourBalls.Scalar
+Replayed FourBalls.Threshold
+Replayed FourBalls.Transfer
+Replayed FourBalls.TransferStep
+29 modules with kernel replay, 82 axiom reports PASS
