@@ -1,0 +1,247 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'ComponentCosts.blockFit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.blockFit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.noExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.shiftWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.linearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.broadcast_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.broadcast_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Budget.entries_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Budget.factors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Budget.equations_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.budget_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.slots_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.factors_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.factors_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.equation_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.encode_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.subspace_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.affordable_iff_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Slots.edge_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.metric_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.timed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.labels_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.kernel_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.kernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.lift_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.lift_sends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.lift_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.lift_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.sandwich_of_presented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.presented_of_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.presentation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ShiftMap.onClasses_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.QuotientShift.descend_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ComponentCosts.Observations.shiftMap_iff_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.interleaved_iff_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.quotient_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.component_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.component_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.Test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.obs_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.spectrum_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.starMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.gadget_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.test_iff_timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.to_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.budget_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.mem_feasibleSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.exact_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.from_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.code_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.universal_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.metric_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.ExactCost.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.ExactCost.space_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.ExactCost.space_le_iff' depends on axioms: [propext, Quot.sound]
+'ComponentCosts.ExactCost.uniform_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.ExactCost.scales_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.ExactCost.closed_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.retime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.ultraMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.closedRanges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.replace_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ultra_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ultra_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ultra_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ultra_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.scale_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.all_metrics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.no_obstruction_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.aspect_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.aspect_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.two_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.separated_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.budget_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.budget_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.budget_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Gadget.Test.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.cost_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.cost_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.rate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.Input.mem_attaining_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.budget_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.commutator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.matrix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.gap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.matrix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.characteristic_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.integer_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.field_independence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.rate_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.attaining_iff_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.realize_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.freeComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.freeComponents_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.pushComponents_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.componentFiltration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.freeComponents_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.full_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ball_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.tree_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ball_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.resolved_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.resolved_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.resolved_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.resolved_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.cut_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.balls_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.ExactCost.local_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.local_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.bounded_resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.resolved_localCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.local_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.local_matrix_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.local_profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.edge_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.rational_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.common_rate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.standard_units' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.scalar_of_commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.transfer_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.transfer_iff_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.compare_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.comparison_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.universal_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.local_field_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.local_common_rate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.hom_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.hom_of_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.transfer_of_hom' depends on axioms: [propext, Quot.sound]
+'ComponentCosts.Systems.transfer_finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.transfer_of_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.transfer_ultrapower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.ultrapower_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.width_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.restrict_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Systems.extend_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.embedding_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentCosts.Observations.finite_embedding_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed ComponentCosts.Amplify
+Replayed ComponentCosts.Arithmetic
+Replayed ComponentCosts.Attainment
+Replayed ComponentCosts.BallCost
+Replayed ComponentCosts.BallLower
+Replayed ComponentCosts.BallTree
+Replayed ComponentCosts.BallUpper
+Replayed ComponentCosts.Basic
+Replayed ComponentCosts.Broadcast
+Replayed ComponentCosts.BudgetEquations
+Replayed ComponentCosts.Center
+Replayed ComponentCosts.Circuit
+Replayed ComponentCosts.Classification
+Replayed ComponentCosts.Clones
+Replayed ComponentCosts.ClosedBalls
+Replayed ComponentCosts.ClosedLevels
+Replayed ComponentCosts.Columns
+Replayed ComponentCosts.CommonRate
+Replayed ComponentCosts.Commutator
+Replayed ComponentCosts.Comparison
+Replayed ComponentCosts.Compile
+Replayed ComponentCosts.Components
+Replayed ComponentCosts.Consequences
+Replayed ComponentCosts.Corner
+Replayed ComponentCosts.CornerRep
+Replayed ComponentCosts.Costs
+Replayed ComponentCosts.Decision
+Replayed ComponentCosts.Decoding
+Replayed ComponentCosts.Diagram
+Replayed ComponentCosts.Dichotomy
+Replayed ComponentCosts.EdgeRank
+Replayed ComponentCosts.Edges
+Replayed ComponentCosts.Embedding
+Replayed ComponentCosts.Encode
+Replayed ComponentCosts.Equations
+Replayed ComponentCosts.Exact
+Replayed ComponentCosts.Factor
+Replayed ComponentCosts.Frame
+Replayed ComponentCosts.FrameLabels
+Replayed ComponentCosts.FreeComponents
+Replayed ComponentCosts.Gap
+Replayed ComponentCosts.Generators
+Replayed ComponentCosts.Geometry
+Replayed ComponentCosts.GermMatrix
+Replayed ComponentCosts.Incidence
+Replayed ComponentCosts.Input
+Replayed ComponentCosts.Interleaving
+Replayed ComponentCosts.LocalDichotomy
+Replayed ComponentCosts.LocalGrades
+Replayed ComponentCosts.Lower
+Replayed ComponentCosts.Main
+Replayed ComponentCosts.MetricBudget
+Replayed ComponentCosts.Minrank
+Replayed ComponentCosts.Point
+Replayed ComponentCosts.Polynomial
+Replayed ComponentCosts.Presentation
+Replayed ComponentCosts.Quotients
+Replayed ComponentCosts.RankFormula
+Replayed ComponentCosts.Rates
+Replayed ComponentCosts.RatesMetric
+Replayed ComponentCosts.RationalBudget
+Replayed ComponentCosts.Realization
+Replayed ComponentCosts.Rectangles
+Replayed ComponentCosts.Reindex
+Replayed ComponentCosts.Resolution
+Replayed ComponentCosts.Retime
+Replayed ComponentCosts.Shift
+Replayed ComponentCosts.Slots
+Replayed ComponentCosts.Spaces
+Replayed ComponentCosts.Spans
+Replayed ComponentCosts.Spectrum
+Replayed ComponentCosts.StarMetric
+Replayed ComponentCosts.Subadditive
+Replayed ComponentCosts.Tables
+Replayed ComponentCosts.TablesUltra
+Replayed ComponentCosts.TestSystems
+Replayed ComponentCosts.Timed
+Replayed ComponentCosts.Transfer
+Replayed ComponentCosts.TransferUltra
+Replayed ComponentCosts.Triple
+Replayed ComponentCosts.Ultra
+Replayed ComponentCosts.Universal
+Replayed ComponentCosts.UniversalComparison
+Replayed ComponentCosts.Upper
+Replayed ComponentCosts.Variation
+Replayed ComponentCosts.Vertex
+Replayed ComponentCosts.Width
+87 modules with kernel replay, 156 axiom reports PASS

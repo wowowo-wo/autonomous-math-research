@@ -4,6 +4,8 @@
 
 Consolidated manuscript navigation in [preprints/](preprints/). The two original results use the repository verifier with IDs `001` and `002`.
 
+Added [020](preprints/020-component-costs/) on the cost of approximating component persistence modules. Lean checks the metric dichotomy, matrix realization, common-rate attainment and fixed-size comparison criteria. The limiting comparison by characteristic is proved in the paper. This GitHub preprint has no DOI.
+
 ## 2026-12-29
 
 Added [019](preprints/019-dimension-growth/) on dimension growth. Lean verifies the sharp conversion factor for covers and colorings, finite witnesses and the density threshold. The connected graph of maximum degree three has a written proof. This is a GitHub preprint with no DOI.

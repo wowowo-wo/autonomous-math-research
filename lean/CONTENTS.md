@@ -177,3 +177,26 @@ Each entry links to the declaration and to its preprint.
 - [`DimensionGrowth.Cycle.local_lower`](AutonomousMath/DimensionGrowth/DimensionGrowth/LocalLower.lean#L162)
 
 [Kernel replay and axiom reports](AutonomousMath/DimensionGrowth/lean-check.log) · [Formal scope](AutonomousMath/DimensionGrowth/)
+
+## [020 · Rigidity and Universality for Approximation Costs of Component Persistence Modules](../preprints/020-component-costs/)
+
+- [`ComponentCosts.Observations.component_normal_form`](AutonomousMath/ComponentCosts/ComponentCosts/Components.lean#L77)
+- [`ComponentCosts.Observations.ball_cost`](AutonomousMath/ComponentCosts/ComponentCosts/BallCost.lean#L6)
+- [`ComponentCosts.Observations.balls_cost`](AutonomousMath/ComponentCosts/ComponentCosts/ClosedBalls.lean#L66)
+- [`ComponentCosts.Observations.local_dichotomy`](AutonomousMath/ComponentCosts/ComponentCosts/LocalDichotomy.lean#L73)
+- [`ComponentCosts.Observations.local_field_test`](AutonomousMath/ComponentCosts/ComponentCosts/UniversalComparison.lean#L36)
+- [`ComponentCosts.Observations.local_matrix_cost`](AutonomousMath/ComponentCosts/ComponentCosts/LocalDichotomy.lean#L100)
+- [`ComponentCosts.Observations.ultra_code`](AutonomousMath/ComponentCosts/ComponentCosts/Triple.lean#L55)
+- [`ComponentCosts.Observations.commutator_iff`](AutonomousMath/ComponentCosts/ComponentCosts/Commutator.lean#L7)
+- [`ComponentCosts.Observations.rational_budget`](AutonomousMath/ComponentCosts/ComponentCosts/RationalBudget.lean#L42)
+- [`ComponentCosts.Observations.Input.cost_limit`](AutonomousMath/ComponentCosts/ComponentCosts/RatesMetric.lean#L28)
+- [`ComponentCosts.Observations.local_common_rate_iff`](AutonomousMath/ComponentCosts/ComponentCosts/UniversalComparison.lean#L58)
+- [`ComponentCosts.Observations.prescribed`](AutonomousMath/ComponentCosts/ComponentCosts/Dichotomy.lean#L58)
+- [`ComponentCosts.Observations.universal_comparison`](AutonomousMath/ComponentCosts/ComponentCosts/UniversalComparison.lean#L21)
+- [`ComponentCosts.Observations.equality_iff`](AutonomousMath/ComponentCosts/ComponentCosts/Comparison.lean#L55)
+- [`ComponentCosts.Observations.ultrapower_criterion`](AutonomousMath/ComponentCosts/ComponentCosts/TransferUltra.lean#L62)
+- [`ComponentCosts.Systems.width_dvd`](AutonomousMath/ComponentCosts/ComponentCosts/Width.lean#L12)
+- [`ComponentCosts.Observations.embedding_criterion`](AutonomousMath/ComponentCosts/ComponentCosts/Embedding.lean#L12)
+- [`ComponentCosts.Observations.finite_embedding_criterion`](AutonomousMath/ComponentCosts/ComponentCosts/Embedding.lean#L28)
+
+[Kernel replay and axiom reports](AutonomousMath/ComponentCosts/lean-check.log) · [Formal scope](AutonomousMath/ComponentCosts/)

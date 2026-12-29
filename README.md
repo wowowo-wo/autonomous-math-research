@@ -4,7 +4,7 @@
 
 This repository pairs mathematical manuscripts with Lean proofs and independent computational checks. Results have stable identifiers across revisions. [History](history.md) records when they appeared.
 
-**Verification status.** Results 001–002 and 006–019 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–019 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
+**Verification status.** Results 001–002 and 006–020 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–020 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
 
 [Preprints](preprints/) · [利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
 
@@ -31,10 +31,11 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | 017 | [When do colors, subspaces and fitting matrices attain the same optimum?](preprints/017-multicoloring/) | [PDF](preprints/017-multicoloring/paper.pdf) | [Multicoloring](lean/AutonomousMath/Multicoloring/) |
 | 018 | [Can a graph miss fractional rank four by exactly 1/d at every size d?](preprints/018-rank-four/) | [PDF](preprints/018-rank-four/paper.pdf) | [RankFour](lean/AutonomousMath/RankFour/) |
 | 019 | [How large a cover radius forces a bounded coloring?](preprints/019-dimension-growth/) | [PDF](preprints/019-dimension-growth/paper.pdf) | [DimensionGrowth](lean/AutonomousMath/DimensionGrowth/) |
+| 020 | [When can the coefficient field change the cost of approximating connected components?](preprints/020-component-costs/) | [PDF](preprints/020-component-costs/paper.pdf) | [ComponentCosts](lean/AutonomousMath/ComponentCosts/) |
 
 [Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
-19件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
+20件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
 
 ## Verification and citation
 

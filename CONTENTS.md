@@ -176,3 +176,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/018-rank-four/paper.pdf)
 The paper separates two dimension growth functions on a connected graph of maximum degree three. Lean verifies the exact radius factor $\lceil N/2\rceil$ for converting covers into colorings in general metric spaces, the finite obstructions below it and the sharp density threshold for infinite palettes. The degree-three construction is proved in the paper.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/019-dimension-growth/paper.pdf) · [Lean](lean/AutonomousMath/DimensionGrowth/) · [Checks](computational/019-dimension-growth/) · [日本語](research_notes/019-dimension-growth/) · [Citation](preprints/019-dimension-growth/CITATION.cff)
+
+## 020 · Metric geometry, persistence and linear index coding
+
+[Rigidity and Universality for Approximation Costs of Component Persistence Modules](preprints/020-component-costs/)
+
+The permitted distances determine whether the minimum number of relations is always linear in the number of copies, independently of the field. In the other case even three-distance ultrametrics realize arbitrary systems of matrix equations. Lean checks this dichotomy, attainment at a common rate and comparisons at prescribed sizes, including the ultrapower criterion. The characterization of comparisons in the limit by field characteristic has a written proof.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/020-component-costs/paper.pdf) · [Lean](lean/AutonomousMath/ComponentCosts/) · [Checks](computational/020-component-costs/) · [日本語](research_notes/020-component-costs/) · [Citation](preprints/020-component-costs/CITATION.cff)

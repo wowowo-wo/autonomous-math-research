@@ -1,0 +1,1333 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Rigidity and Universality for Approximation Costs of Component Persistence Modules}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\bfit}{\operatorname{mr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sys}{\mathcal E}
+\title{Rigidity and Universality for Approximation Costs of Component Persistence Modules}
+\author{Ryo Fukano}
+\date{Research note 020 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On each observed subset of a finite metric space we follow the
+components of the graph of edges of length at most $t$. All singletons
+are observed. For $\mu\ge1$ let $R(K,d)$ be the fewest relations in a
+finite presentation of a module multiplicatively $\mu$-interleaved
+in scale with $d$ copies of this module over a field $K$.
+Put $q=\mu^2$.
+We prove that every such input with positive distances in $S$ has
+$R(K,d)=nd$ for some integer $n$ independent of $K,d$ if and only if
+$S$ contains no triple $0<a<b<c$ with $b\le qa<c\le qb$.
+Given such a triple, we realize each finite system of noncommutative
+polynomial equations over the integers on one ultrametric using those
+distances. Its cost is $nd$ if the system is solvable in $d$ by $d$
+matrices over $K$ and $nd+1$ otherwise. Matrix solvability also characterizes
+comparisons of normalized costs and attainment of a common limit.
+\end{abstract}
+
+\section{Introduction}
+As vertices and edges are added to a graph, connected components
+appear and merge. For finite graphs filtered by an arbitrary
+partially ordered set, Morozov and Scoccola~\cite[Theorem~A]{MS} gave an algorithm for
+computing minimal presentations of zero-dimensional persistent
+homology. The numbers of generators and relations in each grade
+of a minimal presentation are independent of the coefficient field
+\cite[p.~69:3]{MS}, \cite[Theorem~C]{LMS}.
+We ask how many relations suffice if we allow the scale of the
+filtration to change by a fixed factor.
+
+Let $(X,\delta)$ be a finite metric space. We observe the graph of
+edges of length at most $t$ on each of a family $\F$ of nonempty
+subsets of $X$, called \emph{ranges}. We require all singletons
+to be ranges. At grade $(I,t)$, where $I\in\F$ and $t\ge0$, take one
+copy of $K^d$ for each component of this graph on $I$.
+As both $I$ and $t$ increase, we add the coefficients of components
+that merge. Thus the module consists of $d$ copies of unreduced
+zero-dimensional homology over $K$.
+
+Fix $\mu\ge1$. We allow an approximation by a second module
+if each module maps at scale $t$ to the other at scale $\mu t$
+on the same range. The maps must be natural in both parameters, and
+both composites must be the structure maps to scale $\mu^2t$.
+We write $R(K,d)$ for the least number of relations in a finite
+presentation of any such approximation. Each generator and relation
+starts at one grade. We allow arbitrary auxiliary generators and
+linear combinations across the $d$ copies. Taking separate presentations gives
+$R(K,d)\le d R(K,1)$. Can a joint presentation use fewer
+relations? Can the answer depend on the field?
+
+\subsection{When is the cost linear in the number of copies?}
+Write $q=\mu^2$ and fix a set $S\subseteq(0,\infty)$ of permitted
+distances. An \emph{input} consists of the metric and the ranges.
+We consider all inputs with positive distances in $S$, with the
+option of imposing the following locality condition for a fixed
+$\rho\ge1$.
+\begin{equation}\label{loc}
+ \begin{gathered}
+ \text{For every } I\in\F \text{ and } x,y\in I
+ \text{ there is } J\in\F \text{ with}\\
+ x,y\in J\subseteq I,\qquad \diam J\le\rho\,\delta(x,y).
+ \end{gathered}
+\end{equation}
+We use the following condition on a triple of distances, including
+the last inequality only when we impose \eqref{loc}.
+\begin{equation}\label{triple}
+ 0<a<b<c,\qquad a,b,c\in S,\qquad b\le qa<c\le qb,
+ \qquad c\le\rho a .
+\end{equation}
+Without \eqref{loc}, the absence of such a triple means that
+the relation $v\le qu$ on pairs $(u,v)$ in $S$ is transitive.
+
+\begin{theorem}\label{rigidity}
+The following conditions are equivalent.
+\renewcommand{\labelenumi}{\upshape(\roman{enumi})}
+\begin{enumerate}
+\item There is no triple satisfying \eqref{triple}.
+\item For each input there is an integer $n\ge0$ such that
+$R(K,d)=nd$ for every field $K$ and every positive integer $d$.
+\item On every ultrametric input with $X\in\F$ and $\F$ closed
+under nonempty intersections, $R(\mathbb Q,1)=R(\mathbb F_2,1)$.
+\end{enumerate}
+\end{theorem}
+
+At $\mu=1$ every set $S$ satisfies (i), and at any $\mu$
+every set of at most two distances satisfies (i).
+For $\mu>1$ and $S=[1,C]$, $C\ge1$, without \eqref{loc}
+we have linearity for the whole class exactly when $C\le q$.
+Indeed, if $C>q$, take $a=1$, $b=q$
+and $c=\min(C,q^2)$. For $S=\{1,2,4\}$ and $q=2$,
+linearity holds for the whole class under \eqref{loc} exactly when
+$\rho<4$. The next theorem describes what we can realize at equality.
+
+By a \emph{system} we mean finitely many polynomial equations in
+finitely many noncommuting variables over $\mathbb Z$. We evaluate
+the constant $1$ as the identity matrix. We use $\Mat_d(K)$ for
+the ring of $d$ by $d$ matrices over $K$.
+
+\begin{theorem}\label{realize}
+Fix a triple satisfying \eqref{triple}. For every system $\sys$
+there is an ultrametric input using only $a,b,c$ and an integer
+$n>0$ such that for all $K,d$,
+\begin{equation}\label{gap}
+ R(K,d)=
+ \begin{cases}
+ nd &\text{if $\sys$ has a solution in $\Mat_d(K)$,}\\
+ nd+1 &\text{otherwise.}
+ \end{cases}
+\end{equation}
+The family $\F$ contains $X$ and is closed under nonempty
+intersections.
+\end{theorem}
+
+For instance, the equation $2=0$ separates the fields in
+Theorem~\ref{rigidity}(iii). The equation $AB-BA=1$ gives a single
+input for which $R(K,d)=nd$ precisely when $d\cdot1_K=0$.
+
+\subsection{Comparing fields and numbers of copies}
+For a fixed input put
+\[
+ r(K,d)=R(K,d)/d,\qquad
+ \lambda(K)=\inf_{d\ge1}r(K,d)=\lim_{d\to\infty}r(K,d).
+\]
+The limit exists by subadditivity of $R(K,d)$ in $d$. When
+$r(K,d)=\lambda(K)$, we say that $d$ attains the limit over $K$.
+The next result gives a converse to Theorem~\ref{realize} for
+attainment.
+
+\begin{theorem}\label{attain}
+Suppose there is a triple satisfying \eqref{triple}. A predicate
+$P(K,d)$ on fields and positive integers describes attainment on
+one input with $\lambda(K)$ independent of $K$ if and only if
+there is one system $\sys$ such that for all $K,d$,
+\[
+ P(K,d)\quad\Longleftrightarrow\quad
+ \sys\text{ has a solution in }\Mat_d(K).
+\]
+The same predicates occur on the ultrametric inputs of
+Theorem~\ref{realize}, with a positive integer as the common limit.
+\end{theorem}
+
+In particular every additive submonoid of $\N$ occurs as the set
+of attaining sizes with zero adjoined, simultaneously over all
+fields. This includes $\{0\}$. For comparisons between two given
+fields and sizes we can drop the hypothesis of a common limit.
+
+\begin{theorem}\label{compare}
+Suppose there is a triple satisfying \eqref{triple}.
+Fix fields $K,L$ and positive integers $d,e$.
+Then $r(K,d)\le r(L,e)$ on every input if and only if every system
+solvable in $\Mat_e(L)$ is solvable in $\Mat_d(K)$.
+In particular, $r(K,d)=r(L,e)$ on every input if and only if $d=e$
+and the fields satisfy the same existential sentences in the
+language of rings.
+
+Moreover, $\lambda(K)=\lambda(L)$ on every input if and only if
+$\ch K=\ch L$. In all three assertions it suffices to test
+ultrametric inputs using the given triple with $X\in\F$ and $\F$
+closed under nonempty intersections.
+\end{theorem}
+
+\subsection{Relation to earlier work and idea of the proof}
+Scolamiero et al.~\cite{SCLRO} minimized the number of generators
+of a persistence module in neighborhoods defined by a noise system.
+Chach\'olski, Corbet and Sattelberger~\cite{CCS} studied the least
+number of homogeneous generators of a submodule containing a
+specified shift of the module. Their shift-dimension can be strictly
+subadditive on direct sums. Here we pass from presentations of
+approximations to shifted generation of the kernel of a particular
+presentation. At time zero the maps on each singleton are inverse
+to one another. This lets us eliminate auxiliary generators at
+no cost in relations. The resulting shift on the kernel is by $q$.
+
+When \eqref{triple} has no solution, we can compute this shifted
+minimum by exact generation on a finite poset. Its grades record
+a range and a set of edges closed under adjoining edges of length
+at most $q$ times a length already present. The required dimensions then depend
+only on connected components. A different subrange in \eqref{loc}
+may serve each pair.
+
+G\"afvert and Chach\'olski~\cite[\S\S11, 12]{GC} already related
+stabilized generator counts to minimum matrix rank. We show how
+to realize the minimum rank for an arbitrary directed index coding
+instance in the approximation cost for components. On our
+ultrametric the relations required on two-point ranges account
+for a fixed part of the cost. By $b\le qa<c$, only some of these
+relations can help with a pair at distance $a$. The choice of
+ranges specifies exactly which matrix entries are free.
+
+For the coding step we use the arithmetic of directed index
+coding developed by Ganz~\cite[Theorem~3.1 and Proposition~4.5]{Coding},
+\cite[Lemma~7.2 and Proposition~11.1]{Arithmetic}. These results imply that the
+directed coding cost can be $3d$ or $3d+1$ according to matrix
+solvability. We obtain the same difference of one in the number
+of relations. In the opposite
+direction we express every rational
+bound on $r(K,d)$ by a single system, uniform in $K,d$. This
+allows us to pass from realization to the comparisons in
+Theorems~\ref{attain} and~\ref{compare}.
+
+\par\noindent\textbf{Organization.}
+Section~\ref{sec:normal} eliminates auxiliary generators.
+Section~\ref{sec:closed} proves the linearity assertion and treats
+observations by balls. In Section~\ref{sec:code} we recover a directed
+fitting rank from three distances. Section~\ref{sec:arith} gives the
+matrix construction and completes the proofs of
+Theorems~\ref{realize} and~\ref{rigidity}.
+In Section~\ref{sec:budget} we express rational bounds by equations
+and prove Theorem~\ref{attain}. In Section~\ref{sec:fields} we prove
+Theorem~\ref{compare} and interpret the comparison by ring embeddings.
+
+\par\noindent\textbf{Conventions and notation.}
+Fields are commutative. All vector spaces in a given construction
+are over the same field $K$. We use column vectors and write
+$E=K^d$, where $d\ge1$. For a finite set $I$, $E^I$ denotes the
+space of functions $I\to E$. For $I\subseteq X$ we identify $E^I$
+with the subspace of $E^X$ obtained by extension by zero.
+We suppress the input and $\mu$ in $R$, $r$ and $\lambda$.
+
+\section{Eliminating auxiliary generators}\label{sec:normal}
+We first express the minimum over all approximations by two
+inclusions of subspaces on the original vertex set. We will use
+these inclusions both for computing the minimum and for encoding
+it by equations.
+
+\begin{definition}\label{def:module}
+Let $\F$ consist of nonempty subsets of a finite metric space
+$(X,\delta)$ and contain every singleton. The grades form the
+poset $\F\times[0,\infty)$ with the product order, using inclusion
+on $\F$. A persistence module assigns a vector space to each grade
+and a linear structure map to each ordered pair of comparable grades
+in increasing order. These maps respect identities and composition.
+
+Write $G(I,t)$ for the graph on $I$ whose edge set $L_I(t)$
+consists of the pairs of distinct points $x,y$ with $\delta(x,y)\le t$.
+The \emph{component module} $M$ has
+\[
+ M(I,t)=E^{\pi_0 G(I,t)},
+\]
+where $\pi_0$ denotes the set of connected components.
+For $(I,t)\le(J,s)$ the map sends each summand by the identity
+of $E$ to the summand of the containing component in $G(J,s)$.
+\end{definition}
+
+\begin{definition}\label{def:cost}
+For $\mu\ge1$ set $N[\mu](I,t)=N(I,\mu t)$ with the corresponding
+structure maps. A $\mu$-interleaving consists of natural maps
+$f:M\to N[\mu]$ and $g:N\to M[\mu]$ such that $g[\mu]f$
+and $f[\mu]g$ are the structure maps to the shifts by $q=\mu^2$.
+
+In a finite presentation each generator and each relation has a
+birth grade and is active at every grade above or equal to its
+birth. A relation is a vector on the generators active at its
+birth. At each grade the presented space is the free vector space
+on active generators modulo the span of active relations.
+The structure maps are induced by the inclusions of generators.
+The cost $R(K,d)$ is the minimum number of relations in such a
+presentation of any $N$ admitting a $\mu$-interleaving with $M$.
+\end{definition}
+
+For $x\in X$ and $u\in E$, let $e_xu$ be the vector supported
+at $x$ with value $u$. Set
+\begin{equation}\label{diff}
+ \partial_{xy}u=e_xu-e_yu,\qquad
+ D(I,t)=\sum_{xy\in L_I(t)}\im\partial_{xy}\subseteq E^I .
+\end{equation}
+Either orientation of an edge gives the same image. The kernel
+of the map $E^I\to M(I,t)$ summing on each component is $D(I,t)$.
+Indeed, in a component any difference from a fixed vertex is a sum
+of edge differences along a path. These differences span all
+vectors with sum zero in that component. The quotient
+$E^I/D(I,t)$ therefore gives $M(I,t)$, compatibly with the
+structure maps. In particular a finite presentation exists.
+Take the coordinate generators at the singletons at time zero
+and a basis of each $\im\partial_{xy}$ at $(I,\delta(x,y))$
+for each $I$ containing $x,y$.
+
+A list of vectors $v_i\in E^{J_i}$ with grades $(J_i,s_i)$
+generates the subspaces
+\[
+ A(I,t)=\operatorname{span}\{v_i\mid J_i\subseteq I,\ s_i\le t\}.
+\]
+The following criterion permits arbitrary interleaving maps.
+
+\begin{proposition}\label{normal}
+The cost $R(K,d)$ is the minimum length of a finite list satisfying
+\begin{equation}\label{sandwich}
+ A(I,t)\subseteq D(I,t)\subseteq A(I,qt)
+ \qquad(I\in\F,\ t\ge0).
+\end{equation}
+An optimal presentation can use just the $d$ coordinate generators
+at each singleton at time zero.
+\end{proposition}
+
+\begin{proof}
+Given the list, take $N(I,t)=E^I/A(I,\mu t)$. Its relations
+$v_i$ start at $(J_i,s_i/\mu)$. The inclusions
+$D(I,t)\subseteq A(I,qt)$ and $A(I,\mu t)\subseteq D(I,\mu t)$
+induce the maps
+\[
+ M(I,t)\longrightarrow N(I,\mu t),\qquad
+ N(I,t)\longrightarrow M(I,\mu t)
+\]
+via the identity on $E^I$. These are natural and their
+composites are the required structure maps.
+
+Conversely let $f,g$ be an interleaving as in
+Definition~\ref{def:cost}, and fix a presentation of $N$.
+Write $W$ for the free space on all its generators, $W(I,t)$
+for the span of the active ones, and $B(I,t)$ for the space of
+active relations. For each generator born at $(J,s)$ choose a lift
+in $E^J$ of its image under $g$ in $M(J,\mu s)$.
+Together the lifts define $T:W\to E^X$. By naturality, at
+each grade $T$ induces $g$ on the quotients, so
+\[
+ T(B(I,t))\subseteq D(I,\mu t).
+\]
+Use $Tv$ at $(J,\mu s)$ for each relation $v$ born at $(J,s)$.
+Then $A(I,\mu t)=T(B(I,t))$, giving the first inclusion in
+\eqref{sandwich}.
+
+At $(\{x\},0)$ choose a linear lift to $W(\{x\},0)$ of $f$
+on the $x$-summand. Together these lifts define $U:E^X\to W$.
+At this grade $g[\mu]f$ is the identity and $D(\{x\},0)=0$.
+Hence $TU(e_xu)=e_xu$ for every $x,u$. By naturality of $f$,
+the restriction of $U$ to $E^I$ induces $f$ at $(I,t)$ with
+target $W(I,\mu t)/B(I,\mu t)$. Consequently
+\[
+ D(I,t)=TU(D(I,t))\subseteq T(B(I,\mu t))=A(I,qt).
+\]
+We have used one vector per relation of the given presentation.
+\end{proof}
+
+We call a list as in Proposition~\ref{normal} a \emph{certificate}.
+It suffices to check $v_i\in D(J_i,s_i)$ and
+\begin{equation}\label{deadline}
+ \im\partial_{xy}\subseteq A(I,q\delta(x,y))
+ \qquad(I\in\F,\ x,y\in I).
+\end{equation}
+Indeed, the first check gives the first inclusion of
+\eqref{sandwich} by monotonicity, and summing \eqref{deadline}
+over the edges present at time $t$ gives the second. We call
+$q\delta(x,y)$ the deadline of $xy$. We can discard zero
+vectors and round each remaining birth time down to the largest
+edge length in $J_i$ at most $s_i$. Such an edge exists since
+$D(J_i,s_i)\ne0$, and the rounding preserves this space.
+This gives finitely many possible certificate grades. The times in
+the resulting presentation are divided by $\mu$.
+
+\section{A formula in terms of connected components}\label{sec:closed}
+A certificate can use an edge of length $b$ to meet the deadline
+of an edge of length $a$ whenever $b\le qa$ in the same range.
+For an exact calculation on a poset we need to account for
+successive uses of this comparison. We first give a sufficient
+condition that can be checked separately for each pair.
+
+\begin{definition}\label{def:closed}
+Let $L_B(t)$ denote the edge set of $G(B,t)$.
+An edge set $L$ on a range $B$ is \emph{closed} if
+\[
+ xy\in L\quad\Longrightarrow\quad L_B(q\delta(x,y))\subseteq L .
+\]
+Let $\mathcal G$ be the poset of pairs $g=(B,L)$ with $B\in\F$
+and $L$ closed on $B$, ordered by inclusion in both coordinates.
+For $g=(B,L)$ put $L_g=L$, $L_g^-=\bigcup_{h<g}L_h$.
+Write $\kappa_B(H)$ for the number of components of $(B,H)$,
+including isolated vertices.
+\end{definition}
+
+\begin{proposition}\label{rank}
+Suppose that for each $I\in\F$ and each distinct $x,y\in I$
+there is a range $J$ with $x,y\in J\subseteq I$ such that
+$L_J(q\delta(x,y))$ is closed on $J$. Then
+\begin{equation}\label{formula}
+ R(K,d)=d\sum_{g=(B,L)\in\mathcal G}
+ \bigl(\kappa_B(L_g^-)-\kappa_B(L_g)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $g\in\mathcal G$ put $V_g=\sum_{xy\in L_g}\im\partial_{xy}$.
+We compare certificates with lists assigning to each $h$ vectors
+in $V_h$ such that the vectors assigned at $h\le g$ together span
+$V_g$ for every $g$.
+
+Given a certificate, assign each vector born at $(B,t)$ to
+$(B,L)$ for the smallest closed $L$ containing $L_B(t)$.
+This set exists by intersection, and the vector belongs to
+$V_{(B,L)}$. Fix $g=(I,H)$ and $xy\in H$. By \eqref{deadline},
+$\im\partial_{xy}$ is contained in the span of vectors
+with $B\subseteq I$ and $t\le q\delta(x,y)$. For each such birth
+the restriction of $H$ to $B$ is closed on $B$ and contains
+$L_B(t)$. Thus the assigned grade is at most $g$, as required.
+
+Conversely, for a list on $\mathcal G$ give each vector assigned at
+$g=(B,L)$ certificate grade $(B,t_g)$ with
+\[
+ t_g=\max\bigl(\{0\}\cup\{\delta(x,y)\mid xy\in L\}\bigr).
+\]
+It belongs to $D(B,t_g)$. For distinct $x,y$ in $I$ choose $J$
+as in the hypothesis. The grade $g=(J,L_J(q\delta(x,y)))$
+satisfies $\im\partial_{xy}\subseteq V_g$. Every $h\le g$ has
+$t_h\le q\delta(x,y)$ and range contained in $I$. Hence
+\eqref{deadline} holds.
+
+At grade $g$ we need at least
+$\dim(V_g/\sum_{h<g}V_h)$ new vectors. Lifting a basis of this
+quotient at each $g$ suffices by induction on the finite poset.
+By the component sum calculation in \eqref{diff},
+\[
+ \dim V_g=d\bigl(|B|-\kappa_B(L_g)\bigr),\qquad
+ \dim\sum_{h<g}V_h=d\bigl(|B|-\kappa_B(L_g^-)\bigr).
+\]
+Subtracting and summing proves \eqref{formula}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rigidity},
+$\mathrm{(i)}\Rightarrow\mathrm{(ii)}\Rightarrow\mathrm{(iii)}$]
+For $x,y\in I$ distinct, take $J$ as in \eqref{loc} when required
+and $J=I$ otherwise. Put $a=\delta(x,y)$. Failure of closure of
+$L_J(qa)$ would give lengths $b,c$ in $J$ with
+$b\le qa<c\le qb$. Then $a<b<c$, and under \eqref{loc} also
+$c\le\diam J\le\rho a$. This contradicts (i), so
+Proposition~\ref{rank} gives (ii). Taking $d=1$ gives (iii).
+\end{proof}
+
+Linearity for each $\mu$ allows the coefficient to vary with $\mu$.
+For example, take $\delta(x,y)=1$ and
+$\delta(x,z)=\delta(y,z)=2$. Observe the full set, the singletons
+and the two long pairs. Each long pair needs $d$ relations in
+its own range. For $q<2$ these are unavailable at the deadline of
+$xy$, so $d$ more relations on the full set are necessary and
+sufficient. For $q\ge2$ the long pairs suffice. Thus the cost
+changes from $3d$ to $2d$.
+
+\subsection{Observations by balls}
+If each pair lies in a sufficiently small observed subrange,
+the cost has no further dependence on the distances. This gives
+one class of examples for which the same coefficient works at every
+$\mu$.
+
+\begin{proposition}\label{ballcut}
+If \eqref{loc} holds with $\rho\le q$, the cost equals the cost
+at $\mu=1$ on the same ranges with all positive distances set to
+one. In particular, if
+\begin{equation}\label{cuts}
+ I\cap\overline B(x,t)\in\F
+ \qquad(I\in\F,\ x\in I,\ t\ge0),
+\end{equation}
+then a single $n$ gives $R(K,d)=nd$ for all $\mu\ge1$, $K$ and $d$.
+\end{proposition}
+
+\begin{proof}
+For the equilateral metric at $\mu=1$ we can put all nonzero
+certificate vectors at time one. The requirement on each range
+is then to span its full space of vectors of sum zero. A certificate
+for the original problem does this after we put all vectors at
+time one, by applying \eqref{sandwich} at large $t$.
+In the other direction, give each vector the diameter of its birth
+range as birth time. It is valid then. For $x,y\in I$ the vectors
+spanning the space of sum zero on $J$ in \eqref{loc} have all
+appeared by $\diam J\le q\delta(x,y)$. This proves \eqref{deadline}.
+
+Under \eqref{cuts} choose an inclusion-minimal range $J\subseteq I$
+containing $x,y$. Put $a=\delta(x,y)$. Intersecting $J$ with
+the closed balls of radius $a$ centered at $x$ and $y$ leaves
+$J$ unchanged by minimality. Hence every $z\in J$ is within $a$
+of both $x$ and $y$. Intersecting at $z$ with the same radius
+again retains $x,y$, hence all of $J$. Thus $\diam J=a$.
+Now use the first assertion and Proposition~\ref{rank} for the
+equilateral metric.
+\end{proof}
+
+Condition \eqref{cuts} holds if all closed balls are observed
+and $\F$ is closed under nonempty intersections. On an ultrametric
+one can instead restrict the ranges to an arbitrary selection of
+balls containing the required singletons and the whole space.
+
+\begin{proposition}\label{balltree}
+Suppose $X\in\F$, the metric is ultrametric, and every range
+is a closed ball. Then $R(K,d)=(|X|-1)d$ for every $\mu\ge1$.
+\end{proposition}
+
+\begin{proof}
+The full range at large time requires dimension $(|X|-1)d$.
+Order the points arbitrarily and join every point except the first
+to a nearest earlier point. For each such edge put a basis of its
+difference space at its length in the smallest observed ball
+containing it. This ball exists since intersecting ultrametric balls
+are nested and $X$ is observed.
+
+Take $x,y$ in an observed ball $I$, with $y$ later than $x$,
+and let $z$ be the earlier neighbor chosen for $y$. Then
+$\delta(y,z)\le\delta(x,y)$ and $\delta(x,z)\le\delta(x,y)$.
+Also $z\in I$, since $\delta(x,y)$ is at most the radius of $I$.
+Thus the relations for $yz$ are available in $I$ by time
+$\delta(x,y)$. Induction on the sum of the indices of $x,y$,
+using $\partial_{xy}=\partial_{xz}+\partial_{zy}$, gives the
+same assertion for every pair.
+\end{proof}
+
+\section{Directed fitting matrices on three distances}\label{sec:code}
+We now fix $0<a<b<c$ with $b\le qa<c\le qb$. A demand at length
+$a$ can use relations born at $b$, while every demand at length
+$b$ can use relations born at $c$. We use this difference to
+prescribe the zero blocks of a matrix.
+
+\subsection{Fitting rank and linear broadcasts}
+We use the matrix formulation of linear index coding
+\cite{BBJK,LS}, with blocks of size $d$ as in the fractional
+Haemers bound~\cite{BC}. Each receiver requests just its own message.
+The direction of the unknown pairs matters in the metric construction.
+
+\begin{definition}\label{def:fit}
+Let $m\ge1$ and $[m]=\{1,\ldots,m\}$. A directed instance $U$
+specifies $U_j\subseteq[m]\setminus\{j\}$ for each $j$.
+Receiver $j$ wants message $j$ and knows all messages outside
+$\{j\}\cup U_j$. A fitting matrix $H$ on $E^{[m]}$ satisfies
+\begin{equation}\label{fit}
+ H_{jj}=I_d,\qquad H_{ji}=0\quad(i\in U_j).
+\end{equation}
+Write $\bfit_U(K,d)$ for the minimum rank of such a matrix.
+\end{definition}
+
+For later use we recall the subspace interpretation
+\cite[Lemma~3.2]{Coding}. It allows arbitrary decoding functions.
+
+\begin{lemma}\label{decode}
+The number $\bfit_U(K,d)$ is the least $s$ such that a linear map
+$E^{[m]}\to K^s$ permits every receiver to recover its message from
+the image and its known messages. Equivalently it is the least
+dimension of a space $W$ with $d$-dimensional subspaces $V_j$ satisfying
+\begin{equation}\label{excl}
+ V_j\cap\sum_{i\in U_j}V_i=0\qquad(j\in[m]).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write the linear map as $\sum_i T_i u_i$ for messages $u_i\in E$.
+Recovery requires $T_j$ injective, and the images $V_i=\im T_i$
+must satisfy \eqref{excl}. Otherwise a change to $u_j$ could be
+canceled by changing only unknown messages. Given \eqref{excl},
+choose isomorphisms $T_i:E\to V_i$. There is a linear map
+$D_j:W\to E$ inverse to $T_j$ on $V_j$ and zero on the indicated
+sum. Subtracting known contributions and applying $D_j$ gives
+the desired decoder. The matrix $(D_jT_i)_{ji}$ fits and has rank
+at most $\dim W$. Conversely, factoring a fitting matrix through
+its image gives such $D_j,T_i$ by taking block rows and columns
+in the two factors. The identities \eqref{fit} imply \eqref{excl}.
+\end{proof}
+
+\subsection{Recovering columns from observed ranges}
+The construction uses the same metric for all instances on $m$
+messages. Only the ranges depend on $U$.
+
+\begin{construction}\label{metric}
+Use $3m+2$ points
+\[
+ X=\{h,o\}\cup\{x_i,y_i,z_i\mid i\in[m]\}.
+\]
+The pairs $x_iy_i$ have length $a$, the pairs containing $h$
+have length $c$, and all other distinct pairs have length $b$.
+This is an ultrametric, since the pairs at distance $a$ are
+disjoint and all points except $h$ form a ball of diameter $b$.
+
+Observe $X$, all singletons and the following $6m+1$ pairs.
+\begin{equation}\label{paid}
+ \{h,v\}\ (v\ne h),\qquad
+ \{o,y_i\},\quad \{o,z_i\},\quad \{z_i,x_i\}\ (i\in[m]).
+\end{equation}
+Set
+\[
+ B=\{h,o,x_1,\ldots,x_m\},\qquad
+ C_i=\{j\in[m]\setminus\{i\}\mid i\notin U_j\}.
+\]
+Observe $B\cup\{z_j\mid j\in T\}$ for every $T\subseteq[m]$
+and also
+\begin{equation}\label{query}
+ Q_i=B\cup\{y_i\}\cup\{z_j\mid j\in C_i\}\qquad(i\in[m]).
+\end{equation}
+\end{construction}
+
+Intersections of two distinct ranges \eqref{query} have the form
+$B\cup\{z_j\mid j\in T\}$, so $\F$ is closed under nonempty
+intersections. The number of ranges can be exponential in $m$.
+For \eqref{loc} with $c\le\rho a$, any distinct pair in $I$ can
+use $J=I$, and an equal pair can use its singleton. The closed ball
+$\{x_i,y_i\}$ is absent, so \eqref{cuts} fails.
+
+\begin{proposition}\label{coding}
+For Construction~\ref{metric}, simultaneously for all fields and
+all positive block sizes,
+\begin{equation}\label{metriccost}
+ R(K,d)=(6m+1)d+\bfit_U(K,d).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first construct a certificate. For each pair in \eqref{paid}
+place a basis of its differences on the pair at its length.
+Every range of size at least three contains $h$.
+Thus in each such range these vectors span all differences by
+time $c$. Since $c\le qb$, only the demands of
+length $a$ remain. For $x_i y_i$ the only ranges to check are
+$Q_i$ and $X$.
+
+Take a fitting matrix $H$ of minimum rank. For each vector $w$
+in a basis of its column space put the vector
+\[
+ \sum_{j=1}^m\partial_{x_j o}w_j
+\]
+at $(B,b)$. For each $u\in E$, using column block $i$ gives
+\[
+ \partial_{x_i o}u+
+ \sum_{j\in C_i}\partial_{x_j o}H_{ji}u .
+\]
+Since $Q_i$ contains $z_j$ for $j\in C_i$, we can subtract all
+terms of the sum using the pairs $x_jz_j$ and $z_jo$. Adding
+$\partial_{o y_i}u$ gives $\partial_{x_i y_i}u$ by time $b\le qa$.
+This proves the upper bound.
+
+Conversely, in any certificate reserve $d$ nonzero vectors born
+on each pair in \eqref{paid}. These are necessary by applying
+\eqref{deadline} on that pair, since all vectors born at singletons
+are zero. Project $E^X$ onto the $m$ coordinates $x_1,\ldots,x_m$.
+Let $W$ be the span of the projections of all unreserved vectors.
+
+At $(Q_i,qa)$ no reserved vector on a pair containing $h$
+is available, since its birth time is at least $c>qa$.
+The projections of the other available reserved vectors are
+supported on $C_i$. Indeed, among the remaining pairs only
+$\{z_j,x_j\}$ has a nonzero projection. By \eqref{deadline} for
+$x_i y_i$, the projection of $W$ onto the coordinates outside
+$C_i$ therefore contains the whole $i$th summand.
+Lift a basis of that summand to $W$ and extend linearly to obtain
+a block column $E\to W$ with block $I_d$ at $i$ and zero at
+every other index outside $C_i$. The resulting columns form a
+fitting matrix of rank at most $\dim W$, which is at most the
+number of unreserved vectors.
+\end{proof}
+
+\section{Matrix solvability and the cost of one relation}\label{sec:arith}
+By Proposition~\ref{coding}, it suffices for
+Theorem~\ref{realize} to have a directed instance of minimum
+rank $3d$ or $3d+1$ according to solvability at size $d$.
+In the coding literature, Dougherty, Freiling and Zeger~\cite{DFZ}
+related linear network codes to polynomial systems.
+El Rouayheb, Sprintson and Georghiades~\cite{ESG} used index codes
+for multilinear matroid representations. We need only specified
+incidences and direct sums of subspaces.
+
+Ganz~\cite[Proposition~4.5]{Coding} proved the following result
+over finite fields. Over arbitrary fields it also
+follows from \cite[Lemma~7.2 and Proposition~11.1]{Arithmetic}.
+The lemma preserves exact solvability in each size while allowing
+errors of rank at most one in every size. The proposition applies
+because a field is semilocal and each such error factors through
+one coordinate. We give a direct field proof to specify the
+equations and incidences used in the formalization.
+
+\begin{proposition}\label{transfer}
+For every system $\sys$ there is a directed instance $U$ such that
+for every $K$ and every $d\ge1$,
+\[
+ \bfit_U(K,d)=
+ \begin{cases}
+  3d &\text{if $\sys$ is solvable in $\Mat_d(K)$,}\\
+  3d+1 &\text{otherwise.}
+ \end{cases}
+\]
+\end{proposition}
+
+\subsection{A system admitting errors of rank at most one}
+We first alter the equations without changing the sizes at which
+they have solutions. Nunley~\cite[(6) and Lemma~14]{Nunley}
+enlarged the system using a projection and proved the rank
+bound over prime fields. Ganz~\cite[Lemma~7.2, pp.~23--24]{Arithmetic}
+proved the following statement over every field with that
+enlargement. We use a different system based on the conjugacy
+of a matrix and its square as in \cite[Lemma~4.1]{Coding}.
+
+\begin{lemma}\label{amplify}
+Given $\sys$, there is a system $\sys'$ with the same solvability
+in every $\Mat_d(K)$ such that one can always assign matrices to
+its variables with every residual of rank at most one.
+\end{lemma}
+
+\begin{proof}
+For each equation $L=R$ use instead
+\begin{equation}\label{mod}
+ L+RT=R+LT
+\end{equation}
+with one new variable $T$ common to all the equations. Adjoin
+\begin{equation}\label{auxeq}
+ A'A=1,\qquad AB^2=BA,\qquad CB^2=B^2C,\qquad D(CB-BC)=T
+\end{equation}
+in otherwise fresh variables.
+In an exact solution $A$ is invertible and $B^2$ is similar to $B$.
+Hence $K[B^2]\subseteq K[B]$ is an equality by dimension.
+Then $CB=BC$, so $T=0$ and \eqref{mod} gives $L=R$.
+Conversely, a solution of $\sys$ extends by taking $A=A'=I_d$
+and all other new variables zero.
+
+For the rank bound take $T=I_d$, so \eqref{mod} holds identically.
+On a basis $e_1,\ldots,e_d$ let $Be_i=e_{i+1}$ for $i<d$
+and $Be_d=0$. Let $A$ send the list of odd basis vectors followed
+by the even ones, in increasing order within each group, to
+$e_1,\ldots,e_d$ in order. Put $A'=A^{-1}$. The map $AB^2A^{-1}$
+agrees with $B$ except possibly at the end of the first group,
+so $\rk(AB^2-BA)\le1$. Let $Ce_i=c_i e_i$, where the $c_i$
+alternate between $0$ and $1$. Then $CB^2=B^2C$. Set
+\[
+ De_1=0,\qquad De_{i+1}=(c_{i+1}-c_i)e_i\quad(1\le i<d).
+\]
+Since $(c_{i+1}-c_i)^2=1$, the map $D(CB-BC)$ fixes every
+$e_i$ except $e_d$, which it sends to zero. This also works in
+characteristic two and for $d=1$.
+\end{proof}
+
+\subsection{Incidences of subspaces}
+We translate equations into conditions on $d$-dimensional
+subspaces of a space $W$ of dimension $3d+t$, where $t\ge0$.
+The method is von Staudt arithmetic with matrix coordinates
+\cite{KPY}. As in \cite[\S3]{Coding}, the incidences impose
+no invertibility on the matrices assigned to variables.
+
+We will use two types of conditions on subspaces labeled
+$P,Q,S$. The first has the form $P\cap\sum_{Q\in\mathcal T} Q=0$
+for a specified set of labels $\mathcal T$ excluding $P$.
+The second is
+\begin{equation}\label{line}
+ \dim(P+Q+S)\le 2d+t .
+\end{equation}
+At $t=0$, if $P\cap Q=0$, then \eqref{line} says $S\subseteq P+Q$.
+
+\begin{lemma}\label{copies}
+Any finite nonempty list of such conditions can be represented
+by a directed instance whose fitting rank is at least $3d$.
+If the conditions hold in dimension $3d+t$, the rank is at most
+$3d+t$. At $t=0$ the converse holds as well.
+\end{lemma}
+
+\begin{proof}
+Replace each \eqref{line} by a fresh $d$-space required to meet
+$P+Q+S$ trivially. Such a space exists exactly under
+\eqref{line}. A given space $P$ may now be required to meet
+several sums trivially, whereas \eqref{excl} allows one request
+per message.
+
+For each label take a base message with no other unknowns.
+For each condition on $P$ use a fresh message $P'$ with the
+base messages in $\mathcal T$ as its other unknowns. Add two
+messages $A,Z$ whose respective lists of other unknowns are
+$\{P,P'\}$ and $\{A,P,P'\}$. By \eqref{excl}, writing the
+same letters for their subspaces, we have
+\[
+ \dim W\ge 2d+\dim(P+P')\ge3d .
+\]
+In dimension $3d$ we must have $P=P'$. Thus all the original
+conditions hold on the base messages. Conversely, given subspaces
+satisfying the conditions in dimension $3d+t$, take $P'=P$
+and choose $A,Z$ so that $P+A+Z$ is direct. We may do this
+independently for each condition. Now apply Lemma~\ref{decode}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{transfer}]
+Apply Lemma~\ref{amplify} and write each equation of $\sys'$
+as an equality of expressions built out of variables and $1$
+by additions and ordered products. To do so, move terms with
+negative coefficients across the equality and add $1$ on both
+sides if necessary. The residual is unchanged up to sign.
+We use one label for each variable, for the unit, and for each
+intermediate result. We specify the conditions in
+Lemma~\ref{copies} by describing their effect in dimension $3d$.
+
+\par\noindent\textbf{Step 1. Coordinates.}
+Take labels $X,Y,O$ with $X\cap Y=0$ and $O\cap(X+Y)=0$.
+In dimension $3d$ we can thus take them to be the coordinate
+spaces in $E^3$. For each expression label $P$ require
+$P\cap(X+Y)=0$ and impose \eqref{line} on $X,O,P$.
+Then $P\subseteq X+O$ and the projection onto $O$ is an isomorphism.
+Thus $P$ has the form
+\[
+ P(A)=[A,0,1],\qquad
+ [A,B,C]=\{(Av,Bv,Cv)\mid v\in E\}.
+\]
+Require the unit label also to meet $O$ trivially, so its matrix
+is invertible. Use another label $J$ meeting $O$ and $Y$
+trivially and impose \eqref{line} on $Y,O,J$.
+We can choose the coordinates on $X,Y$ in terms of those on $O$
+so that the unit is $P(1)$ and $J=[0,1,1]$.
+
+\par\noindent\textbf{Step 2. Addition and multiplication.}
+For each expression label $P(A)$ introduce three auxiliary
+labels. For each row below impose \eqref{line} on the new label
+and the two summands in each of the indicated sums.
+\begin{equation}\label{arith}
+ \begin{aligned}
+ D_A&=(X+Y)\cap(J+P(A))       &&=[A,-1,0],\\
+ T_A&=(P(A)+Y)\cap(J+X)       &&=[A,1,1],\\
+ V_A&=(Y+O)\cap(P(A)+D_1)     &&=[0,A,1].
+ \end{aligned}
+\end{equation}
+Each sum in \eqref{arith} is direct. In the first row the last
+components cancel. In the second row the last component $v$
+determines the first two as $Av,v$. In the third row we must add
+$(-Av,Av,0)$ to $(Av,0,v)$ to cancel the first component.
+Thus each intersection has dimension $d$ and
+determines the new label.
+
+If $C$ is the result of adding $A,B$, impose \eqref{line} on
+$T_A,D_B,P(C)$. For the product $AB$ use $V_B,D_A,P(C)$.
+Indeed,
+\[
+ \begin{aligned}
+ (T_A+D_B)\cap(X+O)&=P(A+B),\\
+ (V_B+D_A)\cap(X+O)&=P(AB).
+ \end{aligned}
+\]
+In both rows the first sum is direct by the last coordinate.
+To obtain a zero middle component we must add $(Bw,-w,0)$
+with $w=v$ to $(Av,v,v)$ in the first row and $(Aw,-w,0)$
+with $w=Bv$ to $(0,Bv,v)$ in the second. This fixes the order
+of multiplication even for singular inputs.
+
+\par\noindent\textbf{Step 3. Final comparisons.}
+For each equation with output labels $P(A),P(B)$ impose
+\eqref{line} on $P(A),Y,P(B)$. Modulo $Y$, subtraction of
+the two graph maps gives
+\begin{equation}\label{residual}
+ \dim(P(A)+Y+P(B))=2d+\rk(A-B).
+\end{equation}
+In dimension $3d$ we therefore recover a solution of $\sys'$.
+Conversely, evaluating the expressions on a solution gives the
+specified subspaces. By Lemmas~\ref{copies} and~\ref{amplify}
+the resulting directed instance has fitting rank at least $3d$,
+with equality exactly for solutions of $\sys$ at size $d$.
+
+Finally choose the assignment of Lemma~\ref{amplify} with
+all residual ranks at most one. Evaluate the expressions exactly
+and place the indicated spaces in the first $3d$ coordinates
+of $K^{3d+1}$. All the direct sums and the incidences for
+the arithmetic operations still hold. By \eqref{residual},
+\eqref{line} holds with $t=1$ for each final comparison.
+Lemma~\ref{copies} gives fitting rank at most $3d+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{realize}]
+Take the instance on $m$ messages given by
+Proposition~\ref{transfer} and use Construction~\ref{metric}.
+By \eqref{metriccost} we obtain \eqref{gap} with $n=6m+4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rigidity},
+$\mathrm{(iii)}\Rightarrow\mathrm{(i)}$]
+If a triple exists, use $2=0$ in Theorem~\ref{realize}.
+The costs over $\mathbb F_2$ and $\mathbb Q$ are $nd$ and
+$nd+1$, respectively. This contradicts (iii) at $d=1$.
+The same criterion therefore holds with any fixed $d\ge1$
+in place of $1$ in (iii).
+\end{proof}
+
+\section{Rational bounds and attainment}\label{sec:budget}
+Theorem~\ref{realize} lets us go from a system to one input.
+For the converse we return to an arbitrary input and an arbitrary
+$\mu\ge1$. The key point is to describe a bound on $R(K,d)/d$
+by the same equations for every $K,d$.
+
+\subsection{Equations for a rational bound}
+After rounding the birth times as in Section~\ref{sec:normal},
+a certificate consists of finitely many groups of vectors, one
+group for each possible birth. We can replace each group by a
+basis of its span. In particular we need to bound the sum of the
+dimensions of these spans, which need not be multiples of $d$.
+
+\begin{proposition}\label{rational}
+Fix an input, a factor $\mu\ge1$ and integers $u\ge0$, $v\ge1$.
+There is a system $\sys$ such that for every $K,d$,
+\begin{equation}\label{rbound}
+ vR(K,d)\le ud
+ \quad\Longleftrightarrow\quad
+ \sys\text{ is solvable in }\Mat_d(K).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a possible birth $i=(J,s)$, let $B_i$ be the linear map
+to $E^X$ whose block columns are the maps $\partial_{xy}$
+for the edges in $G(J,s)$. For each demand $j=(I,x,y)$ set
+$T_j=\partial_{xy}$ and let $A_j$ consist of the births
+$(J,s)$ with $J\subseteq I$ and $s\le q\delta(x,y)$.
+By Proposition~\ref{normal} and \eqref{deadline}, the cost is
+the minimum of $\sum_i\dim W_i$ under
+\begin{equation}\label{spans}
+ W_i\subseteq\im B_i,\qquad \im T_j\subseteq\sum_{i\in A_j}W_i.
+\end{equation}
+Make $v$ separate copies of the birth and demand indices in
+\eqref{spans}, keeping the ambient space $E^X$. Each demand uses
+only births in its own copy. The minimum sum is then $vR(K,d)$,
+since each copy costs at least $R(K,d)$ and we may repeat an
+optimal choice. Using a joint certificate at size $vd$ would
+instead allow mixing across the copies.
+
+Use $i,j$ for the enlarged sets of indices. Put $H=E^u$.
+Introduce maps $Z_i:H\to E^X$ and $P_i:H\to H$ satisfying
+\begin{equation}\label{selectors}
+ Z_iP_k=
+ \begin{cases}
+ Z_i & i=k,\\
+ 0 & i\ne k .
+ \end{cases}
+\end{equation}
+Impose also
+\begin{equation}\label{factor}
+ Z_i=B_iL_i,\qquad T_j=\sum_{i\in A_j} Z_iD_{ij},
+\end{equation}
+where $L_i$ maps $H$ to the domain of $B_i$ and
+$D_{ij}:E\to H$. Since $B_i,T_j$ have blocks $0,\pm I_d$,
+writing these identities in $d$ by $d$ blocks gives one system
+over $\mathbb Z$ independent of $K,d$. The distances enter only
+through the finite sets of indices and edges.
+
+Given the maps, put $W_i=\im Z_i$. By \eqref{factor} we have
+\eqref{spans}. Also $H\to\bigoplus_i W_i$, $w\mapsto(Z_iw)_i$,
+is surjective, since a tuple $(Z_iw_i)_i$ is the image of
+$\sum_i P_iw_i$ by \eqref{selectors}. Hence $\sum_i\dim W_i\le ud$.
+
+Conversely, if this bound holds, decompose $H$ into a copy of
+each $W_i$ and a complement. Let $P_i$ be the coordinate
+projections in $H$ and $Z_i$ the corresponding projections
+followed by the identifications with $W_i\subseteq E^X$.
+Then \eqref{selectors} holds. The two inclusions in
+\eqref{spans} give \eqref{factor} by lifting bases through $B_i$
+and through the sum map from $\bigoplus_{i\in A_j} H$ with
+components $Z_i$, respectively. The argument includes $u=0$,
+when $H=0$ and all the sums in \eqref{factor} must give zero.
+\end{proof}
+
+\subsection{A common limit and its attaining sizes}
+For a fixed input and field, the direct sum of certificates at sizes
+$d$ and $e$ gives
+\[
+ R(K,d+e)\le R(K,d)+R(K,e).
+\]
+Set $R(K,0)=0$. Fix $e\ge1$ and write $d=me+s$ with $0\le s<e$.
+Then
+\[
+ r(K,d)\le\frac{mR(K,e)+R(K,s)}{d},\qquad
+ \limsup_{d\to\infty}r(K,d)\le r(K,e).
+\]
+Taking the infimum over $e$ gives
+$\lambda(K)=\lim_d r(K,d)=\inf_d r(K,d)$.
+By subadditivity the set
+\[
+ \{0\}\cup\{d\ge1\mid r(K,d)=\lambda(K)\}
+\]
+is closed under addition.
+
+\begin{proof}[Proof of Theorem~\ref{attain}]
+Suppose one input has common limit $\lambda$ over all fields.
+If no positive size over any field attains $\lambda$, use the
+equation $1=0$. Otherwise choose a field $F$ and $v\ge1$ attaining
+the limit and put $u=R(F,v)$. Then $r(K,d)\ge\lambda=u/v$ for every
+$K,d$, so
+\[
+ r(K,d)=\lambda\quad\Longleftrightarrow\quad vR(K,d)\le ud .
+\]
+Thus Proposition~\ref{rational} gives the required system.
+
+Conversely, the input given by
+Theorem~\ref{realize} for a system $\sys$ has limit $n$ over
+all fields by \eqref{gap}, and the attaining pairs are exactly the
+pairs for which $\sys$ is solvable.
+\end{proof}
+
+For directed codes over finite fields Ganz~\cite[Theorem~5.1]{Coding}
+realized every additive submonoid by the sizes attaining rate
+three. For network coding, Das and Rai~\cite{DR} realized the
+multiples of a prescribed positive integer as the message dimensions
+admitting a vector linear solution. For our problem we can use
+matrix units to realize all additive submonoids.
+
+\begin{corollary}\label{monoid}
+Suppose a triple satisfies \eqref{triple}. For every additive
+submonoid $M$ of $\N$ there is an input as in
+Theorem~\ref{realize} and $n>0$ such that
+\[
+ R(K,d)=nd+\ind_{\{d\notin M\}}
+ \qquad\text{for every $K$ and every $d\ge1$.}
+\]
+\end{corollary}
+
+\begin{proof}
+If $M=\{0\}$, use $1=0$. Otherwise $M$ is generated by its
+least positive member and the least member in each other occupied
+residue class modulo that member. For each generator $m$ take
+a family $F^{(m)}_{ij}$, $1\le i,j\le m$, of matrix units.
+Require the equations
+\begin{equation}\label{units}
+ F^{(m)}_{ij}F^{(l)}_{uv}=
+ \begin{cases}
+ F^{(m)}_{iv} & m=l,\ j=u,\\
+ 0 &\text{otherwise},
+ \end{cases}
+ \qquad \sum_m\sum_i F^{(m)}_{ii}=1 .
+\end{equation}
+In any solution the diagonal images form a direct sum equal to
+$E$. Within a family the off-diagonal units in opposite directions
+give inverse isomorphisms of these images, so
+$d=\sum_m m h_m$ with $h_m\ge0$ the common dimension for family
+$m$. Conversely, such a sum gives a solution by taking $h_m$
+copies of the standard matrix units for each $m$, extended by
+zero on the other summands. Apply Theorem~\ref{realize}.
+\end{proof}
+
+One system can also give different monoids in different
+characteristics. K\"uhne, Pendavingh and Yashfe~\cite{KPY} used the commutator
+equation for multilinear representations of matroids.
+Ganz~\cite[\S6, p.~31]{Coding} discusses its effect on attaining
+sizes for index coding.
+
+\begin{example}\label{comm}
+For an integer $m$ use $AB-BA=mI_d$. Taking traces gives the
+necessary condition $md\cdot1_K=0$. On the space of polynomials
+of degree less than $d$, let $A$ be $m$ times differentiation
+and $B$ multiplication by $x$ with the term in degree $d$ dropped.
+In the ordered monomial basis,
+\[
+ AB-BA=mI_d-md E_{dd},
+\]
+where $E_{dd}$ is the last diagonal matrix unit. Thus the condition
+is sufficient. For $m=1$ the input of Theorem~\ref{realize}
+attains its limit precisely at multiples of $p$ in characteristic
+$p>0$, and never in characteristic zero. For $m>1$ every size
+attains the limit at the primes dividing $m$.
+\end{example}
+
+\section{Comparing the costs over two fields}\label{sec:fields}
+We now fix a triple satisfying \eqref{triple}. The normalized
+costs at two prescribed sizes can be compared by transferring
+matrix solutions. For the limits we will be free to increase
+the sizes during a change of fields.
+
+\subsection{Comparison at prescribed sizes}
+Comparing solvability on every network is the notion of domination
+used by Connelly and Zeger~\cite{CZ1,CZ2,CZ3} for linear network
+codes. For directed index coding at rate three, Ganz~\cite[Lemma~16.1
+and \S16.2]{Arithmetic} uses multiplication tables and matrix units
+to determine changes of width over finite local rings. We obtain
+a comparison on the whole class of metric inputs because we can
+express a bound at \emph{any} rational rate by equations.
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{compare}]
+Suppose first that every system solvable in $\Mat_e(L)$ is
+solvable in $\Mat_d(K)$. For any input apply
+Proposition~\ref{rational} with $u=R(L,e)$ and $v=e$.
+The resulting system has a solution in $\Mat_e(L)$, hence also
+in $\Mat_d(K)$. Thus $eR(K,d)\le dR(L,e)$.
+
+Conversely, if a system has a solution in $\Mat_e(L)$ and none
+in $\Mat_d(K)$, Theorem~\ref{realize} gives an ultrametric input
+on the prescribed distances with
+\[
+ r(K,d)=n+1/d>n=r(L,e).
+\]
+This proves the necessity even under the restrictions on the ranges.
+\end{proof}
+
+At equal sizes we can pass from matrix equations to scalar equations
+in both directions. The reverse direction uses a full system of
+matrix units to specify the scalars inside the matrix ring.
+
+\begin{proof}[Proof of the equality at fixed sizes in
+Theorem~\ref{compare}]
+The equation $1=0$ in Theorem~\ref{realize} gives costs per copy
+$n+1/d$ and $n+1/e$. Thus universal equality requires $d=e$.
+
+For equal sizes, if every finite system of scalar polynomial equations
+over $\mathbb Z$ solvable in $L$ is solvable in $K$, we can transfer
+matrix solutions by writing out the entries. Conversely, given a
+scalar system, choose an order for the factors of each monomial.
+Adjoin \eqref{units} with the single family $m=d$ and require
+each original variable to commute with every matrix unit. The diagonal images are
+one-dimensional. Choosing a nonzero vector in the first one and
+applying the units $F^{(d)}_{i1}$ gives a basis in which these units
+are standard. A matrix commuting with them all is scalar. Thus the
+new system is solvable at size $d$ precisely when the scalar system
+is solvable in the field.
+
+Finally, in the language of rings an existential sentence over a
+field is equivalent to a finite disjunction of conditions of
+polynomial solvability over $\mathbb Z$. Write the quantifier-free
+part in disjunctive normal form and replace each inequation
+$f\ne0$ by $fy=1$ with a fresh existential variable $y$.
+The reverse implication is immediate since solvability itself
+is existential. Apply the first assertion of
+Theorem~\ref{compare} in both directions.
+\end{proof}
+
+For example, $A^2=-I_d$ is solvable over $\mathbb C$ in every
+size. Over $\mathbb R$, determinants exclude odd $d$, and direct
+sums of rotations through a right angle give all even sizes.
+The resulting input has different costs over these two fields
+at every odd size, with the same limit.
+
+\subsection{A description by ring embeddings}
+For a finite field $L$, we can express the addition and
+multiplication tables of $L$ by finitely many equations. For arbitrary
+$L$, we can retain all finite parts of the tables by using an
+ultrapower. By an ultrapower $K^*$ we mean a field of functions
+from a nonempty index set to $K$, modulo agreement on a member
+of an ultrafilter on that set. A nonzero class has an inverse by
+taking pointwise inverses where defined.
+
+\begin{corollary}\label{embedding}
+Under the hypotheses of Theorem~\ref{compare}, the inequality
+$r(K,d)\le r(L,e)$ holds on every input if and only if $e\mid d$
+and there is a unital ring embedding
+\[
+ L\longrightarrow\Mat_{d/e}(K^*)
+\]
+for some ultrapower of $K$. If $L$ is finite we may take $K^*=K$.
+\end{corollary}
+
+\begin{proof}
+Assume the inequality on every input. Put $A=\Mat_e(L)$ and
+take variables $X_a$ for $a\in A$. Every finite part of
+\[
+ X_0=0,\quad X_1=1,\quad X_{a+b}=X_a+X_b,\quad X_{ab}=X_a X_b
+ \qquad(a,b\in A)
+\]
+has a solution in $A$, hence in $\Mat_d(K)$ by
+Theorem~\ref{compare}. Index by these finite parts and choose
+a solution at each index, assigning zero to unused variables.
+The sets of indices containing a prescribed finite part have
+the finite intersection property. Extend the filter they generate
+to an ultrafilter. Taking the classes of the chosen entries gives
+a unital map $A\to\Mat_d(K^*)$. It is injective since $A$ is
+simple. If $A$ is finite, just solve all the equations at once.
+
+By the matrix units in $A$, the space $(K^*)^d$ is the direct
+sum of $e$ isomorphic subspaces as in \eqref{units}. Thus $e\mid d$.
+On the first subspace the upper left corner of $A$ acts unitally,
+giving the desired embedding of $L$.
+
+Conversely, applying the given embedding entrywise gives a unital
+map $\Mat_e(L)\to\Mat_d(K^*)$. A solution in the latter ring
+of a finite system gives a solution in $\Mat_d(K)$, since after
+choosing representatives the finitely many entrywise equalities
+hold simultaneously on a member of the ultrafilter. Apply
+Theorem~\ref{compare}.
+\end{proof}
+
+For instance, if $p$ is prime, $L=\mathbb F_{p^a}$ and $K=\mathbb F_{p^b}$,
+the conditions are $e\mid d$ and $a\mid b(d/e)$, as in the
+change of width in \cite[\S16.3]{Arithmetic}.
+Indeed, the embedding gives $K^{d/e}$ an $L$-vector space
+structure. Its dimension $b(d/e)$ over $\mathbb F_p$ must
+therefore be divisible by $a$. Conversely, multiplication by $L$
+on $\mathbb F_{p^{\operatorname{lcm}(a,b)}}$ acts on a $K$-space
+of dimension $a/\gcd(a,b)$. Direct sums give every multiple
+of that dimension.
+
+\subsection{What the limiting cost detects}
+The comparison at fixed sizes distinguishes fields even in one
+characteristic. On taking limits we can restrict coefficients to
+a prime field at the expense of increasing the block size.
+Connelly and Zeger~\cite{CZ3} proved the corresponding dependence
+on characteristic for the linear rate regions of networks over
+finite fields. For the separation we use the intersection graphs
+of Alon~\cite{Alon} as in Bukh and Cox~\cite{BC}, who separated
+fractional Haemers bounds in different characteristics. For a fixed
+prime $p$ it suffices to use subsets of size $2p-1$.
+A single scalar matrix then gives the rank estimate in all
+characteristics different from $p$.
+
+\begin{proof}[Proof of the limiting assertion in Theorem~\ref{compare}]
+Let $F$ be the prime field of $K$. Every solution in $\Mat_d(F)$
+is a solution in $\Mat_d(K)$. Thus $\lambda(K)\le\lambda(F)$
+by Proposition~\ref{rational}. Conversely, fix $e\ge1$ and use
+that proposition with $u=R(K,e)$ and $v=e$. The resulting system
+has a solution in $\Mat_e(K)$. The $F$-algebra generated by its
+entries has a maximal ideal. Its residue field $F'$ is finite over
+$F$ by Zariski's lemma. Indeed, choose a maximal algebraically
+independent subset $T$ of the images of the generators. Inverting
+a common denominator in the monic equations of the remaining
+images over $F(T)$, we see that $F'$ is integral over $F[T,1/f]$
+for some nonzero $f\in F[T]$. A subring over which a field is
+integral is itself a field, by the integral equation for the
+inverse of each nonzero element. For $x\in T$, the element $1+xf$
+would be a nonunit in $F[T,1/f]$, since it is nonconstant and
+coprime to $f$. Thus $T=\varnothing$, and $F'$ is generated by
+finitely many algebraic elements.
+
+Reducing modulo the ideal gives a solution in $\Mat_e(F')$.
+If $s=[F':F]$, the action on $(F')^e$ over $F$ gives a solution
+in $\Mat_{se}(F)$. Consequently
+\[
+ \lambda(F)\le r(F,se)\le R(K,e)/e .
+\]
+Taking the infimum over $e$ gives $\lambda(F)=\lambda(K)$.
+
+Now fix a prime $p$. To separate characteristic $p$ from every
+other characteristic, take the $m=\binom{N}{2p-1}$ subsets of
+$[N]$ of size $2p-1$, for $N\ge2p-1$.
+Index messages and receivers by these subsets.
+For distinct $A,B$ let receiver $A$ know message $B$ exactly
+when $s_{AB}=p-1$, where $s_{AB}=|A\cap B|$ for all $A,B$.
+Over a field of characteristic $p$ the matrix with entries
+\[
+ 1-(s_{AB}+1)^{p-1}
+\]
+fits at size one. Indeed, the diagonal entries are one. For $A\ne B$,
+$0\le s_{AB}\le2p-2$, so the only possible value congruent to
+$-1$ modulo $p$ is $p-1$. At all other values the entry vanishes
+by Fermat's little theorem.
+For fixed $A$ the entries are values of a polynomial of degree at
+most $p-1$ in the indicator coordinates of $B$. Since these
+coordinates are zero or one, the row space has dimension at most
+$\sum_{j=0}^{p-1}\binom Nj$.
+
+Over any other field the scalar matrix
+$C_{AB}=(s_{AB}-(p-1))/p$ has rank at most $N+1$, since
+$(s_{AB})$ is a product of incidence matrices. It has diagonal one
+and vanishes on the known pairs. Therefore for any fitting matrix
+$H$ at size $d$, the block matrix $(C_{AB}H_{AB})$ is the identity.
+Each rank-one summand of $C$ acts by scaling block rows and columns
+of $H$, so
+\[
+ md\le (N+1)\rk H .
+\]
+For large $N$ we have
+\[
+ \sum_{j=0}^{p-1}\binom Nj<\frac{\binom N{2p-1}}{N+1},
+\]
+since the two sides have orders $N^{p-1}$ and $N^{2p-2}$.
+By \eqref{metriccost} the scalar upper bound in characteristic $p$
+therefore gives a strictly smaller limiting cost than the lower
+bound valid at every size in the other characteristics, on the
+same ultrametric input.
+\end{proof}
+
+Thus changing fields within one characteristic can change
+attainment while preserving the limit. Theorem~\ref{attain}
+concerns an input having one limit across all characteristics.
+When these limits differ, a single attained ratio need no longer
+serve as the rational bound for the other characteristics.
+
+\section*{Formalization}
+The Lean~4 library \texttt{ComponentCosts} treats finite families
+of ranges with all singletons. In the namespace \texttt{Observations},
+\texttt{freeComponents\_natural} identifies the quotient construction
+with the component maps, and \texttt{component\_budget} gives
+Proposition~\ref{normal}. The proof of \texttt{local\_rigidity}
+uses the rank calculation of Section~\ref{sec:closed} with ordered
+pairs, allowing pairs outside the range in a closed set and
+counting only its internal edges. The statements
+\texttt{cut\_uniform} and \texttt{ball\_cost} cover the ball
+conditions.
+
+For Theorem~\ref{rigidity} see \texttt{local\_dichotomy} and
+\texttt{local\_field\_test}. The proof of \texttt{ultra\_code}
+changes the edge lengths in an auxiliary construction while
+preserving the comparisons with deadlines. Theorems
+\texttt{ComponentCosts.amplify} and \texttt{ComponentCosts.transfer}
+give the directed construction for equations formed using $1$,
+addition and multiplication. Theorem~\ref{realize} for integer
+polynomials follows in \texttt{matrix\_cost} and
+\texttt{local\_matrix\_cost}. The formalization includes
+Corollary~\ref{monoid} and the case $m=1$ of Example~\ref{comm}.
+
+Proposition~\ref{rational} is \texttt{rational\_budget}.
+For Theorem~\ref{attain} see \texttt{common\_rate\_iff} and
+\texttt{local\_common\_rate\_iff}.
+
+For prescribed sizes, \texttt{universal\_comparison} gives the
+inequality criterion in Theorem~\ref{compare}. The equality
+criterion in \texttt{equality\_iff} uses solvability of scalar
+polynomial systems.
+
+Theorem \texttt{embedding\_criterion} gives Corollary~\ref{embedding}.
+For finite $L$ see \texttt{finite\_embedding\_criterion}.
+These statements ask for a unital ring map from $L$. It is
+automatically injective since $L$ is a field and $d/e>0$.
+The proof includes the identification of an ultrapower of
+$\Mat_d(K)$ with $\Mat_d(K^*)$ and the passage to the first
+corner. The arithmetic example for finite fields, the
+reformulation using existential sentences and the comparison
+of limiting costs by characteristic are outside the formalization.
+
+\paragraph{Authorship and verification.}
+OpenAI Codex carried out the mathematical exploration, proof
+development, formalization, computational checks and writing
+under the author's direction. No human has verified the results
+or the correspondence between the formal statements and the
+manuscript. The exposition and separate computational checks
+are outside the formal verification.
+
+\small
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}
