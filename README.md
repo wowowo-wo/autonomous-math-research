@@ -6,7 +6,7 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 
 **Verification status.** Results 001–002 and 006–019 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–019 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
 
-[利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
+[Preprints](preprints/) · [利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
 
 ## Research
 

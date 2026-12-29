@@ -30,7 +30,7 @@ Results 003–005 each have an independent `lakefile.lean` and Lean 4.33.1 toolc
 
 Results 011, 013 and 016–019 also have separate packages, with Lean 4.36.0. See [Mathlib setup](REPRODUCING.md#mathlib).
 
-Use the `projects` mapping in [verify.py](verify.py) for execution. Match it against the catalogue and [Lake configuration](lean/lakefile.toml). Never infer a result ID from an internal lemma number, a date or the order of files. Keep published IDs stable. The date directory `20261227/` is a compatibility entry point for the original two results only.
+Use the `projects` mapping in [verify.py](verify.py) for execution. Match it against the catalogue and [Lake configuration](lean/lakefile.toml). Never infer a result ID from an internal lemma number, a date or the order of files. Keep published IDs stable. Keep each manuscript in [preprints/](preprints/) under its stable `<ID>-<slug>` directory. Revise it in place and record the revision in [history.md](history.md).
 
 | Path | Responsibility |
 | --- | --- |
