@@ -216,3 +216,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/023-component-search/pap
 Every all-path hub labeling of a finite graph admits a hierarchy with weighted total price at most 20,289 times the input cost. A single order can keep every row within a factor of 8,116,000. The construction answers the average-size question of Blum and Storandt.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/024-customizable-hubs/paper.pdf) · [Lean](lean/AutonomousMath/Hierarchy/) · [Checks](computational/024-customizable-hubs/) · [日本語](research_notes/024-customizable-hubs/) · [Citation](preprints/024-customizable-hubs/CITATION.cff)
+
+## 025 · Planar fitting from all pairwise distances
+
+[Fitting Planar Distances with Bounded Additive Error](preprints/025-planar-fitting/)
+
+A deterministic polynomial-time algorithm fits a complete rational distance table in the Euclidean plane. Its maximum additive error is at most a constant times the best possible error. The proof controls the accumulated error of all consistent sign choices on every closed walk.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/025-planar-fitting/paper.pdf) · [Lean](lean/AutonomousMath/PlaneFit/) · [Checks](computational/025-planar-fitting/) · [日本語](research_notes/025-planar-fitting/) · [Citation](preprints/025-planar-fitting/CITATION.cff)

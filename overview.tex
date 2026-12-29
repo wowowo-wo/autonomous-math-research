@@ -186,8 +186,19 @@ that satisfy this condition. Their weighted total price is at
 most 20,289 times the original total. With a larger constant
 one order controls the price at every vertex.
 
+\section*{025 \quad Fitting a table of distances in the plane}
+Suppose we have a distance reading for each pair of labels.
+How closely can distances between points in the plane match all
+the readings at once? A deterministic polynomial-time algorithm
+achieves a constant times the least possible maximum error for
+rational data. It estimates one coordinate from a longest pair.
+Comparisons on four labels then constrain signs of differences
+in the other coordinate. A bound on the sum of the signed
+differences along every closed walk lets us use any consistent
+choice of signs.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--024. Lean 4.36.0 checked the formal statements of 001--002 and 006--024.
+OpenAI Codex researched and wrote papers 006--015 and 017--025. Lean 4.36.0 checked the formal statements of 001--002 and 006--025.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}

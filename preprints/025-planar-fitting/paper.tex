@@ -1,0 +1,699 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Fitting Planar Distances with Bounded Additive Error}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\numberwithin{equation}{section}
+\title{Fitting Planar Distances with\\Bounded Additive Error}
+\author{Ryo Fukano}
+\date{Research note 025 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a complete table of noisy distances, how closely can one
+fit the entries by distances between points in the Euclidean plane?
+We give a deterministic polynomial-time algorithm for rational input
+whose maximum absolute error is at most a constant times the minimum
+possible error. The algorithm needs neither an error bound nor any
+information about the geometry of an optimal configuration. After
+projecting onto a longest measured pair, we compare vertical increments
+using four residuals of squared distances at a time. Many relative signs
+may remain undetermined. We prove that every consistent choice admits
+a simultaneous fit by bounding the sum of the signed increments along
+each closed walk.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose that we have a distance reading for every pair of labels and
+want to place the labels in the plane. We measure the quality of a
+placement by the largest absolute discrepancy in any reading.
+B\u{a}doiu, Demaine, Hajiaghayi and Indyk~\cite[\S8]{BDHI} asked
+whether one can approximately minimize this additive distortion in
+polynomial time from the distances alone.
+
+Let $D=(D_{ij})_{i,j\in V}$ be a symmetric nonnegative table with
+zero diagonal on a finite nonempty set $V$. For $p\colon V\to\R^2$ put
+\[
+  \err_D(p)=\max_{i,j\in V}\bigl|\|p_i-p_j\|_2-D_{ij}\bigr|,
+  \qquad \OPT(D)=\min_{p\colon V\to\R^2}\err_D(p).
+\]
+Coincident points are allowed. The minimum exists. Indeed, if
+$M=\max_{i,j}D_{ij}$, placing all points at the origin gives error
+$M$. Fix one point at the origin. In any placement of error at most
+$M$, every point then lies in the closed disk of radius $2M$.
+We may therefore minimize over a compact set.
+
+We answer the question for complete rational input, including tables
+that violate the triangle inequality.
+
+\begin{theorem}\label{thm:main}
+Given $D$ with rational entries, a deterministic algorithm computes
+a placement $p\colon V\to\R^2$ with
+\[
+                  \err_D(p)\le 2\cdot 10^{28}\,\OPT(D)
+\]
+in time polynomial in the binary input length. For $\OPT(D)>0$ the
+coordinates are rational. An exact placement when $\OPT(D)=0$
+requires at most one square root shared by all the coordinates.
+\end{theorem}
+
+\paragraph{Why relative signs matter.}
+Consider two reference points $(-L,0)$ and $(L,0)$ with $L>1$.
+A label at $(0,\sqrt L)$ is at distance $\sqrt{L^2+L}$ from either
+reference point, within $1/2$ of the distance from the origin.
+Now put two labels at $(0,\pm\sqrt L)$, choosing each sign
+independently. Their readings to the reference points are unchanged
+by the choices, yet their mutual distance can be zero or $2\sqrt L$. Thus even with a good estimate of each
+horizontal coordinate, treating the vertical coordinates independently
+can lead to an unbounded error at unit tolerance.
+
+We estimate the horizontal coordinates from the distances to a
+pair of labels with a largest reading. Subtracting the squared horizontal separation
+from each squared reading gives an estimate of a squared vertical
+increment. An alternating sum over four labels then estimates twice
+the product of two vertical increments. If the estimate is large
+compared with its uncertainty, we learn whether the increments have
+the same sign.
+
+Consider the graph whose vertices are the increments to which
+we assign signs and whose edges are these comparisons.
+We can reverse the signs in each connected component independently.
+After such reversals, the signed increments need no longer sum to
+zero on a cycle. Our main estimate bounds the discrepancy on every
+closed walk by a sum of local tolerances. In the proof we divide the
+walk into subwalks and compare the signs at their largest vertical
+ranges. The bound is independent of the number of subdivisions.
+Consequently, for \emph{every} choice consistent with the comparisons,
+we can find heights by solving a system of difference constraints.
+
+\paragraph{Related work.}
+B\u{a}doiu et al.\ estimate one coordinate using a diameter pair
+\cite[\S3, Lemmas 5 and 6 in the authors' manuscript]{BDHI}.
+Their algorithm queries an oracle for extrema in vertical strips
+of a promised optimal embedding. Guessing the answers gives a
+constant-factor approximation in time
+$2^{O(\log n\,\log^2\Delta)}$ for $n$ labels and
+$\Delta=M/\OPT(D)$ when the optimum is positive, with logarithms
+bounded below by one.
+Their Theorem~4 gives a polynomial-time approximation when
+orientations of all triples containing one fixed label are supplied
+and satisfy a robustness promise at the scale of the error.
+The proof uses propagation of edge orientations and linear
+constraints on the heights~\cite[\S4, Lemma 11]{BDHI}. Their Theorem~5 gives error
+$O(\varepsilon)$ with high probability for independent uniform points
+in the unit square with adversarial perturbations of the distances
+by at most $\varepsilon=\omega(n^{-1/2})$.
+Theorem~\ref{thm:main} uses neither an oracle nor a distributional
+assumption, and compares the error with the optimum for the observed
+table.
+
+Sidiropoulos and Wang~\cite[\S4.2 and Appendix C of the full version]{SW}
+study embeddings after deleting outliers. With zero outliers, their algorithm fits
+a metric of diameter $M$ in fixed Euclidean dimension with error
+$O(\sqrt{\eta}\,M)$ given a promise that error $\eta M$ is possible.
+The ratio of this bound to $\eta M$ grows as $\eta$ tends to zero.
+Local choices of reflection also occur in Majhi's approximation of
+planar Gromov--Hausdorff distance~\cite[\S\S3--5]{Majhi}.
+There the input consists of two planar point sets, and one seeks a
+correspondence between them. Majhi uses a diameter pair and chooses
+reflections in windows by 2-SAT. Here the labels are fixed and the
+entire planar configuration is unknown.
+
+\paragraph{Organization.}
+Section~\ref{sec:trial} describes the algorithm for a given tolerance
+and proves the error bound for any output. In
+Section~\ref{sec:walk} we bound the discrepancy on closed walks.
+Section~\ref{sec:exist} applies the bound to prove that a trial
+succeeds whenever its tolerance is attainable. In
+Section~\ref{sec:exact} we recognize exact instances and obtain a
+positive lower bound for the remaining ones. This gives a polynomial
+number of trials.
+
+\paragraph{Conventions and notation.}
+Write $n=|V|$. An edge $ij$ is an ordered pair of labels, possibly
+equal. We use the same subscript $ij$ or $e$ for quantities attached
+to $e=ij$. Walks may repeat edges, and sums over walks count all
+occurrences. We fix an ordering of the labels to resolve ties.
+
+\section{A trial at a prescribed tolerance}\label{sec:trial}
+
+For a positive tolerance $\varepsilon$ we divide all readings by
+$\varepsilon$, run the trial below and multiply any resulting
+coordinates by $\varepsilon$. In this section and the next two,
+$D$ denotes the scaled table. We want the trial to succeed whenever
+$\OPT(D)\le 1$. We also require a bound on the error of any output,
+since the algorithm may succeed at a smaller tolerance than the optimum.
+
+Choose $u,v$ with $M=D_{uv}=\max_{i,j}D_{ij}$. If $M\le 10$,
+the trial returns the all-zero placement. Otherwise put
+\begin{equation}\label{eq:projection}
+ X_i=\frac{D_{ui}^2+M^2-D_{vi}^2}{2M},\qquad
+ Q_{ij}=D_{ij}^2-(X_i-X_j)^2,\qquad r_{ij}=D_{ij}+3 .
+\end{equation}
+The value $r_{ii}=3$ allows us to use the same error bounds even
+when some of the labels in a comparison coincide.
+
+\begin{lemma}\label{lem:proj}
+Suppose $M>10$ and $\OPT(D)\le 1$. Then
+$r_{ik}\le r_{ij}+r_{jk}$ for all $i,j,k$, and there are real
+heights $h_i$ such that, writing $a_{ij}=h_j-h_i$,
+\begin{equation}\label{eq:qerr}
+                    |Q_{ij}-a_{ij}^2|\le 100r_{ij}
+                    \qquad(i,j\in V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a placement of error at most one with distances $d_{ij}$.
+Then $D_{ik}\le D_{ij}+D_{jk}+3$. Since $d=d_{uv}\ge M-1$,
+we may put $u$ at the origin and $v$ at $(d,0)$. Write the
+coordinates as $(x_i,h_i)$. We have
+\[
+ 2d(x_i-x_j)=(d_{ui}^2-d_{vi}^2)-(d_{uj}^2-d_{vj}^2).
+\]
+Each squared reading differs from the corresponding squared distance
+by at most $2D_{ij}+1$. Since $|x_i-x_j|\le M+1$, comparison with
+\eqref{eq:projection} gives
+\[
+ |(X_i-X_j)-(x_i-x_j)|\le
+ \frac{4(2M+1)+2(M+1)}{2M}\le 6 .
+\]
+Using $|x_i-x_j|\le D_{ij}+1$ now gives
+\[
+ |Q_{ij}-a_{ij}^2|
+ \le 2D_{ij}+1+6\bigl(6+2(D_{ij}+1)\bigr)\le 100r_{ij}.
+ \qedhere
+\]
+\end{proof}
+
+For any input, $Q_{ij}\le r_{ij}^2$. We reject the trial if
+$Q_{ij}<-100r_{ij}$ for some pair. For the remaining tables we
+use the following comparisons and intervals.
+
+\begin{construction}\label{con:trial}
+Call $e$ active if $Q_e>200r_e$. Set $s_e=0$ on inactive edges.
+On active edges choose $s_e\in\{-1,1\}$ with $s_{ji}=-s_{ij}$.
+For every pair of active edges $e=ij$, $f=kl$ put
+\[
+ P_{ef}=Q_{il}+Q_{jk}-Q_{ik}-Q_{jl},\qquad
+ R_{ef}=\max\{r_{il},r_{jk},r_{ik},r_{jl}\}.
+\]
+We impose the additional requirements
+\begin{equation}\label{eq:signs}
+ P_{ef}>400R_{ef}\ \Longrightarrow\ s_e=s_f,\qquad
+ P_{ef}<-400R_{ef}\ \Longrightarrow\ s_e=-s_f .
+\end{equation}
+Each relation prescribes the product of two signs. We form a graph
+on the active edges with these relations, including reversals.
+Starting with sign $1$ at one vertex of each component, we propagate
+signs along a spanning tree and check all relations. A conflict
+implies infeasibility since changing the initial sign reverses the
+whole component. In that case we reject the trial.
+
+For the chosen signs let
+\[
+ t_e=\left\lceil\sqrt{\max\{Q_e,0\}}\right\rceil,\qquad
+ u_e=\left\lceil\sqrt{r_e}\right\rceil,\qquad
+ w_e=10^{12}\frac{r_e}{u_e+t_e}.
+\]
+We seek heights $Y_i$ satisfying
+\begin{equation}\label{eq:bands}
+               |Y_j-Y_i-s_{ij}t_{ij}|\le w_{ij}
+                  \qquad(i,j\in V).
+\end{equation}
+If infeasible, we reject the trial. Otherwise we return $(X_i,Y_i)$.
+\end{construction}
+
+Before proving feasibility, we check the accuracy of the resulting
+placement. The width in \eqref{eq:bands} is of order $r_e/t_e$
+when $t_e\ge\sqrt{r_e}$ and of order $\sqrt{r_e}$ otherwise.
+In both cases squaring the increment introduces only $O(r_e)$ error.
+
+\begin{lemma}\label{lem:sound}
+Every placement returned by the trial has error at most $10^{28}$.
+\end{lemma}
+\begin{proof}
+Suppose $M>10$. Fix an edge, omit subscripts and write
+$z=st$, $b=Y_j-Y_i-z$. On active edges
+$|z^2-Q|\le 2\sqrt Q+1\le 3r$, and on inactive edges
+$|z^2-Q|=|Q|\le 200r$. By \eqref{eq:bands},
+\[
+ |bz|\le 10^{12}r,\qquad |b|\le 10^{12}\sqrt r.
+\]
+For the output distance $d'$, we obtain
+\[
+ |(d')^2-D^2|=|(z+b)^2-Q|
+ \le (200+2\cdot10^{12}+10^{24})r\le 10^{26}(D+3).
+\]
+If $d'+D\ge 1$, division by $d'+D$ gives $|d'-D|\le 4\cdot10^{26}$.
+Otherwise the error is less than one. For $M\le 10$ the error is at
+most ten.
+\end{proof}
+
+\section{A bound on signed sums along closed walks}\label{sec:walk}
+
+Suppose that \eqref{eq:qerr} holds. For $e=ij$ and $f=kl$ the
+identity
+\[
+ a_{il}^2+a_{jk}^2-a_{ik}^2-a_{jl}^2=2a_ea_f
+\]
+gives $|P_{ef}-2a_ea_f|\le 400R_{ef}$. In particular $a_e\ne 0$
+on active edges and the true signs $\sgn(a_e)$ satisfy
+\eqref{eq:signs}. For an arbitrary solution of the sign constraints
+put $\tau_e=s_e\sgn(a_e)$, with $\sgn(0)=0$. Thus
+$\tau_e a_e=s_e|a_e|$. If $a_e^2>10^4 r_e$ and
+$a_f^2>10^4 r_f$, both edges are active. If also
+$|a_ea_f|>400R_{ef}$, we have $|P_{ef}|>400R_{ef}$ with the
+sign of $a_ea_f$. By \eqref{eq:signs}, $\tau_e=\tau_f$.
+
+We prove a walk estimate under a slightly weaker bound on the
+product. The factors $\tau_e$ may vary along the walk. The quantity
+\[
+                    d_e^*=\frac{r_e}{|a_e|+\sqrt{r_e}}
+\]
+measures the change in the magnitude of an increment allowed by an
+error of order $r_e$ in its square.
+
+\begin{lemma}\label{lem:walk}
+Let $r$ be positive and symmetric with $r_{ik}\le r_{ij}+r_{jk}$
+and $r_{ii}\le r_{jk}$ for all labels. Let $a_{ij}=h_j-h_i$ for
+real heights $h_i$ and let $|\tau_e|\le 1$. Suppose that whenever
+$R$ bounds all six pair values of $r$ on the endpoints of
+$e=ij$ and $f=kl$, we have
+\begin{equation}\label{eq:change}
+ \left.
+ \begin{gathered}
+ |a_e|>100\sqrt{r_e},\quad |a_f|>100\sqrt{r_f},\\
+ \tau_e\ne\tau_f
+ \end{gathered}\right\}
+ \quad\Longrightarrow\quad |a_ea_f|\le 1600R .
+\end{equation}
+Then every closed walk $W$ satisfies
+\begin{equation}\label{eq:closed}
+        \left|\sum_{e\in W}\tau_e a_e\right|
+                    \le 10^9\sum_{e\in W}d_e^* .
+\end{equation}
+\end{lemma}
+
+We will compare the sum on an open walk to a single multiple of
+the height difference between its endpoints. For a walk $W$ from
+$x$ to $y$, write
+\[
+ \begin{aligned}
+ L_W&=\sum_{e\in W}r_e,& S_W&=\sum_{e\in W}\tau_e a_e,\\
+ A_W&=h_y-h_x,& H_W&=\max_{i,j\in W}|h_j-h_i|,
+ \end{aligned}
+\]
+where the maximum is over visited vertices. For a nonempty walk
+all $r_{ij}$ between visited vertices are at most $L_W$, by the
+triangle inequality along a subwalk and the diagonal hypothesis.
+Choose any pair $p_W$ attaining $H_W$. Set
+\begin{equation}\label{eq:range}
+ (\sigma_W,E_W,F_W)=
+ \begin{cases}
+ (0,100\sqrt{L_W},0),&H_W\le 100\sqrt{L_W},\\
+ (\tau_{p_W},0,3200L_W/H_W),&H_W>100\sqrt{L_W}.
+ \end{cases}
+\end{equation}
+The first case in \eqref{eq:range} includes the empty walk at a
+single vertex.
+The term $E_W$ bounds the entire range in the first case. The term
+$F_W$ bounds the error from a change of sign in the second case,
+as we now show.
+
+\begin{lemma}\label{lem:switch}
+Under the hypotheses of Lemma~\ref{lem:walk}, for a subwalk $U$
+of $W$ we have
+\[
+ |(\sigma_U-\sigma_W)A_U|\le E_U+E_W+F_W.
+\]
+If $L_U\ge L_W/4$, the bound holds with $F_W$ omitted.
+\end{lemma}
+\begin{proof}
+If $H_U\le100\sqrt{L_U}$, then $\sigma_U=0$ and $|A_U|\le E_U$.
+If $H_W\le100\sqrt{L_W}$, then $\sigma_W=0$ and $|A_U|\le E_W$.
+In the remaining case, suppose $\sigma_U\ne\sigma_W$. The two
+maximizing pairs satisfy the strict inequalities of
+\eqref{eq:change} since $r_{p_U}\le L_U$ and $r_{p_W}\le L_W$.
+With $R=L_W$ we get
+\[
+        H_WH_U\le 1600L_W,\qquad
+        |(\sigma_U-\sigma_W)A_U|\le 2H_U\le F_W .
+\]
+If $L_U\ge L_W/4$, then
+$H_WH_U>10^4\sqrt{L_WL_U}\ge5000L_W$, a contradiction.
+\end{proof}
+
+If we repeatedly subdivide a walk, a bound proportional to
+$\sum d_e^*$ at each stage would depend on the number of stages.
+We instead reserve part of each edge's allowance for use at larger
+scales. For $t>0$ put
+\begin{equation}\label{eq:credit}
+ C_e(t)=10^9 d_e^* -10^8\frac{r_e}{|a_e|+100t},
+ \qquad C_W(t)=\sum_{e\in W} C_e(t).
+\end{equation}
+For $t\ge\sqrt{r_e}$, we obtain from \eqref{eq:credit} that
+\begin{equation}\label{eq:cap}
+           9\cdot10^8d_e^*\le C_e(t)\le 10^9d_e^*.
+\end{equation}
+The function $C_e$ is increasing. We need the following quantitative
+bound on the increase. If $W$ is nonempty, $s=\sqrt{L_W}$ and
+$t\ge 11s/10$, then
+\begin{equation}\label{eq:gain}
+                      C_W(s)+3E_W\le C_W(t).
+\end{equation}
+Indeed, we need only consider $H_W\le100s$. In that case
+$|a_e|\le100s$ for every edge of $W$, so
+\[
+ C_e(t)-C_e(s)\ge
+ \frac{10^9 r_e s}{(|a_e|+100s)(|a_e|+110s)}
+ \ge 500\,\frac{r_e}{s}.
+\]
+Summing gives at least $500s\ge 3E_W$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:walk}]
+We prove by induction on the number of edges that for every walk
+$W$, every choice of $p_W$ and every positive
+$t\ge (11/10)\sqrt{L_W}$,
+\begin{equation}\label{eq:ind}
+                 |S_W-\sigma_W A_W|+E_W\le C_W(t).
+\end{equation}
+This is immediate for the empty walk. For a nonempty walk write
+$L=L_W$ and $s=\sqrt L$. For any shorter subwalk $U$ of weight
+$L_U\le 3L/4$, we have $(11/10)\sqrt{L_U}\le s$. By induction
+at $s$ and Lemma~\ref{lem:switch},
+\begin{equation}\label{eq:shift}
+ \begin{aligned}
+ |S_U-\sigma_W A_U|
+ &\le |S_U-\sigma_U A_U|+|(\sigma_U-\sigma_W)A_U|\\
+ &\le C_U(s)+E_W+F_W .
+ \end{aligned}
+\end{equation}
+Here $F_W$ can be omitted if $L_U\ge L/4$. The term $E_U$ on
+the left in \eqref{eq:ind} accounts for the change to $\sigma_W$
+when the range of $U$ is small.
+
+Take the shortest prefix of weight at least $L/4$. If its weight
+is at most $3L/4$, we use the prefix and the complementary suffix.
+Otherwise the final edge of the prefix has weight greater than $L/2$.
+
+\medskip
+\noindent\textbf{Case 1. Both parts have weight at least $L/4$.}
+Write $W=UZ$. Applying \eqref{eq:shift} to $U,Z$ without $F_W$
+and using $A_W=A_U+A_Z$, we get
+\[
+ |S_W-\sigma_W A_W|+E_W\le C_W(s)+3E_W\le C_W(t)
+\]
+by \eqref{eq:gain}.
+
+\medskip
+\noindent\textbf{Case 2. An edge $e$ has weight at least $L/2$.}
+Write $W=UeZ$ with either subwalk possibly empty. Both subwalks
+have weight at most $L/2$. We will use $C_e(s)$ to cover the two
+terms $F_W$ in \eqref{eq:shift} and the error on $e$ itself.
+
+First,
+\begin{equation}\label{eq:heavy}
+             E_W\le20200d_e^*,\qquad F_W\le12800d_e^* .
+\end{equation}
+When $H_W\le100s$, the denominator of $d_e^*$ is at most $101s$
+and $r_e\ge s^2/2$. When $H_W>100s$, the denominator is at most
+$2H_W$, so $d_e^*\ge L/(4H_W)$. These give \eqref{eq:heavy}.
+
+For the edge $e$ we claim
+\begin{equation}\label{eq:middle}
+       |(\tau_e-\sigma_W)a_e|\le 2E_W+F_W+20200d_e^*.
+\end{equation}
+If $H_W\le100s$, then $2|a_e|\le2E_W$. If
+$|a_e|\le100\sqrt{r_e}$, then
+$2|a_e|(|a_e|+\sqrt{r_e})\le20200r_e$. In the remaining case
+with $\tau_e\ne\sigma_W$, \eqref{eq:change} gives
+$H_W|a_e|\le1600L$, so $2|a_e|\le F_W$.
+
+By \eqref{eq:shift} on the two subwalks and \eqref{eq:middle},
+\begin{align*}
+ |S_W-\sigma_W A_W|+E_W
+ &\le C_U(s)+C_Z(s)+5E_W+3F_W+20200d_e^*\\
+ &\le C_W(s)+3E_W\le C_W(t).
+\end{align*}
+Indeed, by \eqref{eq:heavy} and \eqref{eq:cap},
+$2E_W+3F_W+20200d_e^*\le99000d_e^*\le C_e(s)$.
+This completes the induction. For a closed walk $A_W=0$, so
+\eqref{eq:closed} follows from \eqref{eq:ind} and \eqref{eq:cap}.
+\end{proof}
+
+\section{Feasibility of the height constraints}\label{sec:exist}
+
+The bound in Lemma~\ref{lem:walk} depends on unknown heights.
+We now compare its right hand side with the widths computed in
+Construction~\ref{con:trial}. For this purpose the two rounded
+arrays may be any symmetric arrays satisfying
+\begin{equation}\label{eq:round}
+ \begin{aligned}
+ \sqrt{\max\{Q_e,0\}}&\le t_e\le \sqrt{\max\{Q_e,0\}}+1,\\
+ \sqrt{r_e}&\le u_e\le\sqrt{r_e}+1 .
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:budget}
+Suppose \eqref{eq:qerr} and \eqref{eq:round} hold. For any
+consistent signs and $\tau_e=s_e\sgn(a_e)$ we have
+\begin{equation}\label{eq:allowance}
+               |s_e t_e-\tau_e a_e|+10^9 d_e^*\le w_e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Omit the subscript $e$, and put $b=\sqrt r$, $B=u+t$.
+Since $|Q-a^2|\le100r$ and $b\ge 1$,
+\[
+ t\le |a|+11b,\qquad B\le13(|a|+b),\qquad
+                        B d^*\le 13 r .
+\]
+For an inactive edge $s=\tau=0$. On an active edge we have
+$t\ge b$, $B\le3t$, and
+\[
+ |t^2-a^2|\le 100r+2\sqrt Q+1\le103r
+\]
+since $Q\le r^2$. Hence
+$B|st-\tau a|=B\bigl|t-|a|\bigr|\le309r$ on active edges. Now
+$309+13\cdot10^9\le 10^{12}$, giving \eqref{eq:allowance}.
+\end{proof}
+
+The upper bounds on the differences in \eqref{eq:bands} are the arc
+lengths of a directed graph. The closed walk estimate ensures that
+these lengths give a feasible system.
+
+\begin{proposition}\label{prop:complete}
+If $\OPT(D)\le1$, the trial succeeds. In the case $M>10$, every
+consistent choice of signs and every symmetric rounding satisfying
+\eqref{eq:round} admit a solution of \eqref{eq:bands}.
+\end{proposition}
+\begin{proof}
+For $M\le10$ we return the all-zero placement. For $M>10$ use
+the heights of Lemma~\ref{lem:proj}. By \eqref{eq:qerr} no
+$Q_e$ is below $-100r_e$. As shown at the start of
+Section~\ref{sec:walk}, consistent signs exist and every such choice
+gives factors $\tau_e$ satisfying \eqref{eq:change}. The remaining
+hypotheses of Lemma~\ref{lem:walk} hold since $r$ is symmetric,
+$r_{ii}=3\le r_{jk}$ and Lemma~\ref{lem:proj} gives the triangle
+inequality.
+
+Put $f_{ij}=s_{ij}t_{ij}+w_{ij}$. By Lemmas~\ref{lem:budget}
+and~\ref{lem:walk}, every closed walk $W$ has
+\[
+        \sum_{e\in W} f_e
+        \ge \sum_{e\in W}\tau_e a_e+10^9\sum_{e\in W}d_e^*
+        \ge0 .
+\]
+From a fixed label, let $Y_i$ be the shortest distance to $i$
+in the complete directed graph with arc lengths $f$. Each minimum
+exists because deleting a closed subwalk cannot increase the length.
+Appending the edge $ij$ gives $Y_j-Y_i\le f_{ij}$. Applying this
+to $ji$ gives the lower bound in \eqref{eq:bands}, since $s$ is
+antisymmetric and $t,w$ are symmetric.
+\end{proof}
+
+For arbitrary rational input we use the ceilings in
+Construction~\ref{con:trial}. We compute the shortest distances or
+detect a negative cycle by the Bellman--Ford algorithm
+\cite[\S\S24.1 and 24.4]{CLRS}. A negative cycle certifies
+infeasibility, by summing the inequalities $Y_j-Y_i\le f_{ij}$
+around it. By Proposition~\ref{prop:complete}, in that case
+$\OPT(D)>1$ regardless of which signs we chose.
+
+\section{Exact recognition and the choice of tolerance}\label{sec:exact}
+
+We return to the original units. Multiplication by the product of
+the input denominators gives an integer table. For now denote this
+integer table by $D$ and its largest reading by $M=D_{uv}$. When
+$M=0$ the all-zero placement is exact. For $M\ge1$ we first test
+exact realizability. A failure will imply
+\begin{equation}\label{eq:gap}
+                   \OPT(D)\ge \frac{1}{10^{10}M^7}.
+\end{equation}
+This controls the number of doublings required to reach an
+attainable tolerance.
+
+Use $X,Q$ from \eqref{eq:projection}, now for any $M>0$.
+Clearing the projection denominator gives the integer table
+\begin{equation}\label{eq:clear}
+ \begin{aligned}
+ T_{ij}&=(2M)^2 Q_{ij}\\
+ &=(2M)^2D_{ij}^2-
+       \bigl((D_{ui}^2-D_{vi}^2)-(D_{uj}^2-D_{vj}^2)\bigr)^2.
+ \end{aligned}
+\end{equation}
+Both terms in the difference lie in $[0,4M^4]$, so
+$|T_{ij}|\le4M^4$. Exact planar realizability is equivalent to
+$T_{ij}=(z_i-z_j)^2$ for some real numbers $z_i$. Indeed, in
+an exact placement with $u$ at the origin and $v$ at $(M,0)$,
+the horizontal coordinates equal $X_i$ and the heights multiplied
+by $2M$ give $z_i$. Conversely $(X_i,z_i/(2M))$ realizes $D$.
+
+To recognize squared distances on the line, fix $o\in V$ and take
+$b$ maximizing $T_{oi}$ over $i$. Require $T_{oi}\ge0$ for all
+$i$. If $T_{ob}=0$, require $T$ to vanish identically. Otherwise
+require
+\begin{equation}\label{eq:test}
+       (T_{oi}-T_{ib}-T_{oj}+T_{jb})^2=4T_{ob}T_{ij}
+                           \qquad(i,j\in V).
+\end{equation}
+For squared differences, the expression inside the square equals
+$2(z_b-z_o)(z_i-z_j)$, and a zero maximum in row $o$ means that
+all $z_i$ coincide. Conversely, in the positive case
+\[
+                   z_i=\frac{T_{oi}-T_{ib}}{2\sqrt{T_{ob}}}
+\]
+has the required squared differences by \eqref{eq:test}. In the
+zero case we take every $z_i=0$.
+
+We also need to know that a sufficiently close approximation by
+squared differences passes this exact test. The polynomial identities
+have integer defects even when the approximating heights are real.
+
+\begin{lemma}\label{lem:integer}
+Let $T$ be an integer table with $|T_{ij}|\le B$ for $B\ge1$.
+Suppose there are real numbers $z_i$ such that
+\[
+      |T_{ij}-(z_i-z_j)^2|\le\delta
+       \quad(i,j\in V),\qquad 0\le\delta,\qquad 1000B\delta<1.
+\]
+Then the test with any $o$ and any maximizing $b$ succeeds.
+\end{lemma}
+\begin{proof}
+Since $\delta<1$, all entries are nonnegative. If $T_{ob}=0$,
+then $|z_i-z_o|\le\sqrt{\delta}$ for all $i$, whence
+$0\le T_{ij}\le 5\delta<1$ and all entries vanish.
+
+Suppose $T_{ob}>0$. Replacing the entries by $(z_i-z_j)^2$
+changes the four-term sum in \eqref{eq:test} by at most $4\delta$.
+The original sum has magnitude at most $4B$ and the new one at
+most $8B$. Its square therefore changes by at most $48B\delta$.
+The product $T_{ob}T_{ij}$ changes by at most
+$2B\delta+\delta^2\le3B\delta$. Since the substituted quantities
+satisfy \eqref{eq:test}, the difference between its two sides is an
+integer of magnitude at most $60B\delta<1$. Hence it is zero.
+\end{proof}
+
+We apply the lemma to the heights obtained by projection. The
+factor $(2M)^2$ in \eqref{eq:clear} multiplies the error in the
+squared vertical differences by the same factor.
+
+\begin{proof}[Proof of \eqref{eq:gap} after a failed test]
+If \eqref{eq:gap} fails, choose $\varepsilon>0$ with
+$\OPT(D)\le\varepsilon<1/(10^{10}M^7)$. In particular
+$M>10\varepsilon$. Apply Lemma~\ref{lem:proj} to $D/\varepsilon$.
+The horizontal coordinates scale by $1/\varepsilon$, so the
+residuals scale by $1/\varepsilon^2$. In the integer table's units
+there are heights $h_i$ with
+\[
+     |Q_{ij}-(h_i-h_j)^2|
+              \le100\varepsilon(D_{ij}+3\varepsilon).
+\]
+Consequently $z_i=2M h_i$ satisfy
+\[
+    |T_{ij}-(z_i-z_j)^2|\le 1600M^3\varepsilon .
+\]
+Take $B=4M^4$ and $\delta=1600M^3\varepsilon$.
+Then $1000B\delta=6400000M^7\varepsilon<1$, contradicting
+Lemma~\ref{lem:integer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We work with the integer table, dividing the final coordinates by
+the common denominator. If the test succeeds we use the exact
+placement constructed above. Otherwise let $\beta=1/(10^{10}M^7)$.
+Run the trials in order at
+\[
+                      \varepsilon_k=2^k\beta,\qquad k=0,1,2,\ldots,
+\]
+stopping at the first success. By \eqref{eq:gap} and the all-zero
+placement, $\beta\le\OPT(D)\le M$. The first tolerance at least
+$\OPT(D)$ is at most $2\OPT(D)$, and its trial succeeds by
+Proposition~\ref{prop:complete}. An earlier success is equally
+suitable. By Lemma~\ref{lem:sound} the error in the integer units
+is at most $10^{28}\varepsilon_k\le2\cdot10^{28}\OPT(D)$ at the
+stopping index. This argument requires no monotonicity of the
+trial outcome. Restoring the original units scales the error and the
+optimum by the same factor.
+
+The product of the denominators has bit length at most the sum
+of their bit lengths. Thus the integer readings, $M$, and the
+entries in \eqref{eq:clear} have polynomial bit length. There are
+at most $1+\lceil\log_2(10^{10}M^8)\rceil$ trials when the exact
+test fails. In each trial the tolerance, scaled readings, projections and residuals have
+polynomial bit length. The ceiling of the square root of a
+nonnegative rational $p/q$ is the least nonnegative integer $m$
+with $qm^2\ge p$, found by binary search.
+
+The comparison graph has at most $n^2$ vertices and $O(n^4)$
+relations, each computed by a bounded number of rational operations.
+The $n^2$ arc lengths for Bellman--Ford are rational. We may clear
+their denominators by another product of polynomial bit length
+and use integer arithmetic. With successive rounds computing minima
+over walks of at most $k$ arcs, $k\le n$, every finite value is a
+sum of at most $n$ such integers. The computation and the rescaling
+of the output therefore take polynomial time. Only the exact branch
+may require a symbolic square root, namely $\sqrt{T_{ob}}$.
+\end{proof}
+
+\section*{Formalization and verification}
+
+The Lean formalization uses real coordinates and tables.
+The theorem \texttt{Control.closed} proves Lemma~\ref{lem:walk}.
+The theorems \texttt{test\_choices} and \texttt{Trial.sound}
+give feasibility for arbitrary consistent signs and symmetric
+roundings, and the error guarantee for an accepted trial.
+The exact test and the lower bound \eqref{eq:gap} are formalized
+in \texttt{integer\_test\_iff} and \texttt{failed\_test\_lower}.
+For rational input, \texttt{rational\_fitting} proves existence
+of an output satisfying the formal specification and compares
+every such output with every real placement. In the doubling
+branch a successful trial qualifies if, at each earlier tolerance,
+the preliminary checks failed or some admissible choice of signs
+and symmetric rounding gave infeasible height constraints. Actual
+failures of the algorithm satisfy this condition. The coordinate encoding, graph
+implementations and binary running time have written proofs.
+
+OpenAI Codex developed the arguments, wrote the manuscript and
+implemented the Lean proofs and finite checks under the author's
+direction. This preprint has not been peer reviewed. No human has
+verified the results or their correspondence with the formal
+statements. The literature search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

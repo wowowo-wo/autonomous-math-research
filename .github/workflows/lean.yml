@@ -34,6 +34,7 @@ jobs:
           - {result: "022", version: "4.36.0", flag: "--lean", mathlib: TripleReports}
           - {result: "023", version: "4.36.0", flag: "--lean", mathlib: HubLabels}
           - {result: "024", version: "4.36.0", flag: "--lean", mathlib: Hierarchy}
+          - {result: "025", version: "4.36.0", flag: "--lean", mathlib: PlaneFit}
     steps:
       - uses: actions/checkout@v4
         with:

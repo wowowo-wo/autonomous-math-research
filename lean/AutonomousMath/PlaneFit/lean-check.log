@@ -1,0 +1,129 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PlaneFit.doubling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.output_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.integer_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.fee_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.credit_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.credit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.credit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.credit_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.total_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.credit_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Control.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Control.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.dyadic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Test.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.test_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.required_of_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Mandatory.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Trial.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Required.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.trial_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cleared_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cleared_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cleared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.projection_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cleared_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cleared_to_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.line_test_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.integer_gap_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.integer_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.failed_test_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.integer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cdist_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Table.scale_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Table.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Table.scale_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.scale_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Table.residual_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Table.residual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Table.fits_of_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Table.div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cdist_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.fits_div_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.fits_unit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Fits.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.heavy_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.heavy_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.central_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.bands_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Bands.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.line_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.integer_line_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.integer_line_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.fine_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.sign_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.peak_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Control.dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.extra_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.sign_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.big_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Peak.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.potentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.precision_residual_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.precision_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.precision_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.precision_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cdist_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.sq_cdist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Competitive.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.rational_fitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.zero_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.selection_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Selected.competitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.exact_competitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Signs.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Signs.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Signs.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Signs.abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.cross_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.signs_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Signs.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.verts_nil' does not depend on any axioms
+'PlaneFit.verts_cons' does not depend on any axioms
+'PlaneFit.Goes.end_mem' does not depend on any axioms
+'PlaneFit.verts_append' depends on axioms: [propext]
+'PlaneFit.Goes.edge_mem' depends on axioms: [propext]
+'PlaneFit.Goes.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.verts_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.total_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.total_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.total_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.Goes.append' does not depend on any axioms
+'PlaneFit.Goes.split' does not depend on any axioms
+'PlaneFit.total_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlaneFit.total_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed PlaneFit.Algorithm
+Replayed PlaneFit.Credit
+Replayed PlaneFit.Cycle
+Replayed PlaneFit.Denominator
+Replayed PlaneFit.Fit
+Replayed PlaneFit.Gap
+Replayed PlaneFit.Geometry
+Replayed PlaneFit.Heavy
+Replayed PlaneFit.Heights
+Replayed PlaneFit.LineTest
+Replayed PlaneFit.Main
+Replayed PlaneFit.Match
+Replayed PlaneFit.Mid
+Replayed PlaneFit.Parts
+Replayed PlaneFit.Peak
+Replayed PlaneFit.Potentials
+Replayed PlaneFit.Precision
+Replayed PlaneFit.Projection
+Replayed PlaneFit.Rational
+Replayed PlaneFit.Select
+Replayed PlaneFit.Signs
+Replayed PlaneFit.Span
+Replayed PlaneFit.Trail
+23 modules with kernel replay, 104 axiom reports PASS
