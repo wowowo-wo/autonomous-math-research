@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–032. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–033. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -20,7 +20,7 @@ The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006,
 
 Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.
 
-## Preprints 017–032
+## Preprints 017–033
 
 Ryo Fukano directed the research. OpenAI Codex developed the mathematical arguments, wrote the papers, formalized the results and implemented the checks. The papers identify related work, including prior results on coloring and fitting ranks. No independent human assessment of the proofs, correspondence, novelty or priority is recorded.
 
@@ -40,5 +40,6 @@ Ryo Fukano directed the research. OpenAI Codex developed the mathematical argume
 * [030](lean/AutonomousMath/MeanTree/) Codex developed the proofs, manuscript and computations. Lean verifies the finite estimates for similarities and distances and the finite lower bounds. The passage to a measurable space, the realization by weighted graphs and the running time are proved in the paper.
 * [031](lean/AutonomousMath/LevelTrees/) Codex developed the proofs, manuscript and computations. Lean covers the finite bounds, the asymptotic order of the parameter and the deterministic effect of relative errors in tree weights. The randomized estimator, its success probability and running time are treated in the paper.
 * [032](lean/AutonomousMath/CompletionSets/) Codex developed the proofs, manuscript and computations. Lean covers the results for metrics, including the weight criterion, sharp observation bounds and minimax estimates. The extension to pseudometric completion families and the algorithmic discussion are in the paper.
+* [033](lean/AutonomousMath/SumRank/) Codex developed the proofs, manuscript and computations. Lean proves the assignment bounds, the error formulas and the permutation tests for the geometric results. The rank criteria of Jørgensen and Lang and their geometric applications are used in the paper.
 
 The logs record a clean build, standard-axiom audits of selected declarations and kernel replay of each module. The independent finite checks do not certify the infinite families.

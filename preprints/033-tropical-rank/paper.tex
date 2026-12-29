@@ -1,0 +1,943 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Tropical Rank of Entrywise Sums and Injective Hulls of Metric Products}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\DeclareMathOperator{\trank}{trk}
+\DeclareMathOperator{\asrk}{asrk}
+\DeclareMathOperator{\cdim}{dim_{comb}}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\diam}{diam}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\prodS}{\times_1}
+\numberwithin{equation}{section}
+\title{Tropical Rank of Entrywise Sums and\\Injective Hulls of Metric Products}
+\author{Ryo Fukano}
+\date{Research note 033 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the tropical rank of the ordinary entrywise sum
+of two real matrices is bounded in terms of their tropical ranks.
+An exponential dependence is necessary even for a matrix with
+entries zero and minus one added to its transpose.
+If every exchange of two matched columns loses more than
+$B\ge0$, a sufficiently large matrix has a submatrix of
+prescribed order $r\ge2$ whose two best assignments differ in
+weight by more than $(1-\varepsilon)B$ for fixed
+$0<\varepsilon<1$.
+For unbounded metric spaces $X,Y$, the injective hull of
+their sum product $X\times_1 Y$ has finite asymptotic rank if
+and only if the same holds for both products with one factor
+replaced by the real line. This equivalence also
+holds for combinatorial dimension. Moreover, the infimal
+higher-rank hyperbolicity error for $X\times_1\mathbb R$,
+taken over all ranks, is additive in $X$ under sum products.
+\end{abstract}
+
+\section{Introduction}
+
+For a square real matrix $A$ the weight of an assignment of columns
+to rows is
+\[
+                    w_A(\pi)=\sum_i A_{i,\pi(i)},
+\]
+where $\pi$ is a permutation. The tropical rank $\trank A$ of a
+possibly rectangular matrix is the largest order of a square
+submatrix with a unique maximizing assignment. We use the maximum
+convention, so our $\trank A$ is the tropical rank of $-A$ in the
+minimum convention of Develin, Santos and Sturmfels
+\cite[Definition~1.3]{DSS}.
+
+Akian, Gaubert and Guterman \cite[Theorem~9.1(3)]{AGG} proved that
+the tropical rank of the entrywise maximum of two matrices is at
+most the sum of their tropical ranks. In an optimal assignment
+for the maximum, one can divide the matched positions according to
+which matrix supplies the entry. What happens for the ordinary
+sum, where both matrices contribute at every position?
+
+\begin{theorem}\label{th:sum}
+There is a function $F:\N^2\to\N$ such that for real matrices
+$A,B$ of the same size,
+\begin{equation}\label{eq:sum}
+   \trank A\le r,\quad\trank B\le s
+      \quad\Longrightarrow\quad
+   \trank(A+B)\le F(r,s).
+\end{equation}
+For each $m\ge1$ let $r_m=\lfloor (2+\sqrt2)m+1/2\rfloor$.
+There is a matrix $A$ of order $2^m$ with entries in
+$\{0,-1\}$ such that
+\[
+              \trank A\le r_m,\qquad
+              \trank(A+A^{\mathsf T})=2^m.
+\]
+\end{theorem}
+
+Here $A+B$ has entries $A_{ij}+B_{ij}$. This operation is also the Hadamard product over the max-plus
+semiring. Since transposition preserves tropical rank, the
+example gives $F(r_m,r_m)\ge 2^m$.
+There is a large gap between our upper bound in terms of
+Ramsey numbers and the exponential lower bound on $F(r,r)$.
+
+\paragraph{Products of metric spaces.}
+The distance matrix of a product with the sum metric is itself
+an entrywise sum. For metric spaces $X,Y$ let $X\prodS Y$ denote
+their product with distance
+\[
+  d\big((x,y),(x',y')\big)=d_X(x,x')+d_Y(y,y').
+\]
+Write $E(X)$ for the injective hull of $X$, also called its
+tight span. We recall the construction and ranks in
+Section~\ref{sec:geometry}.
+
+For the maximum metric on a product the asymptotic rank of the
+injective hull is bounded by the sum of the asymptotic ranks of
+the two hulls. The same holds for combinatorial dimension
+\cite[Proposition~2.4, Theorem~1.2 and Corollary~4.4]{JL}.
+For the sum metric we will see that even finiteness can fail
+when both individual hulls have finite rank. We use a different
+test on each factor.
+
+\begin{theorem}\label{th:product}
+Let $X,Y$ be unbounded metric spaces. Then
+\[
+ \asrk E(X\prodS Y)<\infty
+ \quad\Longleftrightarrow\quad
+ \begin{cases}
+  \asrk E(X\prodS\R)<\infty,\\
+  \asrk E(Y\prodS\R)<\infty.
+ \end{cases}
+\]
+The same equivalence holds for combinatorial dimension in place
+of asymptotic rank. In each case the rank on the left is bounded
+in terms of the two ranks on the right.
+\end{theorem}
+
+For example, let $X$ be unbounded and suppose
+$\asrk E(X\prodS X)<\infty$. Then the hulls of all finite
+powers of $X$ with the sum metric have finite asymptotic rank. We also give proper unbounded spaces $X_m$
+for which the combinatorial dimension of $E(X_m\prodS\R)$ is
+at most $2r_m+4$ while the asymptotic rank of $E(X_m\prodS X_m)$
+is at least $2^m$.
+
+\paragraph{Assignments and exchanges.}
+To see how we pass from matrices to products, consider two lists
+$a_1,\ldots,a_k$ and $b_1,\ldots,b_k$ in $X$. We will show, using
+J{\o}rgensen and Lang \cite[Theorem~1.2]{JL}, that
+$\asrk E(X\prodS\R)\le k-1$ precisely when there is a finite
+$C\ge0$ such that for all such lists some $\pi\ne\id$ satisfies
+\begin{equation}\label{eq:list}
+      \sum_i d(a_i,b_i)\le\sum_i d(a_i,b_{\pi(i)})+C.
+\end{equation}
+Here $k\ge2$ and $\pi$ may depend on the lists. Let $P(X)$ be
+the infimum of all such errors $C$ over all $k\ge2$, with the
+infimum of the empty set taken to be infinity. Equivalently,
+$P(X)$ is twice the infimum of the $\delta$ for which
+$X\prodS\R$ is $(n,\delta)$-hyperbolic in the sense of
+\cite[Definition~1.1]{JL} for some finite $n\ge1$.
+For arbitrary nonempty $X,Y$, including bounded spaces,
+we prove the exact identities
+\begin{equation}\label{eq:products}
+ \begin{aligned}
+ P(X\prodS Y)&=P(X)+P(Y),\\
+ P(X\times_\infty Y)&=\max\{P(X),P(Y)\},
+ \end{aligned}
+\end{equation}
+where $\times_\infty$ denotes the maximum metric. For instance,
+for countably many disjoint pairs at distance two with all
+other nonzero distances one, $P(X)=2$. In
+Example~\ref{ex:open} we also give proper unbounded spaces
+with any prescribed finite infimum and no admissible error
+at that infimum.
+
+The main point for the sum metric is that we can restrict
+$\pi$ in \eqref{eq:list} to transpositions without changing
+the infimum. We need a comparison of assignment weights that
+also preserves admissibility of zero error.
+
+For a square real matrix $A$ of order at least two, let $\gap(A)$
+be the difference between the two largest assignment weights,
+counting ties. Put
+\begin{equation}\label{eq:loss}
+           L_A(i,j)=A_{ii}+A_{jj}-A_{ij}-A_{ji}\quad(i\ne j).
+\end{equation}
+This is the loss from the diagonal on exchanging columns $i,j$.
+Positivity of all these losses need not imply a positive gap.
+For instance, in
+\[
+                  \begin{pmatrix}
+                    0&0&-1\\
+                   -1&0&0\\
+                    0&-1&0
+                  \end{pmatrix}
+\]
+each exchange loses one, but a three-cycle ties the diagonal.
+We show that in a sufficiently large matrix we can obtain
+a positive gap by choosing the rows and columns independently.
+
+\begin{theorem}\label{th:extract}
+For every $r\ge2$ and $0<\eta<1$ there exists $N(r,\eta)$ with
+the following property. If $B\ge0$ and $A$ is a square real
+matrix of order at least $N(r,\eta)$ with $L_A(i,j)>B$ for all
+$i\ne j$, some $r$ by $r$ submatrix $C$ of $A$ satisfies
+\[
+                         \gap(C)>(1-\eta)B.
+\]
+\end{theorem}
+
+For $B=0$ we can describe the hypothesis in terms of the
+deficiency graph of Cartwright and Chan
+\cite[Section~2, Proposition~1]{CC}. Apply their construction
+to the equations $A_{ij}+A_{kl}=A_{il}+A_{kj}$ defining
+arrays $(u_i+v_j)$. In the maximum convention two positions
+form an edge when together they give the unique winning
+assignment of a two-by-two submatrix. Thus the diagonal
+positions in Theorem~\ref{th:extract} form a clique.
+Cartwright and Chan use the chromatic number to bound below
+the number of arrays $(u_i+v_j)$ needed to express a matrix as
+their entrywise maximum. Here we use a clique to bound below
+the order of a submatrix with a unique maximizing assignment.
+
+\paragraph{Organization.}
+In Section~\ref{sec:extract} we prove Theorem~\ref{th:extract}
+by comparing rectangle and triangle sums on ordered sets of
+indices. Section~\ref{sec:sum} proves Theorem~\ref{th:sum},
+including the lower bound from tournaments.
+Section~\ref{sec:geometry} relates \eqref{eq:list} to the
+injective hull and proves Theorem~\ref{th:product} and
+\eqref{eq:products}.
+Section~\ref{sec:examples} gives examples of the dependence of
+the product rank on the two factors.
+
+\paragraph{Conventions and notation.}
+All matrices are finite and nonempty, with real entries.
+Rows and columns of a submatrix may be reordered. A submatrix
+on $r$ rows and $r$ columns has order $r$. We write
+$[r]=\{1,\ldots,r\}$ and let $\N$ denote the positive integers.
+Metric spaces are nonempty, and lists may have repetitions.
+Numbered citations to papers with a linked preprint refer to
+that version.
+
+\section{From exchange losses to assignment gaps}\label{sec:extract}
+
+One way to obtain a submatrix with a large gap is to find
+a rectangle on which exchanging any inverted pair gives a
+large gain. If we cannot find such a rectangle, we normalize
+the strictly upper triangular entries to be small. We can then
+compare assignments along short segments of each cycle.
+
+\begin{proof}[Proof of Theorem~\ref{th:extract}]
+We use three steps. We first choose an ordered set on which the same
+inequalities hold for all increasing triples and quadruples. We then treat
+large rectangle differences. In the remaining case the signs on
+triples determine which rows and columns to keep.
+
+\paragraph{Step 1. Homogeneous sets.}
+Put
+\[
+ \eps=\frac{\eta B}{2r+2},\qquad
+ h=\lfloor(2r+2)/\eta\rfloor+1,\qquad
+ M=2r+4+rh+r.
+\]
+Thus $h\eps\ge B$ and $B-(2r+2)\eps=(1-\eta)B$, also when
+$B=0$. For distinct indices define
+\begin{align*}
+ D(i,j,k,l)&=A_{ik}+A_{jl}-A_{il}-A_{jk},\\
+ T(i,j,k)&=A_{ij}+A_{jk}-A_{ik}-A_{jj}.
+\end{align*}
+In $T$ the two assignments compared use the rows $i,j$ and
+columns $j,k$. All of $D,T,L_A$ are unchanged by adding constants
+to individual rows and columns.
+
+First color an increasing triple $i<j<k$ according to whether
+$T(i,j,k)$ is nonnegative and whether $T(k,j,i)$ is nonnegative.
+On a homogeneous set we can choose the order or its reverse so
+that either $T$ is nonnegative on every increasing triple, or it
+is strictly negative on all increasing and all decreasing triples.
+
+In the chosen order color $i<j<k<l$ according as $D(i,j,k,l)$
+is below $-\eps$, in $[-\eps,\eps]$, or above $\eps$.
+Write $R_d(c,t)$ for the least number of indices needed
+to guarantee $t$ indices homogeneous for a $c$-coloring of
+increasing $d$-tuples. By the finite Ramsey theorem we may take
+\[
+                  N(r,\eta)=R_3\big(4,R_4(3,M)\big).
+\]
+Indeed, we first need $R_4(3,M)$ indices with the same
+color on all triples. In their chosen order we then
+obtain $M$ indices with the same color on all quadruples.
+Number the final indices $1,\ldots,M$ in this order.
+
+\paragraph{Step 2. Separated rows and columns.}
+Suppose $D>\eps$ throughout. Take as rows the $r$ indices
+$1,1+h,\ldots,1+(r-1)h$ and as columns the last $r$ indices.
+For two selected rows $i<j$ and two selected columns $k<l$,
+\[
+ D(i,j,k,l)=\sum_{a=i}^{j-1}D(a,a+1,k,l)
+            >(j-i)\eps\ge h\eps\ge B .
+\]
+Swapping the images of any inverted pair increases the weight by
+more than $B$. Hence the increasing assignment is the unique
+maximizer and beats every other assignment by more than $B$.
+For $D<-\eps$ the same conclusion holds after reversing the
+column order.
+This is the strict Monge comparison, with the sign convention of
+Gaubert and Niv \cite[Section~3]{GN}.
+
+\paragraph{Step 3. Nearly additive upper entries.}
+We are left with $|D|\le\eps$. Write $u=1$ and $v=M$.
+For interior indices $u<i,j<v$ put
+\[
+           H_{ij}=A_{ij}-A_{iv}-A_{uj}+A_{uv}.
+\]
+Then $|H_{ij}|\le\eps$ for $i<j$ by the bound on $D(u,i,j,v)$.
+On any submatrix the normalization changes all assignment weights
+by the same amount.
+
+\noindent\textbf{Case 1. $T$ is nonnegative on increasing triples.}
+Choose $2r$ interior indices
+\[
+                 x_1<y_1<x_2<y_2<\cdots<x_r<y_r.
+\]
+For $a<b<c<d$ we have the identity
+\begin{equation}\label{eq:interlace}
+ H_{ab}+H_{cd}-H_{ad}-H_{cb}
+           =L_A(b,c)+T(a,b,d)+T(b,c,d)>B.
+\end{equation}
+Consider the matrix $C=(H_{x_i y_j})_{i,j=1}^r$.
+On and above its diagonal each entry has absolute value at most
+$\eps$. For $i<j$, by \eqref{eq:interlace} at
+$(x_i,y_i,x_j,y_j)$,
+\[
+             C_{ji}<C_{ii}+C_{jj}-C_{ij}-B\le 3\eps-B .
+\]
+Every nondiagonal assignment uses an entry below the diagonal.
+All other entries are at most $\eps$, since $3\eps-B\le\eps$.
+Its weight is therefore less than $(r+2)\eps-B$, while the
+diagonal weighs at least $-r\eps$. The corresponding submatrix
+of $A$ has gap greater than $B-(2r+2)\eps=(1-\eta)B$.
+
+\noindent\textbf{Case 2. $T$ is negative on all increasing and
+all decreasing triples.}
+Take any $r$ interior indices in the chosen order and use
+the principal submatrix of $H$ on them. Choose a permutation
+$\pi$ of maximum weight among the nonidentity permutations.
+If $\pi(i)=j$ and $\pi(j)=k$ with $i<j<k$ or $i>j>k$, we
+could replace these two arrows by $i\to k$ and $j\to j$.
+The resulting permutation would still be nonidentity and
+would gain $-T(i,j,k)>0$. Thus along every nontrivial cycle
+descents and ascents alternate.
+
+Pair each descending arrow $i\to j$ with the next arrow
+$j\to k$, which is ascending. The total loss on their two rows is
+\[
+ H_{ii}+H_{jj}-H_{ij}-H_{jk}
+       =L_A(i,j)+H_{ji}-H_{jk}>B-2\eps,
+\]
+since $j<i$ and $j<k$. This includes the case $i=k$.
+Every moved row occurs in exactly one such pair, and there is
+at least one pair. Hence the diagonal beats the best nonidentity
+permutation by more than $B-2\eps\ge(1-\eta)B$.
+\end{proof}
+
+The coefficient one in the limit $\eta\downarrow0$ is optimal.
+For $b>B$ take a square matrix of arbitrary order with entries
+zero on and above the diagonal and $-b$ below it. Every diagonal exchange loses $b$. For any two rows
+the differences of their entries range over an interval of
+length $b$. Thus exchanging any two columns of a maximizing
+assignment in any square submatrix of order at least two loses
+at most $b$. Letting $b$ decrease to $B$ proves the assertion.
+
+\section{Rank bounds for entrywise sums}\label{sec:sum}
+
+A unique maximum for a sum of two matrices gives a strict exchange
+inequality on every pair of matched positions. The summand in
+which this inequality holds may vary from pair to pair. We first
+use Ramsey's theorem for pairs to choose one summand.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{th:sum}]
+Write $R(k,l)$ for the least number of vertices such that every
+red-blue coloring of all pairs contains a red clique of size $k$
+or a blue clique of size $l$. Set
+\[
+ k=N(r+1,1/2),\qquad l=N(s+1,1/2)
+\]
+as in Theorem~\ref{th:extract}. We may take $F(r,s)=R(k,l)-1$.
+
+Indeed, suppose that a submatrix of $A+B$ of order at least
+$R(k,l)$ has a unique maximizing assignment. Restrict both
+matrices to these rows and columns and reorder the columns so
+that the diagonal wins. For each $i\ne j$,
+\[
+                      L_A(i,j)+L_B(i,j)>0.
+\]
+Color the pair red if $L_A(i,j)>0$ and blue otherwise. On a red
+clique of size $k$, Theorem~\ref{th:extract} with threshold zero
+would give a submatrix of $A$ of order $r+1$ with a unique
+maximizer. On a blue clique of size $l$ we obtain the same
+contradiction in $B$ at order $s+1$.
+\end{proof}
+
+\subsection{A matrix and its transpose}
+
+We use a tournament, an orientation of the complete graph, to
+choose which of $A_{ij}$ and $A_{ji}$ is negative. A large
+submatrix with a unique optimal assignment will imply a pattern
+of prescribed orientations in a smaller submatrix.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:sum}]
+Let $n=2^m$. Orient each pair independently and uniformly and put
+\begin{equation}\label{eq:tournament}
+ A_{ij}=
+ \begin{cases}
+  -1 & i\to j,\\
+  0  & i=j\text{ or } j\to i .
+ \end{cases}
+\end{equation}
+The diagonal of $A+A^{\mathsf T}$ is zero and all other entries
+are $-1$, so the diagonal is its unique optimal assignment.
+
+Suppose a square submatrix of $A$ has a unique optimum.
+Order its columns so the diagonal is optimal. On its matched
+positions draw an arrow from position $i$ to position $j$ for
+each off-diagonal zero in row $i$ and column $j$ of the reordered
+matrix. A directed cycle would let us rematch these rows with
+total weight zero, at least their previous weight.
+Thus this directed graph is acyclic. Ordering the matched
+positions by successively removing sinks, we obtain $-1$ at
+every position strictly above the diagonal.
+
+Let $s=\lfloor\sqrt2\,m+1/2\rfloor$. Then $s(s+1)\ge2m^2$,
+since $(s+1/2)^2>2m^2$ and $s(s+1)$ is an integer.
+If a unique optimum exists at order greater than $r_m=2m+s$,
+one exists at order $k=2m+s+1$ by restricting to $k$ matched
+positions. In the resulting ordered matrix of size $k$, keep
+the first $t=m+s$ rows and the last $t$ columns. The number
+of positions in this corner strictly above the original diagonal is
+\[
+ \sum_{j=1}^{t}\min\{m+j,t\}
+  =m^2+2ms+\frac{s(s+1)}2\ge 2mt .
+\]
+Indeed the $j$th retained column has index $m+1+j$.
+
+Fix ordered lists of $t$ distinct row labels and $t$ distinct
+column labels for the corner. If a required position falls on
+the diagonal of $A$, or if two positions require opposite
+orientations of one edge, the pattern is impossible. Otherwise
+the prescribed orientations concern distinct edges, so the
+probability is at most $2^{-2mt}$. There are strictly fewer
+than $n^{2t}$ choices of the lists since $t\ge2$. The union
+bound gives probability strictly less than
+$n^{2t}2^{-2mt}=1$. Some tournament therefore has
+$\trank A\le r_m$.
+\end{proof}
+
+The indicator of the zero entries in \eqref{eq:tournament} has
+the law of the random fooling-set pattern $R(n,1)$ in Pourmoradnasseri and Theis
+\cite[Section~1]{PT}, who study minimum rank over a field.
+We adapted the corner count of Izhakian, Janson and Rhodes
+\cite[Section~2]{IJR}. For a random matrix of order $n$ with
+independent fair binary entries, they prove that the largest
+order of a permuted triangular submatrix divided by $\log_2 n$
+converges in probability to $2+\sqrt2$
+\cite[Theorem~1.2]{IJR}. In our model
+opposite entries are dependent, and the count gives a one-sided
+bound.
+
+\section{Injective hulls of products}\label{sec:geometry}
+
+For distance matrices the choice of independent rows and columns
+corresponds to two lists of points. We first show how to obtain
+this freedom of choice in a condition for the rank of the injective
+hull. We then apply Theorem~\ref{th:extract} with a possibly
+positive error.
+
+\subsection{Paired points and two lists}
+
+Recall that a metric space is injective if every $1$-Lipschitz
+map from a subspace of any metric space into it extends to the
+whole space with the same bound. We use the realization of the
+injective hull $E(X)$ reviewed in \cite[Section~3]{JL}. Its
+points are the pointwise minimal functions $f:X\to\R$ subject to
+$f(x)+f(y)\ge d(x,y)$ for all $x,y$. It has the sup metric,
+and $x\mapsto d(x,\cdot)$ is the canonical isometric embedding.
+
+The combinatorial dimension $\cdim X$ is the supremum of
+$\dim E(S)$ over nonempty finite $S\subseteq X$, using the
+polyhedral dimension of $E(S)$. For the asymptotic
+rank $\asrk X$ we follow \cite[p.~623]{JL}. It is the supremum of
+the integers $k\ge0$ such that some asymptotic cone of $X$
+contains a bi-Lipschitz copy of a compact subset of $\R^k$
+of positive Lebesgue measure. The basepoints may vary.
+The two ranks of a hull admit a common test in terms of sums
+of distances.
+
+\begin{definition}[{\cite[Definition~1.1]{JL}}]\label{def:jl}
+For an integer $n\ge0$ put $I_n=\{\pm1,\ldots,\pm(n+1)\}$.
+A metric space $X$ is \emph{$(n,\delta)$-hyperbolic}, for
+$\delta\ge0$, if for every family $(z_i)_{i\in I_n}$ in $X$
+there is a permutation $\alpha$ of $I_n$ other than sign reversal
+such that
+\begin{equation}\label{eq:jl}
+    \sum_{i\in I_n}d(z_i,z_{-i})
+      \le\sum_{i\in I_n}d(z_i,z_{\alpha(i)})+2\delta.
+\end{equation}
+\end{definition}
+
+By J{\o}rgensen and Lang
+\cite[Theorem~1.2, Proposition~4.1 and Corollary~4.4]{JL},
+$\cdim E(X)=\cdim X$ and for all integers $n\ge0$ we have
+\begin{align}
+ \asrk E(X)\le n
+  &\iff X\text{ is }(n,\delta)\text{-hyperbolic for some }\delta\ge0,
+       \label{eq:asrk}\\
+ \cdim E(X)\le n
+  &\iff X\text{ is }(n,0)\text{-hyperbolic}.
+       \label{eq:cdim}
+\end{align}
+The second criterion goes back to Dress, as explained in
+\cite[Section~3]{JL}. In particular, $\asrk E(X)\le\cdim E(X)$.
+
+For $k\ge2$ and $C\ge0$ write $\mathcal A(k,C)$ for the
+condition on $X$ that every two lists of length $k$ in $X$
+satisfy \eqref{eq:list} for some nonidentity permutation.
+In \eqref{eq:jl} each prescribed pair contributes twice.
+For a product with a line we can change just one of these
+two assignments.
+
+\begin{proposition}\label{prop:line}
+For $n\ge1$ and $\delta\ge0$,
+\[
+ X\prodS\R\text{ is }(n,\delta)\text{-hyperbolic}
+       \iff X\text{ satisfies }\mathcal A(n+1,2\delta).
+\]
+If $X\prodS Y$ is $(n,\delta)$-hyperbolic and $Y$ is unbounded,
+then $X$ satisfies the same condition.
+\end{proposition}
+\begin{proof}
+For necessity we take an arbitrary unbounded $Y$. Suppose that
+two lists $a_i,b_i$ in $X$ violate $\mathcal A(n+1,2\delta)$.
+Let $D$ be the diameter of their union and choose $u,v\in Y$
+at distance $T>2\delta+2(n+1)D$. In \eqref{eq:jl} put
+\[
+                 z_i=(a_i,u),\qquad z_{-i}=(b_i,v)
+                   \qquad(1\le i\le n+1).
+\]
+If even one arrow of $\alpha$ stays on the same level in $Y$,
+the loss in that coordinate is at least $T$, while the gain in
+$X$ is at most $2(n+1)D$. Otherwise the arrows specify two
+assignments between the lists, one in each direction. Inverting
+the second assignment lets us compare both with the same
+diagonal. At least one is nonidentity. Each changed assignment
+loses more than $2\delta$ in $X$, so \eqref{eq:jl} fails.
+
+Conversely suppose $X$ satisfies $\mathcal A(n+1,2\delta)$.
+For points in $X\prodS\R$ interchange the names $i,-i$ within
+each pair if necessary, so that
+\[
+                z_i=(a_i,s_i),\quad z_{-i}=(b_i,t_i),
+                   \qquad s_i\le t_i\quad(i>0).
+\]
+This renaming commutes with sign reversal. Take $\pi\ne\id$
+as in \eqref{eq:list} and set $\alpha(i)=-\pi(i)$,
+$\alpha(-i)=i$ for $i>0$. On the changed arrows the contribution
+of the line cannot decrease, since
+\[
+          \sum_i |s_i-t_{\pi(i)}|
+                   \ge\sum_i (t_i-s_i)=\sum_i|s_i-t_i|.
+\]
+The loss in $X$ is at most $2\delta$, as required.
+\end{proof}
+
+In particular, for a finite metric space $X$ with distance
+matrix $D_X$,
+\begin{equation}\label{eq:finite}
+                  \cdim E(X\prodS\R)=\trank D_X .
+\end{equation}
+Indeed $\mathcal A(n+1,0)$ excludes a uniquely maximizing
+assignment of order $n+1$. A repeated row or column would
+give a tie, and a unique optimum of larger order restricts to
+a unique optimum on any subset of its matched positions.
+Now use Proposition~\ref{prop:line} and \eqref{eq:cdim}, noting
+that the product contains a line and so has combinatorial
+dimension at least one.
+
+Develin, Santos and Sturmfels \cite[Theorem~4.2]{DSS} identify
+the right side of \eqref{eq:finite} with one plus the dimension
+of the projective tropical convex hull of the columns of $-D_X$
+in the minimum convention. This polytope consists of coordinatewise
+minima of translates of these columns, modulo constant vectors.
+Hirai and Koichi \cite[Theorems~2.14 and~2.15]{HK} give
+related tests for directed distances. For a directed tight
+span to have dimension at least $k$, some submatrix of order
+$k$ must have a perfect matching that is the unique maximizer
+among \emph{all} matchings, and conversely. For tropical rank
+one maximizes over perfect matchings only. In
+\eqref{eq:finite} we obtain this latter test for the ordinary
+injective hull of a product.
+
+\subsection{The error allowed in the assignments}
+
+We now restrict $\pi$ in \eqref{eq:list} to transpositions.
+Write $\mathcal S(k,B)$ for the condition that every matrix
+$A_{ij}=d(a_i,b_j)$ from two lists of length $k$ in $X$
+has a pair $i\ne j$ with $L_A(i,j)\le B$. When the length can vary, the two conditions
+give the same infimal error.
+
+\begin{corollary}\label{cor:threshold}
+For every metric space $X$ the following three infima equal $P(X)$.
+\begin{align*}
+  &\inf\{C\ge0:X\text{ satisfies }\mathcal A(k,C)
+                            \text{ for some }k\ge2\},\\
+  &\inf\{B\ge0:X\text{ satisfies }\mathcal S(k,B)
+                            \text{ for some }k\ge2\},\\
+  &2\inf\{\delta\ge0:X\prodS\R\text{ is }(n,\delta)
+                       \text{-hyperbolic for some }n\ge1\}.
+\end{align*}
+Moreover, zero is admissible in one of these tests if and only
+if it is admissible in all three.
+\end{corollary}
+\begin{proof}
+The equality of the first and third numbers follows from
+Proposition~\ref{prop:line}, and every transposition is an
+admissible nonidentity permutation. Suppose $X$ satisfies
+$\mathcal A(k,C)$. Every distance matrix of two lists of length
+$k$ has gap at most $C$, since we can first order its columns
+so an optimal assignment lies on the diagonal.
+Thus for $0<\eta<1$,
+\begin{equation}\label{eq:bound}
+        (1-\eta)B\ge C
+                \quad\Longrightarrow\quad
+        X\text{ satisfies }\mathcal S(N(k,\eta),B).
+\end{equation}
+Indeed, otherwise Theorem~\ref{th:extract} would give a
+submatrix of order $k$ with gap greater than $C$. Its rows
+and columns give two lists in $X$, a contradiction.
+We can use \eqref{eq:bound} for every $B>C$ by taking $\eta$
+small enough, and also for $B=C=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:product}]
+Suppose first that $X\prodS Y$ is $(n,\delta)$-hyperbolic.
+We may increase $n$ to at least one by \cite[Lemma~2.3]{JL}.
+By unboundedness of each factor and Proposition~\ref{prop:line},
+both $X$ and $Y$ satisfy $\mathcal A(n+1,2\delta)$. Thus the
+two products with a line are $(n,\delta)$-hyperbolic.
+
+Conversely, suppose $X$ and $Y$ satisfy $\mathcal A(k,C_X)$
+and $\mathcal A(l,C_Y)$, respectively. With
+\[
+                    p=N(k,1/2),\qquad q=N(l,1/2)
+\]
+we have $\mathcal S(p,2C_X)$ and $\mathcal S(q,2C_Y)$
+by \eqref{eq:bound}.
+Take two lists of length $R(p,q)$ in $X\prodS Y$. If every
+exchange loses more than $2C_X+2C_Y$, color each pair by a
+factor in which its loss exceeds the corresponding bound.
+A monochromatic clique of the required size would violate that
+factor's exchange condition. Hence the product satisfies
+$\mathcal S(R(p,q),2C_X+2C_Y)$, and so also
+$\mathcal A(R(p,q),2C_X+2C_Y)$. In \eqref{eq:jl} we can keep
+all arrows from the negative indices fixed and use this assignment
+on the positive indices. Thus the product is
+$(R(p,q)-1,C_X+C_Y)$-hyperbolic.
+
+By \eqref{eq:asrk} this proves the equivalence and the bound
+for asymptotic rank, taking $k,l$ one larger than the corresponding
+ranks of the hulls of the products with a line.
+For combinatorial dimension use \eqref{eq:cdim} throughout with
+zero error. The sufficiency argument works even for bounded
+factors.
+\end{proof}
+
+\subsection{Exact errors under products and passage to the hull}
+
+The upper bound in \eqref{eq:products} for a sum product follows
+by taking arbitrary admissible exchange bounds in the proof of
+Theorem~\ref{th:product}. For the reverse inequality we can use
+two lists witnessing a lower bound in each factor, since the
+losses of every exchange then add.
+
+\begin{proof}[Proof of \eqref{eq:products}]
+If $X,Y$ satisfy $\mathcal S(k,B_X)$ and $\mathcal S(l,B_Y)$,
+then the same coloring of pairs gives
+$\mathcal S(R(k,l),B_X+B_Y)$ on $X\prodS Y$.
+Taking infima proves $P(X\prodS Y)\le P(X)+P(Y)$.
+Now let $a<P(X)$ and $b<P(Y)$ be real. For every $k\ge2$
+there are two lists of length $k$ in $X$ on which all exchange
+losses exceed $a$. For $a\ge0$ this follows from
+Corollary~\ref{cor:threshold}, and for $a<0$ use constant lists.
+Choose lists in $Y$ in the same way for $b$ and the same $k$.
+Pairing their entries coordinatewise gives two lists in the
+product on which every exchange loses more than $a+b$.
+Hence $P(X\prodS Y)\ge a+b$. Taking the supremum over $a,b$
+gives equality, including infinite values.
+
+Both factors embed isometrically in $X\times_\infty Y$.
+Restricting the lists to each factor gives
+\[
+                P(X\times_\infty Y)\ge\max\{P(X),P(Y)\}.
+\] If $\mathcal A(k,C_X)$ and
+$\mathcal A(l,C_Y)$ hold in the respective factors, consider
+$k+l-1$ matched pairs in the product. On at least $k$ of them
+the distance is attained in $X$, or on at least $l$ it is
+attained in $Y$. Reassign those columns in the corresponding
+factor, keeping the other matches. The new product distances
+dominate the new distances in that factor, so we lose at most
+$\max\{C_X,C_Y\}$. Taking infima gives the second identity.
+\end{proof}
+
+Suppose $X$ is unbounded and $\asrk E(X\prodS X)<\infty$.
+By Theorem~\ref{th:product} and \eqref{eq:asrk}, we have
+$P(X)<\infty$. Hence every finite sum power has finite $P$
+by \eqref{eq:products}. Since $\mathcal A(k,C)$ implies
+$(k-1,C/2)$-hyperbolicity, the hull of each such power has
+finite asymptotic rank. The same argument applies to
+combinatorial dimension since the coloring of pairs preserves
+admissibility of zero.
+
+The condition $\mathcal A(k,C)$ passes to $E(X)$ with $k,C$
+unchanged, so $P(E(X))=P(X)$.
+Indeed, for $p_i,q_i\in E(X)$ and $\eps>0$, by
+\cite[Lemma~3.1 and (3.2)]{JL} choose $a_i,b_i\in X$ such that
+\[
+ d(a_i,p_i)+d(p_i,q_i)+d(q_i,b_i)<d(a_i,b_i)+\eps .
+\]
+Apply \eqref{eq:list} in $X$ and bound $d(a_i,b_{\pi(i)})$
+by the path through $p_i,q_{\pi(i)}$. After summing and
+canceling the end terms we obtain
+\[
+          \sum_i d(p_i,q_i)
+                 <\sum_i d(p_i,q_{\pi(i)})+C+k\eps.
+\]
+Since there are only finitely many permutations, one such
+$\pi$ works along a sequence $\eps\downarrow0$.
+
+Even among proper unbounded spaces all finite values of $P(X)$
+occur with and without an admissible error at the infimum.
+
+\begin{example}\label{ex:open}
+Fix $C\ge0$. We construct two countable proper unbounded spaces
+for which the sets of errors admissible in the first test of
+Corollary~\ref{cor:threshold} are $(C,\infty)$ and $[C,\infty)$.
+Take two labels $a_i,b_i$ for each $i=0,1,2,\ldots$ and put
+\[
+                  R_i=C+1+i,\qquad
+                  c_i=C/2+1/(i+1).
+\]
+Distinct labels of indices $i,j$ have distance $R_i+R_j$ if
+$i\ne j$, and $2R_i+c_i$ if $i=j$.
+Only the latter distance needs checking for the triangle
+inequality. Any detour through another index $j$ costs
+$2R_i+2R_j\ge2R_i+c_i$. Every bounded set is finite.
+
+For any $k\ge2$, on the lists $a_0,\ldots,a_{k-1}$ and
+$b_0,\ldots,b_{k-1}$ every nonidentity assignment loses at
+least two terms $c_i$, and so loses more than $C$.
+Conversely, given $B>C$, choose $K$ so that $c_i\le B/2$
+for $i\ge K$. We claim that $\mathcal S(2K+4,B)$ holds.
+Take two lists $x_p,y_p$ of length $2K+4$. If either list
+repeats a label, an exchange without loss is possible.
+Otherwise at least four positions have row labels of index at
+least $K$. Fix one such position $p$. At most two of the
+other positions $q$ satisfy $x_p=y_q$ or $x_q=y_p$.
+We may thus choose two of the four positions so that neither
+new match after the exchange has equal labels. Consequently
+the new distances sum to at least the sum of the four radii.
+The original sum is at most this sum plus $B$, as claimed.
+
+For the closed interval take $c_i=C/2$ for all $i$. On the
+same lists of $a$- and $b$-labels every nonidentity assignment
+loses at least $C$, and the upper bound works with $B=C$ and
+$K=0$. Taking also $C=2$ and constant $R_i=1/2$ gives the
+bounded example with $P(X)=2$ in the introduction.
+\end{example}
+
+\section{Growth of rank in metric products}\label{sec:examples}
+
+We first show that the exponential obstruction for matrices
+persists for the ranks in Theorem~\ref{th:product}, even when
+the two factors coincide. We then give a space whose hull has
+rank two and whose product with a line has a hull of infinite
+rank. In both constructions we repeat finite configurations at
+increasing scales.
+
+For each positive integer $k$ let $V_k$ be a nonempty finite
+metric space of diameter at most two. On the disjoint union of
+the $V_k$, use the distances of $V_k$ multiplied by $k$ on
+level $k$ and distance $k+l$ between distinct levels $k,l$.
+The triangle inequality holds since the diameter within level
+$k$ is at most $2k$. The resulting space is unbounded and proper,
+as every bounded set is finite.
+
+\begin{proposition}\label{prop:exponential}
+For each $m\ge1$ there is a proper unbounded space $X_m$ with
+\[
+ \cdim E(X_m\prodS\R)\le 2r_m+4,\qquad
+ \asrk E(X_m\prodS X_m)\ge2^m,
+\]
+where $r_m$ is as in Theorem~\ref{th:sum}.
+\end{proposition}
+
+\begin{proof}
+Let $n=2^m$. Use the same space $V$ at each level, with labels
+$a_i,b_i$ for $i\in[n]$. Take the matrix $A$ in
+\eqref{eq:tournament}. Distinct labels in the same list have
+distance one, and
+\[
+                         d(a_i,b_j)=2+A_{ij}.
+\]
+All off-diagonal distances lie in $[1,2]$, so they define a metric.
+Write $X_m$ for the resulting union.
+
+\paragraph{The upper bound on one level.}
+A unique optimal assignment restricts to a unique optimum on
+any subset of the matched positions, since an alternative
+could be extended by keeping all remaining matches. We use
+this observation to bound the tropical rank of the distance
+matrix of $V$.
+
+Among the matches from $a$-rows to $b$-columns there are at most
+$r_m$, since subtracting two from that block gives $A$.
+The same bound holds in the opposite direction by transposition.
+A match between two $a$-labels and another between two $b$-labels
+cannot both occur. Their combined weight is at most two and
+exchanging the columns would give at least two.
+
+There are at most two matches within either list. Indeed, on
+any three distinct rows and any three distinct columns of a
+single list there are at least two assignments of weight three.
+To see this, arrange the common labels on the diagonal.
+Both three-cycles avoid equal labels. Thus
+\[
+                         \trank D_V\le 2r_m+2 .
+\]
+
+\paragraph{Combining levels.}
+Consider two lists in $X_m$ with a unique optimal assignment.
+For every matched row and column record the ordered pair $(k,l)$
+of their levels. Given two distinct matches $(k,l),(p,q)$, we
+must have
+\begin{equation}\label{eq:levels}
+                         k=q\quad\text{or}\quad p=l.
+\end{equation}
+Otherwise exchanging the columns gives the sum of all four
+levels, an upper bound on the previous total.
+
+If some match has levels $(k,k)$, all matches within one level
+are at this same $k$ by \eqref{eq:levels}. There are at most
+$2r_m+2$ of them. Every match between distinct levels starts or
+ends at $k$. At most one starts there and at most one ends there,
+again by \eqref{eq:levels}. If every match is between different
+levels, fix one $(k,l)$. Every other match starts at $l$ or ends
+at $k$, so there are at most three in total.
+This proves $\mathcal A(2r_m+5,0)$ for $X_m$ and hence the desired
+upper bound by Proposition~\ref{prop:line} and \eqref{eq:cdim}.
+
+\paragraph{The lower bound on the square.}
+At level $k$ use the following $n$ pairs in $X_m\prodS X_m$,
+suppressing the level in the notation. For $1\le i\le n$ put
+\[
+                 z_i=(a_i,b_i),\qquad z_{-i}=(b_i,a_i).
+\]
+Each paired distance is $4k$. For $i\ne j$ the distance from
+$z_i$ to $z_{-j}$ is $3k$ because $A_{ij}+A_{ji}=-1$. Within
+either list the distances are at most $2k$. Thus every
+permutation other than sign reversal loses at least $k$.
+By taking $k>2\delta$ we disprove $(n-1,\delta)$-hyperbolicity
+for every finite $\delta$. Now apply \eqref{eq:asrk}.
+\end{proof}
+
+\subsection{Why the test uses a line}
+
+For a finite metric, Develin and Sturmfels \cite[p.~205]{DS}
+give an example where the tropical polytope of the negated
+distance columns has dimension three while the tight span
+has dimension two. We show that the former dimension is
+unbounded even with the latter fixed at two. We also obtain
+a separation for asymptotic rank.
+
+\begin{proposition}\label{prop:separation}
+There is a proper unbounded metric space $Z$ such that
+\[
+          \cdim E(Z)=\asrk E(Z)=2,\qquad
+          \asrk E(Z\prodS\R)=\infty.
+\]
+\end{proposition}
+\begin{proof}
+Use the same construction by levels, now with $k+3$ labels
+of each type $a,b$ on level $k$. Before rescaling put distance
+two between every two distinct labels, except that
+$d(a_i,b_j)=1$ for $i\ne j$. These are again metrics.
+On the two full lists at this level the diagonal wins by $2k$
+after scaling. By restriction to any smaller number of matched
+pairs, at least two, we obtain the same gap. This rules out
+$\mathcal A(l,C)$ for every fixed $l\ge2$ and finite $C$ by
+taking $k$ sufficiently large. Proposition~\ref{prop:line}
+and \eqref{eq:asrk} give the infinite rank.
+
+For the upper bound on $\cdim E(Z)$, consider three pairs as
+in \eqref{eq:jl}. If a label occurs twice we can exchange the
+images of those two occurrences without loss. Otherwise all
+six labels are distinct. The distance between two labels is
+at most the sum of their levels, with equality whenever they
+have the same type.
+
+If two pairs both lie within the same type, exchanging their
+partners preserves the total. If at least two pairs each have
+one label of each type, replace two such pairs by two pairs
+within types. This cannot decrease the sum. In both cases
+use both directions of each new pair. In the remaining case
+there is one pair of each kind, $aa,bb,ab$. A three-cycle
+on each type attains the upper bound of twice the sum of all
+levels. This proves $(2,0)$-hyperbolicity.
+
+Finally the pairs $(a_1,a_2),(b_3,b_4)$ on any level $k$ have
+both lengths $2k$, while all cross distances between these
+pairs are $k$. Thus a permutation other than sign reversal
+loses at least $k$. This excludes $(1,\delta)$-hyperbolicity
+for any fixed $\delta$. The two equalities follow from
+\eqref{eq:asrk} and \eqref{eq:cdim}.
+\end{proof}
+
+In particular, the finite space at level $k$ has combinatorial
+dimension two by the same three-pair and two-pair tests. Its
+distance matrix has tropical rank at least $k+3$. Hence by
+\cite[Theorem~4.2]{DSS} the corresponding projective tropical
+polytope has dimension at least $k+2$.
+
+\paragraph{Verification and scope.}
+The accompanying Lean development proves the finite Ramsey
+argument, the assignment estimates, both bounds in
+Theorem~\ref{th:sum} and both identities in \eqref{eq:products},
+with separate tests for finiteness and for the values of finite
+infima. It proves the assertions of Theorem~\ref{th:product}
+and Proposition~\ref{prop:exponential} at the level of
+\eqref{eq:jl}, with $n+1$ pairs and allowed loss $2\delta$.
+The geometric conclusions use the rank criteria of J{\o}rgensen
+and Lang. These external results and the passage from
+\eqref{eq:jl} to injective hulls are outside the formalization.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

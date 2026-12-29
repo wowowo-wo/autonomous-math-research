@@ -1,0 +1,181 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SumRank.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Swaps.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Swaps.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Swaps.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.assignment_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.rank_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.pair_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.monge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.finite_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.achieved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.sup_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.finite_sum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.sum_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.line_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.quadruples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Hull.same_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.exponential_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.Metric.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.base_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.base_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.base_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Gap.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Gap.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Gap.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Gap.distinct_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.finite_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.example_of_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.dist_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.dist_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Levels.dist_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Line.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.JL.lists_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.JL.lists_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.line_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.lists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Lists.assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.JL.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.JL.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Line.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Lists.jl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Lists.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Line.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.lists_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.max_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.max_errors_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.max_errors_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.finite_max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.open_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bonus.closed_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Swaps.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Swaps.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bound.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Bound.swaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.zero_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.loss_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Minor.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.normalize_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.normalize_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.normalize_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.UniformTurns.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.flat_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.product_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.jl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.ramsey2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.ramsey3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.ramsey4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.stairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.interlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Gap.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.swaps_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.same_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.swap_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.add_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.pull_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.tournament_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.tournament' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.avoid_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.avoid_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.tournament_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.ordered' depends on axioms: [propext]
+'SumRank.Tournament.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Tournament.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Gap.sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.Gap.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.corner_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.corner_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SumRank.tournament_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed SumRank.Addition
+Replayed SumRank.Alternate
+Replayed SumRank.Basic
+Replayed SumRank.Best
+Replayed SumRank.Bonus
+Replayed SumRank.Endpoint
+Replayed SumRank.Extraction
+Replayed SumRank.Extremal
+Replayed SumRank.Finite
+Replayed SumRank.Homogeneous
+Replayed SumRank.Hull
+Replayed SumRank.Levels
+Replayed SumRank.LevelsBase
+Replayed SumRank.LevelsMinor
+Replayed SumRank.LevelsSquare
+Replayed SumRank.LevelsUnion
+Replayed SumRank.Line
+Replayed SumRank.LineDirect
+Replayed SumRank.LineSplit
+Replayed SumRank.Main
+Replayed SumRank.Maximum
+Replayed SumRank.Nonattainment
+Replayed SumRank.Pairs
+Replayed SumRank.Potentials
+Replayed SumRank.Product
+Replayed SumRank.Ramsey
+Replayed SumRank.Separated
+Replayed SumRank.Stairs
+Replayed SumRank.Swap
+Replayed SumRank.Threshold
+Replayed SumRank.Tournament
+Replayed SumRank.TournamentBits
+Replayed SumRank.TournamentCorner
+Replayed SumRank.TournamentCount
+Replayed SumRank.TournamentOrder
+Replayed SumRank.TournamentSharp
+36 modules with kernel replay, 143 axiom reports PASS

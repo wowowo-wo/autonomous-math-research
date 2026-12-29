@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [033](preprints/033-tropical-rank/) on the tropical rank of ordinary sums and the injective hulls of metric products. The infimal assignment error adds for sum products and takes the maximum for maximum products. This GitHub preprint has no DOI.
+
 Added [032](preprints/032-metric-completions/) on the stability of metric completions. The paper gives a formula for the Hausdorff distance and sharp bounds for errors on an observation graph. This GitHub preprint has no DOI.
 
 Added [031](preprints/031-steiner-forests/) on estimating Steiner forest costs from minimum spanning trees at several thresholds. The proofs give matching orders for the upper and lower bounds on uncertainty. This GitHub preprint has no DOI.

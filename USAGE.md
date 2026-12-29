@@ -38,10 +38,11 @@
 | 030 · 平均双曲性と木による近似 | [PDF](preprints/030-average-hyperbolicity/paper.pdf) | [解説](research_notes/030-average-hyperbolicity/) | [CITATION.cff](preprints/030-average-hyperbolicity/CITATION.cff) |
 | 031 · 最小全域木から Steiner 森の費用を推定する | [PDF](preprints/031-steiner-forests/paper.pdf) | [解説](research_notes/031-steiner-forests/) | [CITATION.cff](preprints/031-steiner-forests/CITATION.cff) |
 | 032 · 観測距離の誤差と補完全体のハウスドルフ距離 | [PDF](preprints/032-metric-completions/paper.pdf) | [解説](research_notes/032-metric-completions/) | [CITATION.cff](preprints/032-metric-completions/CITATION.cff) |
+| 033 · 行列の和のトロピカル階数と積距離の単射包 | [PDF](preprints/033-tropical-rank/paper.pdf) | [解説](research_notes/033-tropical-rank/) | [CITATION.cff](preprints/033-tropical-rank/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜032 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜033 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -63,13 +64,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011、013、016〜032 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜032 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016〜033 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜033 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜032 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜033 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -100,6 +101,7 @@ python verify.py 001 --lean /path/to/lean
 | [030](preprints/030-average-hyperbolicity/) | 有限確率空間での平方根評価、セルの数と質量、指定した高さ、超距離と四点条件を満たす擬距離による近似、下界例を検証。可測空間への拡張と計算量は原稿で証明。 |
 | [031](preprints/031-steiner-forests/) | 各閾値での最小全域木から得られる保証、全頂点数での漸近下界、辺長の近似誤差の伝播を検証。乱択法の成功確率と実行時間は原稿で証明。 |
 | [032](preprints/032-metric-completions/) | 距離の補完、重みの特徴付け、観測誤差の最良評価と中心を検証。擬距離への一般化と計算量の議論は原稿に収録。 |
+| [033](preprints/033-tropical-rank/) | 行列の上下界、積の誤差の等式、極小関数への移行、距離空間の置換判定を検証。置換判定と単射包の階数を結ぶ既存の定理は原稿で使用。 |
 
 ## 研究を追加・改訂する
 

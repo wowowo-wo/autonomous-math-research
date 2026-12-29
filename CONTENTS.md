@@ -280,3 +280,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/031-steiner-forests/pape
 The Hausdorff distance between two families of metric completions equals the largest change in a coordinatewise infimum or supremum. On a finite graph the sharp amplification factor is the length of a longest induced path for exact data and of a longest simple path for intervals. A minimax estimate can satisfy every observation without increasing its error.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/032-metric-completions/paper.pdf) · [Lean](lean/AutonomousMath/CompletionSets/) · [Checks](computational/032-metric-completions/) · [日本語](research_notes/032-metric-completions/) · [Citation](preprints/032-metric-completions/CITATION.cff)
+
+## 033 · Tropical rank of entrywise sums
+
+[Tropical Rank of Entrywise Sums and Injective Hulls of Metric Products](preprints/033-tropical-rank/)
+
+The tropical rank of an ordinary entrywise sum is bounded in terms of the two ranks. Exponential growth is necessary, even for the sum of a two-valued matrix and its transpose. For unbounded metric spaces, the injective hull of a sum product has finite asymptotic rank precisely when both products with a line have hulls of finite asymptotic rank.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/033-tropical-rank/paper.pdf) · [Lean](lean/AutonomousMath/SumRank/) · [Checks](computational/033-tropical-rank/) · [日本語](research_notes/033-tropical-rank/) · [Citation](preprints/033-tropical-rank/CITATION.cff)
