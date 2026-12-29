@@ -2,6 +2,8 @@
 
 ## 2026-12-30
 
+Added [035](preprints/035-clone-weights/) on assigning weights to similar items. The bounds are uniform in the sample size, and even randomized approximation requires quadratically many distance queries on the equilateral input. This GitHub preprint has no DOI.
+
 Added [034](preprints/034-equivariant-quasiflats/) on equivariant quasiflats for uniformly proper actions with barycenters. Finite averages give equivariant grids at every refinement. This GitHub preprint has no DOI.
 
 Added [033](preprints/033-tropical-rank/) on the tropical rank of ordinary sums and the injective hulls of metric products. The infimal assignment error adds for sum products and takes the maximum for maximum products. This GitHub preprint has no DOI.

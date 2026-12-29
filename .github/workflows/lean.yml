@@ -44,6 +44,7 @@ jobs:
           - {result: "032", version: "4.36.0", flag: "--lean", mathlib: CompletionSets}
           - {result: "033", version: "4.36.0", flag: "--lean", mathlib: SumRank}
           - {result: "034", version: "4.36.0", flag: "--lean", mathlib: Quasiflats}
+          - {result: "035", version: "4.36.0", flag: "--lean", mathlib: RobustWeights}
     steps:
       - uses: actions/checkout@v4
         with:

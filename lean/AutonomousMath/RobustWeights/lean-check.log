@@ -1,0 +1,128 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'RobustWeights.Expansion.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Metric.induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.replicas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.block_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.blocks_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.block_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.mass_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Radial.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Radial.before_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Radial.le_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Radial.gap_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Radial.sum_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Radial.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.link_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.mass_le_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.mass_le_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.part_le_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.mass_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.part_eq_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Link.self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Link.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Link.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Link.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Link.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Link.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.mem_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.in_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.card_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Link.block_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.part_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.part_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.part_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.mass_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Stop.pull_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.old_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.only_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.clean_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.share_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.probability_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.single_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.part_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.part_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.card_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.randomized_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.randomized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.ultra_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.ultra_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.unchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.Rule.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.Run.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.Run.cost_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.card_queried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.deterministic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.accurate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.Rule.decode_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.Rule.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Expansion.one_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.sample_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.sample_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.sample_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Query.sample_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Stop.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Stop.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Stop.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.exists_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.schedule_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Window.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Window.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Window.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.exists_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.mass_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Window.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Window.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Window.share_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustWeights.Window.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed RobustWeights.Alone
+Replayed RobustWeights.Ambient
+Replayed RobustWeights.Basic
+Replayed RobustWeights.Blocks
+Replayed RobustWeights.Capacity
+Replayed RobustWeights.CapacityGaps
+Replayed RobustWeights.Compare
+Replayed RobustWeights.Components
+Replayed RobustWeights.Duplicate
+Replayed RobustWeights.Expansion
+Replayed RobustWeights.Floor
+Replayed RobustWeights.Locality
+Replayed RobustWeights.Loss
+Replayed RobustWeights.Main
+Replayed RobustWeights.Query
+Replayed RobustWeights.QueryMetric
+Replayed RobustWeights.QueryRun
+Replayed RobustWeights.QueryWeights
+Replayed RobustWeights.Range
+Replayed RobustWeights.Sample
+Replayed RobustWeights.Stop
+Replayed RobustWeights.Weights
+Replayed RobustWeights.Window
+Replayed RobustWeights.WindowBasic
+24 modules with kernel replay, 102 axiom reports PASS

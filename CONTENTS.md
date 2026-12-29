@@ -296,3 +296,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/033-tropical-rank/paper.
 For uniformly proper actions with equivariant barycenters, every free abelian subgroup of rank n preserves a quasiflat with constants depending only on n. The sharp universal infimum in the symmetric inequalities is the fourth root of n. Finite averaging gives arbitrarily fine almost isometric grids in the stable norm.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/034-equivariant-quasiflats/paper.pdf) · [Lean](lean/AutonomousMath/Quasiflats/) · [Checks](computational/034-equivariant-quasiflats/) · [日本語](research_notes/034-equivariant-quasiflats/) · [Citation](preprints/034-equivariant-quasiflats/CITATION.cff)
+
+## 035 · Uniform bounds for clone-robust weights
+
+[Uniform Lipschitz Bounds for Clone-Robust Weights in Metric Spaces](preprints/035-clone-weights/)
+
+A single-linkage rule gives positive weights with Lipschitz bounds independent of both the sample size and the number of near duplicates. The sharp locality coefficients for this rule are 1 for one insertion, 2 for one center and 3 for any number of centers. Approximating all weights takes quadratically many distance queries even on ultrametrics.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/035-clone-weights/paper.pdf) · [Lean](lean/AutonomousMath/RobustWeights/) · [Checks](computational/035-clone-weights/) · [日本語](research_notes/035-clone-weights/) · [Citation](preprints/035-clone-weights/CITATION.cff)

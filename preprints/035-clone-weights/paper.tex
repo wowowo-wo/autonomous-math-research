@@ -1,0 +1,902 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Uniform Lipschitz Bounds for Clone-Robust Weights in Metric Spaces}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\title{Uniform Lipschitz Bounds for Clone-Robust\\Weights in Metric Spaces}
+\author{Ryo Fukano}
+\date{Research note 035 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct positive, symmetric probability weights on finite
+subsets of any metric space. Adding any number of near duplicates
+within distance $h$ of one item changes the weight of each item
+at distance at least $\alpha$ from it by at most $2h/\alpha$.
+The bound improves to $h/\alpha$ for a single insertion.
+Moving every item by at most $h$ changes each weight by at most
+$4h/\alpha$. These constants are independent of the input size
+and are sharp for our rule. We select an interval of fixed total
+branch length in the single linkage hierarchy and split each
+branch length equally among its descendant leaves. Exact evaluation
+takes quadratic time in the arithmetic model. For every symmetric rule with vanishing locality error,
+approximating all coordinates to ten percent relative error
+with probability $2/3$ requires quadratically many distance
+queries in the worst case.
+\end{abstract}
+
+\section{Introduction}
+
+Several versions of one task can account for a large part of
+a benchmark score if all tasks receive equal weight.
+Berriaud and Wattenhofer \cite{BW} proposed using distances
+between tasks to assign weights. In their locality axiom, adding
+a near duplicate of one task should have little effect on each
+distant task. They require one bound for all finite inputs and
+give a construction in Euclidean space
+\cite[Axiom~6 and Theorem~1]{BW}.
+Berriaud, Wangsutthitham and Wattenhofer
+\cite[Definition~3.1 and Theorem~4.3]{BWW} give a construction
+in arbitrary pseudometric spaces. Their Lipschitz bounds allow
+a whole batch of near duplicates of one item. The constants
+depend on the number of original items.
+
+We give a weighting rule on arbitrary pseudometric spaces with
+Lipschitz constants independent of both the original number
+of items and the number added. The distinction already matters
+on the line. For the class-uniform rule of
+\cite[Example~4.2]{BWW} averaged over a uniform threshold in
+$[0,1]$, one insertion at distance $1/(4m)$ from its original can
+decrease a weight three units away by an amount tending to
+$1/48$ as $m\to\infty$ (Proposition~\ref{prop:classes}).
+
+\paragraph{Uniform bounds.}
+A weighting rule assigns a probability vector $w_S$ to each
+finite nonempty set $S$ of labels equipped with a pseudometric
+$d$. We call the rule symmetric if the weights are invariant
+under all distance-preserving permutations of $S$. Distinct
+labels may have distance zero. We regard two labels at small
+distance as approximate clones. The locality scale $\alpha>0$
+specifies which labels are distant enough to be protected
+when clones are added.
+
+\begin{theorem}\label{th:main}
+For each $\alpha>0$ there is a symmetric, strictly positive
+weighting rule with the following properties on all finite
+nonempty subsets of every pseudometric space. Fix $y\in S$ and $h\ge0$. For all
+$x\in S$,
+\begin{equation}\label{eq:fair}
+              |w_S(x)-w_S(y)|\le d(x,y)/\alpha .
+\end{equation}
+If $\pi:S\to S'$ is a bijection with $d(u,\pi(u))\le h$ for
+every $u\in S$, then
+\begin{equation}\label{eq:match}
+              |w_S(y)-w_{S'}(\pi(y))|\le 4h/\alpha .
+\end{equation}
+Let $Z$ be a finite set of new labels disjoint from $S$.
+Suppose each $z\in Z$ has a center $x_z\in S$ with
+$d(z,x_z)\le h$ and $d(y,x_z)\ge\alpha$. Then
+\begin{equation}\label{eq:local}
+       |w_S(y)-w_{S\cup Z}(y)|\le
+       \begin{cases}
+         h/\alpha &\text{for a single new label},\\
+         2h/\alpha &\text{for any number with a common center},\\
+         3h/\alpha &\text{for arbitrary centers}.
+       \end{cases}
+\end{equation}
+All five coefficients are sharp for the rule constructed
+here, even on finite subsets of Euclidean spaces.
+\end{theorem}
+
+We also compare two distance matrices on the same labels.
+If every distance changes by at most $\eta$, each weight
+changes by at most $2\eta/\alpha$. This gives \eqref{eq:match}
+and, by first inserting exact copies, the bound $4h/\alpha$
+in all three cases of \eqref{eq:local}. We obtain the sharper
+bounds by tracking the times at which new labels enter the
+component of $y$ in single linkage.
+
+\paragraph{Choice of the interval.}
+At threshold $t$ join two labels when their distance is at
+most $t$. Give each connected component one unit of mass per
+unit time, shared equally by its members. On a rooted tree of
+mergers this allocation is the Fair Proportion Index
+\cite[Definition~4]{WF}, also used to measure evolutionary
+distinctiveness \cite[Figure~1]{Isaac}.
+The difficulty is to choose which part of the tree to use.
+A chain of short edges can put two distant labels in the same
+component even at small positive thresholds.
+
+We stop as soon as $t$ plus the largest component diameter
+reaches or exceeds $\alpha$. At this point the total branch
+length accumulated since time zero is at least $\alpha$.
+We integrate backwards from the stopping time until the
+length is exactly $\alpha$. Both endpoints change by at most
+$\eta$ under an entrywise perturbation of size $\eta$.
+Consequently we can compare the shares by translating the
+entire interval, with no sum of errors over the mergers.
+
+\paragraph{Previous bounds.}
+Berriaud, Wangsutthitham and Wattenhofer
+\cite[Theorem~4.3 and Appendix~A]{BWW} average a graph
+weighting rule over threshold graphs. Consider the case of a
+uniform threshold on $[0,\alpha]$ and graph locality parameter
+one. Here the graph rule respects isomorphisms, and deleting
+one of two vertices with equal closed neighborhoods preserves
+every weight outside that neighborhood. For the averaged rule
+their bounds in \eqref{eq:fair}, \eqref{eq:match} and the
+common-center case of \eqref{eq:local} have coefficients
+$2n,2n^2,2n$, respectively, where $n=|S|$.
+The class-uniform instance is used for survey questions in
+voting advice applications by Berriaud, Weiss, Berdoz and
+Wattenhofer \cite[Section~3]{BWBW}.
+
+All estimates in Theorem~\ref{th:main} concern individual
+probabilities. For our rule the total weight of a label and its clones
+can approach one even when $h/\alpha$ and the original mass
+in its open $\alpha$-ball both tend to zero
+(Example~\ref{ex:total}). Proposition~\ref{prop:moduli} exhibits a metric space on
+which every symmetric rule with vanishing uniform locality
+error has worst-case errors of order at least $h/\alpha$
+both for matchings and for single insertions.
+
+\paragraph{Computational cost.}
+We compute the whole vector exactly from a distance matrix
+in $O(n^2)$ arithmetic operations and comparisons.
+Even to approximate all weights within ten percent relative
+error with success probability $2/3$, every symmetric rule
+satisfying a weak form of locality requires at least
+$(2\binom n2-1)/3$ expected distance queries on the equilateral
+input for $n\ge4$. The algorithm may be adaptive and may
+assume the input is an ultrametric.
+
+\paragraph{Organization.}
+Section~\ref{sec:rule} constructs the interval and proves
+stability under changes of the distance matrix.
+Section~\ref{sec:insert} treats insertions.
+Section~\ref{sec:sharp} proves sharpness for this rule and
+examines the limits of locality. Section~\ref{sec:cost} gives
+the algorithm and the distance query lower bound.
+
+\paragraph{Conventions and notation.}
+We fix $\alpha>0$, take $h,\eta\ge0$ and write $n=|S|\ge1$.
+A pseudometric is nonnegative and symmetric, vanishes on the
+diagonal and satisfies the triangle inequality. In a metric
+only equal labels have distance zero. Integrals of step
+functions are independent of their values at the finitely
+many breakpoints. For papers with a linked arXiv version we
+use its numbering.
+
+\section{An interval of fixed total branch length}\label{sec:rule}
+
+The single linkage hierarchy records when labels first belong
+to the same component. To determine where to stop, we also
+need the original distances between the labels, which can be
+much larger than their first connection times.
+
+\begin{construction}\label{con:weights}
+For $t\ge0$, let $\mathcal C(t)$ be the partition of $S$
+into connected components of the graph with edges $xy$ for
+$d(x,y)\le t$. Write $C_y(t)$ for the component of $y$ and
+put
+\[
+  k(t)=|\mathcal C(t)|,\qquad p_y(t)=\frac1{|C_y(t)|},
+  \qquad \tau_{xy}=\min\{t\ge0:x\in C_y(t)\}.
+\]
+Define the upper endpoint by
+\begin{equation}\label{eq:top}
+       T=\min_{x,y\in S}\max\{\tau_{xy},\alpha-d(x,y)\}.
+\end{equation}
+We include $x=y$, so $T\le\alpha$ even on a singleton.
+Choose $0\le B<T$ and set the weights by
+\begin{equation}\label{eq:area}
+         \int_B^T k(t)\,dt=\alpha,\qquad
+         w_S(y)=\frac1\alpha\int_B^T p_y(t)\,dt .
+\end{equation}
+\end{construction}
+
+For $D(t)=\max_{C\in\mathcal C(t)}\diam_d C$ we have
+\begin{equation}\label{eq:stop}
+           T\le t\quad\Longleftrightarrow\quad
+                            t+D(t)\ge\alpha \qquad(t\ge0).
+\end{equation}
+Indeed, both sides mean that some pair linked by time $t$
+has distance at least $\alpha-t$. In particular $T>0$, since
+$D(0)=0$, and every component before $T$ has diameter strictly
+less than $\alpha$.
+
+To see that the prescribed length is available, we project
+the labels to a line using distances from one endpoint of
+a linked pair.
+
+\begin{lemma}\label{lem:capacity}
+If $\tau_{xy}\le T$, then
+\[
+                  \int_0^T k(t)\,dt\ge T+d(x,y).
+\]
+Consequently \eqref{eq:area} determines $B$ uniquely.
+\end{lemma}
+
+\begin{proof}
+List the distinct values of $\min\{d(x,u),d(x,y)\}$ for
+$u\in S$ in increasing order as
+$0=r_0<\cdots<r_m=d(x,y)$, allowing $m=0$.
+Write $g_i=r_i-r_{i-1}$ for $1\le i\le m$.
+The map to these values is $1$-Lipschitz. Thus no edge at
+threshold $t$ crosses a gap $g_i>t$. In particular each
+$g_i\le T$, since $x$ and $y$ are linked at $T$.
+At time $t$ the gaps longer than $t$ divide the list into
+nonempty blocks, with no paths between different blocks.
+Hence
+\[
+         k(t)\ge 1+\#\{i:g_i>t\}.
+\]
+Integration from zero to $T$ gives the lower bound
+$T+\sum_i g_i=T+d(x,y)$.
+
+For a minimizing pair in \eqref{eq:top},
+$T+d(x,y)\ge\alpha$. The integral from $B$ to $T$ decreases
+continuously and strictly to zero as $B$ increases from zero
+to $T$, since $k(t)\ge1$.
+\end{proof}
+
+The allocation in \eqref{eq:area} gives each branch of the
+merger tree its duration in $[B,T)$ divided by $\alpha$.
+Its contribution to a label below it is this length divided
+by its number of descendant leaves. We may join surviving
+branches at $T$ to a common root and give length zero to
+branches ending before $B$. In particular labels at distance
+zero are still separate leaves.
+
+Since $p_y(t)>0$ and $\sum_y p_y(t)=k(t)$, the weights are
+positive and sum to one. In fact,
+\begin{equation}\label{eq:prob}
+             w_S(y)\ge\frac1{\lfloor(n+1)^2/4\rfloor}.
+\end{equation}
+Indeed $k(t)+|C_y(t)|\le n+1$, so the product of these two
+integers is at most $\lfloor(n+1)^2/4\rfloor$. Apply this
+to $p_y(t)/k(t)$ and integrate against $k(t)\,dt/\alpha$.
+Equality is possible. Partition the labels into $k$ blocks,
+one of size $n+1-k$ and the others singletons, with zero
+distances within blocks and distance $\alpha$ between blocks.
+A label in the first block receives $1/(k(n+1-k))$.
+Taking $k=\lfloor(n+1)/2\rfloor$ gives \eqref{eq:prob}
+with equality.
+
+The rule respects every distance-preserving bijection.
+Also $p_x(t)=p_y(t)$ for $t\ge\tau_{xy}$, so the difference
+of their integrals is at most $\tau_{xy}\le d(x,y)$ in
+absolute value. This proves \eqref{eq:fair}.
+On three labels we can see both endpoints move as a
+single distance varies.
+
+\begin{example}\label{ex:three}
+Take three labels with $d(x,x')=r\le\alpha$ and
+$d(y,x)=d(y,x')=\alpha$. Then $T=\max\{r,\alpha-r\}$
+and $k$ drops from three to two at $r$ if $0<r<\alpha$.
+Integration gives
+\[
+       w_S(y)=
+       \begin{cases}
+        1/2 & 0\le r\le\alpha/4,\\
+        2(\alpha-r)/(3\alpha) & \alpha/4\le r\le\alpha/2,\\
+        1/3 & \alpha/2\le r\le\alpha .
+       \end{cases}
+\]
+Indeed the interval lies above $r$ when $2(T-r)\ge\alpha$,
+and below $r$ when $T=r$. In the intermediate case
+$3(r-B)+2(T-r)=\alpha$. The two other labels share the
+remaining probability equally.
+\end{example}
+
+\subsection{Perturbing the distances}
+
+Carlsson and M\'emoli \cite[Lemma~15]{CM} prove that single
+linkage on a fixed label set changes the first connection
+times by at most the maximum change in the distances.
+Their path comparison works for pseudometrics as well.
+We use the same shift of the threshold for the component
+counts and the individual shares.
+
+\begin{lemma}\label{lem:stable}
+Consider pseudometrics $d,d'$ on the same labels with
+$|d(x,y)-d'(x,y)|\le\eta$ for every pair. Denote quantities
+for $d'$ by primes. Then
+\begin{equation}\label{eq:change}
+    |T'-T|\le\eta,\qquad |B'-B|\le\eta,\qquad
+    |w'_S(y)-w_S(y)|\le 2\eta/\alpha .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every path at time $t$ for $d$ is present at $t+\eta$
+for $d'$. Thus $\tau'_{xy}\le\tau_{xy}+\eta$ and
+\[
+         k'(t+\eta)\le k(t),\qquad
+         p'_y(t+\eta)\le p_y(t)\qquad(t\ge0).
+\]
+In \eqref{eq:top}, both entries of every maximum increase
+by at most $\eta$, so $T'\le T+\eta$. Interchanging the
+metrics gives the reverse bound.
+
+If $B+\eta<T'$, then
+\[
+        \int_{B+\eta}^{T'} k'(u)\,du
+          \le\int_B^T k'(t+\eta)\,dt
+          \le\int_B^T k(t)\,dt=\alpha .
+\]
+Thus $B'\le B+\eta$, also immediate when $T'\le B+\eta$.
+The same reasoning gives $B\le B'+\eta$.
+
+For the weight at $y$, enlarge the interval $[B',T']$ on
+the right to $T+\eta$. Since $B'\le B+\eta$ and
+$0\le p'_y\le1$, we get
+\[
+ \int_{B'}^{T'} p'_y(u)\,du
+       \le B+\eta-B' +\int_B^T p'_y(t+\eta)\,dt
+       \le 2\eta +\int_B^T p_y(t)\,dt .
+\]
+Interchanging the metrics and dividing by $\alpha$ proves
+the last bound.
+\end{proof}
+
+For a bijection as in \eqref{eq:match}, identify each label
+with its image. By the triangle inequality the pair distances
+change by at most $2h$. Taking $\eta=2h$ in
+Lemma~\ref{lem:stable} proves \eqref{eq:match}.
+
+\section{Locality under insertions}\label{sec:insert}
+
+Fix $y\in S$ and a nonempty set $Z$ as in
+Theorem~\ref{th:main}. Write $[B,T]$ for the original
+interval and $[C,U]$ for the interval on $S\cup Z$.
+Write $k',p'_y,w'_y$ for the new count, share and weight,
+and $w_y=w_S(y)$.
+
+We first put each new label at its center, allowing distinct
+labels to coincide. A path then projects to a path on $S$
+by replacing each new label with its center. Conversely the
+component of every old label acquires exactly the copies of
+its members. The counts and diameters are unchanged at all
+thresholds, and so \eqref{eq:stop} and \eqref{eq:area} give
+the original endpoints $B,T$. For $t<T$, the component of
+$y$ contains no center, since its diameter is less than
+$\alpha$. Thus exact duplication leaves $w_y$ unchanged.
+
+Moving the copies to their prescribed positions changes the
+distance matrix by at most $2h$, or at most $h$ if $|Z|=1$.
+In particular, by Lemma~\ref{lem:stable},
+\begin{equation}\label{eq:shift}
+        |C-B|\le 2h,\qquad 0\le T-U\le 2h ,
+\end{equation}
+with $2h$ replaced by $h$ for a single insertion.
+Here $U\le T$ because the original paths and their endpoint
+distances are still present. Moreover $p'_y(t)\le p_y(t)$.
+We therefore have
+\begin{equation}\label{eq:gain}
+      \alpha(w'_y-w_y)\le (B-C)_+\le 2h ,
+      \qquad a_+=\max\{a,0\},
+\end{equation}
+again with bound $h$ for a single insertion. It remains to
+bound the loss.
+
+\subsection{Batches at one or several centers}
+
+For $t\ge h$, every new label belongs to the component of
+its center, so $k'(t)\le k(t)$. For $t<U$ the new component
+of $y$ contains no center. Consequently,
+\begin{equation}\label{eq:overlap}
+              p'_y(t)=p_y(t)\qquad(h\le t<U).
+\end{equation}
+Indeed this component contains no new label, so every path
+in it was available on the original input.
+
+\begin{lemma}\label{lem:batch}
+For arbitrary centers $\alpha(w_y-w'_y)\le3h$.
+If all new labels have one common center, the bound is $2h$.
+\end{lemma}
+
+\begin{proof}
+Put $D=\max\{B,h\}$. If $C>D$, then
+\[
+          \alpha=\int_C^U k'(t)\,dt
+                 \le \int_C^T k(t)\,dt<\alpha .
+\]
+Hence $C\le D$. By \eqref{eq:overlap} the old integral can
+lose at most the part before $D$ and the part after $U$.
+In particular,
+\begin{equation}\label{eq:loss}
+          \alpha(w_y-w'_y)\le D-B+T-U\le 3h .
+\end{equation}
+If $D\ge U$, the first bound also follows from
+$T-B\le D-B+T-U$.
+
+Now suppose $x_z=x$ for all $z\in Z$. By \eqref{eq:loss}
+we can assume $T-U>h$. Choose a pair linked at $U$ whose
+distance is at least $\alpha-U$. Mapping all new labels to
+$x$ sends a path for this pair to an old path at $U+h$,
+since every edge between two new labels collapses. If at
+most one endpoint were new, the projected distance would
+be at least $\alpha-U-h$. This would give $T\le U+h$ by
+\eqref{eq:stop}. Thus both endpoints are new and
+$U\ge\alpha-2h$.
+
+Before $T$, the labels $x,y$ belong to different components,
+so $k(t)\ge2$ there. Hence
+$\alpha w_y\le T-B\le\alpha/2$.
+This suffices if $\alpha\le4h$. Otherwise
+\[
+       B\ge T-\alpha/2>U+h-\alpha/2\ge\alpha/2-h>h .
+\]
+Now $D=B$, and \eqref{eq:loss} gives the bound $T-U\le2h$.
+\end{proof}
+
+\subsection{One new label}
+
+For a single insertion we use two comparisons, according to
+the order of the lower endpoints. When the new interval is
+contained in the old one, it helps to sum the shares of all
+labels except $y$.
+
+\begin{lemma}\label{lem:one}
+If $Z=\{z\}$, then $\alpha(w_y-w'_y)\le h$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $C\le B$. For $t<T-h$ the old component
+of $y$ is unchanged. Otherwise a path from $y$ reaches $z$
+at threshold $t$. Replacing the first occurrence of $z$ by
+its center and stopping there gives an old path to the center
+at $t+h<T$, impossible by \eqref{eq:stop}. Since $U\ge T-h$,
+only the last $h$ units of the old interval can contribute
+to the loss.
+
+Suppose next that $C>B$. Write $q(t)=k(t)-p_y(t)$ and
+$q'(t)=k'(t)-p'_y(t)$ for the sums of the other shares.
+For $t<U$ we have
+\[
+                  q'(t)\le q(t)+\mathbf 1_{\{t<h\}}.
+\]
+Indeed, for $t<h$ each old share can only decrease and the
+only new share is at most one. For $h\le t<U$ use
+$k'(t)\le k(t)$ and \eqref{eq:overlap}. Since
+$[C,U]\subseteq[B,T]$ and $q\ge0$, normalization gives
+\[
+       \alpha(w_y-w'_y)
+         =\int_C^U q'(t)\,dt-\int_B^T q(t)\,dt\le h .
+\]
+\end{proof}
+
+Combining \eqref{eq:gain} with Lemmas~\ref{lem:batch}
+and~\ref{lem:one} proves \eqref{eq:local}.
+
+\section{Sharpness and limitations}\label{sec:sharp}
+
+We first determine the best coefficients for
+Construction~\ref{con:weights}. We then consider what can
+be required of symmetric rules in general and compare the
+locality of individual weights with that of their sum.
+
+\subsection{Optimal coefficients for the rule}
+
+Multiplying every distance and $\alpha$ by the same positive
+factor does not change the weights. We can therefore choose
+a convenient scale in each example. The ratios below approach the respective coefficients in
+Theorem~\ref{th:main} as the number of labels grows.
+
+\begin{example}\label{ex:fair}
+Take $\alpha=3$ and the grid $0,1/m,\ldots,1$ on the line
+together with $y=2$, where $m\ge2$. The grid connects at
+$1/m$ and $y$ joins at $1$. Thus $T=1$, and
+\[
+              \int_0^1 k(t)\,dt
+                =\frac{m+2}{m}+2(1-1/m)=3 .
+\]
+So $B=0$. Until $1/m$ the shares at $1$ and $y$ coincide.
+Thereafter the grid shares one unit while $y$ still receives
+a full unit. Thus
+\[
+    \alpha\,\frac{w_S(y)-w_S(1)}{d(y,1)}
+      =(1-1/m)\left(1-\frac1{m+1}\right)
+      =\frac{m-1}{m+1}\longrightarrow 1 .
+\]
+\end{example}
+
+For matching perturbations the upper endpoint can decrease
+as the first connection time of the observed label increases.
+Many isolated labels ensure that the lower endpoint decreases by almost as much as the
+upper one.
+
+\begin{example}\label{ex:move}
+Let $m\ge2$, $\alpha=64m$ and $s=32m-6$. On the line take
+$y=0$ and a grid $s+j/m$ for $0\le j\le m$. Add $m$ labels
+at distance $\alpha$ from every other label. Move $y$ two
+units to the left and the grid two units to the right,
+fixing the extra labels. Both configurations lie in one
+metric space, since the line segment used has length
+$s+5<\alpha$.
+
+Initially $y$ joins the grid at $s$. The diameter of their
+union is $s+1$, so $T=\alpha-s-1=s+11$. After the move the
+corresponding quantities are $s'=s+4$ and $T'=T-4=s'+3$.
+In each configuration the lower endpoint lies after the grid
+connects at $1/m$ and before $y$ joins. Indeed, using the
+counts $m+2$ before $s$ and $m+1$ after $s$ gives
+\[
+        B=T-\frac{\alpha+11}{m+2},\qquad
+        B'=T'-\frac{\alpha+3}{m+2}=B-\frac{4m}{m+2}.
+\]
+These values satisfy $1/m<B'<B<s<s'$.
+Since
+\[
+          \alpha w_S(y)=s-B+\frac{T-s}{m+2}
+\]
+and the same formula holds with primes,
+\[
+           \frac{\alpha(w'_{S'}(y')-w_S(y))}{2}
+                =\frac{4m}{m+2}\longrightarrow 4 .
+\]
+The maximum change in a pair distance is four, so the
+coefficient two in Lemma~\ref{lem:stable} is also sharp.
+The same calculation works entirely on the line by placing
+the extra labels at $2\alpha,3\alpha,\ldots,(m+1)\alpha$.
+These labels remain isolated up to both stopping times.
+\end{example}
+
+For insertions, filling a short gap in a long grid can
+decrease the stopping time. Many new labels can also increase
+the lower endpoint until it nearly reaches the new stopping
+time.
+
+\begin{example}\label{ex:insert}
+Let $\alpha=m$ for an integer $m\ge8$ and take $h=1$.
+For $r=2$ or $3$ start with the points
+$0,r,r+1,\ldots,m$ on the line and a label $y$ at distance
+$m$ from all of them. Before time $1$ there are $m-r+3$
+singletons. From time $1$ to time $r$ there are three
+components, the largest of diameter $m-r$. Thus
+\[
+      T=r,\qquad B=\frac{2r}{m-r+3},\qquad
+      m w_S(y)=r-B .
+\]
+
+Fill the gap with $1,\ldots,r-1$. We may also add $N$ new
+labels, at mutual distance one and distance one from $0$.
+Their distances to a grid point $j$ and to $y$ are
+$\min\{m,j+1\}$ and $m$, respectively. These distances give
+a metric. For instance one can first attach the new labels
+at $0$ with all distances in the attached clique equal to
+one, use shortest path distance and truncate it at $m$.
+
+All distinct distances are at least one and the grid has
+diameter $m$ at time one. Hence $U=1$ and the new weights
+are uniform. The loss at $y$ satisfies
+\[
+         m(w_S(y)-w_{S\cup Z}(y))
+            =r-\frac{2r}{m-r+3}-\frac{m}{m+2+N}.
+\]
+For $r=2$ and $N=0$ this tends to one for a single insertion.
+With $N=m^2$ it tends to $r$. For $r=2$ all new labels are
+within distance one of $0$. For $r=3$
+use $3$ as the center of the inserted label $2$, and $0$
+for the rest.
+
+For Euclidean examples, place the grid on the first coordinate
+axis in $\R^{N+1}$, set $y=-m e_1$ and place the $N$ extra
+labels at the other standard basis vectors $e_2,\ldots,e_{N+1}$.
+The old calculation is unchanged since $y$ stays isolated
+until time $m$. All new distances between distinct labels are
+at least one, and the grid still connects at time one. Hence
+the same losses occur, on the line itself when $N=0$.
+\end{example}
+
+Examples~\ref{ex:fair}, \ref{ex:move} and~\ref{ex:insert}
+complete the proof of Theorem~\ref{th:main}.
+
+\subsection{Uniformity in the number of labels}
+
+For the class-uniform graph rule
+\cite[Example~4.2]{BWW}, two vertices belong to the same
+class if their closed neighborhoods are equal. Each class
+gets equal mass, divided equally among its vertices.
+Averaging this rule over thresholds gives a metric weighting.
+The following obstruction applies to any fixed threshold
+density, including the one in \cite[Section~3]{BWBW}.
+
+\begin{proposition}\label{prop:classes}
+For every probability density on $[0,\alpha]$, the averaged
+class-uniform rule on the line fails uniform $\alpha$-locality
+for single insertions.
+\end{proposition}
+
+\begin{proof}
+Choose $0<a<b<\alpha$ with $b-a<a$ and positive probability
+$\mu((a,b))$ under the given density. Such intervals cover
+$(0,\alpha)$ even if restricted to rational endpoints.
+For $m\ge1$, put $h=(b-a)/m$ and take
+\[
+          x=0,\qquad y=3\alpha,\qquad
+          G_m=\{a+jh:0\le j\le m,\ j\in\mathbb Z\}.
+\]
+Start with $x,y,G_m$ and insert $x'=-h$.
+
+Fix $t\in(a,b)$. For large $m$ the grid is a clique and
+$x$ sees some but not all of it. There are four classes
+before insertion, consisting of $y$, $x$, the grid neighbors
+of $x$ and the remaining grid points. After insertion the
+grid has three classes, according as a point sees both
+$x,x'$, just $x$, or neither. The middle class is nonempty
+because $(t-h,t]$ contains a grid point. The other two
+classes are nonempty for large $m$. The closed neighborhoods
+of $x,x'$ differ, and neither contains the whole grid.
+Thus there are now six classes.
+
+For $0<t<a$, the inserted label eventually forms an isolated
+pair with $x$, leaving the number of classes unchanged.
+For $b<t\le\alpha$ all labels except $y$ eventually form
+one clique on both inputs. Since $y$ stays isolated, bounded
+convergence gives a limiting loss at $y$ of
+\[
+                     (1/4-1/6)\mu((a,b))>0 .
+\]
+For $\alpha=1$, a uniform threshold and $(a,b)=(1/2,3/4)$
+this is $1/48$.
+\end{proof}
+
+The next bounds concern all symmetric rules. We compare
+weights at the ends of two sequences with the same initial
+and final inputs.
+
+\begin{proposition}\label{prop:moduli}
+Take the interval $[0,\alpha]$ and an additional point $y$
+at distance $\alpha$ from every point of the interval.
+For any symmetric weighting rule on this space let $L(h)$
+be the supremum of the absolute change in \eqref{eq:local}
+for a single insertion. Let $M(h)$ be the analogous supremum
+in \eqref{eq:match}. For $0<h<\alpha$ and
+$m=\lceil\alpha/h\rceil$,
+\[
+      (2m-1)L(h)\ge 1/6,\qquad
+      L(h)+(m-1)M(h)\ge1/6 .
+\]
+In particular if $L(h)\to0$, both $L(h)$ and $M(h)$ are
+$\Omega(h/\alpha)$ as $h\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+Starting from $\{0,y\}$ insert $i\alpha/m$ for
+$i=1,\ldots,m$ in this order. Then delete the interior grid
+points in reverse order. Each insertion has a left neighbor
+within distance $h$, including when we view a deletion in
+reverse. Thus the weight of $y$ changes by at most $L(h)$
+at each step. It starts at $1/2$ and ends at $1/3$ by
+symmetry of the final equilateral triangle. Alternatively,
+after the first insertion move the inserted point along the
+grid in $m-1$ steps, each changing the weight of $y$ by at
+most $M(h)$.
+\end{proof}
+
+\subsection{Total weight near one center}
+
+Berriaud, Wangsutthitham and Wattenhofer
+\cite[Corollary~4.4]{BWW} bound the total weight of a target
+and its variants by summing losses at distant labels.
+For a single center $x$ and $d(x,z)\le h$ for $z\in Z$,
+the same argument applied to \eqref{eq:local} gives
+\begin{equation}\label{eq:total}
+   \sum_{z\in Z\cup\{x\}}w_{S\cup Z}(z)
+     \le\sum_{\substack{u\in S\\d(x,u)<\alpha}} w_S(u)
+                 +2nh/\alpha .
+\end{equation}
+Indeed each of the at most $n$ labels outside the open ball
+loses at most $2h/\alpha$. For our rule no $o(n)$ coefficient
+of $h/\alpha$ can suffice here.
+
+\begin{example}\label{ex:total}
+Let $m\ge2$, $h=\alpha/m$ and take the grid $0,h,\ldots,mh$
+and an extra label $x$ at distance $\alpha$ from the grid.
+Insert $N=m^2$ labels at distance $\alpha$ from the grid,
+all at pairwise distance $h$ from each other and from $x$.
+On both inputs the grid connects at $h$ with diameter
+$\alpha$ and every component before $h$ is a singleton.
+Thus both distributions are uniform. The old probability in
+the open ball in \eqref{eq:total} is $1/(m+2)$, while $x$
+and its variants receive $(N+1)/(N+m+2)$ after insertion.
+The difference tends to one, but $n=m+2$ and $h/\alpha=1/m$.
+\end{example}
+
+\section{Exact evaluation and distance queries}\label{sec:cost}
+
+The weighting rule uses an integral over a continuum of
+thresholds. We can evaluate it from at most $n-1$ component
+mergers. The stopping time also depends on distances between
+labels that need not be adjacent in a minimum spanning tree.
+
+\subsection{Computing all the weights}
+
+We use the relation between minimum spanning trees and single
+linkage observed by Gower and Ross \cite{GR}. For background
+on the algorithmic use of this relation see
+\cite[Section~3.3]{Mullner}.
+
+\begin{proposition}\label{prop:algorithm}
+Given $\alpha>0$ and an $n$ by $n$ distance matrix promised
+to be a pseudometric, all weights in \eqref{eq:area} can be
+computed exactly with $O(n^2)$ arithmetic operations and
+comparisons. For rational data the bit complexity is
+polynomial in the input length.
+\end{proposition}
+
+\begin{proof}
+Use Prim's algorithm \cite[Figures~10 and~11]{Prim} to compute
+a minimum spanning tree. Keeping the cheapest edge from each
+outside label to the growing tree takes $O(n)$ operations per
+added label. Sort the $n-1$ edges by length. For every $t$,
+the tree edges of length at most $t$ span the components of
+$\mathcal C(t)$. Indeed, if a pair of distance at most $t$
+had a longer edge on its tree path, replacing that edge by the
+pair would decrease the tree length.
+
+Process the tree edges in sorted order, initially taking
+singleton blocks. When an edge of length $s$ merges blocks
+$P,Q$, every $x\in P$, $y\in Q$ has $\tau_{xy}=s$.
+This remains true for ties since $s$ is the largest edge
+length on the tree path. Starting with the candidate $\alpha$
+for the diagonal pairs in \eqref{eq:top}, update the current
+minimum with
+\[
+          \max\{s,\ \alpha-\max_{x\in P,\,y\in Q}d(x,y)\}.
+\]
+This part of the algorithm examines each unordered pair
+just once, at its first merger. Even scanning all labels to maintain
+the blocks at each step takes only $O(n^2)$ operations.
+
+Integrate backwards from $T$. Just below $T$ the count is
+$n$ minus the number of tree edges of length strictly below
+$T$. Undoing a merger increases the count by one. Stop when
+the accumulated area reaches $\alpha$, dividing by the
+current count to locate $B$ within the final interval.
+Tied mergers have zero time between them. For each block,
+divide its duration in $[B,T)$ by $\alpha$ times its size.
+Adding these contributions along paths from the root of the
+merger tree to all leaves takes linear time.
+
+For the bit bound, divide the distances by $\alpha$ and use
+scale one. Let $Q_0$ be the product of the denominators of
+all normalized distances. The merger times and $T$ are
+multiples of $1/Q_0$. If $k_*$ is the count at interpolation,
+$B$ is a multiple of $1/(Q_0 k_*)$. Hence all contributions
+and partial sums are multiples of $1/(Q_0 k_* n!)$ in
+$[0,1]$. The common denominator has polynomial bit length,
+as do the input comparisons and the intermediate areas,
+which are at most $n$.
+\end{proof}
+
+\subsection{A lower bound on the equilateral input}
+
+Suppose the input consists of $n$ labels and a distance
+oracle, with no coordinates supplied. A query specifies two
+labels and returns their distance. The choice of the next
+pair and the decision to stop can depend on the previous
+queries and replies and on a random seed. Repetitions count
+as queries. A nonterminating run has infinite cost.
+
+For this lower bound we only need locality at a fixed
+cardinality. For every $\eps>0$ suppose there is a radius
+$r_0>0$ such that adding one label at distance less than
+$r_0$ from a center changes the weight of each label at
+distance at least $\alpha$ from the center by at most
+$\eps$. We require this for all metrics on the $n$ labels
+when adding the last label. The radius may depend on $n$.
+This applies in particular to the size-dependent bounds of
+\cite[Definition~3.1]{BWW}.
+
+\begin{theorem}\label{th:query}
+Let $n\ge4$ and let a symmetric weighting rule satisfy the
+preceding locality assumption. Suppose an algorithm, on
+every ultrametric input on $n$ labels, returns a vector $z$
+with probability at least $p$ of satisfying
+\begin{equation}\label{eq:accurate}
+     |z_i-w_S(i)|\le\max\{1/(10n),w_S(i)/10\}
+                         \qquad\text{for every }i\in S .
+\end{equation}
+Then on the equilateral input of side $\alpha$ the expected
+number of queries is at least
+\begin{equation}\label{eq:query}
+                  p\left(\binom n2+1\right)-1 .
+\end{equation}
+A deterministic algorithm satisfying \eqref{eq:accurate}
+on every such input must query every unordered pair on the
+equilateral input.
+\end{theorem}
+
+The success event is simultaneous over the coordinates.
+Each coordinate may meet either the additive or the relative
+tolerance. In particular \eqref{eq:query} applies to both
+pure accuracy requirements.
+
+\begin{proof}
+Consider the equilateral input and the $\binom n2$
+alternatives in which a single pair has length $r$ instead
+of $\alpha$, for some $0<r<\alpha$. These are ultrametrics.
+We first show that for sufficiently small $r$, each successful
+output determines the input.
+
+On the equilateral input all weights are $1/n$. On any
+alternative, removing one endpoint of the short pair gives
+an equilateral set of size $n-1$. Restore the removed label,
+taking the other endpoint as center. By locality, choose
+$r$ small enough that each of the $n-2$ remaining labels has
+weight at least
+\[
+           \frac1{n-1}-\frac1{5n(n-1)}
+                       =\frac{5n-1}{5n(n-1)}>\frac1n .
+\]
+The two endpoints have equal weights by symmetry. Each has
+weight at most
+\[
+    \frac12\left(1-(n-2)\frac{5n-1}{5n(n-1)}\right)
+        =\frac{3n-1}{5n(n-1)}<\frac4{5n},
+\]
+where the last inequality uses $n\ge4$.
+Consequently the set $\{i:z_i<9/(10n)\}$ is empty on a
+successful equilateral run and equals the short pair on
+each successful alternative.
+
+Fix the seed and run the algorithm on the equilateral input.
+If it terminates after $q$ queries, every alternative whose
+short pair was missed has exactly the same transcript and
+output. Among those alternatives and the equilateral input
+the algorithm can succeed on at most one. It can therefore
+succeed on at most $q+1$ members of the whole family.
+The inequality is automatic if $q=\infty$.
+Taking expectations and summing the success probabilities
+over the family gives \eqref{eq:query}. For a correct
+deterministic algorithm even one missed pair would give
+two inputs with the same output.
+\end{proof}
+
+For the finite family in this proof, the nonnegative part of
+\eqref{eq:query} is exact if the possible inputs and their
+answers are known in advance. With $N=\binom n2+1$, guessing
+uniformly among the $N$ answers costs no queries and succeeds
+with probability at least $1/N$ on each input. For $p>1/N$
+use all $N-1$ queries with probability $(Np-1)/(N-1)$ and
+guess otherwise. This comparison concerns only the test
+family.
+
+\paragraph{Verification and scope.}
+The accompanying Lean development proves existence of
+the interval, the probability bound \eqref{eq:prob}, normalization, isometry invariance,
+\eqref{eq:change}, the exact duplication property and all
+the upper bounds in Theorem~\ref{th:main}. It proves
+Theorem~\ref{th:query} for adaptive policies with random
+seeds and measurable success events, and checks that our
+rule meets the hypotheses. The sharpness examples, the comparisons
+of locality and the exact evaluation algorithm are proved
+here in the text.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}
