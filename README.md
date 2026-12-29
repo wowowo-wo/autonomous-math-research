@@ -32,11 +32,11 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | 018 | [Can a graph miss fractional rank four by exactly 1/d at every size d?](preprints/018-rank-four/) | [PDF](preprints/018-rank-four/paper.pdf) | [RankFour](lean/AutonomousMath/RankFour/) |
 | 019 | [How large a cover radius forces a bounded coloring?](preprints/019-dimension-growth/) | [PDF](preprints/019-dimension-growth/paper.pdf) | [DimensionGrowth](lean/AutonomousMath/DimensionGrowth/) |
 | 020 | [When can the coefficient field change the cost of approximating connected components?](preprints/020-component-costs/) | [PDF](preprints/020-component-costs/paper.pdf) | [ComponentCosts](lean/AutonomousMath/ComponentCosts/) |
-| 021 | [半径の等しい球を調べると、一般の球の交わりをどこまで保証できるか](preprints/021-helly-gap/) | [PDF](preprints/021-helly-gap/paper.pdf) | [HellyGap](lean/AutonomousMath/HellyGap/) |
-| 022 | [三点ごとに短い二辺の長さだけを知るとき、元の距離をどこまで復元できるか](preprints/022-triple-reports/) | [PDF](preprints/022-triple-reports/paper.pdf) | [TripleReports](lean/AutonomousMath/TripleReports/) |
-| 023 | [探索順を一つに固定して、どの頂点を探す費用も期待値の定数倍に抑えられるか](preprints/023-component-search/) | [PDF](preprints/023-component-search/paper.pdf) | [HubLabels](lean/AutonomousMath/HubLabels/) |
-| 024 | [辺の長さを後で決める経路検索で、頂点の優先順を統一するとラベルはどれだけ増えるか](preprints/024-customizable-hubs/) | [PDF](preprints/024-customizable-hubs/paper.pdf) | [Hierarchy](lean/AutonomousMath/Hierarchy/) |
-| 025 | [全対の距離の測定値だけから、平面上の配置を最小誤差の定数倍で求められるか](preprints/025-planar-fitting/) | [PDF](preprints/025-planar-fitting/paper.pdf) | [PlaneFit](lean/AutonomousMath/PlaneFit/) |
+| 021 | [How well do equal-radius balls control the Helly gap of a graph?](preprints/021-helly-gap/) | [PDF](preprints/021-helly-gap/paper.pdf) | [HellyGap](lean/AutonomousMath/HellyGap/) |
+| 022 | [How accurately can we recover a metric from the two shortest distances in each triple?](preprints/022-triple-reports/) | [PDF](preprints/022-triple-reports/paper.pdf) | [TripleReports](lean/AutonomousMath/TripleReports/) |
+| 023 | [Can one search order match the expected cost of a random order within a constant factor for every target?](preprints/023-component-search/) | [PDF](preprints/023-component-search/paper.pdf) | [HubLabels](lean/AutonomousMath/HubLabels/) |
+| 024 | [How much can a hierarchy increase the average size of customizable hub labels?](preprints/024-customizable-hubs/) | [PDF](preprints/024-customizable-hubs/paper.pdf) | [Hierarchy](lean/AutonomousMath/Hierarchy/) |
+| 025 | [Can we fit planar distances within a constant factor of the minimum additive error in polynomial time?](preprints/025-planar-fitting/) | [PDF](preprints/025-planar-fitting/paper.pdf) | [PlaneFit](lean/AutonomousMath/PlaneFit/) |
 
 [Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 

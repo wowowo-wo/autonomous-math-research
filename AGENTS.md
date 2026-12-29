@@ -46,6 +46,8 @@ Use the `projects` mapping in [verify.py](verify.py) for execution. Match it aga
 | `research_notes/<slug>/` | Japanese exposition, prior art and supporting arguments |
 | `CONTENTS.md`, `lean/CONTENTS.md`, `history.md` | Result catalogue, theorem links and dated changes |
 
+In the root README, introduce each new result with a concise research question in English. Use the paper's full English title in the preprint README and citation. Keep Japanese summaries in the usage guide and research notes.
+
 ## Edit and verify
 
 1. Read the actual theorem statements and the corresponding manuscript before changing a claim. Preserve quantifiers, boundary cases, assumptions and cost models. Do not introduce proof holes, new axioms or weaker checks to obtain a green build. Disclose compiled computations. Keep finite tests, formal verification, human review, novelty and priority distinct.
