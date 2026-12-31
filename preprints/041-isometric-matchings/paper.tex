@@ -1,0 +1,604 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+ pdftitle={Optimal Metric Estimates with Isometric Matchings}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\diam}{diam}
+\title{Optimal Metric Estimates with Isometric Matchings}
+\author{Ryo Fukano}
+\date{Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate an unknown metric on a labeled union of $k$ copies
+of a nonempty finite metric space, where $2\le k<\infty$.
+Feasible metrics extend the distances
+within the copies and admit an isometry between each pair
+matching points within a given bound. The bounds form a
+metric on the set of copies.
+We determine the least worst-case uniform error in estimating
+all labeled distances. For metric estimates the minimum is
+half the diameter of the feasible family. For estimates in
+that family it is the maximum of this bound and the largest
+displacement of a point by an isometry. We construct a nonexpansive map
+to optimal feasible estimates preserving every matching of the
+input. For two copies the optimal feasible estimates have the
+homotopy type of a Vietoris--Rips complex of the isometry group.
+Every sphere occurs.
+\end{abstract}
+
+\section{Introduction}
+
+In metric completion one prescribes some distances and asks
+for a metric satisfying the prescriptions. On a connected
+graph with consistent edge lengths, the shortest path metric
+is the greatest such extension
+\cite[Proposition~3.3 of the preprint]{DMV}.
+Suppose instead that we have several copies of a metric space
+and only know that some isometry between each pair matches
+points within a given distance. Choosing the isometries would
+specify which entries of the metric have upper bounds. Different
+choices can be consistent with the same metric.
+
+We ask how well one can estimate all distances, and whether an
+optimal estimate can respect a given choice of isometries.
+We measure error against all possible metrics, even when we
+prescribe isometries for the estimate. For example, take two
+copies of a pair at distance four, with a matching required
+within one unit. For either choice of matching, giving the
+matched pairs distance one and the other pairs distance five
+defines a metric. Thus a pair matched by the estimate can
+have distance five in another realization. Any estimate with
+a matching incurs error at least four. Taking all four cross
+distances to be $5/2$ gives a metric with error at most $5/2$.
+
+Let $(B,r)$ and $(Q,d)$ be finite metric spaces with $|B|\ge2$
+and $|Q|\ge1$. Write $i_x=(i,x)\in B\times Q$ and $G=\Iso(Q)$.
+
+\begin{definition}\label{model}
+For a metric $f$ on $B\times Q$, an isometry $g\in G$ is a
+\emph{matching} from $i$ to $j$ if
+\[
+ f(i_x,j_{gx})\le r(i,j)\qquad(x\in Q).
+\]
+A \emph{realization} is a metric $f$ with
+$f(i_x,i_y)=d(x,y)$ for all $i,x,y$ and at least one matching
+for each pair $i,j$. Let $\F$ be the family of realizations.
+\end{definition}
+
+For example $f(i_x,j_y)=r(i,j)+d(x,y)$ is a realization.
+A metric $h$ on the same set has error
+\[
+ e(h)=\sup_{f\in\F}\norm{h-f},
+ \qquad \norm{h-f}=\max_{a,b\in B\times Q}|h(a,b)-f(a,b)|.
+\]
+The labels in each copy are fixed in this comparison. Put
+\[
+ A=\diam\F,\qquad M=\max_{g\in G,\,x\in Q}d(x,gx),
+ \qquad T=\diam B .
+\]
+All realization distances are at most $T+\diam Q$ by following
+a match and then moving within one copy.
+We also consider realizations in which the projection to $B$
+is nonexpansive. In this case every matched pair realizes
+the base distance exactly.
+
+\begin{theorem}\label{radius}
+The minimum of $e(h)$ over metrics is $A/2$, even if the metric
+must restrict to $d$ in each copy. Over $\F$ the minimum is
+\[
+ R_*=\max\{A/2,M\}.
+\]
+If we further require $h(i_x,j_y)\ge r(i,j)$ for all $i,j,x,y$,
+the minimum is $\max\{R_*,T\}$. In both constrained problems,
+for every $f\in\F$ there is a minimizer retaining every matching
+of $f$.
+\end{theorem}
+
+For a nonempty bounded family of metrics on a finite set
+write $L,U$ for the entrywise infimum and supremum.
+A metric estimate of error at most $R\ge0$ exists precisely
+when shortest path distances at costs $L+R$ dominate $U-R$
+\cite[Theorem~5.1]{Fukano032}. The same theorem gives a
+minimizer in the family when the constraints are closed
+intervals on entries. Here $\F$ is a union of such families.
+The two pairs at distance four illustrate the extra cost of
+membership in the union.
+
+We obtain an optimal realization from $f$ by restricting each
+entry to an interval depending only on $B,Q$ and the entry's
+indices. The main point is to choose intervals so that the
+result remains a metric and retains all the matchings, including
+when several are possible. The construction works continuously
+across these overlaps.
+
+\begin{theorem}\label{projection}
+There is a nonexpansive map $C:\F\to\F$ retaining all matchings,
+with $C^2=C$ and $e(C(f))=R_*$ for every $f\in\F$. Moreover
+\[
+ |f(a,b)-C(f)(a,b)|\le |f(a,b)-h(a,b)|
+ \qquad(h\in C(\F),\ a,b\in B\times Q).
+\]
+The straight line from $f$ to $C(f)$ defines a strong
+deformation retraction onto $C(\F)$ both on $\F$ and on every
+nonempty sublevel set $\F_s=\{f\in\F:e(f)\le s\}$.
+\end{theorem}
+
+In particular the inclusion of the optimal realizations into
+$\F$ is a homotopy equivalence. To describe these spaces for
+two copies give $G$ the metric
+\[
+ \Delta(g,h)=\max_{x\in Q} d(gx,hx).
+\]
+It is invariant under left and right multiplication.
+The Vietoris--Rips complex at scale $s$ has as faces the
+subsets of diameter at most $s$.
+
+\begin{theorem}\label{rips}
+If $B$ consists of two points at distance $t$, the space of
+optimal realizations has the homotopy type of the
+Vietoris--Rips complex of $(G,\Delta)$ at scale $2t$.
+Every finite group with a bi-invariant metric occurs as
+$(G,\Delta)$ up to isometric group isomorphism.
+For every integer $n\ge0$ one can choose $Q$ and $t$ so that
+the space of optimal realizations has the homotopy type of
+$S^n$ and $R_*>A/2$.
+\end{theorem}
+
+\paragraph{Organization.}
+Section~\ref{sec:envelope} computes the infimum and supremum
+of each distance
+from the orbits of $G$ and gives the lower bounds in
+Theorem~\ref{radius}. In Section~\ref{sec:metric} we construct
+the estimates and prove Theorems~\ref{radius} and~\ref{projection}.
+Section~\ref{sec:nerve} studies simultaneous matchings between
+two copies and proves Theorem~\ref{rips}.
+
+\paragraph{Conventions and notation.}
+We identify metrics with their distance matrices, ordered
+entrywise. All spaces of matrices have the uniform norm
+topology. We write $u_+=\max(0,u)$. A simplicial complex is
+given the topology of its geometric realization.
+
+\section{Distances between copies}\label{sec:envelope}
+
+We first relate Definition~\ref{model} to local observations.
+Then we find the infimum and supremum of each distance.
+
+Suppose a connected graph with vertex set $B$ and positive
+edge lengths has shortest path metric $r$. To obtain a
+realization from a metric with the prescribed internal
+distances, it suffices to require a matching on each edge
+at its given length. Indeed, inverses give the reverse
+matchings. Composing the isometries along a shortest path
+gives a matching at cost at most the length of the path.
+Conversely any realization has such edge matchings.
+
+On an edge of length $t$, suppose that
+\[
+ 2t<d(x,y)\quad(x\ne y),\qquad
+ \max_{x,y}|d(gx,gy)-d(x,y)|\le2t\ \Longrightarrow\ g\in G
+\]
+for every permutation $g$ of $Q$. In this case a Hausdorff
+distance of at most $t$ between the two copies suffices.
+Each point has a unique partner within $t$ by separation,
+and the same holds in reverse. The resulting bijection changes
+each distance by at most $2t$, so it is an isometry.
+
+Without these hypotheses a Hausdorff bound can admit more
+metrics. Take two copies of a triangle of sides $2,3,4$
+and set the cross distances to $4$ for identical labels and
+$3$ otherwise. This is a metric since two cross distances
+differ by at most one and sum to at least six.
+The Hausdorff distance is three, but the only isometry is
+the identity, which fails the bound three.
+
+For $x,y\in Q$ put
+\[
+ p(x,y)=\min_{g\in G}d(gx,y),\qquad
+ q(x,y)=\max_{g\in G}d(gx,y).
+\]
+Then $p$ is a pseudometric by inversion and composition of
+isometries. We have
+\begin{equation}\label{spread}
+ p(x,y)\le d(x,y)\le q(x,y)\le p(x,y)+M,
+\end{equation}
+since the diameter of every orbit is at most $M$.
+
+\begin{lemma}\label{ends}
+For $i\ne j$ the infimum and supremum of $f(i_x,j_y)$ over
+$f\in\F$ are respectively
+\begin{equation}\label{LU}
+ L(i_x,j_y)=(p(x,y)-r(i,j))_+,\qquad
+ U(i_x,j_y)=q(x,y)+r(i,j).
+\end{equation}
+Consequently
+\begin{equation}\label{A}
+ A=\max_{x,y\in Q}\bigl(q(x,y)+T-(p(x,y)-T)_+\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A matching $g$ from $i$ to $j$ gives
+$|f(i_x,j_y)-d(gx,y)|\le r(i,j)$. This proves the bounds.
+For $g\in G$ put $u(i_z)=gz$ and $u(k_z)=z$ for $k\ne i$.
+The metric $r(k,l)+d(u(k_z),u(l_w))$ on pairs $k_z,l_w$
+is a realization by matching points with equal $u$-values.
+Choosing $g$ maximizing $d(gx,y)$ attains $U$.
+
+For $L$ choose $g$ with $d(gx,y)=p(x,y)$.
+Add an edge from $i_x$ to $j_y$ at any positive cost
+$s\ge L(i_x,j_y)$ and use shortest path distances.
+A shortest path uses this edge at most once. If its endpoints
+lie in one copy and it uses the edge, the remaining steps
+pay at least $r(i,j)$ in base distance. Since
+$s+r(i,j)\ge d(u(i_x),u(j_y))$, the path costs at least
+the distance between the $u$-values of its endpoints.
+This preserves internal distances, and the original matchings
+still satisfy their bounds. Letting $s$ decrease to $L(i_x,j_y)$
+proves sharpness.
+
+There are finitely many entries, so $A$ is the maximum width
+$U-L$. For fixed $x,y$ it is largest when $r(i,j)=T$.
+\end{proof}
+
+Every estimate incurs error at least $A/2$ by the triangle
+inequality. For $h\in\F$ take $x$ in an orbit of diameter $M$
+and $i\ne j$. A matching of $h$ gives $y$ in the same orbit
+with $h(i_x,j_y)\le r(i,j)$. Since $q(x,y)=M$,
+Lemma~\ref{ends} gives $e(h)\ge M$. Finally, if $h$ dominates
+the base distances, take $r(i,j)=T$. As $L(i_x,j_x)=0$,
+we have $e(h)\ge T$.
+
+\section{Optimal estimates preserving the matchings}\label{sec:metric}
+
+We now attain all three bounds. First we use a single formula
+for all pairs of distinct copies. To retain matchings we will
+also need to take account of the particular base distance and
+the input realization.
+
+Fix $R\ge A/2$. In formulas for a pair $a=i_x,b=j_y$ write
+$p=p(x,y)$, $q=q(x,y)$ and $t=r(i,j)$. By \eqref{A},
+\begin{equation}\label{width}
+ q+T\le 2R+(p-T)_+ .
+\end{equation}
+In particular $2R\ge T>0$, and if $R<T$ then $p<T$ for all
+pairs, since $q\ge p$. Put
+\[
+ H(x,y)=R+(p-T)_+,\qquad
+ K(x,y)=\max\{2R,p+2(R-T)\}.
+\]
+For any $z\in Q$ we have
+\begin{equation}\label{HK}
+ q\le K(x,y),\qquad H(x,y)\le K(x,y)
+ \le H(x,z)+H(z,y).
+\end{equation}
+Indeed the first inequality follows from \eqref{width}
+according as $p\le T$ or $p>T$. For the second, if $p>T$
+then $R\ge T$. The last inequality follows by adding the two
+bounds $H\ge R$ and $H\ge p+R-T$ separately along the path
+and using the triangle inequality for $p$.
+
+\begin{proof}[Proof of the unrestricted bound in Theorem~\ref{radius}]
+Use $H(x,y)$ between distinct copies and $d$ inside each.
+For two cross steps, by \eqref{HK} and \eqref{spread},
+\[
+ \max\{d(x,y),H(x,y)\}\le K(x,y)\le H(x,z)+H(z,y).
+\]
+The triangle inequality with
+one cross step and one internal step follows since $H$ varies
+by at most the change in its argument measured by $d$.
+The result is a metric, and for distinct copies
+\begin{equation}\label{goodH}
+ U(a,b)-R\le H(x,y)\le L(a,b)+R
+\end{equation}
+by \eqref{width} and $t\le T$.
+\end{proof}
+
+To preserve a matching of $f$ we need an upper bound of $t$
+on each of its entries. The pseudometric $D(a,b)=p+t$ has
+value $t$ there. Moreover, if $R\ge M$ then
+$D(a,b)\ge q+t-R$ by \eqref{spread}. Thus $\max(f,D)$
+avoids underestimating any distance by more than $R$.
+We next give an upper bound to prevent overestimation.
+As in the proof of \cite[Theorem~5.1]{Fukano032}, to take
+the minimum of two functions we need a triangle inequality
+with one step measured by each. Here the minimum must
+also respect the prescribed matchings and internal distances.
+
+\begin{definition}\label{map}
+For $R\ge R_*$ and $f\in\F$ put
+\begin{align}
+ V(a,b)&=\min\{R+(p-t)_+, K(x,y)\},\label{V}\\
+ C_R(f)(a,b)&=\min\{\max\{f(a,b),D(a,b)\},V(a,b)\}.\label{CR}
+\end{align}
+These definitions include $i=j$. Equivalently, \eqref{CR}
+restricts $f(a,b)$ to the interval with lower endpoint
+$\min\{D(a,b),V(a,b)\}$ and upper endpoint $V(a,b)$.
+\end{definition}
+
+\begin{proof}[Proof of the constrained bounds in Theorem~\ref{radius}]
+We first check the triangle inequality in \eqref{CR}.
+Since $t\le T$, by \eqref{HK} we have
+\begin{equation}\label{sandwich}
+ H(x,y)\le V(a,b)\le K(x,y).
+\end{equation}
+Thus $V(a,b)\le V(a,c)+V(c,b)$ for every $c$.
+For the mixed inequality observe that replacing $a$ by $c$
+changes $p$ and $t$ by at most the corresponding orbit and
+base distances. Each term of the minimum in \eqref{V} therefore
+changes by at most $D(a,c)$. Hence
+\[
+ V(a,b)\le D(a,c)+V(c,b).
+\]
+By symmetry the same holds at the other endpoint. Finally
+$\max(f,D)$ is a metric. If both steps on the right in
+the triangle inequality for $C_R(f)$ use $\max(f,D)$, we
+apply its triangle inequality. If either uses $V$, we use
+the respective inequality for $V$.
+
+Off the diagonal both terms of the minimum in \eqref{CR}
+are positive. Within a copy $D=p\le d$, while
+$R+p\ge q$ and $K\ge q$, so $C_R(f)$ restricts to $d$.
+Every matching of $f$ remains a matching since $D=t$
+on its entries. Thus $C_R(f)\in\F$.
+
+For distinct copies, \eqref{goodH} and \eqref{sandwich}
+give $U-R\le V$, and $U-R\le D$ as observed before
+Definition~\ref{map}. By \eqref{V} we also have $V\le L+R$.
+Consequently $e(C_R(f))\le R$.
+If $R\ge T$, then $V\ge R\ge t$ and $D\ge t$, so $C_R(f)$
+dominates the base distances. Taking $R=R_*$ and
+$R=\max\{R_*,T\}$ respectively proves the two assertions.
+\end{proof}
+
+When the estimate dominates the base distances, every
+matched pair has distance exactly $t$. This is weaker than
+the metric fibration condition of Asao
+\cite[Definitions~3.1 and~3.2]{Asao}, which requires a unique
+lift $j_z$ for each $i_x$ with
+$h(i_x,j_y)=t+d(z,y)$ for every $y$.
+For example, two copies of a pair at distance one with all
+cross distances one admit both matchings at $t=1$.
+
+\begin{proof}[Proof of Theorem~\ref{projection}]
+Set $R=R_*$ and $C=C_R$. Each entry in \eqref{CR} is the
+nearest point to $f(a,b)$ in
+\begin{equation}\label{box}
+ [\min\{D(a,b),V(a,b)\},V(a,b)].
+\end{equation}
+This also holds if $D>V$, when the interval is a singleton.
+Thus $C$ is nonexpansive and fixes precisely the realizations
+in the box \eqref{box}. This proves the nearest point
+inequality and $C^2=C$.
+
+For $0\le u\le1$ put $F_u(f)=(1-u)f+uC(f)$.
+Each such metric restricts to $d$ and retains every matching
+of $f$, since the corresponding constraints are linear.
+For each realization $g$ the norm $\norm{F_u(f)-g}$ is convex
+in $u$, so $e(F_u(f))\le e(f)$. Each $F_u$ is nonexpansive
+in $f$, and
+\[
+ \norm{F_u(f)-F_v(f)}
+ = |u-v|\norm{C(f)-f}\le R_*|u-v|.
+\]
+This proves joint continuity. The homotopy fixes $C(\F)$
+pointwise and stays in each sublevel set containing its
+initial point.
+\end{proof}
+
+The target of the retraction in Theorem~\ref{projection}
+can be strictly smaller than the set of optimal realizations.
+
+\begin{example}\label{proper}
+Take a base triangle of sides $1,6,6$ and a pair of labels
+at distance one. Then $p=0$, $q=1$, $A=7$ and $R_*=7/2$.
+Keep the internal distances and take the cross distances to
+be constant on each pair of copies, with respective values
+$1/2,7/2,7/2$. These values satisfy the triangle inequalities
+and twice the smallest is one, so we have a metric.
+It admits all matchings. The cross distances of any realization
+are between zero and $2,7,7$, respectively. Hence this metric
+is optimal, but \eqref{CR} raises the entries $1/2$ to one.
+\end{example}
+
+\section{The topology for two copies}\label{sec:nerve}
+
+The retraction in Theorem~\ref{projection} reduces the
+topological question to a bounded family with explicit positive
+lower bounds off the diagonal. We describe its cover by
+matchings when $B=\{0,1\}$ and $r(0,1)=t$.
+
+We first ask when several isometries are matchings in one
+realization. This is related to the correspondence formula
+for Gromov--Hausdorff distance
+\cite[Section~2 of the preprint]{AFMM}, which minimizes half
+the distortion over all correspondences. Here we prescribe
+the union of the graphs of the given isometries. Its distortion
+is the maximum of
+$|d(x,y)-d(gx,hy)|$ over the prescribed $g,h$ and $x,y\in Q$.
+For each $g,h$ the maximum over $x,y$ equals $\Delta(g,h)$
+by the triangle inequality and the choice $y=x$.
+
+\begin{lemma}\label{common}
+A nonempty $S\subseteq G$ consists of matchings from $0$
+to $1$ in some realization if and only if
+$\Delta(g,h)\le2t$ for all $g,h\in S$.
+The same holds if the realization must belong to $C(\F)$.
+\end{lemma}
+\begin{proof}
+If $g,h$ are both matchings, the path from $1_{gx}$ to
+$1_{hx}$ via $0_x$ has length at most $2t$.
+Conversely keep the internal distances and put
+\[
+ f(0_x,1_y)=t+\min_{g\in S}d(gx,y).
+\]
+This is positive and varies by at most the distance between
+the two positions of either argument. For the remaining
+triangle inequalities, if $g,h$ minimize the two cross
+distances from $0_x,0_z$ to $1_y$, then
+\[
+ d(x,z)=d(gx,gz)\le d(gx,y)+d(y,hz)+2t.
+\]
+For two cross distances from $0_y$ to $1_x,1_z$ use
+$d(x,z)\le d(x,gy)+2t+d(hy,z)$ with the corresponding
+minimizers. Thus $f$ is a metric and every $g\in S$ is a
+matching. Inverses supply the reverse matches. Applying $C$
+retains the prescribed matchings.
+\end{proof}
+
+We use the finite closed convex cover theorem of Bauer, Kerber,
+Roll and Rolle \cite[Theorem~3.9 of the preprint]{BKRR}.
+The union of finitely many closed convex subsets of Euclidean
+space is homotopy equivalent to the nerve of the cover, whose
+faces are the subfamilies with nonempty intersection.
+
+\begin{proof}[Proof of the first assertion of Theorem~\ref{rips}]
+Cover $C(\F)$ by the sets indexed by $g\in G$ on which $g$
+is a matching from $0$ to $1$. For each $g$, this condition
+already supplies the matchings required by
+Definition~\ref{model}. Therefore the set is defined by the
+metric conditions, the given internal distances,
+\eqref{box} and the inequalities for $g$. It is convex and
+closed in the ambient matrix space. Indeed the lower endpoint
+in \eqref{box} is at least $\min(t,R_*)>0$ between copies,
+so strict positivity can be omitted there.
+Lemma~\ref{common} identifies the nerve with the stated
+complex. The result follows from the cover theorem and
+Theorem~\ref{projection}.
+\end{proof}
+
+It remains to determine which metric groups can occur.
+Niemiec~\cite[Corollary~1.2 and Theorem~1.7 of the preprint]{Niemiec}
+proved the following approximation result in particular.
+Let a nontrivial finite group act by simultaneous left
+multiplication on the disjoint union of two copies of itself.
+For any metric $\rho$ on the union invariant under this action
+and any $\delta>0$, there is a metric $\rho'$ satisfying
+$\rho\le\rho'\le(1+\delta)\rho$ whose full isometry group
+consists of these translations.
+For a bi-invariant metric $m$ on the group, take $\rho$ equal
+to $m$ on the first copy, with smaller constant distances
+between distinct points of the second copy and large constant
+distances between copies. By right invariance the displacement
+metric for $\rho$ is $m$. Thus the displacement metric
+$\Delta'$ for $\rho'/(1+\delta)$ satisfies
+\[
+ m/(1+\delta)\le\Delta'\le m.
+\]
+For each fixed $s$, by finiteness we can choose $\delta$
+small enough that $\Delta'(a,c)\le s$ if and only if
+$m(a,c)\le s$ for all $a,c$.
+We now realize all displacement distances exactly.
+
+\begin{proof}[Proof of the metric group assertion of Theorem~\ref{rips}]
+Let $H$ be a finite group with bi-invariant metric $m$.
+For the trivial group take a singleton. Otherwise choose
+$0<\varepsilon<\min_{x\ne y}m(x,y)$, $b>\diam H$ and
+an injection $\theta:H\to[0,\varepsilon/2]$.
+For $Q$ take two layers indexed by $H$, with metric $m$
+on the first and all nonzero distances $\varepsilon$ on the
+second. Set the distance from $x$ in the first layer to $y$
+in the second to be
+\[
+ b+\theta(x^{-1}y).
+\]
+Two such distances differ by less than $\varepsilon$
+and their sum exceeds the diameter of either layer.
+Hence we obtain a metric.
+
+Each isometry preserves the layers since precisely the
+points in the second have a neighbor at distance $\varepsilon$.
+Writing $\alpha,\beta$ for the two permutations gives
+$\alpha(x)^{-1}\beta(y)=x^{-1}y$ for all $x,y$.
+Thus $\alpha(x)x^{-1}=\beta(y)y^{-1}$ is constant, so both
+permutations are left multiplication by the same element.
+Conversely every such multiplication is an isometry.
+For left translations by $a,c\in H$ the pointwise distance
+in the first layer is $m(ax,cx)=m(a,c)$ by right invariance.
+On the second layer it is at most $m(a,c)$. This proves
+the claimed isometric group isomorphism.
+\end{proof}
+
+For a sphere we choose the group metric so that only
+antipodal edges are missing at the desired scale.
+For example, in the Vietoris--Rips complex of the $k$-dimensional
+hypercube graph at scale $k-1$, the missing edges are precisely
+the antipodal pairs \cite[Introduction, discussion of Table~1]{AAcube}.
+
+\begin{proof}[Proof of the sphere assertion of Theorem~\ref{rips}]
+Take $H=\mathbb Z/2\mathbb Z\times\mathbb Z/(n+1)\mathbb Z$.
+Give distinct points distance two if their second coordinates
+agree and one otherwise. This is a bi-invariant metric since
+each nonzero distance lies in $[1,2]$ and translations
+preserve the rule. Use the two layers in the proof of the
+metric group assertion of Theorem~\ref{rips} with
+$\varepsilon=1/2$ and $b=4$. For $1/2\le t<1$
+the subsets of diameter at most $2t$ are precisely those
+choosing at most one vertex from each of the $n+1$ pairs.
+Mapping the two vertices in pair $j$ to $\pm e_j$ identifies
+the complex with the boundary of the cross polytope in
+$\R^{n+1}$, hence with $S^n$.
+
+Here $M=2$. The orbits in $Q$ are its two layers.
+For labels in the same layer $p=0$ and $q$ is the diameter
+of that layer. For labels in different layers $p\ge4$ and
+$q-p\le1/4$. Their contribution to \eqref{A} is at most
+$2t+1/4<2+t$. Thus $A=2+t$ and $R_*=2>A/2$.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean proofs establish \eqref{A} in
+Lemma~\ref{ends} and the three minima in Theorem~\ref{radius}.
+They verify the
+metric construction, retention of individual matched pairs,
+the coordinatewise projection bounds and the linear
+interpolation. Joint continuity in Theorem~\ref{projection}
+is represented by the uniform distance bound in the input
+and the parameter. For Theorem~\ref{rips} the formal results
+include the intersection criterion in Lemma~\ref{common},
+the displacement construction for nontrivial groups and,
+for every sphere example at $t=1/2$, the face condition and
+the equalities $M=2$, $A=5/2$. The use of the nerve theorem
+and the identification of the boundary with a sphere are
+arguments in the text.
+
+A separate Python script checks the bounds and constructions
+on finite examples. For two pairs it enumerates all realizations
+with integer cross distances when the internal distance belongs
+to $\{1,2,3,4\}$ and the base distance to $\{1,2,3\}$.
+It also tests a pair at distance four over a unit cycle
+of length four, and a singleton and the label sets
+$\{0,1,5,6\}$ and $\{0,2,7\}$ over the base $\{0,1/2,2\}$
+in the real line. The script uses the formulas for the
+infima in \eqref{LU}, including when they are zero.
+At $t=1/2$ a second script checks the full isometry groups,
+the face counts and the estimates for the sphere examples
+in dimensions zero through four. It also tests the symmetric
+group on three letters with the word metric generated by
+all transpositions.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified
+the proofs or the correspondence between the formal statements
+and this text. This preprint has not been peer reviewed.
+The literature search does not establish priority.
+
+\raggedright
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

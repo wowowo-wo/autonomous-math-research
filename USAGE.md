@@ -46,10 +46,11 @@
 | 038 · 根付き近傍の観測から候補を何通りに絞れるか | [PDF](preprints/038-rooted-ball-counts/paper.pdf) | [解説](research_notes/038-rooted-ball-counts/) | [CITATION.cff](preprints/038-rooted-ball-counts/CITATION.cff) |
 | 039 · 頂点の近傍が分かると、辺の情報はどれだけ残るか | [PDF](preprints/039-vertex-neighborhoods/paper.pdf) | [解説](research_notes/039-vertex-neighborhoods/) | [CITATION.cff](preprints/039-vertex-neighborhoods/CITATION.cff) |
 | 040 · 和距離の積で重心を指定する条件 | [PDF](preprints/040-product-barycenters/paper.pdf) | [解説](research_notes/040-product-barycenters/) | [CITATION.cff](preprints/040-product-barycenters/CITATION.cff) |
+| 041 · 最適な距離の復元方法の全体に現れる球面 | [PDF](preprints/041-isometric-matchings/paper.pdf) | [解説](research_notes/041-isometric-matchings/) | [CITATION.cff](preprints/041-isometric-matchings/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜040 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜041 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -71,13 +72,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011、013、016〜040 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜040 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016〜041 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜041 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜040 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜041 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -116,6 +117,7 @@ python verify.py 001 --lean /path/to/lean
 | [038](preprints/038-rooted-ball-counts/) | 最大次数を制限した場合と正則グラフの上下界、多項式個に抑えるための半径の必要十分条件、同型判定からの帰着を検証。マイナーを除外する場合の構造定理と列挙の計算時間は本文で扱う。 |
 | [039](preprints/039-vertex-neighborhoods/) | 半径1での候補数の次数一様な評価。頂点名の有無、出現回数の扱いと二部グラフからの距離による上界を区別する。 |
 | [040](preprints/040-product-barycenters/) | 重心を指定できる条件を示す。全ての重心写像が座標ごとに分かれるかを、各因子での距離だけから判定する。Leanは有限個の非自明な超凸因子と有限支持の分布を検証。任意の直和と一般のラドン確率測度は英語稿で扱う。 |
+| [041](preprints/041-isometric-matchings/) | 複数の等長対応を保ったまま推定誤差を最小にする。Leanは誤差の閾値、変形の評価、二コピーの交叉条件、変位距離の実現と球面の面構造を検証。神経定理によるホモトピー型の同定は本文で扱う。 |
 
 ## 研究を追加・改訂する
 

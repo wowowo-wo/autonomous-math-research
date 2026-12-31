@@ -1,0 +1,141 @@
+{
+  "Base": [
+    "OrbitRadius.Mat.nn"
+  ],
+  "Bridge": [
+    "OrbitRadius.Bridge.internal"
+  ],
+  "Cap": [
+    "OrbitRadius.Bounds.limit_symm",
+    "OrbitRadius.Bounds.limit_lo",
+    "OrbitRadius.Bounds.limit_tri",
+    "OrbitRadius.Bounds.limit_fiber"
+  ],
+  "Center": [
+    "OrbitRadius.Bounds.preserve",
+    "OrbitRadius.Bounds.feasible",
+    "OrbitRadius.Bounds.center_error"
+  ],
+  "Clique": [
+    "OrbitRadius.Clique.bridge"
+  ],
+  "Core": [
+    "OrbitRadius.Bounds.core_symm",
+    "OrbitRadius.Bounds.core_tri",
+    "OrbitRadius.Bounds.mixed"
+  ],
+  "Data": [],
+  "Deformation": [
+    "OrbitRadius.Bounds.deformation",
+    "OrbitRadius.Bounds.joint"
+  ],
+  "Envelope": [
+    "OrbitRadius.Bounds.ceiling",
+    "OrbitRadius.Bounds.floor"
+  ],
+  "Exact": [
+    "OrbitRadius.Bounds.exact_lower",
+    "OrbitRadius.Bounds.exact_center",
+    "OrbitRadius.Bounds.exact_radius"
+  ],
+  "FiniteBounds": [
+    "OrbitRadius.finiteBounds_exists"
+  ],
+  "Free": [
+    "OrbitRadius.Bounds.free"
+  ],
+  "GroupCayley": [
+    "OrbitRadius.GroupExamples.Relation.limits",
+    "OrbitRadius.GroupExamples.Relation.test",
+    "OrbitRadius.GroupExamples.Relation.decorated"
+  ],
+  "GroupDecoration": [
+    "OrbitRadius.GroupDecoration.shift_apply",
+    "OrbitRadius.GroupDecoration.shift_mul",
+    "OrbitRadius.GroupDecoration.Spec.shift_iso",
+    "OrbitRadius.GroupDecoration.Spec.displacement",
+    "OrbitRadius.GroupDecoration.Spec.threshold",
+    "OrbitRadius.GroupDecoration.Spec.preserves_layer",
+    "OrbitRadius.GroupDecoration.Spec.full"
+  ],
+  "GroupDecorationFinite": [
+    "OrbitRadius.GroupDecoration.spec_exists",
+    "OrbitRadius.GroupDecoration.realization"
+  ],
+  "GroupFaces": [
+    "OrbitRadius.GroupExamples.Relation.models"
+  ],
+  "GroupGap": [
+    "OrbitRadius.GroupExamples.sphere_constants",
+    "OrbitRadius.GroupExamples.sphere_gap"
+  ],
+  "GroupSpheres": [
+    "OrbitRadius.GroupExamples.sphere_faces"
+  ],
+  "Hausdorff": [
+    "OrbitRadius.near_unique",
+    "OrbitRadius.near_matching",
+    "OrbitRadius.observed_iff_realizes"
+  ],
+  "Lower": [
+    "OrbitRadius.Bounds.width_le",
+    "OrbitRadius.Bounds.half",
+    "OrbitRadius.Bounds.movement"
+  ],
+  "Motion": [
+    "OrbitRadius.Bounds.slice",
+    "OrbitRadius.Bounds.speed"
+  ],
+  "Nearest": [
+    "OrbitRadius.Bounds.scalar_nearest",
+    "OrbitRadius.Bounds.nearest",
+    "OrbitRadius.Bounds.keeps_center",
+    "OrbitRadius.Bounds.normalized"
+  ],
+  "Nerve": [
+    "OrbitRadius.Bounds.cross_positive",
+    "OrbitRadius.Bounds.nerve"
+  ],
+  "Orbit": [
+    "OrbitRadius.Iso.inverse",
+    "OrbitRadius.Iso.mul",
+    "OrbitRadius.Bounds.ps",
+    "OrbitRadius.Bounds.pt",
+    "OrbitRadius.Bounds.pd",
+    "OrbitRadius.Bounds.dq",
+    "OrbitRadius.Bounds.pn",
+    "OrbitRadius.Bounds.pq",
+    "OrbitRadius.Bounds.spread",
+    "OrbitRadius.Bounds.tpos",
+    "OrbitRadius.Bounds.atLeast",
+    "OrbitRadius.Bounds.range"
+  ],
+  "Projection": [
+    "OrbitRadius.Bounds.image",
+    "OrbitRadius.Bounds.fixed_eq",
+    "OrbitRadius.Bounds.shift",
+    "OrbitRadius.Bounds.nonexp"
+  ],
+  "RadiusMain": [
+    "OrbitRadius.Bounds.radius"
+  ],
+  "Segment": [
+    "OrbitRadius.segment_keeps",
+    "OrbitRadius.segment_realizes",
+    "OrbitRadius.segment_error"
+  ],
+  "Shortcut": [
+    "OrbitRadius.shortcut_floor"
+  ],
+  "TwoCopies": [
+    "OrbitRadius.Carries.clique",
+    "OrbitRadius.Carries.realizes"
+  ],
+  "Width": [
+    "OrbitRadius.Bounds.positive",
+    "OrbitRadius.Bounds.small",
+    "OrbitRadius.Bounds.common",
+    "OrbitRadius.Bounds.env"
+  ],
+  "Main": []
+}

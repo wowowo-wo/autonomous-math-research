@@ -1,0 +1,174 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiled OrbitRadius.Base
+Compiled OrbitRadius.Data
+Compiled OrbitRadius.Shortcut
+Compiled OrbitRadius.Bridge
+Compiled OrbitRadius.Orbit
+Compiled OrbitRadius.FiniteBounds
+Compiled OrbitRadius.GroupDecoration
+Compiled OrbitRadius.Envelope
+Compiled OrbitRadius.Width
+Compiled OrbitRadius.Hausdorff
+Compiled OrbitRadius.TwoCopies
+Compiled OrbitRadius.GroupDecorationFinite
+Compiled OrbitRadius.Lower
+Compiled OrbitRadius.Cap
+Compiled OrbitRadius.Clique
+Compiled OrbitRadius.Free
+Compiled OrbitRadius.Core
+Compiled OrbitRadius.Center
+Compiled OrbitRadius.RadiusMain
+Compiled OrbitRadius.Projection
+Compiled OrbitRadius.Segment
+Compiled OrbitRadius.Nearest
+Compiled OrbitRadius.Motion
+Compiled OrbitRadius.Exact
+Compiled OrbitRadius.Deformation
+Compiled OrbitRadius.Nerve
+Compiled OrbitRadius.GroupCayley
+Compiled OrbitRadius.GroupFaces
+Compiled OrbitRadius.GroupSpheres
+Compiled OrbitRadius.GroupGap
+Compiled OrbitRadius.Main
+Checked OrbitRadius.Base 8
+Checked OrbitRadius.Data 13
+Checked OrbitRadius.Shortcut 15
+Checked OrbitRadius.Bridge 21
+Checked OrbitRadius.Orbit 12
+Checked OrbitRadius.FiniteBounds 1
+Checked OrbitRadius.GroupDecoration 37
+Checked OrbitRadius.Envelope 3
+Checked OrbitRadius.Width 4
+Checked OrbitRadius.Hausdorff 4
+Checked OrbitRadius.TwoCopies 2
+Checked OrbitRadius.GroupDecorationFinite 2
+Checked OrbitRadius.Lower 3
+Checked OrbitRadius.Cap 6
+Checked OrbitRadius.Clique 1
+Checked OrbitRadius.Free 1
+Checked OrbitRadius.Core 3
+Checked OrbitRadius.Center 10
+Checked OrbitRadius.RadiusMain 1
+Checked OrbitRadius.Projection 4
+Checked OrbitRadius.Segment 8
+Checked OrbitRadius.Nearest 4
+Checked OrbitRadius.Motion 5
+Checked OrbitRadius.Exact 3
+Checked OrbitRadius.Deformation 2
+Checked OrbitRadius.Nerve 2
+Checked OrbitRadius.GroupCayley 19
+Checked OrbitRadius.GroupFaces 7
+Checked OrbitRadius.GroupSpheres 6
+Checked OrbitRadius.GroupGap 5
+Checked OrbitRadius.Main 0
+'OrbitRadius.Mat.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bridge.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.limit_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.limit_lo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.limit_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.limit_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.center_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Clique.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.core_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.core_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.deformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.exact_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.exact_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.exact_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.finiteBounds_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupExamples.Relation.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupExamples.Relation.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupExamples.Relation.decorated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupDecoration.shift_apply' depends on axioms: [propext, Quot.sound]
+'OrbitRadius.GroupDecoration.shift_mul' depends on axioms: [propext, Quot.sound]
+'OrbitRadius.GroupDecoration.Spec.shift_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupDecoration.Spec.displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupDecoration.Spec.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupDecoration.Spec.preserves_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupDecoration.Spec.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupDecoration.spec_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupDecoration.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupExamples.Relation.models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupExamples.sphere_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupExamples.sphere_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.GroupExamples.sphere_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.near_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.near_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.observed_iff_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.width_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.scalar_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.keeps_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.cross_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.nerve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Iso.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Iso.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.ps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.dq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.pn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.pq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.tpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.atLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.fixed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.nonexp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.segment_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.segment_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.segment_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.shortcut_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Carries.clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Carries.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OrbitRadius.Bounds.env' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed OrbitRadius.Base
+Replayed OrbitRadius.Data
+Replayed OrbitRadius.Shortcut
+Replayed OrbitRadius.Bridge
+Replayed OrbitRadius.Orbit
+Replayed OrbitRadius.FiniteBounds
+Replayed OrbitRadius.GroupDecoration
+Replayed OrbitRadius.Envelope
+Replayed OrbitRadius.Width
+Replayed OrbitRadius.Hausdorff
+Replayed OrbitRadius.TwoCopies
+Replayed OrbitRadius.GroupDecorationFinite
+Replayed OrbitRadius.Lower
+Replayed OrbitRadius.Cap
+Replayed OrbitRadius.Clique
+Replayed OrbitRadius.Free
+Replayed OrbitRadius.Core
+Replayed OrbitRadius.Center
+Replayed OrbitRadius.RadiusMain
+Replayed OrbitRadius.Projection
+Replayed OrbitRadius.Segment
+Replayed OrbitRadius.Nearest
+Replayed OrbitRadius.Motion
+Replayed OrbitRadius.Exact
+Replayed OrbitRadius.Deformation
+Replayed OrbitRadius.Nerve
+Replayed OrbitRadius.GroupCayley
+Replayed OrbitRadius.GroupFaces
+Replayed OrbitRadius.GroupSpheres
+Replayed OrbitRadius.GroupGap
+Replayed OrbitRadius.Main
+31 modules, 212 theorem constants, 79 named axiom reports PASS

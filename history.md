@@ -2,6 +2,8 @@
 
 ## 2026-12-31
 
+Added [041](preprints/041-isometric-matchings/) on the geometry of optimal metric estimates with isometric matchings. This GitHub preprint has no DOI.
+
 Added [040](preprints/040-product-barycenters/) on prescribing a contracting barycenter at one measure on a metric sum. This GitHub preprint has no DOI.
 
 Added [039](preprints/039-vertex-neighborhoods/) on the uniform leading term for counts of graphs with prescribed vertex neighborhoods and a stability bound for graphs far from bipartite. This GitHub preprint has no DOI.

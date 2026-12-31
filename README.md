@@ -4,7 +4,7 @@
 
 This repository pairs mathematical manuscripts with Lean proofs and independent computational checks. Results have stable identifiers across revisions. [History](history.md) records when they appeared.
 
-**Verification status.** Results 001–002 and 006–040 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–040 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
+**Verification status.** Results 001–002 and 006–041 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–041 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
 
 [Preprints](preprints/) · [利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
 
@@ -52,10 +52,11 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | 038 | [How many connected graphs can have the same rooted neighborhoods?](preprints/038-rooted-ball-counts/) | [PDF](preprints/038-rooted-ball-counts/paper.pdf) | [RootedBallCounts](lean/AutonomousMath/RootedBallCounts/) |
 | 039 | [How much ambiguity remains when every vertex reveals its neighbors and the edges among them?](preprints/039-vertex-neighborhoods/) | [PDF](preprints/039-vertex-neighborhoods/paper.pdf) | [DeckOne](lean/AutonomousMath/DeckOne/) |
 | 040 | [Which points can serve as the barycenter of a given measure on a metric sum?](preprints/040-product-barycenters/) | [PDF](preprints/040-product-barycenters/paper.pdf) | [ProductBarycenters](lean/AutonomousMath/ProductBarycenters/) |
+| 041 | [How complicated can the set of optimal metric estimates be?](preprints/041-isometric-matchings/) | [PDF](preprints/041-isometric-matchings/paper.pdf) | [OrbitRadius](lean/AutonomousMath/OrbitRadius/) |
 
 [Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
-40件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
+41件の[日本語解説・検証手順・引用情報](USAGE.md)をまとめています。
 
 ## Verification and citation
 

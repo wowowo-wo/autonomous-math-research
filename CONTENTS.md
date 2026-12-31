@@ -344,3 +344,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/039-vertex-neighborhoods
 On a sum of injective metric spaces, a contracting barycenter can take a prescribed value at one measure exactly when the distance inequalities against all point masses hold. If at least two factors have more than one point, every contracting barycenter acts separately on the marginals exactly when no factor admits a measure and point with a uniform positive margin in these inequalities. On a compact injective factor this test asks if the space is a single metric interval. The formal splitting proof treats a given division of a finite product of nontrivial hyperconvex factors into two groups and uses finitely supported laws. The paper also treats infinite sums and Radon measures of finite first moment.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/040-product-barycenters/paper.pdf) · [Lean](lean/AutonomousMath/ProductBarycenters/) · [Checks](computational/040-product-barycenters/) · [日本語](research_notes/040-product-barycenters/) · [Citation](preprints/040-product-barycenters/CITATION.cff)
+
+## 041 · The space of optimal distance estimates
+
+[Optimal Metric Estimates with Isometric Matchings](preprints/041-isometric-matchings/)
+
+A single nonexpansive projection preserves every matching of a realization and attains the least worst-case error. For two copies, the optimal realizations have the homotopy type of a Vietoris–Rips complex of the isometry group. Every sphere of nonnegative dimension occurs. Lean verifies the metric estimates and the pattern of intersections. The final topological argument is in the manuscript.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/041-isometric-matchings/paper.pdf) · [Lean](lean/AutonomousMath/OrbitRadius/) · [Checks](computational/041-isometric-matchings/) · [日本語](research_notes/041-isometric-matchings/) · [Citation](preprints/041-isometric-matchings/CITATION.cff)

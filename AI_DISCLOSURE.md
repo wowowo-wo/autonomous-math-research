@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–040. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–041. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -20,7 +20,7 @@ The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006,
 
 Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.
 
-## Preprints 017–040
+## Preprints 017–041
 
 Ryo Fukano directed the research. OpenAI Codex developed the mathematical arguments, wrote the papers, formalized the results and implemented the checks. The papers identify related work, including prior results on coloring and fitting ranks. No independent human assessment of the proofs, correspondence, novelty or priority is recorded.
 
@@ -48,5 +48,6 @@ Ryo Fukano directed the research. OpenAI Codex developed the mathematical argume
 * [038](lean/AutonomousMath/RootedBallCounts/) Codex developed the proofs, manuscript, Lean formalization and finite checks. Lean checks the two-sided estimates for bounded-degree and regular graphs, the polynomial threshold and the reduction from graph isomorphism. The minor-free argument uses two structural inputs established in the literature. The running times of the enumeration algorithms are proved in the paper.
 * [039](lean/AutonomousMath/DeckOne/) Codex developed the proofs, manuscript, Lean formalization and finite checks. Lean verifies the uniform entropy estimate for both types of input and a stability bound on labeled graphs. The decoder checks exercise a finite sample. No human has verified the correspondence between the formalization and the paper.
 * [040](lean/AutonomousMath/ProductBarycenters/) Codex developed the construction, paper, Lean proofs and exact arithmetic checks. Lean checks prescription and the criterion for splitting across two groups of factors for finite sums of nontrivial hyperconvex spaces with finitely supported laws. The manuscript treats arbitrary sums and Radon laws. The two example computations use rational numbers.
+* [041](lean/AutonomousMath/OrbitRadius/) Codex developed the proofs, manuscript, Lean code and computations. Lean checks the minimax bounds, projection and deformation estimates, the intersection test, exact displacement realization for nontrivial finite groups with bi-invariant metrics, and the sphere face patterns. The topological conclusions use the closed convex nerve theorem and the cross-polytope boundary in the paper. The finite tests check selected metrics and small groups.
 
 The logs record a clean build, standard-axiom audits of selected declarations and kernel replay of each module. The independent finite checks do not certify the infinite families.
