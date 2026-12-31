@@ -1,0 +1,586 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,mathtools,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\diam}{diam}
+\title[A sharp covering threshold for Lipschitz dimension]{A sharp covering threshold for Lipschitz dimension and surfaces with Euclidean tangents}
+\author{Ryo Fukano}
+\date{}
+\begin{document}
+\begin{abstract}
+A Lipschitz light map bounds chain diameters by a constant times the
+larger of the maximum step and the image diameter.
+We construct a geodesic Ahlfors \(2\)-regular quasisphere and quasiplane
+with Euclidean infinitesimal measured limits at moving basepoints.
+Both embed bi-Lipschitzly in \(\ell_1\), yet no neighborhood of one point
+admits a Lipschitz light map into any \(\mathrm{CAT}(0)\) space or
+superreflexive Banach space. Uniform ball covers of order \(o(t\log t)\)
+along a sequence of radius ratios \(t\to\infty\) imply Lipschitz
+lightness of point-distance functions in geodesic spaces. At the sharp
+threshold a compact geodesic example of Nagata dimension one and infinite
+Lipschitz dimension embeds isometrically in a quasiplane, answering two
+questions of Guy David. Its tangents admit uniformly Lipschitz light maps to the line.
+Stopping the two-tree replacements at a prescribed edge length gives worst-case
+optimal lightness constants of order \((\log N)^{1/\max\{2,p\}}\) for
+\(1\)-Lipschitz maps of planar graph vertex metrics on at most \(N\)
+vertices into \(\ell_p\), \(1<p<\infty\).
+\end{abstract}
+\maketitle
+
+\noindent\textit{Verification status.}
+This preprint has a partial Lean formalization.
+Theorem~1.1 is formalized. For Theorem~1.2, Lean verifies the local
+obstruction and Hausdorff dimension in a coordinate construction.
+For Theorem~1.3, the measured convergence proof assumes geometric
+data from the finite stages. The companion notes specify the scope
+of each check. The manuscript and formal statements have not been
+verified by a human.
+
+\section{Introduction}
+
+Cheeger and Kleiner \cite{CK} studied the metric spaces that admit a
+Lipschitz map to the line with quantitative control on the components
+lying over short intervals. For a map \(f:X\to Y\) between metric spaces
+the corresponding condition is called \emph{Lipschitz lightness}.
+The map must be Lipschitz, and there must be \(C<\infty\) such that, for
+every \(r>0\) and every finite sequence \(x_0,\ldots,x_m\) in \(X\),
+\begin{equation}\label{eq:light}
+ \max\bigl\{\max_{1\le i\le m}d_X(x_{i-1},x_i),
+       \diam f(\{x_0,\ldots,x_m\})\bigr\}\le r
+ \ \Longrightarrow\
+ d_X(x_0,x_m)\le Cr .
+\end{equation}
+Applying this to all subsequences of consecutive terms gives the
+usual definition in terms of \(r\)-components. The Lipschitz dimension
+\(\dim_{\rm L}X\) is the least \(n\) for which there is a Lipschitz
+light map \(X\to\R^n\), with value infinity if no such \(n\) exists.
+
+On a metric tree, distance from any point is Lipschitz light by the
+argument of Lang and Schlichenmaier \cite[proof of Proposition~3.2]{LS}
+and David \cite[Lemma~5.1]{David}. For a general geodesic space we
+give a sufficient condition in terms of ball covers. Write
+\(N(E,r)\) for the least number of open balls of radius \(r\), centered
+in the ambient space, that cover \(E\), with value infinity if there
+is no finite cover.
+
+\begin{theorem}\label{thm:radial}
+Let \(Y\) be a geodesic metric space with at least two points. If
+\begin{equation}\label{eq:radial-growth}
+ \liminf_{t\to\infty}\ \sup_{x\in Y,\ R>0}
+ \frac{N(B(x,R),R/t)}{t\log t}=0,
+\end{equation}
+then \(y\mapsto d(o,y)\) is Lipschitz light for every \(o\in Y\), with
+one lightness constant for all \(o\). In particular \(\dim_{\rm L}Y=1\).
+If \(\mathcal H^1(B(x,R))\le AR\) for all \(x,R\), these distance
+functions have lightness constant at most \(\exp(CA)\) for an absolute
+\(C\). The exponential dependence on \(A\) is sharp up to an absolute
+factor in the exponent.
+\end{theorem}
+
+The logarithm counts disjoint radial intervals. If a chain with short steps
+travels far while staying at nearly constant distance from \(o\),
+geodesics from the chain to \(o\) supply many separated segments in
+each of these intervals. The example below attains precisely this
+logarithmic excess over linear covering growth.
+
+David \cite[Corollary~6.2 and Proposition~6.3]{David} proved that
+Nagata dimension is a lower bound for Lipschitz dimension, with equality
+in dimension zero. He asked whether a compact space of Nagata dimension
+one could have Lipschitz dimension greater than one
+\cite[Question~6.4]{David}. He also asked whether every quasiarc has Lipschitz dimension one
+and whether every quasisymmetric image of the plane has finite Lipschitz dimension
+\cite[Question~8.7]{David}. Freeman \cite{Freeman} proved that
+quasiarcs have Lipschitz dimension one. We answer the dimension-one
+question by constructing a compact space, and the quasiplane question
+by embedding that space isometrically in a quasiplane.
+
+\begin{theorem}\label{thm:main}
+There is a compact geodesic space \(X\) of Hausdorff, Nagata and
+Assouad dimension one such that, for every \(t\ge2\),
+\begin{equation}\label{eq:sharp-profile}
+ \sup_{x\in X,\ R>0} N(B(x,R),R/t)\asymp t\log t .
+\end{equation}
+It has the following properties.
+\begin{enumerate}
+\item No nonempty relatively open subset of \(X\) admits a Lipschitz
+light map into any Banach space with the Radon--Nikod\'ym property.
+Every infinitesimal pointed Gromov--Hausdorff limit of \(X\) admits
+a Lipschitz light map to the real line with common constants.
+\item \(X\) embeds isometrically into an Ahlfors \(2\)-regular
+geodesic metric sphere quasisymmetric to the round sphere, and into a
+complete Ahlfors \(2\)-regular geodesic metric plane quasisymmetric to
+\(\R^2\). Every infinitesimal pointed Gromov--Hausdorff limit of
+either surface is bi-Lipschitz equivalent to \(\R^2\), with a common
+constant. In both parts the basepoints may vary with the scales.
+\end{enumerate}
+\end{theorem}
+
+For a different sphere and plane one can require the limiting metrics
+to be exactly Euclidean. At the same time an obstruction to Lipschitz
+light maps persists on every neighborhood of one point.
+
+\begin{theorem}\label{thm:exact-flat}
+There exist a compact Ahlfors \(2\)-regular geodesic quasisphere and
+a complete Ahlfors \(2\)-regular geodesic quasiplane, each containing
+a point \(o\) such that no neighborhood of \(o\) admits a Lipschitz
+light map into any \(\mathrm{CAT}(0)\) space or any superreflexive
+Banach space. Both surfaces admit bi-Lipschitz embeddings into
+the sequence space \(\ell_1\). On either surface \((S,d)\), for all
+\(x_s\in S\) and \(r_s\downarrow0\) we have pointed measured
+Gromov--Hausdorff convergence
+\[
+  (S,r_s^{-1}d,x_s,r_s^{-2}\mathcal H^2)
+    \longrightarrow (\R^2,|\cdot|,0,\mathcal L^2).
+\]
+Here \(\mathcal L^2\) is Lebesgue measure and \(\mathcal H^2\) gives
+the Euclidean unit disk measure \(\pi\).
+\end{theorem}
+
+No nonempty relatively open subset of \(X\) admits a Lipschitz light
+map into either surface of Theorem~\ref{thm:exact-flat}. Indeed, for
+any such map into a proper doubling space, an infinitesimal tangent
+at one fixed image point contains two distinct points whose set of
+midpoints contains the image of a nonconstant Lipschitz light curve
+(Proposition~\ref{prop:midpoint-target}). Euclidean midpoints are unique.
+
+To construct the surfaces of Theorem~\ref{thm:exact-flat}, we open a
+straight slit into a thin disk containing many geodesics with the same
+endpoints. In a \(\mathrm{CAT}(0)\) target we measure how far the image
+of a chosen source midpoint lies from the midpoint of the two endpoint
+images. Repeating the construction allows the squared deviations to
+accumulate even as the widths tend to zero.
+The sizes of the slits can be chosen independently of this number
+of repetitions. For the positive embedding result we prove that a
+proper geodesic sphere or plane embeds in \(\ell_1\) if a closed subset
+does and every point of its complement has a neighborhood embedding in
+\(\ell_1\) with uniform distortion (Proposition~\ref{prop:atomic-surface}).
+In particular, closed sets of zero Hausdorff length can serve as
+exceptional sets. Theorem~\ref{thm:pure-atomic} applies more generally
+to proper spaces in which every Lipschitz image of a subset of the line
+has zero Hausdorff length: uniform embeddings of their finite subsets
+in \(\ell_1\) yield a global embedding with comparable distortion.
+
+Gigli and Violo
+\cite[Theorem~2.7]{GV} give a local bi-Lipschitz Euclidean
+parametrization when the normalized Gromov--Hausdorff errors of the
+dyadic balls are uniformly small and their suprema over centers are
+summable. The errors here tend uniformly to zero, while every
+neighborhood of the exceptional point has infinite Lipschitz dimension.
+
+For the space \(X\) of Theorem~\ref{thm:main} and its containing
+surfaces, OpenAI's embedding theorem for weighted planar graphs
+\cite[Theorem~1.1]{OpenAIPlanar} gives embeddings in the nonatomic
+space \(L^1[0,1]\). We derive the following consequence at
+the end of Section~\ref{sec:finite}.
+
+\begin{corollary}\label{cor:endpoint}
+The space \(X\) and both surfaces of Theorem~\ref{thm:main} admit
+bi-Lipschitz embeddings in \(L^1[0,1]\). Their finite subsets embed
+in \(\ell_1\) with one universal distortion bound. No nonempty relatively
+open subset of \(X\), and no open subset of either surface meeting
+\(X\), admits a Lipschitz light map to \(\ell_1\).
+\end{corollary}
+
+Thus even uniform bi-Lipschitz embeddings of all finite subsets in the
+fixed sequence space \(\ell_1\) need not yield a Lipschitz light map
+of the compact space to that target. The quasiplane containing \(X\) has infinite
+Lipschitz dimension. For every \(0<\alpha<1\), the snowflake
+\((X,d^\alpha)\) admits a Lipschitz light map to the line by
+\cite[Theorem~1.5]{DavidSnow}, since its original metric has Nagata
+dimension one. Thus the loss of all finite-dimensional Euclidean targets
+at exponent one occurs at the least possible Assouad dimension of a
+nontrivial geodesic space. By \eqref{eq:sharp-profile}, \(X\) is doubling,
+so for every \(\gamma>1\) Fukano \cite[Corollary~1.3]{Fukano} gives
+a map \(F:X\to\R^N\) satisfying, for \(d=d(x,y)>0\),
+\[
+ c\,d/(1+|\log d|)^\gamma\le |F(x)-F(y)|\le C d .
+\]
+The dimension \(N\) may depend on \(\gamma\).
+
+Laakso \cite{Laakso} studied the obstruction to Euclidean bi-Lipschitz
+embedding for a plane with an \(A_\infty\) weight. A Lipschitz light
+map may identify distinct points.
+To obstruct it we use many metric midpoints connected by a fine chain.
+If all their images were close to the arithmetic midpoint of the
+endpoint images, the chain would violate \eqref{eq:light}. We choose
+a geodesic through one of the other midpoints and repeat the choice
+on its subintervals. The composite curve in the target has no norm
+derivative at any interior parameter. This is related to Ostrovskii's
+obstruction to bi-Lipschitz embeddings of thick families of geodesics
+into spaces with the Radon--Nikod\'ym property \cite{Ost}. The chain
+condition permits the choice to depend on the map even when the map
+preserves no prescribed separated pair.
+
+At selected stages we replace each edge by two ordered dyadic trees with corresponding
+leaves identified. Edges joining consecutive leaves form a fine chain
+of midpoints whose extreme points remain far apart. Between these stages
+we subdivide each edge into a long path. This leaves enough room between
+successive tree scales to keep the total covering cost of order
+\(t\log t\). For the vertex sets of these alternating approximants, the least lightness
+constant of a \(1\)-Lipschitz map to the line tends to infinity, by
+the compactness argument following Proposition~\ref{prop:one}. At an infinitesimal
+scale, by contrast, three successive replacements approximate balls of
+increasing rescaled radius with error tending to zero. Each such graph
+admits a tilted real-valued map for which every connected component
+of the preimage of an interval has diameter at most a fixed multiple
+of its width. On the surfaces each replacement
+has a uniformly bi-Lipschitz change of coordinates.
+
+Eriksson-Bique and Joutsenlahti \cite[Sections~3--5]{EJ} give a related
+comparison. They estimate the Euclidean bi-Lipschitz distortion of finite
+slit carpets, yet a tilted projection of the standard limiting carpet
+is Lipschitz light onto its image in the line. We also use tilted
+projections on finite pieces.
+
+Stopping the replacements at a minimum edge length gives a quantitative
+result for finite graphs. For \(1<p<\infty\), among the vertex metrics
+of weighted planar graphs on at most \(N\) vertices, the worst optimal
+constant in \eqref{eq:light} for \(1\)-Lipschitz maps to \(\ell_p\)
+has order \((\log N)^{1/\max\{2,p\}}\). The lower examples are unweighted and have maximum degree four and bounded
+treewidth, a class with uniform Nagata dimension at most one by Liu
+\cite{Liu}. Thus
+allowing a light map to identify points leaves the worst order of the
+classical embedding bound of Krauthgamer, Lee, Mendel and Naor
+\cite[Theorem~1.4]{KLMN} unchanged. Their embedding theorem gives the
+upper estimate. Our lower bound measures the accumulated convexity
+error along a geodesic chosen in the two trees.
+
+\medskip\noindent\textbf{Organization.}
+Section~\ref{sec:radial} proves the covering criterion.
+Section~\ref{sec:midpoints} gives the curve obstruction.
+Section~\ref{sec:one} constructs \(X\), computes its dimensions,
+and gives the necessary condition on tangents of a target.
+Section~\ref{sec:finite} gives the sharp finite-graph bounds.
+Section~\ref{sec:filling} fills the faces of the graphs defining \(X\),
+and Section~\ref{sec:limit} passes to the sphere and the plane.
+Sections~\ref{sec:tangents} and \ref{sec:surface-tangents} treat
+infinitesimal limits of the graph and of the filled surfaces.
+Section~\ref{sec:exact-flat} constructs the surfaces with Euclidean limits.
+
+\medskip\noindent\textbf{Conventions and notation.}
+Graph distances are shortest-path distances with the specified edge
+lengths. A geodesic is parametrized by arclength. All Hausdorff measures
+and balls use the ambient metric unless an intrinsic metric is specified.
+We call a Banach space a space with the Radon--Nikod\'ym property when
+every Lipschitz curve from a compact real interval into it has a norm
+derivative almost everywhere, the usual equivalent formulation \cite{BL}.
+A space is Ahlfors \(2\)-regular if a Borel measure assigns every ball
+of radius at most the diameter mass between \(cr^2\) and \(Cr^2\) for
+fixed \(0<c\le C<\infty\). One may then use Hausdorff \(2\)-measure.
+
+\section{Covering estimates for distance functions}\label{sec:radial}
+
+We prove Theorem~\ref{thm:radial} by counting points on geodesics
+to the point \(o\). Consider an \(r\)-chain beginning at \(p\) whose
+distances from \(o\) lie in an interval of width \(r\). Suppose the
+chain reaches distance \(D\ge256r\) from \(p\). Stop at the first
+point at distance at least \(D\), so every retained point is within
+\(D+r\) of \(p\). Write \(a\) for the minimum distance from \(o\)
+on this chain. The triangle inequality gives \(D\le2(a+r)\).
+
+For each \(s=8r\cdot4^k\le D/32\), \(k\ge0\), take the first point
+at distance at least \(8js\) from \(p\) for
+\(0\le j\le \lfloor D/(8s)\rfloor\). Its distance exceeds that
+level by at most \(r\), so distinct chosen points are separated by
+at least \(8s-r\). On a geodesic from each chosen point to \(o\)
+retain the segment at distances in \([a-2s,a-s]\) from \(o\). This
+interval lies above zero by the bound on \(a\). Each retained point
+lies within \(2s+r\) of its chosen chain point. The segments therefore
+lie in \(B(p,2D)\) and their pairwise distances at this scale are
+at least \(8s-r-2(2s+r)>2r\). Different scales give radial intervals
+at distance at least \(2s\) when \(s\) is the smaller scale.
+
+There are at least \(D/(8s)\) segments of length \(s\) at each scale.
+Taking points spaced \(3r\) apart along each segment yields at least
+\(D/(24r)\) points per scale, and no open \(r\)-ball contains two of
+the resulting points. The number of scales is bounded below by an
+absolute multiple of \(\log(D/r)\) for \(D/r\ge256\). Hence
+\begin{equation}\label{eq:radial-packing}
+ N(B(p,2D),r)\ge c(D/r)\log(D/r).
+\end{equation}
+
+If the radial functions had no common lightness constant, then for
+every \(t\ge512\) there would be a root and a chain satisfying these
+conditions that reaches \(D=tr/2\) for some \(r>0\). Estimate
+\eqref{eq:radial-packing} at \(R=2D\) would contradict
+\eqref{eq:radial-growth}. Each radial function is \(1\)-Lipschitz.
+A nontrivial geodesic interval rules out Lipschitz dimension zero.
+
+Under the length hypothesis, the disjoint segments instead contribute
+at least \(D/8\) of Hausdorff length per scale to \(B(p,2D)\). Thus
+\(cD\log(D/r)\le2AD\). Together with the case \(D/r<256\) this gives
+the claimed exponential bound, since a nontrivial geodesic contains
+balls with length at least their radius. The finite trees joined along
+their leaves in Section~\ref{sec:one} show sharpness.
+
+\section{Choosing a geodesic through metric midpoints}\label{sec:midpoints}
+
+Suppose an interval of length one is replaced in successive rounds
+by finite metric graphs, each new graph meeting the rest only at the
+two endpoints of the edge it replaces. We shall use the completion of
+the increasing vertex sets when each replacement preserves old vertex
+distances. A fine chain of midpoints with separated endpoints in infinitely many rounds will
+force a violation of norm differentiability along a terminal geodesic,
+ruling out Lipschitz light maps into Radon--Nikod\'ym targets.
+
+\begin{proposition}\label{prop:midpoints}
+Assume each old vertex set embeds isometrically in the next and take
+the completion of their union. Suppose the edges at round \(j\) have
+common length \(d_j\to0\), and
+each edge of length \(L=d_j\) can be traversed in its replacement by
+a path of length \(L\). Suppose there are \(\tau>0\), infinitely
+many rounds \(j\), and positive \(\epsilon_j\to0\) along these
+rounds with the following property. In the replacement of every edge
+with endpoints \(s,t\) at such a round there is a finite
+\(\epsilon_j L\)-chain \(w_0,\ldots,w_n\) with
+\(d(w_0,w_n)\ge\tau L\). Every \(w_i\) lies halfway along a path of
+length \(L\) from \(s\) to \(t\) consisting of edges of the next
+round. Then the completed vertex space admits no Lipschitz light map to a Banach space with the
+Radon--Nikod\'ym property.
+\end{proposition}
+
+\begin{proof}
+Let \(F\) be such a map and \(C\ge1\) a constant in \eqref{eq:light}.
+At every indicated round with \(\epsilon_j<\tau/(2C)\), the chain
+images have diameter greater than \(\tau L/(2C)\). Otherwise
+\eqref{eq:light} would give \(d(w_0,w_n)\le\tau L/2\).
+Consequently one of these vertices satisfies
+\begin{equation}\label{eq:mid-error}
+ \left\|F(w_i)-\frac{F(s)+F(t)}2\right\|>\frac{\tau}{4C}L.
+\end{equation}
+In each edge of a path from the first terminal to the second choose
+a replacement path through such a vertex, using any path of length
+\(L\) at the other rounds. Starting with the initial edge gives nested
+parameter meshes on \([0,1]\). The arclength parametrizations agree at
+all old mesh points. Each path has length one between points at distance
+one, so the map on the union of the meshes is an isometry. It extends
+to an arclength geodesic \(g\) in the completed vertex space.
+
+If \(F\circ g\) has a norm derivative at \(t\in(0,1)\), it differs
+from its affine first-order approximation at \(t\) by \(o(d_j)\)
+uniformly on each mesh interval of length \(d_j\) containing \(t\).
+The error of the affine midpoint identity on that interval is
+therefore \(o(d_j)\). Its midpoint at each of the chosen rounds was
+selected to satisfy \eqref{eq:mid-error}. This contradicts
+almost-everywhere norm differentiability.
+\end{proof}
+
+\input{one-dimensional}
+
+In fact the obstruction occurs in every nonempty relatively open
+subset \(U\) of \(X\). For \(x\in U\), a sufficiently fine closed
+edge cell containing \(x\) lies in \(U\), by the cell diameter bound
+in \eqref{eq:cell-size}. Apply Proposition~\ref{prop:midpoints}
+starting from that edge, with its inherited scale. The ambient and
+cell metrics agree on its vertices, since an excursion through the
+two terminals can be replaced inside the cell at the same cost.
+
+\input{midpoint-fibers}
+\input{finite-graphs}
+\input{filling}
+
+\section{A quasisymmetric sphere and plane containing the graph limit}
+\label{sec:limit}
+
+The quantitative uniformization theorem of Bonk and Kleiner
+\cite[Theorem~1.1]{BK} applies to the spheres of
+Proposition~\ref{prop:filled-spheres}. There are homeomorphisms
+\(f_j:\mathbb S^2\to S_j\) with one quasisymmetry function.
+Here a homeomorphism \(f\) is \(\eta\)-quasisymmetric if
+\begin{equation}\label{eq:qs}
+  \frac{d(f(x),f(y))}{d(f(x),f(z))}
+  \le\eta\!\left(\frac{d(x,y)}{d(x,z)}\right)
+\end{equation}
+for all distinct \(x,y,z\), with \(\eta\) an increasing homeomorphism
+of \([0,\infty)\). The diameters of \(S_j\) are bounded above and
+below absolutely. Applying \eqref{eq:qs} with a point
+at least half a diameter from the first, also for \(f_j^{-1}\),
+gives common moduli of continuity in both directions. By
+Arzel\`a--Ascoli the pulled-back distance functions have a uniformly
+convergent subsequence on \(\mathbb S^2\times\mathbb S^2\).
+The limit defines a metric on the sphere quasisymmetric to the
+round metric. Denote the resulting space by \(Z\).
+
+It is geodesic by compactness and passage to midpoints. A subsequential
+weak limit of the pulled-back area measures satisfies the same
+two-sided ball estimates, with absolute changes in the constants,
+by comparison on balls of radii \(r/2\) and \(2r\). In particular
+\(Z\) is Ahlfors \(2\)-regular. On a further subsequence, diagonalize
+the preimages of all the countably many graph vertices after their
+respective births. Their pair distances were preserved exactly.
+The isometric embedding of this union in \(Z\) extends to its
+completion \(X\).
+
+We use a pole \(p\) of the original face to pass to a complete plane.
+In every \(S_j\) its distance to the graph is \(1/2\). The ball of
+radius \(1/8\) about it has the round metric of the same cap and
+contains no other points, since an excursion through the equator costs
+more than the round distance between points of this ball. Pass to a
+limit of these poles in \(Z\). Compactness of the round closed disks
+and convergence of balls of smaller radius give the same round
+neighborhood of \(p\), with \(d_Z(p,X)\ge1/2\).
+
+\begin{proposition}\label{prop:plane}
+The punctured sphere \(Z\setminus\{p\}\) admits a complete geodesic
+metric quasisymmetric to the Euclidean plane, Ahlfors \(2\)-regular,
+which preserves all distances on \(X\).
+\end{proposition}
+\begin{proof}
+Write \(d=d_Z\), \(t(x)=d(p,x)\), fix \(a=1/32\), and multiply the
+length element by \(w(x)=\max\{1,a^2/t(x)^2\}\). Denote the induced
+path metric by \(\rho\). Away from \(p\) it induces the original
+topology. Since \(w\ge1\) everywhere and \(w=1\) on \(X\), geodesics
+in \(X\) retain their lengths and their endpoint distances.
+
+We claim that, up to fixed positive factors,
+\begin{equation}\label{eq:inv}
+        \rho(x,y)\asymp \frac{d(x,y)}{t(x)t(y)} .
+\end{equation}
+The weight is comparable to \(1/t^2\), since \(Z\) is bounded.
+Put \(u=t(x)\le v=t(y)\). A curve has \(1/t^2\)-length at least
+\(|1/u-1/v|\). For \(v\ge2u\) this gives the lower bound, using
+\(d(x,y)\le u+v\). For \(v<2u\), a curve staying within \(t\le2v\)
+costs at least \(d(x,y)/(4v^2)\), and a curve reaching \(2v\) costs
+at least \(1/u-1/(2v)\). This proves the lower estimate.
+If \(d(x,y)\le u/2\), an original geodesic stays in \(t\ge u/2\)
+and gives the upper estimate. Otherwise \(d(x,y)/(uv)\) is bounded
+below by a constant times \(1/u\), using \(d(x,y)\ge v-u\) if
+\(v\ge2u\). A point with \(t<a\) can travel radially out to \(t=a\)
+in the round disk at \(1/t^2\)-cost at most \(1/t\).
+Any two points with \(t\ge a\) can be joined at uniformly bounded
+cost. Along an original geodesic replace the portion between first
+and last contact with \(t=a/2\), if present, by an arc of this
+round circle. The path then stays in \(t\ge a/2\) and has bounded
+original length. These paths give the remaining upper bound.
+Closed bounded \(\rho\)-balls stay a positive distance from \(p\)
+and are compact. The proper length space is therefore geodesic.
+
+Take a quasisymmetry from the round sphere onto \(Z\) carrying the
+north pole to \(p\), and use stereographic coordinates away from the
+north pole. For three distinct planar points \(u,v,w\), let \(x,y,z\) be their
+images in \(Z\). Stereographic projection expresses
+\(|u-v|/|u-w|\) as the chordal cross-ratio with the north pole as
+fourth point. In the same order the image ratio is
+\[
+ \frac{d(x,y)d(z,p)}{d(x,z)d(y,p)}
+ \asymp \frac{\rho(x,y)}{\rho(x,z)}
+\]
+by \eqref{eq:inv}. Quasisymmetric maps control this four-point ratio
+by a homeomorphism of \([0,\infty)\) \cite[Section~3]{BK}, giving a quasisymmetric
+parametrization of \((Z\setminus\{p\},\rho)\).
+
+For area, the closed collar \(0<t\le a\) with its ambient
+\(\rho\)-metric is bi-Lipschitz to the exterior of a Euclidean
+disk. Indeed the round polar coordinates identify its original
+pair distances up to fixed factors with Euclidean distances of
+vectors of length \(t\). Euclidean inversion gives exactly their
+distance divided by the product of the two vector lengths, so
+\eqref{eq:inv} applies. On \(t\ge a/2\), the two ambient metrics are
+bi-Lipschitz by the same estimate. Use Euclidean exterior area on
+\(t<a\) and the area of \(Z\) on \(t\ge a\). On a neighborhood of
+their common circle both are comparable to round area. All balls of
+sufficiently small radius consequently have measure comparable to
+the square of their radius. The core \(t\ge a\) has bounded diameter
+and finite measure. On the exterior, the intersection of a Euclidean
+ball centered there with the exterior has area comparable to its
+full area at every radius. This gives the global upper bound and
+the lower bound for centers in the exterior. For a center in the
+core, a sufficiently large ball contains an exterior-centered ball
+of half its radius. Small-ball bounds and monotonicity cover the
+bounded range of intermediate radii.
+\end{proof}
+
+In either surface the embedded set \(X\) is precisely the set of
+points having no neighborhood with finite Lipschitz dimension.
+Indeed every neighborhood of a point of \(X\) contains an open
+subset of \(X\) admitting no Lipschitz light map to any Euclidean space. A point at positive
+distance from \(X\), on the other hand, lies in the interior of a
+face of finite birth. To see this in \(Z\), approximate it by points
+of the finite spheres. Their distances to the graphs stay bounded
+below because the graphs are uniformly approximated to within \(O(d_j)\)
+by the common vertices at level \(j\), for every \(j\).
+All faces born after level \(j\) have diameter \(O(d_j)\), and there
+are only finitely many earlier faces. A subsequence in one such
+hemisphere stays a positive distance from its equator. A round disk
+about the limit point survives isometrically, since any excursion to
+the graph costs more than its diameter. Thus that point has a
+neighborhood bi-Lipschitz to a Euclidean disk. On the punctured
+surface the weight is locally positive and bounded, giving the
+same conclusion.
+
+\input{tangents}
+\input{surface-tangents}
+\input{euclidean-tangents}
+\input{atomic-endpoint}
+\input{length-null}
+
+\begin{thebibliography}{99}
+\bibitem{AGPP} R. J. Aliaga, C. Gartland, C. Petitjean and
+A. Proch\'azka, Purely \(1\)-unrectifiable metric spaces and locally
+flat Lipschitz functions, \emph{Trans. Amer. Math. Soc.}
+\textbf{375} (2022), 3529--3567.
+\bibitem{BL} Y. Benyamini and J. Lindenstrauss,
+\emph{Geometric Nonlinear Functional Analysis}, Vol.~1,
+Amer. Math. Soc. Colloq. Publ. \textbf{48}, 2000.
+\bibitem{BK} M. Bonk and B. Kleiner,
+Quasisymmetric parametrizations of two-dimensional metric spheres,
+\emph{Invent. Math.} \textbf{150} (2002), 127--183.
+\bibitem{CK} J. Cheeger and B. Kleiner,
+Realization of metric spaces as inverse limits, and bilipschitz
+embedding in \(L_1\), \emph{Geom. Funct. Anal.} \textbf{23}
+(2013), 96--133.
+\bibitem{CR} P. Creutz and M. Romney, Triangulating metric surfaces,
+\emph{Proc. Lond. Math. Soc.} \textbf{125} (2022), 1426--1451.
+\bibitem{David} G. C. David, On the Lipschitz dimension of
+Cheeger--Kleiner, \emph{Fund. Math.} \textbf{253} (2021), 317--358.
+\bibitem{DavidSnow} G. C. David, A non-injective Assouad-type theorem
+with sharp dimension, \emph{J. Geom. Anal.} \textbf{34} (2024),
+Paper No.~45.
+\bibitem{EJ} S. Eriksson-Bique and N. Joutsenlahti,
+Quantitative non-embeddability theorems and metric embeddings of slit
+carpets, \href{https://arxiv.org/abs/2605.27026}{arXiv:2605.27026} (2026).
+\bibitem{Freeman} D. M. Freeman, Weak quasicircles have Lipschitz
+dimension \(1\), \emph{Ann. Fenn. Math.} \textbf{47} (2022), 283--303.
+\bibitem{Fukano} R. Fukano, Almost homogeneity characterizes almost
+bi-Lipschitz Euclidean embeddability,
+\href{https://arxiv.org/abs/2610.40601}{arXiv:2610.40601} (2026).
+\bibitem{GV} N. Gigli and I. Y. Violo, Notes on the Cheeger and Colding
+version of the Reifenberg theorem for metric spaces,
+\emph{Boll. Unione Mat. Ital.} \textbf{18} (2025), 217--271.
+\bibitem{JL} M. J{\o}rgensen and U. Lang, Geodesic spaces of low
+Nagata dimension, \emph{Ann. Fenn. Math.} \textbf{47} (2022), 83--88.
+\bibitem{KLMN} R. Krauthgamer, J. R. Lee, M. Mendel and A. Naor,
+Measured descent. A new embedding method for finite metrics,
+\emph{Geom. Funct. Anal.} \textbf{15} (2005), 839--858.
+\bibitem{Laakso} T. J. Laakso, Plane with \(A_\infty\)-weighted metric
+not bilipschitz embeddable to \(\R^n\), \emph{Bull. London Math. Soc.}
+\textbf{34} (2002), 667--676.
+\bibitem{LS} U. Lang and T. Schlichenmaier, Nagata dimension,
+quasisymmetric embeddings, and Lipschitz extensions,
+\emph{Int. Math. Res. Not.} (2005), no.~58, 3625--3655.
+\bibitem{LDR} E. Le Donne and T. Rajala, Assouad dimension, Nagata
+dimension, and uniformly close metric tangents, \emph{Indiana Univ.
+Math. J.} \textbf{64} (2015), 21--54.
+\bibitem{Liu} C.-H. Liu, Assouad--Nagata dimension of minor-closed metrics,
+\emph{Proc. London Math. Soc.} (3) \textbf{130} (2025), e70032.
+\bibitem{OpenAIPlanar} OpenAI, Planar graph metrics embed into
+\(L_1\) with constant distortion,
+\href{https://github.com/openai/math/blob/main/preprints/Planar-Graph-Metrics-Embed-into-L1-with-Constant-Distortion-September-23-2026/paper.pdf}{OpenAI Math Release preprint},
+September 23, 2026.
+\bibitem{Ost} M. I. Ostrovskii, Radon--Nikod\'ym property and thick
+families of geodesics, \emph{J. Math. Anal. Appl.} \textbf{409}
+(2014), 906--910.
+\bibitem{Pisier} G. Pisier, Martingales with values in uniformly convex
+spaces, \emph{Israel J. Math.} \textbf{20} (1975), 326--350.
+\bibitem{PisierBook} G. Pisier, \emph{Martingales in Banach Spaces},
+Cambridge Studies in Advanced Mathematics \textbf{155},
+Cambridge University Press, 2016.
+\bibitem{Seo} J. Seo, A characterization of bi-Lipschitz embeddable
+metric spaces in terms of local bi-Lipschitz embeddability,
+\emph{Math. Res. Lett.} \textbf{18} (2011), 1179--1202.
+\end{thebibliography}
+\end{document}

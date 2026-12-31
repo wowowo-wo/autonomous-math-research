@@ -1,0 +1,453 @@
+\section{A quasisphere with Euclidean infinitesimal limits}\label{sec:exact-flat}
+
+We prove Theorem~\ref{thm:exact-flat} by inserting finite families of
+geodesics in disjoint disks accumulating at one point. A small parameter
+controls the geometry of each insertion. The number of insertions in
+one disk may be arbitrarily large. The following construction separates
+the size of the obstruction from the change of metric at any one scale.
+
+\subsection{Inserting disks along straight segments}\label{sec:slit-insertion}
+We start with a smooth metric on the sphere which is Euclidean on an
+open disk. All cuts will lie in this disk or in the interiors of the
+polygons subsequently inserted. We use the intrinsic length metric
+after each operation. Fix \(0<\rho<1/100\). Cut along a straight
+segment of intrinsic length \(L\) in the interior of a face with constant
+norm. Its two banks are copies of \([0,L]\) with their arclength metric.
+Insert the disk
+\[
+ D_L=\{(x,y):0\le x\le L,\ |y|\le w(x)\},\qquad
+ w(x)=\rho\min(x,L-x),
+\]
+with the norm
+\[
+ F(v)=\max\{|v_1|,|v|/(1+\rho^2)^{1/2}\}.
+\]
+Each boundary arc from left to right has line element \(dx\).
+Glue the two arcs to the banks by arclength. Collapsing each vertical
+interval to the point at distance \(x\) along the slit gives a
+surjective \(1\)-Lipschitz map to the old surface. Indeed this holds
+for the length of every path in each piece and the maps agree on the
+identified boundaries. Disjoint cuts can be made simultaneously. Any
+subcollection of the inserted disks can be collapsed by the same argument.
+
+In \(D_L\) mark \(n\ge2\) equally spaced points on
+\(x=L/2,\ |y|\le\rho L/8\). Join each point by straight segments
+to both tips. Call these tip-to-mark segments longitudinal edges,
+and mark also the transverse segment joining the two extreme marks.
+Each path through one mark from tip to tip has length \(L\), since
+both segments have slope at most \(\rho/4\) in absolute value.
+Consecutive marked points are at distance at most \(\rho L/(n-1)\).
+The extreme marked points have ambient distance at least \(c\rho L\),
+where one may take \(c=1/10\). Indeed a path staying in the inserted
+disk costs at least \(\rho L/(4\sqrt{1+\rho^2})\). Before leaving
+the disk it must otherwise go from the first point to the boundary,
+whose Euclidean distance is at least
+\(3\rho L/(8\sqrt{1+\rho^2})\).
+These bounds use the interior of just one disk.
+
+We describe the geometry of a finite family of such cuts. Normalize
+rotated coordinates in the old face by a similarity so that intrinsic
+arclength along the cut equals the first coordinate. The coordinate
+norm and the old metric differ by a factor at most \(1+O(\rho^2)\)
+when the old face is Euclidean or has norm \(F\) for this same \(\rho\).
+Suppose each slit has a rectangular neighborhood of width
+\(2h=2\sqrt\rho L\), with the rectangles disjoint and contained in
+the old face interiors. Here the rectangle has longitudinal interval
+\([0,L]\). In the new surface develop its neighborhood into the
+coordinate plane by sending old points on the upper and lower sides
+to \((x,y\pm w(x))\), respectively, and using the identity on
+\(D_L\); extend \(w\) by zero past both tips. These formulas agree
+on each bank, and compare lengths with Euclidean lengths by a factor
+\(1+O(\rho)\), by the bounds for the norm and \(|w'|\).
+In these developed coordinates the map from the old surface given by
+\[
+ (x,y)\longmapsto
+ \begin{cases}
+ (x,y(1+w(x)/h)),& |y|\le h,\\
+ (x,y+\operatorname{sgn}(y)w(x)),& |y|\ge h
+ \end{cases}
+\]
+is a homeomorphism. In the original labels it fixes the exterior of
+the rectangle. Its derivative and inverse derivative have norm at
+most \(1+O(\sqrt\rho)\) on the pieces. Gluing gives a homeomorphism
+\(H\) of the old surface onto the new one with this same bi-Lipschitz
+bound, independently of the number of cuts. If \(P\) collapses the new
+disks, then \(d(PH(x),x)\le A\max L\) for an absolute \(A\).
+All length comparisons here follow by subdivision on the pieces, or
+by taking the infimum over broken paths in the glued length metric.
+
+At each finite stage the following further local description holds.
+An open seam has a Euclidean coordinate obtained by unfolding the
+two half-planes after multiplying their Euclidean lengths
+by their respective ratios of intrinsic to Euclidean length along
+the seam. Each ratio lies between \((1+\rho^2)^{-1/2}\) and \(1\).
+At a slit end, the old punctured plane contributes angle \(2\pi\)
+and the new disk contributes \(2\arctan\rho\). At a corner on a bank
+the old side contributes \(\pi\) and the new disk contributes
+\(\pi-2\arctan\rho\). At each vertex the two bounding rays in
+each incident face have the same ratio of intrinsic to Euclidean
+length: the old rays are collinear or coincide, and the new rays have
+slopes of equal absolute value. Thus the same face scalings identify
+a neighborhood with a Euclidean cone up to a factor \(1+O(\rho^2)\).
+Rescaling its angular coordinate to period \(2\pi\) gives a chart
+of distortion \(1+O(\rho)\). Subsequent cuts in face interiors leave
+these neighborhoods unchanged. The marked fan has no effect on the metric at
+its vertices.
+
+There is also a smooth Riemannian metric within a factor
+\(1+O(\rho)\) of the entire metric on a finite modified disk,
+equal to the original Euclidean metric near its outer boundary.
+To see this, use the open face charts, the unfolded seam charts,
+and one angularly rescaled cone chart at each vertex. They give a
+smooth atlas: away from the cone point the last change of angle
+is smooth locally in unfolded polar coordinates, including across each
+seam since the face scalings used there agree with those at the vertex.
+The changes on face interiors are smooth. Pull back Euclidean tensors
+in these charts and average them with a smooth partition of unity,
+using just the original tensor outside the modified region with a
+collar around it. Each tensor has the stated comparison with the
+square of the original norm in every incident face, and hence so
+does the average. Length comparison follows for rectifiable paths:
+on each open face it holds for their velocities, and on the preimage
+of a seam their velocities are tangent to that seam almost everywhere.
+The preimage of a vertex contributes zero length. This bound is
+independent of the number of generations.
+
+\subsection{The obstruction in a finite disk}
+Begin with a straight segment of positive length \(l\) in a flat disk.
+Call its interior active. At every round we cut disjoint closed
+subintervals of the active segments, retaining at least a
+\(1-1/(2k)\) fraction of the length of each. Here \(k\) is the
+prescribed number of rounds. Mark the straight fan in each new
+disk. Only its open longitudinal edges are active at the following
+round. Gaps and earlier transverse segments are retained as paths.
+Each active segment is in an open homogeneous face, except for its
+endpoints. Distinct active segments have disjoint interiors.
+We can avoid finitely many additional points, transverse crossings
+and ends of collinear overlaps, keeping the prescribed fraction:
+first trim to finitely many disjoint compact subsegments, then
+subdivide at arbitrarily fine mesh, leaving arbitrarily short gaps.
+For sufficiently fine mesh the rectangles above are disjoint.
+On the same straight segment their longitudinal projections are
+disjoint, and distinct compact subsegments are positively separated.
+This also keeps all earlier transverse segments intact, since
+cuts can avoid the finitely many points where they meet active
+segments. A longitudinal overlap with any path we wish to retain
+can be lifted along one bank, with its original length.
+
+\begin{lemma}\label{lem:flat-energy}
+Given \(\rho\) and \(C\ge1\), finitely many rounds in a disk suffice
+to give a finite marked set which admits no \(1\)-Lipschitz map into
+a \(\mathrm{CAT}(0)\) space satisfying \eqref{eq:light} with
+constant \(C\). The slit lengths in each round may be bounded above
+by any positive number specified before that round.
+\end{lemma}
+\begin{proof}
+Choose \(n-1\ge 4C/c\) and \(k>8C^2/(c^2\rho^2)\).
+Take all tips, marked points and ends of the subdivisions in the
+terminal marked set, retaining the original endpoints. Distances
+between the extreme points of a transverse segment are still at
+least \(c\rho L\) by collapse, and its consecutive steps are still
+at most \(\rho L/(n-1)\) by the retained path. Every earlier
+longitudinal segment still joins its endpoints by a path of the
+original length: on a cut subinterval use any longitudinal fan path,
+and repeat in later rounds.
+
+Suppose \(f\) were such a map. Write \(a,b\) for the two tips of
+one replacement and \(m\) for the midpoint of \(f(a),f(b)\).
+If every marked point had image within \(c\rho L/(4C)\) of \(m\),
+the transverse chain at scale \(c\rho L/(2C)\) would contradict
+\eqref{eq:light}. Take a marked point \(z\) outside that ball.
+By the midpoint inequality for \(\mathrm{CAT}(0)\) spaces,
+\[
+ \frac{2d(f(a),f(z))^2+2d(f(z),f(b))^2-d(f(a),f(b))^2}{L}
+ \ge \frac{4d(f(z),m)^2}{L}
+ > \frac{c^2\rho^2L}{4C^2}.
+\]
+For a marked path with edge lengths \(s_i\), sum the squared
+distances of consecutive images divided by \(s_i\).
+Subdivision can only increase the sum by Cauchy--Schwarz.
+At each slit choose the two edges through the point \(z\) just found.
+In each of the \(k\) rounds the total length replaced on the chosen
+path is at least \((1-1/(2k))^k l\ge l/2\).
+Thus the final sum exceeds \(kc^2\rho^2 l/(8C^2)>l\).
+Every term is at most its edge length by the retained paths and
+the Lipschitz bound, while their lengths sum to \(l\).
+\end{proof}
+
+More generally suppose the target satisfies the midpoint inequality
+\eqref{eq:finite-convex} with exponent \(q\ge2\) and constant
+\(\kappa>0\). Give each edge of length \(s\) and endpoint images
+\(u,v\) energy \(d(u,v)^q/s^{q-1}\). The same choice of a marked
+point gives an increment at least
+\(\kappa L(c\rho/(2C))^q\) on a cut interval of length \(L\).
+Indeed, multiply \eqref{eq:finite-convex} by \(2^q/L^{q-1}\).
+Convexity of \(t^q\) gives monotonicity under subdivision, and
+the final energy is still at most \(l\). Hence a contradiction
+follows whenever \(k\kappa(c\rho/(2C))^q>2\).
+
+\subsection{The limit metric and its area}
+We now choose the slit lengths. To control intrinsic balls we shall
+compare the final sphere with a finite stage at a scale where all
+earlier seams have coordinate charts. The comparison allows one
+round at the current scale and bounds the sum of all later errors.
+
+Fix a point \(o\) in the flat part of the sphere and disjoint closed
+Euclidean disks \(E_N\), \(N\ge1\), there, converging to \(o\)
+in the Hausdorff metric and avoiding \(o\). Choose them on a radial
+line, so that there are nested open disks \(U_m\) about \(o\)
+with \(\overline U_m\) disjoint from \(E_1,\dots,E_{m-1}\)
+and containing \(E_N\) for \(N\ge m\) in their interiors.
+Take \(\rho_N\downarrow0\) with \(\rho_1<1/100\).
+In the interior of \(E_N\) start with a straight segment
+of length less than a tenth of its radius. Apply
+Lemma~\ref{lem:flat-energy} with \(\rho=\rho_N\) and \(C=N\),
+increasing the number of rounds to \(k_N\ge(N/\rho_N)^N\).
+Thus for every fixed \(q\ge2\) and \(\kappa>0\) we have
+\(k_N\kappa(c\rho_N/(2N))^q\to\infty\).
+Perform all its rounds before starting \(E_{N+1}\).
+The collars in the initial flat face are contained in
+\(\operatorname{int}E_N\); further slits lie inside inserted faces.
+Index the individual rounds on the sphere consecutively.
+Write \(S_j\) for the sphere after round \(j\), \(S_0\) for the
+smooth initial sphere, and \(N(j)\) for the disk used at round \(j\).
+All \(S_j\) are identified topologically by the homeomorphisms
+\(H_j:S_{j-1}\to S_j\) above. Thus \(E_N,U_m\) have consistent
+labels. Write \(d_j\) for the metrics in these labels and
+\(P_j:S_j\to S_{j-1}\) for collapse.
+
+After constructing \(S_j\) choose \(0<b_j<2^{-j}\), with
+\(b_j<b_{j-1}/2\) for \(j>0\). Choose it small enough that
+each point has a chart containing its \(100b_j\)-ball, with
+bi-Lipschitz constant bounded by an absolute \(D\). For points
+in \(\overline U_m\), \(1\le m\le j\), require the constant to be
+\(1+A\rho_m\), enlarging the absolute \(A\) if necessary.
+These requirements follow by compactness from the face, seam and
+vertex charts, since \(\overline U_m\) misses the earlier disks.
+Smooth parts admit charts of distortion arbitrarily close to one.
+Take a finite subcover by smaller concentric coordinate disks.
+After shrinking \(b_j\), the chart about \(x\) and its image contain
+the balls of radius \(100b_j\) about \(x\) and its coordinate image,
+respectively. On smaller balls the distance comparison holds for
+ambient distances: an excursion out of the larger chart costs more
+than a coordinate segment between the points. The numerical margin
+may be increased to accommodate the fixed distortion bound.
+
+Put \(e_j=2^{-j-10}b_j\) and \(a_j=2^{-j-10}b_j^2\).
+We can require at round \(j+1\) that
+\begin{equation}\label{eq:flat-errors}
+ \|d_{j+1}-d_j\|_\infty\le e_j,\qquad
+ \sup_x d_j(P_{j+1}x,x)\le e_j,\qquad
+ \sum_{D_L\ {\rm inserted}}\mathcal H^2(D_L)\le a_j .
+\end{equation}
+Here and below \(\mathcal H^2\) is normalized to give the Euclidean
+unit disk area \(\pi\). For the first inequality take a finite
+\(\delta\)-net of \(S_j\) and paths of length at most the distance
+plus \(\delta\) joining every pair of its points. These can be taken
+piecewise straight near the compact subsegments to be cut.
+Indeed finite concatenations of face paths approximate distance
+in the glued length metric, and in open faces with constant norm
+polygonal approximation preserves endpoints with arbitrarily small
+length excess. Trim at noncollinear crossings and at ends of
+collinear overlaps, and avoid all net points with the rectangles.
+Each selected path then lifts with unchanged length, using either
+bank on a collinear overlap. Since the net points are fixed by
+\(H_{j+1}\) and by collapse, their pair distances change by at most
+\(\delta\). Every other point is within \(\delta\) of a net point
+in \(S_j\) and within \(K\delta\) of that point in \(S_{j+1}\),
+where \(K=1+A\sqrt{\rho_{N(j+1)}}\) bounds the distortion of
+\(H_{j+1}\). Taking \((3+2K)\delta< e_j\) suffices.
+The collapse displacement is at most \(A\max L\). For the area,
+\[
+ \sum_{D_L\ {\rm inserted}}\mathcal H^2(D_L)
+ \le A\rho_{N(j+1)}(\max L)\sum L .
+\]
+The total active length before subdivision bounds \(\sum L\), so
+decreasing the mesh gives both remaining inequalities.
+
+The metrics converge uniformly on the fixed topological sphere to a
+continuous pseudometric \(d\). For fixed \(i\) the composites
+\(P_{i+1}\cdots P_j\) converge uniformly in \(S_i\) to a surjection
+\(p_i:(S,d)\to S_i\), since consecutive composites differ by at
+most \(e_{j-1}\), collapse is nonexpanding, and the domain is
+compact. In particular
+\begin{equation}\label{eq:flat-tail}
+ \begin{gathered}
+ |d-d_i|\le t_i,\qquad d_i(p_i x,x)\le t_i,\qquad
+ d_i(p_i x,p_i y)\le d(x,y),\\
+ t_i=\sum_{h\ge i}e_h\le 2^{-i-9}b_i .
+ \end{gathered}
+\end{equation}
+Here the first inequality is uniform on pairs in the common labels.
+For distinct labels \(x,y\), all sufficiently late collapses fix
+both: each belongs to at most one of the disjoint disks, and its
+rounds finish at a finite stage. Consequently \(p_i x=x\) and
+\(p_i y=y\) for sufficiently large \(i\). The inequality with
+\(p_i\) separates the labels. Compactness now gives the sphere
+topology for \(d\), and uniform convergence of the geodesic
+metrics gives midpoints, hence geodesics. Denote this sphere by \(S\).
+
+We record an area estimate for each \(d\)-ball \(B=B_d(x,r)\).
+With \(z=p_i x\), \eqref{eq:flat-tail} gives
+\begin{equation}\label{eq:flat-volume}
+ \mathcal H^2_{d_i}(B_{d_i}(z,r-3t_i))
+ \ \le\ \mathcal H^2_d(B)
+ \ \le\ \mathcal H^2_{d_i}(B_{d_i}(z,r))+\sum_{h\ge i}a_h
+ \qquad(r>3t_i).
+\end{equation}
+Indeed \(p_i(B)\) contains the smaller ball by surjectivity and
+\eqref{eq:flat-tail}, and \(p_i\) is nonexpanding.
+For the upper bound split into surviving old faces and faces inserted
+after \(i\). Away from seams and \(o\), each point has a neighborhood
+affected by only finitely many operations, on which the final local
+length element is its last face norm. More explicitly, after those
+operations take a small metric ball whose doubled ball misses every
+later disk. Later collapses fix it, and its short internal paths
+survive, so its smaller ball keeps all distances. The seams form
+a countable union of rectifiable arcs, since each individual disk
+undergoes only finitely many rounds. Old open face pieces project
+isometrically locally and injectively together off the old and new
+slits, and project inside \(B_{d_i}(z,r)\). Each later face
+contributes at most its birth area by the same local calculation.
+The remaining singleton and seams have zero area. This proves
+\eqref{eq:flat-volume}.
+
+If \(b_{j+1}\le r\le b_j\), compare \(d\) first to \(d_{j+1}\)
+using \eqref{eq:flat-tail}, then to \(d_j\) by the one
+\(K\)-bi-Lipschitz homeomorphism \(H_{j+1}\).
+On balls of radius a fixed multiple of \(r\) within the indicated
+chart margin this gives Euclidean coordinates with multiplicative
+error bounded by the chart constant times \(K\), and additive
+error at most \(t_{j+1}\). The images contain the smaller concentric
+coordinate balls given by the same bounds because the maps in the
+common labels are homeomorphisms. In particular \eqref{eq:flat-volume}
+gives \(c_0r^2\le\mathcal H^2_d(B_d(x,r))\le C_0r^2\):
+the \(d_{j+1}\)-balls themselves have this estimate by the charts
+and \(H_{j+1}\), and \(\sum_{h\ge j+1}a_h\le 2^{-j-10}r^2\).
+Compactness and monotonicity give Ahlfors regularity at the remaining
+radii up to the diameter.
+
+Enclose the coordinate image of a sufficiently small ball \(B_d(x,r)\)
+in a round disk of radius comparable to \(r\) within the chart.
+Its preimage is an open topological disk \(V\) with
+\[
+                 B_d(x,r)\subset V\subset B_d(x,Mr)
+\]
+for an absolute \(M\). This implies linear local contractibility. It also
+gives the two connectivity conditions for sphere uniformization.
+Geodesics join points of a ball through its center, and the complement
+of a coordinate disk containing \(B(x,r/M)\) and contained in
+\(B(x,r)\) is path connected. For the bounded range of larger
+radii use a single sufficiently small uniform disk radius and
+increase the constant. Thus \(S\) is linearly locally connected.
+
+Near \(o\) the comparisons are asymptotically sharp. Suppose
+\(x_s\to o\), \(r_s\downarrow0\) and fix \(T\ge1\). Use
+\(b_{j+1}\le T r_s\le b_j\), so \(j\to\infty\).
+Choose \(m_s\le j\) with \(x_s\in U_{m_s}\) and \(m_s\to\infty\).
+In the common labels take the stage-\(j\) chart \(\phi_s\) at \(x_s\)
+and translate it so that \(\phi_s(x_s)=0\). For \(d_{j+1}\) this
+chart has bi-Lipschitz constant
+\(Q_s\le (1+A\rho_{m_s})K\to1\). Set \(R_s=Tr_s\) and
+\(u_s=t_{j+1}=o(r_s)\). By \eqref{eq:flat-tail} and the chart margins,
+\[
+ B_{\R^2}\bigl(0,(R_s-u_s)/Q_s\bigr)
+ \subset \phi_s(B_d(x_s,R_s))
+ \subset B_{\R^2}\bigl(0,Q_s(R_s+u_s)\bigr).
+\]
+Indeed the inverse chart is defined on the first ball, and distances
+in the two surface metrics differ by at most \(u_s\). On pairs of
+points of \(B_d(x_s,R_s)\) the additive distortion of \(\phi_s\) is
+at most \((Q_s-1)(2R_s+u_s)+u_s=o(r_s)\). Together these estimates
+give pointed convergence after rescaling to \(\R^2\).
+For the area comparison the \(d_{j+1}\)-balls in
+\eqref{eq:flat-volume} are bounded between coordinate balls of radii
+\((1+o(1))r_s\) with area distortion \(1+o(1)\); the added area
+is \(o(r_s^2)\). Consequently
+\begin{equation}\label{eq:flat-density}
+ \mathcal H^2_d(B_d(x_s,r_s))/(\pi r_s^2)\longrightarrow 1 .
+\end{equation}
+
+\subsection{Smoothing the disks and removing a point}
+The unmodified seams of any one finite construction can still be
+seen at arbitrarily small scales inside that disk. We now smooth
+each completed disk once, keeping its boundary collar fixed.
+On \(E_N\) use the smooth metric of Section~\ref{sec:slit-insertion},
+obtained by averaging the face, seam and cone chart tensors. Its
+length comparison factor is \(1+O(\rho_N)\) independently of the
+number of rounds. Off the disks and \(o\) keep the original metric. Take the induced length
+metric \(d_*\): parametrize each rectifiable path by its original
+arclength and integrate the new speed away from \(o\), assigning zero speed on the
+preimage of \(o\), and take infima. In computing the original
+length the speed was already zero almost everywhere on that preimage.
+The two lengths are therefore comparable with factor
+\(D_* =1+A\rho_1\) on all paths and with factor \(1+A\rho_m\)
+on paths in \(U_m\). These comparisons also give the corresponding
+ambient distance bounds on smaller neighborhoods, since a path
+exiting \(U_m\) from points tending to \(o\) has a fixed positive
+cost. Thus \((S,d_*)\) is a compact geodesic Ahlfors \(2\)-regular,
+linearly locally connected sphere. Bonk and Kleiner
+\cite[Theorem~1.1]{BK} give a quasisymmetry with the round sphere.
+
+The metric and area comparisons in \(U_m\), followed by \(m\to\infty\),
+preserve the pointed convergence and \eqref{eq:flat-density} for
+\(d_*\). At every other limiting basepoint the metric is smooth
+Riemannian. Compactness therefore gives the same conclusions for
+arbitrary moving roots. In fact the measures
+\(r_s^{-2}\mathcal H^2_{d_*}\) converge in the pointed measured
+sense to Lebesgue measure. The masses of bounded rescaled balls are
+uniformly bounded by Ahlfors regularity. For each fixed \(t>0\)
+and each converging sequence of centers, \eqref{eq:flat-density}
+and the smooth charts give convergence of ball masses to \(\pi t^2\). Comparing balls of radii \(t\pm\epsilon\) in a
+common realization of the pointed convergence shows that each weak
+limit has these same ball masses. They determine Lebesgue measure.
+
+Every neighborhood of \(o\) contains all sufficiently late disks.
+On the finite marked set in \(E_N\) the obstruction survives in the
+metric \(d\). Collapse to the round of insertion bounds the distance
+between the extreme marks from below. The retained paths within
+\(E_N\) give the upper bounds along longitudinal and transverse edges. Thus the proof
+of Lemma~\ref{lem:flat-energy} applies using the ambient distances
+of \(S\). A Lipschitz light map for \(d_*\) would remain Lipschitz
+light for \(d\), with fixed constants. Rescale the target by a
+positive constant to make the map \(1\)-Lipschitz; the lightness
+constant remains finite. Rescaling preserves \eqref{eq:finite-convex}.
+Taking \(N\) sufficiently large gives a contradiction for each target
+satisfying that inequality with some \(q\ge2\) and \(\kappa>0\).
+This includes every \(\mathrm{CAT}(0)\) space and each \(\ell_p\),
+\(1<p<\infty\), by Section~\ref{sec:finite}. More generally, by
+Pisier's renorming theorem \cite{Pisier} (see also
+\cite[Chapters~10--11]{PisierBook}), every superreflexive Banach
+space has an equivalent norm satisfying, for some \(q\ge2\) and
+\(\kappa>0\),
+\[
+ \tfrac12(\|u+v\|^q+\|u-v\|^q)
+ \ge \|u\|^q+\kappa\|v\|^q .
+\]
+Taking \(u=(a-b)/2\) and \(v=z-(a+b)/2\) gives
+\eqref{eq:finite-convex}. Equivalent norms preserve existence of a
+Lipschitz light map, with a change of constants.
+
+Finally choose the initial smooth metric also Euclidean on a disk
+about a point \(q\) away from the closed modified region. The
+metric \(d_*\) retains a smaller Euclidean neighborhood there.
+Remove \(q\) and multiply lengths by
+\(\max\{1,a^2/d_*(q,\cdot)^2\}\) for \(a>0\) small enough that
+the doubled \(a\)-disk is Euclidean and misses a neighborhood of \(o\).
+The proof of Proposition~\ref{prop:plane}, now with Euclidean polar
+coordinates in the disk, gives a complete Ahlfors \(2\)-regular
+geodesic quasiplane. The metric near \(o\) is locally unchanged.
+At the transition circle the length density is continuous and
+positive in smooth coordinates, so small balls there compare to
+Euclidean balls by factors tending uniformly to one. On the end,
+Euclidean inversion identifies the line element exactly with the
+Euclidean line element outside a disk. Thus for roots escaping
+to infinity, balls of any fixed rescaled radius are eventually
+Euclidean, since paths reaching the boundary of the end cost more
+than their diameters. Bounded roots have the same metric and area
+conclusions by the preceding local arguments. Each point off \(o\) on either surface admits a Euclidean chart
+of bi-Lipschitz distortion at most two after shrinking its domain.
+Composing with the coordinate inclusion in \(\ell_1^2\) changes
+the distortion by at most \(\sqrt2\).
+Proposition~\ref{prop:atomic-surface} below with \(E=\{o\}\)
+therefore gives the asserted embedding in \(\ell_1\).

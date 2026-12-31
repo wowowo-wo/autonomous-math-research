@@ -1,0 +1,664 @@
+{
+  "ArcEnergy": [
+    "Light.Chain.map_set",
+    "Light.escape_ball",
+    "Light.energy_join"
+  ],
+  "ChartArea": [
+    "Light.chart_area"
+  ],
+  "ChartCompact": [
+    "Light.Charts.compact_moving_limit"
+  ],
+  "ChartComparison": [
+    "Light.Charts.Comparison.in_domain",
+    "Light.Charts.Comparison.bounds",
+    "Light.Charts.Comparison.ball_sandwich",
+    "Light.Charts.Comparison.pair_error"
+  ],
+  "ChartMoving": [
+    "Light.Charts.BallApprox.mono",
+    "Light.Charts.moving_radius",
+    "Light.Charts.Stages.moving_limit"
+  ],
+  "ChartPlane": [
+    "Light.Charts.geometric_tail",
+    "Light.Charts.moving_euclidean_plane"
+  ],
+  "ChartRegular": [
+    "Light.Charts.Regular.moving_limit"
+  ],
+  "ChartRescale": [
+    "Light.Charts.Comparison.scaled_error",
+    "Light.Charts.Comparison.scaled_inner",
+    "Light.Charts.inner_dense",
+    "Light.Charts.Comparison.approx"
+  ],
+  "ChartSelect": [
+    "Light.Charts.select_scale",
+    "Light.Charts.select_chart"
+  ],
+  "ChartSmooth": [
+    "Light.Charts.small_balls",
+    "Light.Charts.Asymptotic.transfer"
+  ],
+  "CollapseArea": [
+    "Light.piece_mass",
+    "Light.collapse_upper",
+    "Light.collapse_lower"
+  ],
+  "Density": [
+    "Light.moving_density"
+  ],
+  "DiskArea": [
+    "Light.disk_area"
+  ],
+  "EndpointBase": [
+    "Light.Sharp.Limit.base_dist",
+    "Light.Sharp.Limit.base_radial",
+    "Light.Sharp.Limit.endpoint_obstruction"
+  ],
+  "EndpointCover": [
+    "Light.Sharp.Limit.dense",
+    "Light.Sharp.Limit.section_cover",
+    "Light.Sharp.Limit.endpoint_cover",
+    "Light.Sharp.Limit.radius"
+  ],
+  "EndpointGeo": [
+    "Light.Sharp.Limit.component_trace",
+    "Light.Sharp.Limit.section_trace",
+    "Light.Sharp.Limit.endpoint_geodesic"
+  ],
+  "EndpointMain": [
+    "Light.Sharp.Limit.endpoint_upper",
+    "Light.Sharp.Limit.endpoint_lower",
+    "Light.compact_radial_endpoint"
+  ],
+  "EndpointSeq": [
+    "Light.Sharp.Limit.root_dist",
+    "Light.Sharp.Limit.geo",
+    "Light.Sharp.Limit.tend",
+    "Light.Sharp.Limit.td"
+  ],
+  "Fan": [
+    "Light.energy_gain",
+    "Light.fan_gain"
+  ],
+  "FiniteChain": [
+    "Light.Chain.finite_marks"
+  ],
+  "FiniteObstruction": [
+    "Light.finite_flat_quadratic",
+    "Light.finite_flat_energy"
+  ],
+  "FiniteRounds": [
+    "Light.Layer.finite_marks",
+    "Light.Rounds.finite_marks",
+    "Light.Rounds.finite_subspace"
+  ],
+  "FlatEnergy": [
+    "Light.retained_fraction",
+    "Light.flat_energy",
+    "Light.flat_quadratic"
+  ],
+  "Layer": [
+    "Light.Layer.budget",
+    "Light.Rounds.budget"
+  ],
+  "LocalFailure": [
+    "Light.DeepCuts.obstruction",
+    "Light.neighborhood_obstruction"
+  ],
+  "MeasuredArea": [
+    "Light.Charts.select_distortion",
+    "Light.Charts.Chart.mass",
+    "Light.Charts.Regular.density"
+  ],
+  "MeasuredDisks": [
+    "Light.Charts.AreaStage.bounds",
+    "Light.Charts.AreaStages.density",
+    "Light.Charts.measured_from_stages"
+  ],
+  "MeasuredMaps": [
+    "Light.Charts.BallApprox.borel",
+    "Light.Charts.measurable_exhaustion"
+  ],
+  "MeasuredMass": [
+    "Light.Charts.Exhaustion.sandwich",
+    "Light.Charts.Exhaustion.ball_limit"
+  ],
+  "MeasuredPlane": [
+    "Light.Charts.compact_density",
+    "Light.Charts.planeMass_pos",
+    "Light.Charts.plane_area",
+    "Light.Charts.moving_measured_plane"
+  ],
+  "MeasuredPort": [
+    "Light.Charts.mass_balance",
+    "Light.Charts.bounded_test",
+    "Light.Charts.ball_tests",
+    "Light.Charts.plane_tests"
+  ],
+  "MeasuredSmooth": [
+    "Light.Charts.ratio_le",
+    "Light.Charts.Asymptotic.density"
+  ],
+  "MeasuredSurface": [
+    "Light.Charts.plane_factor",
+    "Light.Charts.zoom_eq",
+    "Light.Charts.measured_surface"
+  ],
+  "MeasuredVitali": [
+    "Light.Charts.plane_open_lower"
+  ],
+  "MeasuredZoom": [
+    "Light.Charts.AllDensities.zoom_limit",
+    "Light.Charts.Exhaustion.volume_limit",
+    "Light.Charts.measured_limit"
+  ],
+  "MeshCompletion": [
+    "Light.MeshRoute.transport",
+    "Light.MeshSystem.transported_dense",
+    "Light.MeshSystem.completion_open_obstruction"
+  ],
+  "MeshExtend": [
+    "Light.extend_mesh"
+  ],
+  "MeshLimit": [
+    "Light.MeshSystem.traces",
+    "Light.MeshSystem.curve"
+  ],
+  "MeshLocalRoute": [
+    "Light.MeshRoute.edge_first",
+    "Light.MeshRoute.prefix_bound",
+    "Light.MeshRoute.bounded",
+    "Light.MeshRoute.rescale",
+    "Light.Chain.last_mem",
+    "Light.Chain.restrict_to"
+  ],
+  "MeshLocalTail": [
+    "Light.MeshRoute.edge_last",
+    "Light.MeshSystem.level_pos",
+    "Light.MeshSystem.fine_after",
+    "Light.MeshSystem.incident_fine",
+    "Light.MeshSystem.starting_edge"
+  ],
+  "MeshOpen": [
+    "Light.Controls.isometric_precomp",
+    "Light.MeshSystem.neighborhood_RNP",
+    "Light.MeshSystem.open_obstruction"
+  ],
+  "MeshReplace": [
+    "Light.MeshSystem.small",
+    "Light.MeshSystem.step"
+  ],
+  "MeshRestart": [
+    "Light.MeshSystem.restart"
+  ],
+  "MeshRoute": [
+    "Light.MeshRoute.ends",
+    "Light.MeshRoute.ordered",
+    "Light.MeshRoute.inside",
+    "Light.MeshRoute.control",
+    "Light.MeshRoute.near"
+  ],
+  "MidDerivative": [
+    "Light.no_derivative_of_midpoints"
+  ],
+  "Midpoints": [
+    "Light.CurveRNP.derivative",
+    "Light.MeshSystem.nowhere",
+    "Light.MeshSystem.obstruction"
+  ],
+  "NetCount": [
+    "Light.Twin.count_union",
+    "Light.Twin.count_Iio",
+    "Light.Twin.pieces_count",
+    "Light.Twin.fan_count",
+    "Light.Twin.edge_count",
+    "Light.Twin.length_step"
+  ],
+  "NetDimension": [
+    "Light.Twin.excess_power",
+    "Light.Twin.stage_cost",
+    "Light.Twin.rapid_dimension",
+    "Light.Twin.quartic_dimension"
+  ],
+  "NetGeodesic": [
+    "Light.Nets.paths_of_walk",
+    "Light.Nets.exact_paths",
+    "Light.net_geodesic"
+  ],
+  "NetGrowth": [
+    "Light.Twin.width_bound",
+    "Light.Twin.length_bound",
+    "Light.Twin.mesh_le_one",
+    "Light.Twin.rapid_quartic",
+    "Light.Twin.mesh_bound",
+    "Light.Twin.scale_exponents"
+  ],
+  "NetLevels": [
+    "Light.net_levels",
+    "Light.net_levels_bound",
+    "Light.net_levels_closed"
+  ],
+  "NetMeasure": [
+    "Light.Twin.stage_measure",
+    "Light.Twin.stage_dim_le_one",
+    "Light.Twin.one_le_dim"
+  ],
+  "NetPaths": [
+    "Light.net_compact",
+    "Light.Nets.sum_bound",
+    "Light.Nets.paths_closed",
+    "Light.Nets.paths_mono",
+    "Light.Nets.paths_limit"
+  ],
+  "NetTwin": [
+    "Light.Twin.level_data",
+    "Light.Twin.level_mono",
+    "Light.Twin.level_parent",
+    "Light.Twin.level_net",
+    "Light.Twin.compact",
+    "Light.Twin.stage_cover"
+  ],
+  "ProfileCount": [
+    "Light.Sharp.level_count"
+  ],
+  "ProfileCover": [
+    "Light.Sharp.pack_cover"
+  ],
+  "ProfileGraph": [
+    "Light.Sharp.profile_scale",
+    "Light.Sharp.graph_profile"
+  ],
+  "ProfileHeight": [
+    "Light.Sharp.route_short",
+    "Light.Sharp.high_point"
+  ],
+  "ProfileLength": [
+    "Light.Sharp.cropped_length"
+  ],
+  "RadialBase": [
+    "Light.Chain.cross"
+  ],
+  "RadialCriterion": [
+    "Light.radial_lipschitz",
+    "Light.radial_one_scale",
+    "Light.radial_criterion",
+    "Light.all_chain",
+    "Light.no_zero_dimensional_target"
+  ],
+  "RadialDimension": [
+    "Light.lipschitz_dimension_one",
+    "Light.radial_dimension"
+  ],
+  "RadialGrid": [
+    "Light.sample_exists",
+    "Light.nat_gap",
+    "Light.sample_unique"
+  ],
+  "RadialLength": [
+    "Light.ball_length",
+    "Light.length_one",
+    "Light.length_packing",
+    "Light.radial_exponential"
+  ],
+  "RadialPacking": [
+    "Light.radial_grid",
+    "Light.radial_packing"
+  ],
+  "RadialScale": [
+    "Light.scale_count",
+    "Light.scale_sep"
+  ],
+  "RadialTheorem": [
+    "Light.Geodesic.interpolates",
+    "Light.radial_main",
+    "Light.radial_length_main"
+  ],
+  "Refinement": [
+    "Light.Refined.positive",
+    "Light.Refined.power_bound",
+    "Light.Refined.bound",
+    "Light.Refined.obstruction"
+  ],
+  "ScaleCuts": [
+    "Light.Rounds.relax",
+    "Light.DiskRounds.deep"
+  ],
+  "SharpExample": [
+    "Light.radial_sharpness"
+  ],
+  "SharpGeo": [
+    "Light.Sharp.shortest",
+    "Light.Sharp.Traces.minimizing",
+    "Light.Sharp.geodesic_net"
+  ],
+  "SharpLeaf": [
+    "Light.Sharp.base_mem",
+    "Light.Sharp.leaf_route"
+  ],
+  "SharpLength": [
+    "Light.Sharp.Respects.mono",
+    "Light.Sharp.compact_image",
+    "Light.Sharp.vol_split",
+    "Light.Sharp.strip_length",
+    "Light.Sharp.tree_length"
+  ],
+  "SharpLight": [
+    "Light.Sharp.leaves_obstruct"
+  ],
+  "SharpParam": [
+    "Light.Sharp.trace_interval",
+    "Light.Sharp.Traces.join",
+    "Light.Sharp.Route.trace"
+  ],
+  "SharpPaths": [
+    "Light.Sharp.Route.mono",
+    "Light.Sharp.Route.symm",
+    "Light.Sharp.Route.bound",
+    "Light.Sharp.Route.mem",
+    "Light.Sharp.cost_le",
+    "Light.Sharp.cost_lb",
+    "Light.Sharp.cost_flip",
+    "Light.Sharp.cost_tri",
+    "Light.Sharp.Route.start"
+  ],
+  "SharpRealization": [
+    "Light.Sharp.realize",
+    "Light.Sharp.tree_compact",
+    "Light.Sharp.tree_bound"
+  ],
+  "SharpTree": [
+    "Light.Sharp.lip_tent",
+    "Light.Sharp.lip_flat",
+    "Light.Sharp.route_root",
+    "Light.Sharp.tree_linked"
+  ],
+  "SlitAssembly": [
+    "Light.Slit.Layout.assemble",
+    "Light.Slit.Drawing.rounds"
+  ],
+  "SlitCollapse": [
+    "Light.Slit.Inserted.collapse",
+    "Light.Slit.tip_left",
+    "Light.Slit.tip_right",
+    "Light.Slit.Inserted.halves",
+    "Light.Slit.Inserted.midpoint"
+  ],
+  "SlitDiamond": [
+    "Light.Slit.inside_segment",
+    "Light.Slit.Diamond.geodesic",
+    "Light.Slit.Diamond.unpack",
+    "Light.Slit.Diamond.realizes"
+  ],
+  "SlitFamily": [
+    "Light.Slit.Layout.extend",
+    "Light.Slit.clearance",
+    "Light.Slit.simultaneous"
+  ],
+  "SlitFan": [
+    "Light.Slit.fan_cuts",
+    "Light.Slit.disk_of_drawings"
+  ],
+  "SlitGauge": [
+    "Light.Slit.gauge_horiz",
+    "Light.Slit.gauge_vert",
+    "Light.Slit.gauge_height",
+    "Light.Slit.mark_zero",
+    "Light.Slit.mark_end",
+    "Light.Slit.mark_width",
+    "Light.Slit.mark_inside",
+    "Light.Slit.mark_step"
+  ],
+  "SlitLayer": [
+    "Light.Slit.mark_chain",
+    "Light.Slit.Inserted.layer",
+    "Light.Slit.Inserted.one_round"
+  ],
+  "SlitLayout": [
+    "Light.Slit.Layout.positive",
+    "Light.Slit.Layout.internal",
+    "Light.Slit.Layout.finite",
+    "Light.Slit.Layout.separated",
+    "Light.Slit.Layout.unit",
+    "Light.Slit.Layout.plain",
+    "Light.Slit.subdivision"
+  ],
+  "SlitLegs": [
+    "Light.Slit.leg_mark",
+    "Light.Slit.slope",
+    "Light.Slit.leg_core",
+    "Light.Slit.leg_length",
+    "Light.Slit.legs_disjoint",
+    "Light.Slit.bank_length"
+  ],
+  "SlitNorm": [
+    "Light.Slit.gauge_comparison",
+    "Light.Slit.euclidean_triangle",
+    "Light.Slit.gauge_triangle",
+    "Light.Slit.gauge_scale"
+  ],
+  "SlitWalk": [
+    "Light.Slit.window_core",
+    "Light.Slit.Inserted.confinement",
+    "Light.Slit.Inserted.extreme"
+  ],
+  "Target": [
+    "Light.CN.midpoint",
+    "Light.of_norm_power"
+  ],
+  "TransportCuts": [
+    "Light.Controls.transfer",
+    "Light.disk_neighborhood"
+  ],
+  "TwinApprox": [
+    "Light.Twin.model_curve"
+  ],
+  "TwinApproxSpace": [
+    "Light.Twin.real_approx"
+  ],
+  "TwinBlowup": [
+    "Light.Twin.restrict_approx",
+    "Light.Twin.doubling_limit"
+  ],
+  "TwinBounds": [
+    "Light.Twin.mir_step",
+    "Light.Twin.place_sound",
+    "Light.Twin.E.sound",
+    "Light.Twin.E.left",
+    "Light.Twin.E.right"
+  ],
+  "TwinBridge": [
+    "Light.Twin.edge.pair",
+    "Light.Twin.edge.span",
+    "Light.Twin.edge.chain"
+  ],
+  "TwinCarry": [
+    "Light.Twin.carry_row"
+  ],
+  "TwinCenters": [
+    "Light.Twin.recurring_lenses",
+    "Light.Twin.dense_centers"
+  ],
+  "TwinCollapse": [
+    "Light.Twin.squeeze_mid",
+    "Light.Twin.exclude_lens"
+  ],
+  "TwinCompact": [
+    "Light.Twin.compact_midpoints"
+  ],
+  "TwinConclusion": [
+    "Light.Twin.models_frequently",
+    "Light.Twin.midpoint_tangents"
+  ],
+  "TwinCorrespond": [
+    "Light.Twin.net_approximation"
+  ],
+  "TwinCurveLight": [
+    "Light.Twin.finite_chain_support",
+    "Light.Twin.chain_lift_eventually",
+    "Light.Twin.curve_light"
+  ],
+  "TwinCurveLimit": [
+    "Light.Twin.curve_limit"
+  ],
+  "TwinDense": [
+    "Light.Twin.frequent_centers"
+  ],
+  "TwinDimension": [
+    "Light.Twin.schedule",
+    "Light.Twin.pair",
+    "Light.Twin.open_dimension"
+  ],
+  "TwinDoubling": [
+    "Light.Twin.dyadic_covers",
+    "Light.Twin.doubling_covers"
+  ],
+  "TwinEdges": [
+    "Light.Twin.dp",
+    "Light.Twin.ratio",
+    "Light.Twin.shrink",
+    "Light.Twin.decay",
+    "Light.Twin.edge_finite",
+    "Light.Twin.E.branch_step",
+    "Light.Twin.E.cross_step",
+    "Light.Twin.children",
+    "Light.Twin.mid"
+  ],
+  "TwinFiber": [
+    "Light.Twin.close_limit",
+    "Light.Twin.fiber_curve"
+  ],
+  "TwinFixed": [
+    "Light.Twin.exclude_lens_near",
+    "Light.Twin.fixed_obstruction"
+  ],
+  "TwinGeo": [
+    "Light.Twin.geodesic"
+  ],
+  "TwinLens": [
+    "Light.Twin.small_lenses"
+  ],
+  "TwinMain": [
+    "Light.Twin.one_dimensional"
+  ],
+  "TwinMetric": [
+    "Light.Twin.linked",
+    "Light.Twin.at_most",
+    "Light.Twin.coord",
+    "Light.Twin.rev",
+    "Light.Twin.tri",
+    "Light.Twin.walk_le",
+    "Light.Twin.val_pt",
+    "Light.Twin.pt_val",
+    "Light.Twin.E.lift",
+    "Light.Twin.edge.le"
+  ],
+  "TwinModels": [
+    "Light.Twin.model_midpoints"
+  ],
+  "TwinNeighborhood": [
+    "Light.Twin.local_mesh",
+    "Light.Twin.restrict_controls"
+  ],
+  "TwinObstruction": [
+    "Light.Twin.finite_rnp",
+    "Light.Twin.local_rnp",
+    "Light.Twin.local_infinite",
+    "Light.Twin.no_real",
+    "Light.Twin.lower"
+  ],
+  "TwinOpen": [
+    "Light.Twin.open_flat",
+    "Light.Twin.open_surface"
+  ],
+  "TwinPatches": [
+    "Light.Twin.patch_samples",
+    "Light.Twin.repeated_rows"
+  ],
+  "TwinPattern": [
+    "Light.Twin.fork_step"
+  ],
+  "TwinPhysical": [
+    "Light.Twin.physical_edge"
+  ],
+  "TwinPointed": [
+    "Light.Twin.dense_curves",
+    "Light.Twin.dense_midpoint_curves"
+  ],
+  "TwinProper": [
+    "Light.Twin.net_dense",
+    "Light.Twin.proper_model"
+  ],
+  "TwinRange": [
+    "Light.Twin.range_lenses"
+  ],
+  "TwinRealization": [
+    "Light.Twin.Blowup.pair_limit",
+    "Light.Twin.realize"
+  ],
+  "TwinRigid": [
+    "Light.Twin.E.witness",
+    "Light.Twin.edge.exact_length",
+    "Light.Twin.edge.exact_midpoint",
+    "Light.Twin.edge.exact_row"
+  ],
+  "TwinRoutes": [
+    "Light.Twin.trace",
+    "Light.Twin.edge.path"
+  ],
+  "TwinRow": [
+    "Light.Twin.row_param"
+  ],
+  "TwinSamples": [
+    "Light.Twin.ball_samples",
+    "Light.Twin.limit_rows"
+  ],
+  "TwinSlope": [
+    "Light.Twin.path_slopes",
+    "Light.Twin.backwards",
+    "Light.Twin.almost_max"
+  ],
+  "TwinSpace": [],
+  "TwinSpan": [
+    "Light.Twin.curve_diameter",
+    "Light.Twin.span_attained"
+  ],
+  "TwinSteps": [
+    "Light.Twin.Steps.nil",
+    "Light.Twin.Steps.flip",
+    "Light.Twin.Steps.cat",
+    "Light.Twin.edge.steps",
+    "Light.Twin.Walk.steps"
+  ],
+  "TwinSystem": [
+    "Light.Twin.even_stage",
+    "Light.Twin.odd_stage",
+    "Light.Twin.good_fine",
+    "Light.Twin.dense"
+  ],
+  "TwinTangent": [
+    "Light.Twin.pointed_midpoints",
+    "Light.Twin.fixed_center_exclusion",
+    "Light.Twin.dense_pointed_midpoints"
+  ],
+  "TwinTarget": [
+    "Light.Twin.hilbert_cn",
+    "Light.Twin.flat_obstruction"
+  ],
+  "TwinWalk": [
+    "Light.Twin.Walk.bound",
+    "Light.Twin.along",
+    "Light.Twin.Near.mono",
+    "Light.Twin.Near.add",
+    "Light.Twin.E.branch_near",
+    "Light.Twin.E.cross_near",
+    "Light.Twin.parent",
+    "Light.Twin.E.live",
+    "Light.Twin.base",
+    "Light.Twin.incident"
+  ],
+  "Main": []
+}

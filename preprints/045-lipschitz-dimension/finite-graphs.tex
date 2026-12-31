@@ -1,0 +1,240 @@
+\section{Light maps on finite planar graphs}\label{sec:finite}
+
+Stopping the midpoint construction gives finite graphs on which the
+number of refinements determines how large a lightness constant is forced.
+For a finite metric space $V$ and a metric target $Y$, let
+$\lambda_Y(V)$ be the infimum of the constants $C$ in
+\eqref{eq:light} over all $1$-Lipschitz maps $V\to Y$.
+We equip the vertices of a connected graph $G$ with the shortest-path
+metric for its positive edge lengths and write $\lambda_Y(G)$ for the
+constant of this vertex metric.
+
+\begin{theorem}\label{thm:finite}
+For $1<p<\infty$ put $s=\max\{2,p\}$. For every integer $N\ge2$,
+\[
+ \sup_{\substack{G\text{ planar}\\2\le |V(G)|\le N}}
+       \lambda_{\ell_p}(G)\asymp_p (\log N)^{1/s}.
+\]
+The lower estimate holds among unweighted graphs of maximum degree
+four and uniformly bounded treewidth. For every $N\ge2$ one such graph
+on at most $N$ vertices satisfies $\lambda_Y(G)\gtrsim\sqrt{\log N}$ simultaneously
+for all $\mathrm{CAT}(0)$ targets $Y$.
+\end{theorem}
+
+\begin{proof}
+For $2\le p<\infty$, Theorem~1.4 of Krauthgamer, Lee, Mendel and
+Naor \cite{KLMN} gives distortion $O_p((\log N)^{1/p})$ into
+$L_p$ for these vertex metrics: planar graphs exclude $K_{3,3}$ as a
+minor, so their decomposability parameter is bounded by an absolute
+constant \cite[Section~1.1]{KLMN}.
+For $1<p<2$ use the Hilbert embedding furnished by the same theorem
+with exponent two. Its finite image lies in a Euclidean space.
+For a standard Gaussian vector $g$ in that space, the map
+$x\mapsto\langle x,g\rangle$ into $L_p$ multiplies all distances by
+the same positive constant. In either range of $p$, approximate the finitely many image
+functions by simple functions on a common finite partition, to within
+one tenth the minimum distance between distinct images. The resulting
+distances change by factors between $4/5$ and $6/5$, and the simple
+functions embed isometrically in $\ell_p$ by weighting each coordinate
+by the $p$th root of its atom's measure, discarding atoms on which
+all functions vanish. Normalize the embedding to be $1$-Lipschitz.
+Its inverse Lipschitz constant bounds \eqref{eq:light} by considering
+the two endpoints of the chain.
+
+For the lower bound we use the following midpoint inequality. If
+$a,b,z$ belong to the target and $h$ is the midpoint of $a,b$, then
+\begin{equation}\label{eq:finite-convex}
+ \frac{d(a,z)^s+d(b,z)^s}{2}
+ \ge \left(\frac{d(a,b)}2\right)^s+\kappa d(z,h)^s .
+\end{equation}
+In a $\mathrm{CAT}(0)$ space take $s=2$ and $\kappa=1$, by
+comparison with the Euclidean triangle. In $\ell_p$ for $p\ge2$
+the estimate holds with $s=p$ and $\kappa=1$. Indeed,
+$|u+v|^p+|u-v|^p\ge2(|u|^p+|v|^p)$ follows from convexity of
+$t^{p/2}$ applied to $|u+v|^2,|u-v|^2$ and from
+$(|u|^2+|v|^2)^{p/2}\ge |u|^p+|v|^p$. Sum in the coordinates with
+$u=(a-b)/2$ and $v=h-z$.
+
+For $1<p<2$ we take $s=2$ and $\kappa=p-1$. To see this, put
+$f(t)=\|u+tv\|_p^2$ for real, finitely supported vectors.
+Away from coordinate zeros, write $x=u+tv$ and $S=\sum_i|x_i|^p$,
+omitting identically zero coordinates. Differentiating twice gives
+\[
+ f''(t)\ge 2(p-1)S^{2/p-1}\sum_i|x_i|^{p-2}|v_i|^2
+ \ge 2(p-1)\|v\|_p^2.
+\]
+The omitted term in the first inequality is
+$2(2-p)S^{2/p-2}(\sum_i|x_i|^{p-2}x_iv_i)^2$.
+For the second inequality apply H\"older's inequality to the factorization
+\[
+|v_i|^p=(|x_i|^{p-2}|v_i|^2)^{p/2}|x_i|^{p(2-p)/2}.
+\]
+Since $f$ is continuously differentiable even at the finitely many
+exceptional parameters, $f(t)-(p-1)t^2\|v\|_p^2$ is convex on the
+whole line. Its midpoint inequality at $-1,1$, followed by
+truncation in the coordinates, proves \eqref{eq:finite-convex}
+with $u=(a-b)/2$ and $v=h-z$.
+
+Fix an integer $K\ge1$ and take $n=2^m$ with
+$8\sqrt K\le n<16\sqrt K$. Use the two trees of
+Section~\ref{sec:one}, with their common leaves, the path joining
+consecutive leaves, and the two terminal stems. Keep the original
+edge lengths, assigning $2^{-j-1}$ to each edge to depth $j$,
+$1/(2n)$ to each stem and $1/n$ to each edge between consecutive leaves.
+Starting from one unit edge, replace every edge of length
+$L\ge 2^{-K}$ by this graph scaled by $L$, with its terminals at the
+old endpoints. Each child edge has length at most $L/4$, so the
+construction terminates. We subdivide into equal lengths only after
+all replacements.
+
+Each replacement preserves distances on the old vertices because the
+shortest traversal between its terminals has the length of the old edge.
+It also preserves all intrinsic distances in the new copy. Indeed,
+if the old edge realizes the distance between its endpoints, an
+excursion outside the copy can be replaced by a path within the copy
+of at most the same length. The horizontal and height coordinates
+from Section~\ref{sec:one} show that every new edge realizes its
+length, so induction gives both assertions throughout the construction.
+
+Let $F$ be a $1$-Lipschitz map of the final vertices satisfying
+\eqref{eq:light} with constant $C$. If $C\ge n/8$, then
+$C\ge\sqrt K$. Suppose $C<n/8$. Consider a replacement of an edge
+of length $L$. Its leaves form a chain of mesh $L/n$ whose endpoints
+are at distance $(1-1/n)L$. If all leaf images lay within $L/(8C)$
+of the midpoint of the terminal images, their image diameter would
+be at most $L/(4C)$. Applying \eqref{eq:light} with
+$r=\max\{L/n,L/(4C)\}$ would give a distance at most $L/4$ between
+the extreme leaves. Thus we can choose a leaf whose image has
+midpoint error at least $L/(8C)$.
+
+Build a path between the original terminals by refining each
+replaced edge on the current path through such a leaf, along the
+two tree branches and the stems. Every refinement preserves path
+length. To an edge of length $L$ with endpoint images $a,b$ assign
+energy $d(a,b)^s/L^{s-1}$. If the chosen leaf has image $z$,
+\eqref{eq:finite-convex} gives an energy increase of at least
+$\kappa L/(4C)^s$ upon splitting at the leaf, since the two halves
+have length $L/2$. The triangle inequality and convexity of $t^s$
+show that splitting each half at the remaining branch vertices can
+only increase its energy. On the final path the total energy is at
+most one by the Lipschitz bound.
+
+It remains to count the total length of the refined edges on this
+path, counting an edge once at the time of its refinement. Choose a
+uniform arclength point on the unit path and follow the successive
+segments containing it, ignoring the finite set of endpoints. Within
+any refined segment the child containing the point has a given
+relative length $t$ with probability $t$ for each child of that
+length. The two branches contain two edges of each length
+$2^{-j-1}$, $1\le j\le m$, and there are two stems of length
+$1/(2n)$, all relative to the parent. Thus the conditional mean
+increase in the negative base-two logarithm of the segment length is
+\[
+ H_m=\sum_{j=1}^m(j+1)2^{-j}+(m+1)/n=3-2/n .
+\]
+The last segment has length less than $2^{-K}$. Summing the expected
+increases over the finite refinement gives
+$H_m\sum L>K$, where the sum runs over the refined edges of the
+chosen path, since the probability of visiting a given edge equals its
+length. The energy bound now gives $1\ge\kappa K/(3(4C)^s)$.
+
+We finish by bounding the size of the whole graph. In one replacement
+the sum of the squared relative lengths of \emph{all} child edges is
+\[
+ 2\sum_{j=1}^m 2^j 2^{-2j-2}
+       +\frac{2}{(2n)^2}+\frac{n-1}{n^2}
+ =\frac12+\frac{1}{2n}-\frac{1}{2n^2}<\frac58.
+\]
+Consequently the sum of the squared lengths over every generation
+together is at most $8/3$, including the unit edge. At most
+$(8/3)4^K$ edges are refined, each producing $O(n)$ edges. All
+refined lengths are powers of two at least $2^{-K}$, and every child
+ratio is an integer multiple of $1/(2n)$. Hence all final lengths
+are integer multiples of $2^{-K}/(2n)$. Equal subdivision at this
+mesh, followed by uniform rescaling, gives an unweighted graph with
+at most $2^{AK}$ vertices for an absolute $A$. The distinguished
+vertices retain their distances up to the common factor. The
+midpoint and energy argument applies verbatim after multiplying all
+domain and target distances by the inverse factor, which preserves
+\eqref{eq:finite-convex} and \eqref{eq:light}.
+
+The ordered trees can be drawn on opposite sides of the path of
+leaves with both terminals on the outer face. Thus edge replacement
+preserves planarity, and the single stem at each terminal preserves
+the maximum degree bound of four. A tree decomposition assigns vertex
+sets (bags) to the nodes of a tree. Each edge must have both ends in
+one bag, and the bags containing each vertex must form a nonempty
+connected subtree. The width is the largest bag size minus one.
+For one copy, associate to each dyadic interval its two tree vertices and
+its two extreme leaves. Take one bag for each interval, containing
+these four vertices and those associated to its immediate children,
+and join the bags in the dyadic tree. Each tree edge is covered by
+the parent's bag, and each edge between consecutive leaves by the bag
+of their least common ancestor. The intervals for which a fixed leaf
+is extreme form a connected subtree, so its bags are connected as
+well. Add both terminals to the root bag to cover the stems. When
+replacing an edge, attach this root bag to an old bag containing
+both endpoints. The widths remain uniformly bounded, also after
+subdivision (a vertex inserted into an edge requires only a new bag
+containing it and the two endpoints).
+
+For sufficiently large $N$ take $K=\lfloor(\log_2 N)/A\rfloor$.
+The vertex count is at most \(2^{AK}\), so it is at most \(N\). The energy bound gives
+\(C\gtrsim_p K^{1/s}\) for \(\ell_p\) and \(C\gtrsim K^{1/2}\) for
+\(\mathrm{CAT}(0)\) targets. For the finitely
+many smaller $N$, a single edge has light constant at least one in
+every target.
+\end{proof}
+
+At \(p=1\) the planar graph embedding bound is independent of the
+number of vertices. We record how this bound passes to geodesic surfaces.
+
+\begin{proof}[Proof of Corollary~\ref{cor:endpoint}]
+Let \(S\) be any separable geodesic metric sphere or plane. Join each
+pair of points of a finite set \(V\subset S\) by a minimizing geodesic.
+At each step Creutz and Romney \cite[Lemma~4.3]{CR} allow us to choose
+the new geodesic so that its union with the previous ones is still a
+finite graph. Subdivide this embedded planar graph at the marked points
+and weight its edges by arclength. Its vertex metric agrees with
+\(d_S\) on \(V\), since the graph contains a minimizing path for each
+marked pair. By \cite[Theorem~1.1]{OpenAIPlanar}, \(V\) therefore
+admits an \(L^1\) metric \(\rho\) with \(d_S\le\rho\le C d_S\) for a
+universal \(C\). Integrating the level cuts of the finitely many image
+functions expresses \(\rho\) as a nonnegative weighted sum of cut
+metrics on \(V\). There are finitely many cuts, so their weighted
+indicator coordinates realize \(\rho\) exactly in \(\ell_1\).
+
+To obtain one embedding of \(S\), choose a dense sequence
+\(x_0,x_1,\ldots\). On each initial segment take the preceding cut
+representation, choosing the side of each cut that omits \(x_0\).
+Extend its indicator by zero on the rest of the sequence. The cut
+weights give a measure on the binary sequences \((b_i)_{i\ge1}\)
+other than zero. Put \(b_0=0\). On the compact open set where the
+first one occurs at \(k\), this measure has mass at most
+\(C d_S(x_0,x_k)\), since every such cut separates \(x_0\) and \(x_k\)
+when \(x_k\) belongs to the segment. Otherwise this mass is zero.
+By weak compactness and diagonal extraction the measures converge on
+each of these disjoint sets. Sum the limits to obtain a measure
+\(\sigma\). The event \(b_i\ne b_j\) is open and closed and meets only
+sets with \(k\le\max(i,j)\). Hence
+\[
+ d_S(x_i,x_j)\le \int |b_i-b_j|\,d\sigma\le C d_S(x_i,x_j).
+\]
+The coordinate functions give the required embedding on the sequence,
+and completeness of \(L^1(\sigma)\) extends it to \(S\). To realize the
+same distances on \([0,1]\), choose a strictly positive density of
+integral one on the countable union of finite-mass sets. Divide each
+coordinate function by this density and pull it back along a measurable
+map from \([0,1]\) whose pushforward of Lebesgue measure is the
+resulting probability. Such a map exists for every standard Borel
+probability space.
+
+Apply this to both surfaces and restrict either embedding to the
+isometric copy of \(X\). The sequence space \(\ell_1\) has the
+Radon--Nikod\'ym property, so Theorem~\ref{thm:main} excludes a
+Lipschitz light map from any nonempty relatively open subset of \(X\)
+to \(\ell_1\). For an open set \(U\) of either surface meeting \(X\), restriction to
+the nonempty relatively open set \(U\cap X\) preserves lightness, since
+\(X\) carries its ambient metric. Theorem~\ref{thm:main} therefore excludes every Banach target with the
+Radon--Nikod\'ym property on \(U\).
+\end{proof}

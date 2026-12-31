@@ -54,6 +54,7 @@ jobs:
           - {result: "042", version: "4.36.0", flag: "--lean", mathlib: Exactness}
           - {result: "043", version: "4.36.0", flag: "--lean", mathlib: Rips}
           - {result: "044", version: "4.36.0", flag: "--lean", mathlib: Entropic}
+          - {result: "045", version: "4.36.0", flag: "--lean", mathlib: Light}
     steps:
       - uses: actions/checkout@v4
         with:

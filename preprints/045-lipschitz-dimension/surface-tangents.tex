@@ -1,0 +1,172 @@
+\section{Infinitesimal tangents of the filled surfaces}\label{sec:surface-tangents}
+
+A replacement can change distances on the scale of the edge being
+replaced. On the filled surfaces, however, a single replacement admits
+a bi-Lipschitz change of coordinates with an absolute constant.
+Since $d_{j+1}/d_j\to0$, three such changes suffice at every
+infinitesimal scale.
+
+\begin{proposition}\label{prop:surface-tangents}
+There is an absolute $C$ such that every pointed Gromov--Hausdorff
+limit of $(Z,r_i^{-1}d_Z,p_i)$, for $r_i\to0$ and arbitrary $p_i\in Z$,
+is $C$-bi-Lipschitz equivalent to $\mathbb R^2$. The same holds for
+the complete plane of Proposition~\ref{prop:plane}. Every infinitesimal
+pointed limit of $X$, with varying basepoints, admits a
+$C$-bi-Lipschitz embedding in $\mathbb R^2$.
+\end{proposition}
+
+\begin{proof}
+We first compare the metrics on successive filled spheres. At a straight
+subdivision the identity is an isometry. At a tree stage orient an edge
+of length $L=d_j$ and write $s\in[0,L]$ for its arclength parameter.
+On each occurrence of this edge in an equator use the inward normal
+coordinate $t$ on the strip
+\[
+ 0\le t\le a(s),\qquad a(s)=\tfrac1{10}\min(s,L-s).
+\]
+The cap has radius $R\ge L/(2\pi)$ and length element
+\begin{equation}\label{eq:cap-normal}
+ d\ell^2=dt^2+\cos^2(t/R)\,ds^2.
+\end{equation} The strip is therefore uniformly
+bi-Lipschitz to its Euclidean model with the intrinsic length metric.
+The strips in each abstract hemisphere have disjoint interiors,
+including those on different occurrences of the same edge. Joining the
+two strips along the old edge gives a neighborhood parametrized by
+$|t|\le a(s)$, with $t$ now signed.
+
+In the planar drawing of the replacement, use $s$ for height measured
+from the first terminal and $z$ for horizontal displacement from the
+line of the stems. The filled square and the two stems occupy
+\[
+ |z|\le b(s),\qquad b(s)=\max\{0,\min(s,L-s)-d_{j+1}\}.
+\]
+Along either boundary path, height equals intrinsic arclength from
+the terminal. The cap maps of \eqref{eq:cap-map} agree on the edges and identify
+the filled square with this planar square with uniform distortion of
+lengths. The two old strips now attach along $z=\pm b(s)$. Translate
+their transverse coordinates by $\pm b(s)$, respectively. These
+translations are uniformly bi-Lipschitz since $b$ is $1$-Lipschitz.
+The new neighborhood consequently has model $|z|\le a(s)+b(s)$.
+
+The map between the models is
+\[
+ (s,t)\longmapsto (s,t(1+b(s)/a(s))),
+\]
+extended at both terminals by continuity. Its transverse derivative
+lies between $1$ and $11$. Its longitudinal shear is bounded by
+$|b'|+(b/a)|a'|\le2$ almost everywhere. The inverse has the same
+uniform derivative bounds up to an absolute factor. Integrating on
+the finitely many smooth pieces bounds length distortion in both
+directions. On the outer boundary the map is the identity in the
+old cap coordinates. Gluing over all edges and taking the identity on
+the rest of each cap gives a $K$-bi-Lipschitz homeomorphism
+$S_j\to S_{j+1}$ for an absolute $K$. Here the local length bounds
+pass to the glued length metrics by taking the infimum over chains
+of paths in the pieces.
+
+The sphere \(Z\) of Section~\ref{sec:limit} satisfies
+\begin{equation}\label{eq:cap-GH}
+ d_{\rm GH}(S_j,Z)\le C_0d_j .
+\end{equation} For $k\ge j$, relate corresponding points of
+each closed cap already present at level $j$ by its abstract hemisphere
+coordinates at levels $j$ and $k$. Use every equator occurrence in
+this relation. To compare the distances of two related pairs, take a
+geodesic in either surface. If it stays in the common cap of its
+endpoints, the same cap path is available in the other surface.
+Otherwise take the initial and final portions in the two prescribed
+caps, ending at the first and last graph contacts. A graph endpoint
+contributes a portion of length zero. Each contact can be joined in
+its equator occurrence to a level-$j$ vertex at cost at most $d_j$.
+The middle portion, with these two short arcs appended, has length at
+least the distance between the chosen vertices. This vertex distance
+is identical in both surfaces. Using the same cap portions and arcs
+in the other surface gives a path longer than the original by at most
+$4d_j$. This argument works in both directions. The relation covers
+$S_j$, and its image is $O(d_j)$-dense in $S_k$ because every descendant of a
+level-$j$ edge is within $O(d_j)$ of an endpoint, and each later cap
+has diameter at most half its perimeter. At birth its facial walk
+consisted of two tree descents and one leaf edge, of total length
+at most three times the parent length, and refinement preserves that perimeter. Extending the relation by nearest points
+gives $d_{\rm GH}(S_j,S_k)\le C_0d_j$. Let $k\to\infty$ along the
+subsequence defining $Z$.
+
+We describe the geometry of $S_j$ below its mesh $L=d_j$. Around a
+vertex of degree $h$ take a half-disk of Euclidean radius $L/100$
+in the equatorial coordinates $(s,t)$ of each incident sector,
+with origin at the vertex occurrence. These half-disks have disjoint
+interiors in each abstract cap and glue along their radii in cyclic
+order. Their union is uniformly bi-Lipschitz in its intrinsic metric
+to the disk of radius $L/100$ in the flat cone of angle $h\pi$.
+This includes $h=1$, when the bounding radii of one half-disk are
+identified. A path from the vertex leaving this neighborhood has
+length at least $L/200$ before its first exit, by \eqref{eq:cap-normal}. Around an interior point of an edge, the same
+construction with two half-disks works up to radius
+$\min(L/100,\delta/2)$, where $\delta$ is arclength distance to the
+nearer endpoint. Around an interior point of a cap, round normal
+coordinates give a disk of radius $\min(L/100,\epsilon/2)$, where
+$\epsilon$ is the distance to the graph. The tangential metric factor in the first two charts is \(\cos(t/R)\)
+by \eqref{eq:cap-normal}. In polar coordinates in the interior chart
+it is \(R\sin(u/R)/u\) relative to the flat model. Both tend uniformly
+to one at distances \(o(L)\) from the chart center since \(R\ge L/(2\pi)\).
+The exit estimate applies to each smaller concentric disk as well.
+Thus paths between points in a bounded rescaled ball may be restricted
+to a concentric chart of sufficiently large rescaled radius whenever
+the available chart radius tends to infinity after rescaling.
+
+Fix a convergent rescaling of $Z$. Choose $j=j(i)$ by
+$d_j\le r_i<d_{j-1}$. Then $d_{j+1}=o(r_i)$ and $r_i=o(d_{j-2})$.
+Estimate \eqref{eq:cap-GH} with $S_{j+1}$ gives roots there for which the
+rescaled spheres have the same pointed limit. Pull these roots back to
+$S_{j-2}$ under the three successive homeomorphisms. To identify the
+pointed limit of the latter spheres, pass to subsequences so that the
+rescaled distances to the nearest vertex and to the graph have limits
+in $[0,\infty]$. If the vertex distance stays bounded, use its chart
+and pass to a fixed degree $1\le h\le4$. If only the graph distance
+stays bounded, use the chart of a nearest graph point, whose rescaled
+arclength distance to either endpoint tends to infinity by the triangle
+inequality. If both distances diverge, use the interior cap chart.
+In each case the chart centers stay a bounded rescaled distance from
+the roots, and the rescaled chart radii tend to infinity. The metric
+estimates on every fixed ball give the full plane or the full cone as
+pointed limit, after taking a convergent subsequence of the marked
+roots in the model. Angular rescaling by $2/h$ identifies every such
+cone bi-Lipschitzly with the plane with constant at most two.
+
+The three homeomorphisms have composite bi-Lipschitz constant $K^3$.
+Their graphs converge along a diagonal subsequence on bounded balls
+in pointed realizations of the two limits. The two Lipschitz
+inequalities persist, and every point of either limit occurs in the
+limiting graph because approximants at bounded distance from one root have
+partners at most $K^3$ times that distance from the other root.
+Properness gives convergent subsequences of the partners. Thus the
+limiting map is onto and the sphere assertion follows.
+
+For the complete plane, write $t(x)=d_Z(p,x)$ as in
+Section~\ref{sec:limit}. Roots in a compact subset of the punctured
+sphere have a subsequence with $t$ tending to a positive value.
+On $t\ge c>0$ the two metrics are bi-Lipschitz by
+\eqref{eq:inv}. For a bound independent of the compact subset, use
+$t\ge a/2$ when the limiting value exceeds $3a/4$.
+This region contains every fixed rescaled ball for both metrics
+eventually. The sphere rescalings subconverge by uniform doubling and
+properness. The identities on the common regions have uniformly bounded
+distortion in both directions, so their limiting map covers each ball
+in the sphere tangent. Otherwise
+pass to roots with $t\to t_0\le3a/4$, including $t_0=0$ for roots
+escaping compact sets. The region $0<t\le a$ is uniformly
+bi-Lipschitz to the exterior of a Euclidean disk by the round collar
+coordinates and the inversion estimate \eqref{eq:inv}. These roots stay a positive distance from
+its boundary in both metrics (Euclidean inversion sends radius $t$
+to a fixed multiple of $1/t$). Every bounded rescaled ball thus
+lies in this chart eventually, and the translated and rescaled
+exteriors exhaust the plane about their roots. This gives the same
+uniform conclusion.
+
+Finally consider a convergent rescaling of $X$. The inclusion
+$X\subset Z$ is isometric. With the same roots and scales,
+the rescaled spheres subconverge by uniform doubling and properness.
+Taking simultaneous limits of marked points on countable dense
+subsets gives an isometric embedding of the given limit of $X$ into
+this ambient tangent. Composing with its bi-Lipschitz parametrization
+by the plane proves the last assertion.
+\end{proof}

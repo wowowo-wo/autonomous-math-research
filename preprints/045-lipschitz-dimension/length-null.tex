@@ -1,0 +1,131 @@
+\subsection{Purely unrectifiable exceptional sets}\label{sec:pure-atomic}
+
+A metric space is \emph{purely \(1\)-unrectifiable} if the image of
+every Lipschitz map from a subset of the real line into it has
+Hausdorff \(1\)-measure zero. This includes all spaces of Hausdorff
+\(1\)-measure zero. Aliaga, Gartland, Petitjean and Proch\'azka
+\cite[Theorem~D]{AGPP} showed that every complete purely
+\(1\)-unrectifiable space embeds isometrically into a Banach space
+with the Radon--Nikod\'ym property. For proper spaces with an
+\(L^1\) embedding we can prescribe the target.
+
+\begin{theorem}\label{thm:pure-atomic}
+If a proper purely \(1\)-unrectifiable metric space embeds
+bi-Lipschitzly into \(L^1[0,1]\) with distortion at most \(D\),
+it embeds bi-Lipschitzly into \(\ell_1\) with distortion at most
+\(C D\), where \(C\) is universal. The same bound holds if each
+finite subset admits an embedding of distortion at most \(D\) in
+\(\ell_1\).
+\end{theorem}
+
+\begin{proof}
+We treat a compact domain \(K\) first. Normalize the given map \(F\)
+to have lower Lipschitz bound one and upper bound \(D\).
+For \(a>0\) we first construct a map \(T_a\) from \(K\) into a ball
+of radius \(a\) in an \(L^1\) space. For each \(x\) let \(A_x\)
+be the subset of \([0,1]\times\mathbb R\) consisting of the vertical
+intervals between zero and \(F(x)(t)\). Its product measure is finite,
+and the measure of \(A_x\mathbin{\triangle}A_y\) is
+\(\|F(x)-F(y)\|_1\). On this product space sample a Poisson random
+measure with intensity equal to product measure divided by \(a\).
+Let \(T_a(x)\) be \(a\) times the indicator that its count in \(A_x\)
+is odd. This defines an \(L^1\) random variable independently of the
+representative of \(F(x)\). The parity changes precisely when the
+count in the symmetric difference is odd. The Poisson generating
+function at \(-1\) therefore gives
+\[
+ \|T_a(x)-T_a(y)\|_1
+  =\frac a2\bigl(1-\exp(-2\|F(x)-F(y)\|_1/a)\bigr).
+\]
+This distance is at most \(D d(x,y)\) and at least
+\(c\min(d(x,y),a)\) with \(c=(1-e^{-2})/2\).
+
+We next approximate \(T_a\) on \(K\) by finite-dimensional maps
+whose Lipschitz constants on sufficiently short pairs are arbitrarily
+small. Given \(0<b<a\), a finite conditional expectation approximates
+the compact image \(T_a(K)\) to any prescribed uniform accuracy,
+as in Proposition~\ref{prop:atomic-surface}. Write the resulting
+map as \((h_1,\ldots,h_m)\), with the atom masses incorporated into
+the coordinates so the target has its usual \(\ell_1\) norm.
+For positive numbers \(\epsilon_i\) with \(\sum_i\epsilon_i\le1\)
+equip \(K\) temporarily with the metric
+\[
+        d_i(x,y)=|h_i(x)-h_i(y)|+\epsilon_i d(x,y).
+\]
+It is bi-Lipschitz equivalent to \(d\), so \(K\) is still compact
+and purely \(1\)-unrectifiable. A real function is locally flat on
+a compact space if its Lipschitz quotients on pairs at distance
+at most \(r\) tend uniformly to zero as \(r\downarrow0\).
+By \cite[Theorem~2.1]{AGPP}, for any fixed \(p\in K\), the function
+\(d_i(p,\cdot)\) can be approximated uniformly by locally flat
+\(1\)-Lipschitz functions for \(d_i\). As \(h_i\) is \(1\)-Lipschitz
+for \(d_i\), minima of \(h_i(p)+d_i(p,\cdot)\) over sufficiently
+fine finite nets approximate \(h_i\) uniformly from above.
+Replacing the distance functions in this finite minimum by the
+preceding approximations gives a locally flat \(g_i\), still
+\(1\)-Lipschitz for \(d_i\). It is locally flat for \(d\) as well.
+In particular
+\[
+  \sum_i |g_i(x)-g_i(y)|
+       \le \sum_i|h_i(x)-h_i(y)|+d(x,y)
+       \le (D+1)d(x,y).
+\]
+Choose both approximation errors, summed over coordinates in the
+second approximation, smaller than \(cb/16\).
+The map \(G=(g_1,\dots,g_m)\) then satisfies
+\[
+   \|G(x)\|_1\le2a,\qquad
+   \|G(x)-G(y)\|_1\ge (c/2)d(x,y)\quad(b\le d(x,y)\le a).
+\]
+
+Suppose \(K\) has positive diameter and set \(a_0=\operatorname{diam}K\).
+Choose \(a_1=a_0/4\). Given \(a_j,a_{j+1}\), form the preceding
+map \(G_j\) for these bounds. By local flatness choose
+\(\delta_j>0\) so that \(\|G_j(x)-G_j(y)\|_1\le 2^{-j}d(x,y)\)
+whenever \(d(x,y)\le\delta_j\). Take
+\(a_{j+2}\le\min(a_{j+1},\delta_j)/4\) positive and continue.
+The maps \(G_j\) take values in separate coordinate blocks. Their
+direct sum is defined everywhere since \(\sum_j a_j<\infty\).
+For \(a_{n+1}\le d(x,y)\le a_n\), its \(n\)th block gives the lower
+bound. Every block with \(j\le n-2\) has upper bound \(2^{-j}d(x,y)\).
+The blocks with \(n-1\le j\le n+1\), \(j\ge0\), each have upper
+bound \((D+1)d(x,y)\). The rest contribute at most
+\(4\sum_{j\ge n+2}a_j\le 2d(x,y)\).
+This proves the compact assertion with a universal multiple of \(D\).
+
+For a nonempty proper space choose a basepoint \(p\) and put
+\(\rho(x)=d(p,x)\). Each nonempty dyadic shell
+\(K_s=\{s/2\le\rho\le4s\}\), \(s=2^j,\ j\in\mathbb Z\),
+has diameter at most \(8s\) and is compact. Use the compact result
+to embed it by \(g_s\) with lower bound one and upper bound \(Q\le CD\).
+Translate each map to vanish at a point of its shell. Choose
+\(\eta_s\) as a function of \(\rho\), equal to one on \([s,2s]\),
+zero off \((s/2,4s)\) and linear on the intervening intervals. Take
+the direct sum of \((8Qs\eta_s,\eta_s g_s)\), extended by zero.
+At most four blocks are active at a point, and each is
+\(C Q\)-Lipschitz since \(\|g_s\|_1\le8Qs\). Order a distinct pair
+so that \(\rho(x)\ge\rho(y)\), and choose \(s\le\rho(x)<2s\).
+If \(\eta_s(y)=0\), the scalar coordinate gives \(8Qs\ge d(x,y)\).
+Otherwise both points lie in the shell and
+\[
+ d(x,y)\le\|g_s(x)-\eta_s(y)g_s(y)\|_1
+                          +8Qs(1-\eta_s(y)).
+\]
+Thus the direct sum has lower Lipschitz bound one. Enumerating its
+coordinates gives an embedding into the sequence space.
+For the finite-subset hypothesis, exhaust a countable dense subset
+by finite sets. The cut-measure compactness argument in the proof of
+Corollary~\ref{cor:endpoint} gives a map of the dense subset into
+\(L^1[0,1]\) with lower bound one and upper bound \(D\). Extend it
+by continuity and apply the assertion just proved.
+\end{proof}
+
+For a closed purely \(1\)-unrectifiable subset \(E\) of a proper
+geodesic metric sphere or plane, the planar \(L^1\) bound and
+Theorem~\ref{thm:pure-atomic} give a universal distortion bound for
+embedding \(E\) in \(\ell_1\). Proposition~\ref{prop:atomic-surface}
+therefore applies with a constant depending only on the distortion
+of the local charts off \(E\). In particular a closed exceptional
+set of zero length suffices. A compact exceptional set of Hausdorff
+dimension one can obstruct even a Lipschitz light map into \(\ell_1\),
+as the isometric copy of \(X\) in Theorem~\ref{thm:main} shows.

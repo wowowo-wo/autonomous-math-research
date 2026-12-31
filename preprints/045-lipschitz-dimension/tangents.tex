@@ -1,0 +1,147 @@
+\section{Infinitesimal weak tangents}\label{sec:tangents}
+
+No nonempty relatively open subset of the exceptional set \(X\) admits a Lipschitz light
+map to the line. We now show that every infinitesimal tangent of \(X\)
+does. The ratios of consecutive edge lengths in the construction of $X$
+tend to zero. A ball in a rescaling of $X$ can therefore be
+approximated by a graph with only three levels of replacement, even
+when the radius of the rescaled ball tends slowly to infinity.
+
+\begin{proposition}\label{prop:tangent}
+There is an absolute $C$ such that every pointed Gromov--Hausdorff
+limit of $(X,r_i^{-1}d,p_i)$, with $p_i\in X$ and $r_i\to0$,
+admits a $C$-Lipschitz light map to $\mathbb R$, with lightness
+constant at most $C$. In particular each such limit has Lipschitz
+dimension one.
+\end{proposition}
+
+\begin{proof}
+We first construct real-valued maps on successive replacements.
+For a real-valued map \(f\) on a finite metric graph and a closed interval
+\(I\) of positive width, we use the bound
+\begin{equation}\label{eq:interval-component}
+ \diam U\le M|I|\quad
+ (U\text{ a component of } f^{-1}(I)).
+\end{equation} A $K$-Lipschitz map with
+this property is Lipschitz light, since joining consecutive points of an
+$r$-chain by geodesics keeps its image in the original interval
+enlarged by $Kr$ at either end. Thus a chain whose image has diameter
+at most $r$ has diameter at most $M(1+2K)r$.
+
+Let $G$ be a finite metric graph of common edge length $L$ carrying a
+map $f:G\to\mathbb R$ satisfying \eqref{eq:interval-component}. Suppose $f$
+is affine on every edge with absolute slope between $a>0$ and $K$.
+A straight subdivision preserves both the slopes and \eqref{eq:interval-component}.
+For a tree stage orient the edges and replace each by a scaled copy of $F_m$ to
+obtain $H$. In each copy let $t$ be the scaled height coordinate
+of Section~\ref{sec:one}, measured from its first terminal, and $u$
+the scaled horizontal coordinate minus $L/2$. The map $\pi:H\to G$
+taking each point to parameter $t$ on its old edge is $1$-Lipschitz.
+The functions $u$ agree at shared terminals, where they vanish.
+Set $\eta=a/3$ and
+\[
+ g=f\circ\pi+\eta u.
+\]
+The map $g$ is affine on each new mesh edge. Its absolute slope on
+a tree edge is at least $a-\eta$, since $t$ and $u$ both have
+absolute slope one there. On a stem or a horizontal edge its absolute
+slope is respectively at least $a$ or exactly $\eta$. Thus the new
+absolute slopes lie between $\eta$ and $K+\eta$.
+
+Fix a closed interval $I$ of width $w$ and put $s=w/\eta$. First
+consider one copy without its two stems, in the planar drawing
+of~\eqref{eq:fan-face}. Regard each original tree edge and each
+edge between consecutive leaves as a single segment, suppressing
+its mesh subdivisions. The function $g$ is affine on each such segment,
+so its preimage of $I$ there has length at most $s$. For a tree
+vertex at vertical distance $h$ from the leaf path, each incident
+tree edge has length at least $h/2$, because at depth $k$ the distance is
+$h=L(2^{-k-1}-q)$, and a child edge has length $L2^{-k-2}$.
+If a component contains a vertex with $h>2s$, it can reach no
+other vertex, since no incident edge can be traversed in full.
+It then has diameter at most $2s$. A component containing no vertex
+has diameter at most $s$.
+
+In every remaining component all vertices have $h\le2s$, and each
+point is within $s$ of a vertex of the component along its segment.
+Hence $|t-L/2|\le3s$ throughout. On this copy $f\circ\pi$ is
+affine in $t$ with absolute slope at most $K$. The oscillation of
+$u=(g-f\circ\pi)/\eta$ on the component is therefore at most
+$(w+6Ks)/\eta$. The graph comparison \eqref{eq:detour} bounds intrinsic graph distance by
+an absolute multiple of Euclidean distance in $(t,u)$. This bounds
+the component diameter by $M_0 w$, with $M_0$ depending only on
+$a,K$. Each stem meets the square only at its root and adds at most
+$s$ to the distance to that root within a component. Increasing
+$M_0$ gives the same bound in the full copy.
+
+When $w<aL$, a component of $g^{-1}(I)$ cannot cross a copy between
+its terminals, whose values differ by at least $aL$. Such a component
+contains at most one old vertex, since a path between distinct old vertices
+must traverse some copy. Here the components are path connected,
+being components of finite unions of closed segments. A component
+avoiding all old vertices lies in one copy. Otherwise each of its
+points can reach its unique old vertex within a single incident copy,
+by following a path up to its first visit to the vertex. Its diameter
+is thus at most $2M_0w$.
+
+When $w\ge aL$, the projection of a component is connected and its
+$f$-values lie in an interval of width $w+\eta L$, since
+$|u|\le L/2$. Its projected diameter is at most $M(w+\eta L)$.
+Each point is within $2L$ of a terminal of its copy, and the
+corresponding projected distance is at most $L$. Old vertex
+distances are preserved, so the original diameter is at most
+$M(w+\eta L)+6L$. Consequently \(g\) satisfies \eqref{eq:interval-component} with
+\begin{equation}\label{eq:slope-update}
+ M'=\max\{2M_0,M(1+\eta/a)+6/a\},\qquad
+ a'=a/3,\quad K'=K+a/3
+\end{equation}
+as its component constant and lower and upper absolute slopes.
+All three bounds depend only on \((M,a,K)\).
+
+Now choose $j=j(i)$ with $d_j\le r_i<d_{j-1}$. For large $i$ put
+$a_i=d_{j-2}$ and $b_i=d_{j+1}$. The mesh ratios give
+$a_i/r_i\to\infty$ and $b_i/r_i\to0$. The vertices of
+$G_{j+1}$ carry exactly their metric in $X$ and are $A b_i$-dense
+there by \eqref{eq:cell-size}.
+Choose such a vertex $z_i$ within $A b_i$ of $p_i$ and radii
+$R_i\to\infty$ with $8R_i r_i<a_i$.
+
+The ball of radius $4R_i r_i$ about $z_i$ in the metric graph
+$G_{j+1}$ contains at most one vertex of $G_{j-2}$, since distinct
+such vertices have distance at least $a_i$. This ball is path
+connected, and descendant subgraphs of distinct old edges meet only
+at old vertices. It therefore lies in the descendants of a single
+edge, or of the star of edges incident to the unique old vertex in
+the ball. Any shortest path between points of the concentric
+$R_i r_i$-ball stays in the larger ball. Thus distances on the
+smaller ball are unchanged when the union of these descendant
+subgraphs is given its intrinsic metric.
+
+On the coarse star take distance to the central vertex, and on a
+single edge take distance to an endpoint. The absolute slope is one.
+A component over an interval of width $w$ is either a segment of
+length at most $w$ or a star of radius at most $w$. Starting with \((M,a,K)=(2,1,1)\), three applications of \eqref{eq:slope-update} or the unchanged triple
+at a straight subdivision give common Lipschitz and lightness bounds $C$ on the descendant graphs. Their restrictions to
+the smaller balls have the same bounds by the distance equality above.
+
+Rescale both source and target distances by $r_i^{-1}$ and translate
+the values at $z_i$ to zero. For each point of a countable dense
+set in the pointed limit, choose approximating vertices using pointed
+Gromov--Hausdorff convergence and $A b_i/r_i\to0$. Each sequence
+eventually belongs to the smaller balls and has bounded values.
+A diagonal subsequence gives a $C$-Lipschitz limit map on the dense
+set, which extends to the whole limit. For any finite $r$-chain whose
+image under the extension has diameter at most $r$, first approximate
+its points from the dense set and then by their representatives.
+For every $\epsilon>0$ both the largest step and the image diameter
+can be kept below $r+\epsilon$. The approximating chains have
+diameter at most $C(r+\epsilon)$, and passage to the limit gives
+the lightness bound $Cr$.
+
+Finally $X$ is geodesic, and from any $p_i$ there is a geodesic
+segment of length at least $\operatorname{diam}(X)/2$. After rescaling,
+their initial unit segments converge along a subsequence to an
+isometric interval in the pointed limit, by properness and compactness
+on bounded balls. An interval has positive Lipschitz dimension, which
+gives the claimed equality.
+\end{proof}

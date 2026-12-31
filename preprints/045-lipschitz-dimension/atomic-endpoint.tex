@@ -1,0 +1,138 @@
+\subsection{Embeddings in the sequence space \texorpdfstring{\(\ell_1\)}{ell-one}}
+\label{sec:atomic}
+
+The two examples in Theorem~\ref{thm:exact-flat} have bi-Lipschitz
+coordinates in \(\ell_1\). We prove a more general statement for
+surfaces with a closed exceptional set. Seo \cite[Theorem~1.1]{Seo}
+glued Euclidean embeddings on a closed set and on Whitney pieces of
+its complement in a uniformly perfect space with a doubling measure.
+Here the planar graph embedding bound supplies the large distances on
+each piece. The local charts may have arbitrarily small radii.
+
+\begin{proposition}\label{prop:atomic-surface}
+Let \(S\) be a proper geodesic metric space homeomorphic to the sphere
+or the plane, and let \(E\subset S\) be closed. Suppose that each point
+of \(S\setminus E\) has a neighborhood embedding bi-Lipschitzly in
+\(\ell_1\) with distortion at most \(L\), for the restricted ambient
+metric. If \(E\) embeds in \(\ell_1\) with distortion at most \(H\),
+then \(S\) embeds in \(\ell_1\) with distortion bounded in terms of
+\(L,H\) alone. For finite \(E\) the planar finite-set estimate in
+the proof of Corollary~\ref{cor:endpoint} bounds \(H\) universally.
+In particular every such surface with a smooth
+Riemannian metric off finitely many points embeds in \(\ell_1\)
+with a universal distortion bound.
+\end{proposition}
+
+\begin{proof}
+We use two uniform properties of \(S\). The proof of
+Corollary~\ref{cor:endpoint} gives a map \(F:S\to L^1[0,1]\) with
+\[
+        d(x,y)\le\|F(x)-F(y)\|_1\le Dd(x,y)
+\]
+for a universal \(D\). Also, for each \(t>0\), \(S\) has a cover by
+sets of diameter at most \(At\) in three families, with different sets
+in the same family at distance at least \(t\). The constant \(A\) is
+universal. Indeed, each finite subset lies isometrically in a finite
+planar metric graph by the geodesic construction in the proof of
+Corollary~\ref{cor:endpoint}. Its geometric realization with the
+given edge lengths admits a continuous injection into the plane.
+Apply J{\o}rgensen and Lang \cite[Theorem~2 and Proposition~1]{JL}
+and restrict the cover to the finite set. To pass to \(S\), exhaust a
+countable dense subset by finite sets. Assign each point to one
+cover element and record its color and which pairs belong to the same
+element. A diagonal subsequence makes all these finite labels constant
+on each initial set. In the limit each class has diameter at most
+\(At\), and distinct classes of one color remain \(t\)-separated.
+Their closures cover \(S\), since a convergent monochromatic sequence
+is eventually in one class.
+
+\smallskip\noindent\textbf{Embeddings on compact subsets of the complement.}
+Let \(K\subset S\setminus E\) be compact. We claim that it has an
+embedding in \(\ell_1\) with lower Lipschitz bound one and upper bound
+\(Q=Q(L)\). Choose \(t>0\) so small that every subset of \(K\) of
+diameter at most \((A+1)t\) lies in one of the local charts.
+Restrict the three-family cover at scale \(t\) to \(K\) and discard
+empty sets. For each remaining \(W\) let
+\[
+       K_W=\{x\in K:d(x,W)\le t/3\}.
+\]
+Embed \(K_W\) into \(\ell_1\) by a map \(g_W\) with lower bound one
+and upper bound \(L\). Translate it to vanish at some point of \(W\).
+Multiply it by a cutoff equal to one at distance at most \(t/8\)
+from \(W\), zero at distance at least \(t/3\), and linear in between.
+Extend the product by zero. Its Lipschitz constant is bounded in
+terms of \(L,A\), since \(\|g_W\|_1\le L(A+1)t\) on \(K_W\).
+At each point at most three of the products are nonzero. Their
+\(\ell_1\) direct sum is Lipschitz and separates each pair at distance
+at most \(t/8\) by at least its distance: choose \(W\) containing
+the first point.
+
+The compact subset \(F(K)\subset L^1[0,1]\) admits a finite measurable
+partition such that conditional expectation \(P\) onto the partition
+satisfies \(\|Pu-u\|_1<t/32\) for every \(u\in F(K)\). Indeed,
+approximate a finite net in \(F(K)\) by simple functions on a common
+partition and use that \(P\) is a contraction. Its range is a weighted
+finite-dimensional \(\ell_1\). For \(d(x,y)\ge t/8\) we have
+\(\|PF(x)-PF(y)\|_1\ge d(x,y)-t/16\ge d(x,y)/2\).
+Adjoining this map to the direct sum and rescaling gives the claim.
+
+\smallskip\noindent\textbf{Gluing across the exceptional set.}
+If \(E\) is empty, replace it by one point. Write \(\rho(x)=d(x,E)\).
+For each dyadic \(s=2^j\), \(j\in\mathbb Z\), restrict a three-family
+cover at scale \(t=s/(100(A+1))\) to the layer
+\(\{s\le\rho<2s\}\). For each nonempty element \(W\) of this
+restricted cover put \(h=t/4\) and
+\(\eta_W(x)=(1-d(x,W)/h)_+\). The set
+\(\{x:d(x,W)\le h\}\) is bounded, closed, and disjoint from \(E\).
+By properness and the compact-subset result it has a map \(g_W\)
+in \(\ell_1\) with lower bound one and upper bound \(Q\), which we
+translate to vanish at a point in \(W\). On this set
+\(\|g_W\|_1\le Q(A+1)t\). Define the \(\mathbb R\oplus_1\ell_1\)
+coordinate
+\[
+             V_W(x)=(h\eta_W(x),\,\eta_W(x)g_W(x))
+\]
+and set it to zero where \(\eta_W=0\). Each coordinate is
+\(C(Q,A)\)-Lipschitz, including across the boundary of its support.
+The families are countable by separability and same-color separation.
+At each point only a bounded number of coordinates are nonzero:
+their scales satisfy \(s-h<\rho(x)<2s+h\), and each color
+contributes at most once per scale. Thus \(V=(V_W)_W\) is Lipschitz
+into a countable \(\ell_1\) direct sum, itself isometric to \(\ell_1\)
+when infinitely many coordinates are used.
+
+For \(x\notin E\) choose \(W\ni x\) in its dyadic layer. If
+\(\eta_W(y)=0\), the scalar coordinate separates \(x,y\) by
+\(h\ge c(A)\rho(x)\). Otherwise
+\[
+ d(x,y)\le \|g_W(x)-\eta_W(y)g_W(y)\|_1
+             +Q(A+1)t\,(1-\eta_W(y)).
+\]
+The second summand is at most \(4Q(A+1)\) times the difference of
+the scalar coordinates. Hence for some \(c=c(A,Q)>0\),
+\[
+              \|V(x)-V(y)\|_1\ge c\min\{d(x,y),\rho(x)\}.
+\]
+
+Choose \(u:E\to\ell_1\) with lower bound one and upper bound \(H\).
+By the Lipschitz extension theorem of Lang and Schlichenmaier
+\cite[Section~5]{LS}
+(\href{https://arxiv.org/abs/math/0410048v1}{Theorem~1.4 in the authors' preprint}),
+\(u\) extends to a map \(U:S\to\ell_1\)
+with Lipschitz constant \(B\) bounded in terms of \(A,H\).
+Indeed \(S\) has Nagata dimension at most two with uniform constant,
+and a Banach space is complete and Lipschitz \(m\)-connected for
+\(m=0,1\) by straight-line coning. Order \(x,y\) so that
+\(\rho(y)\le\rho(x)\). Comparing with nearest points of \(E\), which
+exist by properness, gives
+\[
+          \|U(x)-U(y)\|_1\ge d(x,y)-2(1+B)\rho(x).
+\]
+When \(d(x,y)\ge4(1+B)\rho(x)\), this bounds the image distance
+below by \(d(x,y)/2\). On the other pairs use \(V\).
+This proves the assertion with \((U,V)\). For finite \(E\) the
+planar finite-subset bound gives \(H\le D\) independently of
+cardinality. Smooth points admit local Euclidean charts of distortion
+at most two, and the Euclidean plane embeds into \(\ell_1^2\) with
+distortion \(\sqrt 2\).
+\end{proof}

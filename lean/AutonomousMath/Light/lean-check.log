@@ -1,0 +1,804 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiled Light.ChartComparison
+Compiled Light.CollapseArea
+Compiled Light.MeshExtend
+Compiled Light.MidDerivative
+Compiled Light.RadialBase
+Compiled Light.ChartRescale
+Compiled Light.ChartSelect
+Compiled Light.ChartArea
+Compiled Light.Density
+Compiled Light.ArcEnergy
+Compiled Light.SharpPaths
+Compiled Light.RadialGrid
+Compiled Light.RadialScale
+Compiled Light.ChartMoving
+Compiled Light.DiskArea
+Compiled Light.Fan
+Compiled Light.MeshRoute
+Compiled Light.SharpTree
+Compiled Light.RadialPacking
+Compiled Light.ProfileCount
+Compiled Light.ChartSmooth
+Compiled Light.ChartRegular
+Compiled Light.Refinement
+Compiled Light.MeshReplace
+Compiled Light.ProfileHeight
+Compiled Light.SharpLeaf
+Compiled Light.RadialCriterion
+Compiled Light.ChartCompact
+Compiled Light.Layer
+Compiled Light.MeshLocalRoute
+Compiled Light.MeshLimit
+Compiled Light.SharpLight
+Compiled Light.RadialLength
+Compiled Light.RadialDimension
+Compiled Light.ChartPlane
+Compiled Light.FiniteChain
+Compiled Light.FlatEnergy
+Compiled Light.SlitGauge
+Compiled Light.SlitLayout
+Compiled Light.MeshLocalTail
+Compiled Light.Midpoints
+Compiled Light.SharpLength
+Compiled Light.ProfileCover
+Compiled Light.RadialTheorem
+Compiled Light.MeasuredMaps
+Compiled Light.FiniteRounds
+Compiled Light.LocalFailure
+Compiled Light.SlitWalk
+Compiled Light.SlitNorm
+Compiled Light.SlitFamily
+Compiled Light.MeshRestart
+Compiled Light.ProfileLength
+Compiled Light.SharpParam
+Compiled Light.SharpRealization
+Compiled Light.NetPaths
+Compiled Light.MeasuredMass
+Compiled Light.MeasuredVitali
+Compiled Light.FiniteObstruction
+Compiled Light.Target
+Compiled Light.SlitCollapse
+Compiled Light.MeshOpen
+Compiled Light.SharpGeo
+Compiled Light.NetLevels
+Compiled Light.NetGeodesic
+Compiled Light.MeasuredPort
+Compiled Light.ScaleCuts
+Compiled Light.SlitLayer
+Compiled Light.MeshCompletion
+Compiled Light.SharpExample
+Compiled Light.MeasuredZoom
+Compiled Light.TransportCuts
+Compiled Light.SlitAssembly
+Compiled Light.SlitDiamond
+Compiled Light.TwinPattern
+Compiled Light.ProfileGraph
+Compiled Light.MeasuredArea
+Compiled Light.SlitLegs
+Compiled Light.TwinEdges
+Compiled Light.EndpointSeq
+Compiled Light.MeasuredSmooth
+Compiled Light.SlitFan
+Compiled Light.NetCount
+Compiled Light.TwinBounds
+Compiled Light.EndpointBase
+Compiled Light.MeasuredPlane
+Compiled Light.TwinWalk
+Compiled Light.EndpointCover
+Compiled Light.MeasuredSurface
+Compiled Light.TwinMetric
+Compiled Light.EndpointGeo
+Compiled Light.MeasuredDisks
+Compiled Light.TwinRoutes
+Compiled Light.NetTwin
+Compiled Light.EndpointMain
+Compiled Light.TwinBridge
+Compiled Light.TwinSteps
+Compiled Light.TwinSlope
+Compiled Light.NetMeasure
+Compiled Light.TwinSystem
+Compiled Light.TwinRigid
+Compiled Light.TwinGeo
+Compiled Light.TwinLens
+Compiled Light.NetGrowth
+Compiled Light.TwinObstruction
+Compiled Light.TwinCollapse
+Compiled Light.NetDimension
+Compiled Light.TwinTarget
+Compiled Light.TwinOpen
+Compiled Light.TwinDense
+Compiled Light.TwinRange
+Compiled Light.TwinNeighborhood
+Compiled Light.TwinRow
+Compiled Light.TwinCompact
+Compiled Light.TwinCurveLight
+Compiled Light.TwinCurveLimit
+Compiled Light.TwinSpan
+Compiled Light.TwinDimension
+Compiled Light.TwinFixed
+Compiled Light.TwinCenters
+Compiled Light.TwinPhysical
+Compiled Light.TwinMain
+Compiled Light.TwinModels
+Compiled Light.TwinSamples
+Compiled Light.TwinApprox
+Compiled Light.TwinSpace
+Compiled Light.TwinTangent
+Compiled Light.TwinPatches
+Compiled Light.TwinProper
+Compiled Light.TwinCorrespond
+Compiled Light.TwinRealization
+Compiled Light.TwinDoubling
+Compiled Light.TwinCarry
+Compiled Light.TwinApproxSpace
+Compiled Light.TwinFiber
+Compiled Light.TwinBlowup
+Compiled Light.TwinPointed
+Compiled Light.TwinConclusion
+Compiled Light.Main
+Checked Light.ChartComparison 17
+Checked Light.CollapseArea 3
+Checked Light.MeshExtend 1
+Checked Light.MidDerivative 2
+Checked Light.RadialBase 1
+Checked Light.ChartRescale 12
+Checked Light.ChartSelect 2
+Checked Light.ChartArea 1
+Checked Light.Density 8
+Checked Light.ArcEnergy 11
+Checked Light.SharpPaths 21
+Checked Light.RadialGrid 6
+Checked Light.RadialScale 2
+Checked Light.ChartMoving 22
+Checked Light.DiskArea 1
+Checked Light.Fan 9
+Checked Light.MeshRoute 10
+Checked Light.SharpTree 8
+Checked Light.RadialPacking 2
+Checked Light.ProfileCount 3
+Checked Light.ChartSmooth 2
+Checked Light.ChartRegular 11
+Checked Light.Refinement 6
+Checked Light.MeshReplace 12
+Checked Light.ProfileHeight 2
+Checked Light.SharpLeaf 5
+Checked Light.RadialCriterion 5
+Checked Light.ChartCompact 1
+Checked Light.Layer 3
+Checked Light.MeshLocalRoute 8
+Checked Light.MeshLimit 2
+Checked Light.SharpLight 1
+Checked Light.RadialLength 4
+Checked Light.RadialDimension 2
+Checked Light.ChartPlane 2
+Checked Light.FiniteChain 1
+Checked Light.FlatEnergy 3
+Checked Light.SlitGauge 19
+Checked Light.SlitLayout 9
+Checked Light.MeshLocalTail 6
+Checked Light.Midpoints 4
+Checked Light.SharpLength 6
+Checked Light.ProfileCover 2
+Checked Light.RadialTheorem 3
+Checked Light.MeasuredMaps 9
+Checked Light.FiniteRounds 3
+Checked Light.LocalFailure 3
+Checked Light.SlitWalk 13
+Checked Light.SlitNorm 18
+Checked Light.SlitFamily 10
+Checked Light.MeshRestart 8
+Checked Light.ProfileLength 3
+Checked Light.SharpParam 3
+Checked Light.SharpRealization 4
+Checked Light.NetPaths 6
+Checked Light.MeasuredMass 3
+Checked Light.MeasuredVitali 1
+Checked Light.FiniteObstruction 2
+Checked Light.Target 4
+Checked Light.SlitCollapse 6
+Checked Light.MeshOpen 3
+Checked Light.SharpGeo 3
+Checked Light.NetLevels 3
+Checked Light.NetGeodesic 3
+Checked Light.MeasuredPort 4
+Checked Light.ScaleCuts 4
+Checked Light.SlitLayer 3
+Checked Light.MeshCompletion 7
+Checked Light.SharpExample 1
+Checked Light.MeasuredZoom 5
+Checked Light.TransportCuts 2
+Checked Light.SlitAssembly 4
+Checked Light.SlitDiamond 9
+Checked Light.TwinPattern 40
+Checked Light.ProfileGraph 3
+Checked Light.MeasuredArea 4
+Checked Light.SlitLegs 10
+Checked Light.TwinEdges 18
+Checked Light.EndpointSeq 19
+Checked Light.MeasuredSmooth 4
+Checked Light.SlitFan 2
+Checked Light.NetCount 6
+Checked Light.TwinBounds 18
+Checked Light.EndpointBase 5
+Checked Light.MeasuredPlane 8
+Checked Light.TwinWalk 17
+Checked Light.EndpointCover 5
+Checked Light.MeasuredSurface 3
+Checked Light.TwinMetric 26
+Checked Light.EndpointGeo 3
+Checked Light.MeasuredDisks 18
+Checked Light.TwinRoutes 10
+Checked Light.NetTwin 9
+Checked Light.EndpointMain 3
+Checked Light.TwinBridge 10
+Checked Light.TwinSteps 15
+Checked Light.TwinSlope 5
+Checked Light.NetMeasure 3
+Checked Light.TwinSystem 26
+Checked Light.TwinRigid 9
+Checked Light.TwinGeo 1
+Checked Light.TwinLens 3
+Checked Light.NetGrowth 12
+Checked Light.TwinObstruction 5
+Checked Light.TwinCollapse 2
+Checked Light.NetDimension 6
+Checked Light.TwinTarget 2
+Checked Light.TwinOpen 2
+Checked Light.TwinDense 1
+Checked Light.TwinRange 9
+Checked Light.TwinNeighborhood 2
+Checked Light.TwinRow 2
+Checked Light.TwinCompact 1
+Checked Light.TwinCurveLight 3
+Checked Light.TwinCurveLimit 1
+Checked Light.TwinSpan 4
+Checked Light.TwinDimension 3
+Checked Light.TwinFixed 2
+Checked Light.TwinCenters 2
+Checked Light.TwinPhysical 9
+Checked Light.TwinMain 1
+Checked Light.TwinModels 1
+Checked Light.TwinSamples 3
+Checked Light.TwinApprox 1
+Checked Light.TwinSpace 6
+Checked Light.TwinTangent 3
+Checked Light.TwinPatches 2
+Checked Light.TwinProper 2
+Checked Light.TwinCorrespond 1
+Checked Light.TwinRealization 14
+Checked Light.TwinDoubling 3
+Checked Light.TwinCarry 1
+Checked Light.TwinApproxSpace 1
+Checked Light.TwinFiber 3
+Checked Light.TwinBlowup 2
+Checked Light.TwinPointed 2
+Checked Light.TwinConclusion 2
+Checked Light.Main 0
+'Light.Chain.map_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.escape_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.energy_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.chart_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.compact_moving_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Comparison.in_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Comparison.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Comparison.ball_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Comparison.pair_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.BallApprox.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.moving_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Stages.moving_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.geometric_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.moving_euclidean_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Regular.moving_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Comparison.scaled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Comparison.scaled_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.inner_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Comparison.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.select_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.select_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.small_balls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Asymptotic.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.piece_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.collapse_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.collapse_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.moving_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.disk_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.base_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.base_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.endpoint_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.section_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.endpoint_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.component_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.section_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.endpoint_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.endpoint_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.endpoint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.compact_radial_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.root_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.tend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Limit.td' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.energy_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.fan_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Chain.finite_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.finite_flat_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.finite_flat_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Layer.finite_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Rounds.finite_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Rounds.finite_subspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.retained_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.flat_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.flat_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Layer.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Rounds.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.DeepCuts.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.neighborhood_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.select_distortion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Chart.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Regular.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.AreaStage.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.AreaStages.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.measured_from_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.BallApprox.borel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.measurable_exhaustion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Exhaustion.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Exhaustion.ball_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.compact_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.planeMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.plane_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.moving_measured_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.mass_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.bounded_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.ball_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.plane_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Asymptotic.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.plane_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.zoom_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.measured_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.plane_open_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.AllDensities.zoom_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.Exhaustion.volume_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Charts.measured_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.transported_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.completion_open_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.extend_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.edge_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Chain.last_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Chain.restrict_to' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.edge_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.level_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.fine_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.incident_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.starting_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Controls.isometric_precomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.neighborhood_RNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.open_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshRoute.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.no_derivative_of_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.CurveRNP.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.nowhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.MeshSystem.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.count_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.count_Iio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.pieces_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.fan_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.length_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.excess_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.stage_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.rapid_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.quartic_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Nets.paths_of_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Nets.exact_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.net_geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.mesh_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.rapid_quartic' depends on axioms: [propext, Quot.sound]
+'Light.Twin.mesh_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.scale_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.net_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.net_levels_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.net_levels_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.stage_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.stage_dim_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.one_le_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.net_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Nets.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Nets.paths_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Nets.paths_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Nets.paths_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.level_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.level_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.level_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.level_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.stage_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.level_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.pack_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.profile_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.graph_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.route_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.high_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.cropped_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Chain.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_one_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.all_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.no_zero_dimensional_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.lipschitz_dimension_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.sample_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.nat_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.sample_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.ball_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.length_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.length_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.scale_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.scale_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Geodesic.interpolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_length_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Refined.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Refined.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Refined.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Refined.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Rounds.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.DiskRounds.deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.radial_sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Traces.minimizing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.geodesic_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.base_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.leaf_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Respects.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.compact_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.vol_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.strip_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.tree_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.leaves_obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.trace_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Traces.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Route.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Route.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Route.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Route.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Route.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.cost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.cost_lb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.cost_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.cost_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.Route.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.tree_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.tree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.lip_tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.lip_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.route_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Sharp.tree_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Drawing.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Inserted.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.tip_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.tip_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Inserted.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Inserted.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.inside_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Diamond.geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Diamond.unpack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Diamond.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.fan_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.disk_of_drawings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.gauge_horiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.gauge_vert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.gauge_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.mark_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.mark_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.mark_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.mark_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.mark_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.mark_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Inserted.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Inserted.one_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Layout.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.leg_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.leg_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.leg_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.legs_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.bank_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.gauge_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.euclidean_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.gauge_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.gauge_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.window_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Inserted.confinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Slit.Inserted.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.CN.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.of_norm_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Controls.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.disk_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.model_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.real_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.restrict_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.doubling_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.mir_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.place_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.carry_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.recurring_lenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.dense_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.squeeze_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.exclude_lens' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.compact_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.models_frequently' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.midpoint_tangents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.net_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.finite_chain_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.chain_lift_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.curve_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.curve_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.frequent_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.open_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.dyadic_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.doubling_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.branch_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.cross_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.close_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.fiber_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.exclude_lens_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.fixed_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.small_lenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.one_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.walk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.val_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.pt_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.model_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.local_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.restrict_controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.finite_rnp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.local_rnp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.local_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.no_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.open_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.open_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.patch_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.repeated_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.fork_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.physical_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.dense_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.dense_midpoint_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.net_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.proper_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.range_lenses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Blowup.pair_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.exact_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.exact_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.exact_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.row_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.ball_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.limit_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.path_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.almost_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.curve_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.span_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Steps.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Steps.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Steps.cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.edge.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Walk.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.even_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.odd_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.good_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.pointed_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.fixed_center_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.dense_pointed_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.hilbert_cn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.flat_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Walk.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Near.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.Near.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.branch_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.cross_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.E.live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.Twin.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Light.ChartComparison
+Replayed Light.CollapseArea
+Replayed Light.MeshExtend
+Replayed Light.MidDerivative
+Replayed Light.RadialBase
+Replayed Light.ChartRescale
+Replayed Light.ChartSelect
+Replayed Light.ChartArea
+Replayed Light.Density
+Replayed Light.ArcEnergy
+Replayed Light.SharpPaths
+Replayed Light.RadialGrid
+Replayed Light.RadialScale
+Replayed Light.ChartMoving
+Replayed Light.DiskArea
+Replayed Light.Fan
+Replayed Light.MeshRoute
+Replayed Light.SharpTree
+Replayed Light.RadialPacking
+Replayed Light.ProfileCount
+Replayed Light.ChartSmooth
+Replayed Light.ChartRegular
+Replayed Light.Refinement
+Replayed Light.MeshReplace
+Replayed Light.ProfileHeight
+Replayed Light.SharpLeaf
+Replayed Light.RadialCriterion
+Replayed Light.ChartCompact
+Replayed Light.Layer
+Replayed Light.MeshLocalRoute
+Replayed Light.MeshLimit
+Replayed Light.SharpLight
+Replayed Light.RadialLength
+Replayed Light.RadialDimension
+Replayed Light.ChartPlane
+Replayed Light.FiniteChain
+Replayed Light.FlatEnergy
+Replayed Light.SlitGauge
+Replayed Light.SlitLayout
+Replayed Light.MeshLocalTail
+Replayed Light.Midpoints
+Replayed Light.SharpLength
+Replayed Light.ProfileCover
+Replayed Light.RadialTheorem
+Replayed Light.MeasuredMaps
+Replayed Light.FiniteRounds
+Replayed Light.LocalFailure
+Replayed Light.SlitWalk
+Replayed Light.SlitNorm
+Replayed Light.SlitFamily
+Replayed Light.MeshRestart
+Replayed Light.ProfileLength
+Replayed Light.SharpParam
+Replayed Light.SharpRealization
+Replayed Light.NetPaths
+Replayed Light.MeasuredMass
+Replayed Light.MeasuredVitali
+Replayed Light.FiniteObstruction
+Replayed Light.Target
+Replayed Light.SlitCollapse
+Replayed Light.MeshOpen
+Replayed Light.SharpGeo
+Replayed Light.NetLevels
+Replayed Light.NetGeodesic
+Replayed Light.MeasuredPort
+Replayed Light.ScaleCuts
+Replayed Light.SlitLayer
+Replayed Light.MeshCompletion
+Replayed Light.SharpExample
+Replayed Light.MeasuredZoom
+Replayed Light.TransportCuts
+Replayed Light.SlitAssembly
+Replayed Light.SlitDiamond
+Replayed Light.TwinPattern
+Replayed Light.ProfileGraph
+Replayed Light.MeasuredArea
+Replayed Light.SlitLegs
+Replayed Light.TwinEdges
+Replayed Light.EndpointSeq
+Replayed Light.MeasuredSmooth
+Replayed Light.SlitFan
+Replayed Light.NetCount
+Replayed Light.TwinBounds
+Replayed Light.EndpointBase
+Replayed Light.MeasuredPlane
+Replayed Light.TwinWalk
+Replayed Light.EndpointCover
+Replayed Light.MeasuredSurface
+Replayed Light.TwinMetric
+Replayed Light.EndpointGeo
+Replayed Light.MeasuredDisks
+Replayed Light.TwinRoutes
+Replayed Light.NetTwin
+Replayed Light.EndpointMain
+Replayed Light.TwinBridge
+Replayed Light.TwinSteps
+Replayed Light.TwinSlope
+Replayed Light.NetMeasure
+Replayed Light.TwinSystem
+Replayed Light.TwinRigid
+Replayed Light.TwinGeo
+Replayed Light.TwinLens
+Replayed Light.NetGrowth
+Replayed Light.TwinObstruction
+Replayed Light.TwinCollapse
+Replayed Light.NetDimension
+Replayed Light.TwinTarget
+Replayed Light.TwinOpen
+Replayed Light.TwinDense
+Replayed Light.TwinRange
+Replayed Light.TwinNeighborhood
+Replayed Light.TwinRow
+Replayed Light.TwinCompact
+Replayed Light.TwinCurveLight
+Replayed Light.TwinCurveLimit
+Replayed Light.TwinSpan
+Replayed Light.TwinDimension
+Replayed Light.TwinFixed
+Replayed Light.TwinCenters
+Replayed Light.TwinPhysical
+Replayed Light.TwinMain
+Replayed Light.TwinModels
+Replayed Light.TwinSamples
+Replayed Light.TwinApprox
+Replayed Light.TwinSpace
+Replayed Light.TwinTangent
+Replayed Light.TwinPatches
+Replayed Light.TwinProper
+Replayed Light.TwinCorrespond
+Replayed Light.TwinRealization
+Replayed Light.TwinDoubling
+Replayed Light.TwinCarry
+Replayed Light.TwinApproxSpace
+Replayed Light.TwinFiber
+Replayed Light.TwinBlowup
+Replayed Light.TwinPointed
+Replayed Light.TwinConclusion
+Replayed Light.Main
+138 modules, 827 theorem constants, 388 named axiom reports PASS

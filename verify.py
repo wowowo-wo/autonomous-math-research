@@ -52,10 +52,11 @@ projects = {
     "042": ("042-finite-exactness", "Exactness", ["examples.py"]),
     "043": ("043-linear-rips", "Rips", ["test_pivot.py", "test_filtration.py"]),
     "044": ("044-nonbacktracking-windows", "Entropic", ["test_entropy.py", "test_window.py", "test_tails.py"]),
+    "045": ("045-lipschitz-dimension", "Light", ["check_fans.py"]),
 }
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("result", nargs="?", choices=projects)
-parser.add_argument("--lean", default="lean", help="Lean 4.36.0 for 001–002 and 006–044")
+parser.add_argument("--lean", default="lean", help="Lean 4.36.0 for 001–002 and 006–045")
 parser.add_argument("--lean433", default="lean", help="Lean 4.33.1 for results 003 to 005")
 parser.add_argument("--packages", type=Path, help="external Lake packages directory for Lean 4.33.1")
 mode = parser.add_mutually_exclusive_group()

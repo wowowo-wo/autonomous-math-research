@@ -1,0 +1,218 @@
+\section{A geodesic space of Assouad dimension one}\label{sec:one}
+
+We arrange the midpoints along a path and join them to each terminal by
+a binary tree. The number of leaves increases at each stage that introduces trees.
+In a ball of radius \(R\), the edges at any one depth of either tree
+contribute at most \(2R\) in length. The depths whose edge lengths
+lie between the covering radius and \(R\) account for the logarithm.
+
+\begin{proposition}\label{prop:one}
+There is a compact geodesic space $X$ with
+\[
+ \dim_{\rm H}X=\dim_{\rm N}X=\dim_{\rm A}X=1
+\]
+which satisfies \eqref{eq:sharp-profile} and admits no Lipschitz light map into any Banach space with the
+Radon--Nikod\'ym property. In particular, $X$ has infinite Lipschitz
+dimension.
+\end{proposition}
+
+\begin{proof}
+For $m\ge 1$ put $n=2^m$ and $q=1/(2n)$. Take two copies of the
+rooted binary tree of dyadic subintervals of $[0,1]$ down to depth
+$m$. Give the edge leading to a depth-$k$ interval length
+$2^{-k-1}$. Join each root to a terminal by a stem of length $q$.
+Identify corresponding leaves of the two trees and join consecutive
+leaves by edges of length $1/n$. Subdivide every edge into edges of
+length $q$. Denote this metric graph by $F_m$.
+
+The horizontal coordinate of an interval vertex is its center. Extend
+it affinely over each edge and constantly over the stems. This
+coordinate is $1$-Lipschitz, since the displacement from a parent
+center to either child center is the length of the edge. A second
+$1$-Lipschitz coordinate, height, increases at unit speed from the
+first terminal to each leaf and from each leaf to the second terminal.
+It is constant on the horizontal edges. The leaves have height
+$q+\sum_{k=1}^m 2^{-k-1}=1/2$. The terminals are therefore at
+distance one, and each leaf is a metric midpoint. The extreme leaves
+are at distance at least $1-1/n$, while consecutive leaves are at
+distance at most $1/n$.
+
+These same graphs give the sharpness assertion of Theorem~\ref{thm:radial}.
+At each of the \(m\) depths of either tree the horizontal projections
+of its edges have disjoint interiors and preserve length. Thus their
+total length in a ball of radius \(R\) is at most \(2R\) per depth
+and tree. The horizontal path and the two stems contribute at most
+\(6R\), using height on the stems. Hence the length constant of \(F_m\)
+is at most \(4m+6\). All leaves have the same distance from a terminal,
+and at step size \(1/n\) their chain forces lightness constant at least
+\(n-1=2^m-1\) for that distance function.
+
+Start with one unit edge \(G_0\). At stage \(2j-1\), \(j\ge1\),
+replace every edge by a scaled copy of \(F_{j+2}\) attached at its
+terminals. At stage \(2j\) subdivide every edge into \(M_j\) equal
+edges along the same interval. Write \(d_i\) for the common edge
+length at stage \(i\). The ratios \(d_{i-1}/d_i\) are alternately
+\(f_j=2^{j+3}\) and \(M_j\). We choose the integers \(M_j\ge4\)
+below, with \(M_j\to\infty\). Distances
+between old vertices are preserved. Indeed, any traversal of a
+replacement between its terminals costs at least the old edge length,
+and each old edge can be traversed at precisely that cost.
+The degrees remain at most four because each terminal has just one
+stem. Give the increasing union of the vertex sets the resulting
+metric and let $X$ be its completion.
+
+For the closure \(Q(e)\) of an edge's descendants, including its
+endpoints, there is an absolute \(A\) such that
+\begin{equation}\label{eq:cell-size}
+ \diam Q(e)\le A d_j \qquad (e\in E(G_j)).
+\end{equation} Indeed, in one replacement every vertex can reach an old endpoint
+at cost at most twice the old edge length. Iteration bounds the cost
+of reaching an endpoint of the original edge by $2\sum_{i\ge j}d_i$.
+We call this closure a stage-$j$ cell. At each stage the finitely
+many cells cover $X$, so $X$ is compact. Every two vertices have
+approximate midpoints of arbitrarily small error, obtained by taking a
+vertex nearest the middle of a shortest path in a sufficiently fine
+graph. Density and compactness give an exact midpoint for each pair
+in $X$. Iteration on dyadic parameters gives a geodesic.
+
+We give the covering estimate for one replacement before passing to
+$X$. For $q\le u\le v\le1$, every intrinsic $v$-ball in $F_m$
+can be covered by at most
+\begin{equation}\label{eq:fan-cover}
+ C\frac vu\bigl(1+\log(v/u)\bigr)
+\end{equation}
+balls of radius $u$. At $u=q$ the same estimate counts the mesh edges
+meeting the ball. Both coordinate images of the ball lie in intervals
+of length $2v$. On either tree the layers whose edge length $t$
+exceeds $v$ have disjoint height interiors, each of width greater
+than $v$. Only a bounded number can meet the height interval. In each
+such layer an edge lies over its parent dyadic interval of width $4t$.
+The horizontal window meets only a bounded number of those intervals.
+Along each candidate edge the height window picks out a segment of
+length at most $2v$, covered at cost $O(v/u)$.
+
+For layers with $u/8\le t\le v$, the horizontal window meets
+$O(v/t)$ parent intervals per layer. Each parent contributes two
+edges, covered by $O(1+t/u)$ balls. There are
+$O(1+\log(v/u))$ such layers. If smaller layers occur, take the
+parents of the first layer with $t<u/8$. Their intervals have width
+$4t$ comparable to $u$, and $O(v/u)$ meet the horizontal window.
+Below any such parent all descending tree paths have length at most
+$2t<u$, so one ball covers its descendants in that tree.
+The horizontal path and the stems each contribute $O(v/u)$, by their
+respective horizontal and height coordinates. At $u=q$ there are no
+layers of length less than $u$. On each segment counted above the
+number of mesh edges touching it is at most its length divided by
+$q$ plus two. This proves both estimates. A fixed constant enlargement
+of $v$ changes only the constant in \eqref{eq:fan-cover}, including
+when the enlarged radius exceeds one, as the same count then covers
+the whole graph.
+
+For a straight subdivision, the same ball and mesh-edge counts are
+bounded by \(Cv/u\), since the ball is contained
+in an interval of length at most \(2v\). All constants here are
+independent of the numbers \(M_j\).
+
+Fix $0<r<R\le1$, set $s=r/K$ for a fixed $K>2A+4$, and choose
+$p,b$ with
+\[
+ d_p\le R<d_{p-1},\qquad d_b\le s<d_{b-1}.
+\]
+For $R=1$ take $p=1$. First work in any $G_N$, $N\ge b$, with a
+ball centered at a vertex. A path can leave a stage-$i$ cell only at
+one of its terminals. For $R<d_{p-1}$ a path of length at most $R$
+cannot visit two distinct stage-$(p-1)$ vertices. Thus the ball meets
+only the cell containing the center and cells incident to either of its
+terminals. If the center is an old vertex, only its incident cells occur. Their number is bounded by the degree bound.
+For $p=1$ there is just the initial cell.
+
+Inside each such parent, all stage-$p$ edges whose descendants meet
+the ball have an endpoint within $A d_p$ of a point of intersection,
+by a path inside the descendants. Those endpoints lie in at most
+three intrinsic balls of radius $R+2A d_p$ in the parent's
+one-step graph. To see this, follow a shortest path to the point of
+intersection. Its last entry into the parent, if any, is at a
+terminal. If the path stays in the parent, choose a stage-$p$ cell
+containing its initial vertex in the fine graph. Join that vertex to
+one of the cell terminals at cost at most $A d_p$. Between stage-$p$ vertices
+the resulting path inside the parent projects to its one-step graph
+without increasing length, by deleting excursions and replacing
+terminal traversals by edges. The endpoint used near the center can
+be fixed once for this parent. This argument also applies when the
+intersection is a shared terminal.
+
+If $b>p$, the mesh-edge estimate now bounds the number of stage-$p$
+cells required by \eqref{eq:fan-cover} for a tree stage and by the
+interval bound for a straight stage, with ratio $R/d_p$, up to
+an absolute constant. In every subsequent complete replacement down
+to stage $b-1$ use the corresponding tree or interval estimate for the whole parent,
+with ratio $d_{i-1}/d_i$. At stage $b$ use the ball-cover estimate at
+radius $s$, with ratio $d_{b-1}/s$. If $b=p$, use the three intrinsic
+balls directly, with ratio $R/s$. Move each cover center to a nearest
+mesh vertex at cost at most $d_b$. Every point in the descendants
+under consideration is within $A d_b$ of a covered endpoint.
+Consequently the resulting balls of radius $(A+2)s$ cover the
+original vertex ball. These constructions use centers in $G_b$.
+
+For each stage used in the product, let \(x_i\) be its scale ratio
+clipped to \([s,R]\), that is, the ratio of the larger to the smaller
+endpoint of \([d_i,d_{i-1}]\cap[s,R]\). The \(x_i\) multiply to
+\(R/s\). After division by this product the cost is at most an
+absolute factor \(C\ge2\) per stage and an additional factor
+\(1+\log x_i\) at every stage introducing trees. Enlarge \(C\) to
+include the initial count of parents and the endpoint enlargements.
+We can now choose the straight subdivisions. For \(j\ge2\) take
+\(M_{j-1}\) so large that
+\[
+ \log M_{j-1}\ge C^{2j+5}\prod_{h=1}^{j}(1+\log f_h).
+\]
+If the window overlaps at most one tree stage in positive logarithmic
+width, at most three stages have positive width. Its factor beyond the linear count is
+then \(O(1+\log(R/s))\), including any stages met only at an endpoint. Otherwise
+let \(j\) be the index of the last tree stage with positive overlap.
+The entire straight subdivision preceding it lies in the window.
+There are at most \(2j+2\) stages including endpoints, and the product
+of the factors beyond the linear count is at most \(\log M_{j-1}\le\log(R/s)\).
+Thus the covering number is \(O((R/r)(1+\log(R/r)))\), uniformly in
+the final stage \(N\).
+
+For a ball in $X$ approximate its center and any finite subset of the
+ball by vertices in a common $G_N$, using an initial radius $2R$.
+Radii larger than one are handled by starting with the whole initial
+cell. The approximating covers have centers in a fixed finite graph
+vertex set at stage $b$ and radii $(A+2)s<r/2$. By density and
+finiteness one such cover, enlarged to radius $r$, covers the entire
+ball. For $R>1$ the whole-space estimate at initial scale one suffices
+(and for $r\ge1$ use a fixed finite cover). This gives the upper bound in \eqref{eq:sharp-profile} and proves
+$\dim_{\rm A} X\le1$.
+
+A terminal geodesic gives the reverse Hausdorff dimension bound, and
+Hausdorff dimension is bounded by Assouad dimension. By Le Donne and Rajala \cite[Theorem~1.1]{LDR},
+$\dim_{\rm N}X\le\dim_{\rm A}X=1$. The geodesic interval has Nagata dimension one,
+so equality holds here as well. Finally the leaves at every tree stage
+remain exact midpoints. Leaving a replacement through
+one terminal and returning through the other cannot shorten any
+internal distance, since their distance in the ambient graph equals
+their internal distance. Thus the midpoint chains have diameter at
+least half the parent length, while their relative step sizes
+$2^{-j-2}$ tend to zero. The two tree paths through each leaf realize
+the terminal distance and are subdivided into child edges.
+Proposition~\ref{prop:midpoints} applies along the tree stages. In
+particular no distance function to a point of \(X\) is Lipschitz light.
+For every \(t\ge512\) the truncation at \(D=tr/2\) in
+\eqref{eq:radial-packing} now gives the lower bound in
+\eqref{eq:sharp-profile}. On \(2\le t\le512\) it follows after decreasing
+the absolute constant from the existence of a nonempty ball.
+\end{proof}
+
+The least lightness constants of \(1\)-Lipschitz scalar maps on the
+vertex sets of \(G_i\) consequently tend to infinity. Otherwise some
+subsequence would have maps with a common lightness bound. Translate
+each map to vanish at an initial terminal. On the increasing union
+of the vertex sets, diagonal extraction gives a \(1\)-Lipschitz
+pointwise limit, hence a map on \(X\). To test a finite \(r\)-chain in
+\(X\), approximate its points by vertices and then their scalar images
+by the subsequence. If its image diameter is at most \(r\), both the
+steps and the image diameter of the approximating chain are at most
+\(r+\epsilon\) for every prescribed \(\epsilon>0\). Passing to the limit
+gives the same lightness bound on \(X\), a contradiction.

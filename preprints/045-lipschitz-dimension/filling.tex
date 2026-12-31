@@ -1,0 +1,339 @@
+\section{Filling the complementary faces}\label{sec:filling}
+
+We embed each finite graph from Section~\ref{sec:one} isometrically
+in a metric sphere by attaching round hemispheres to its complementary
+faces. To estimate area near a graph point we shall use the planar
+drawing of a single replacement. The bounded faces in this drawing
+tile a square, even though their diameters range from the length of
+a single mesh edge to the size of the whole replacement.
+
+A straight subdivision only marks additional vertices along the old
+edges and equators. The complementary faces and the filled length metric
+are unchanged at that stage. For a tree replacement proceed as follows.
+Start with the unit interval \(G_0\) in the sphere. Draw each
+replacement in a closed disk tapered to the endpoints of the edge,
+with the interiors of the disks disjoint. The two trees lie on
+opposite sides of the path through their leaves. Each side of the old
+edge now follows the two stems and the tree paths to and from one
+extreme leaf. Its length remains the length of the old edge. Thus the
+perimeter of every face is preserved under further replacements. In
+particular the face inherited from the complement of \(G_0\) has
+perimeter two, with one occurrence of each side of the original
+interval.
+
+For each face of \(G_k\) with perimeter \(p\), attach the closed
+round hemisphere of radius \(p/(2\pi)\). Map its equator onto the
+facial walk in order at unit speed, counting each edge occurrence.
+Denote the resulting length space by \(S_k\). The sectors of the attached disks meet in
+the cyclic order of the drawing at every vertex, with a separate
+sector for each facial corner. This realizes the given cellular embedding. In particular a bridge has two
+incident half-disks even when they belong to the same face. The
+finite gluing gives a compact geodesic metric inducing the topology
+of this sphere. The pole of the hemisphere on the original face
+is at distance \(1/2\) from the graph at every stage.
+
+\begin{proposition}\label{prop:filled-spheres}
+The inclusion \(G_k\to S_k\) is isometric. There are absolute
+constants \(c,C>0\) and \(\lambda\ge1\) such that
+\[
+ c r^2\le {\mathcal H}^2(B(x,r))\le C r^2
+ \qquad (x\in S_k,\ 0<r\le\operatorname{diam}S_k),
+\]
+and each \(S_k\) is \(\lambda\)-linearly locally connected. That is,
+two points in \(B(x,r)\) lie in a continuum in \(B(x,\lambda r)\),
+and two points outside \(B(x,r)\) lie in a continuum outside
+\(B(x,r/\lambda)\).
+\end{proposition}
+
+\begin{proof}
+The distance between equatorial points in a hemisphere equals the
+length of their shorter equatorial arc. Replacing each open-face
+excursion of a rectifiable graph-to-graph path by this arc leaves a
+graph path of no greater length. Countably many replacements still
+give a continuous path, since their diameters tend to zero. Thus
+\(G_k\) is isometrically embedded. The normalized Hausdorff area of
+\(S_k\) is the sum of the areas of its open hemispheres, which are
+locally round, since the finite graph has zero area.
+
+\emph{The planar faces of one replacement.}
+Normalize the parent edge length to one. Use the horizontal coordinate
+of Section~\ref{sec:one} and subtract \(1/2\) from its height
+coordinate, writing the new signed coordinate as \(y\).
+With \(n=2^m\) leaves and \(q=1/(2n)\), the roots are at
+\((1/2,\pm(1/2-q))\). The two trees and the leaf path bound the
+square
+\[
+ D=\{(x,y): |x-1/2|+|y|\le 1/2-q\},
+\]
+with the stems extending vertically beyond it. Let \(b\) be the
+center of a dyadic interval of width \(2a\) at an internal vertex
+of the upper tree. The face between the adjacent leaves on either
+side of \(b\) is the polygon
+\begin{equation}\label{eq:fan-face}
+ P=\{(x,y): q\le t\le a,\quad
+           |x-b|\le\min(t,a-t)\},\qquad t=y+q .
+\end{equation}
+Indeed the first two branches from the common ancestor satisfy
+\(|x-b|=a-t\) until \(t=a/2\), after which the extreme branches
+satisfy \(|x-b|=t\) down to \(t=q\). A leaf edge closes the
+polygon at that height. The faces below the leaf path are their
+reflections, as in Figure~\ref{fig:replacement}. These polygons have disjoint interiors and tile \(D\).
+Since \(a\ge2q\), each contains the triangle given by \(a/2\le t\le a\)
+in \eqref{eq:fan-face}. Its inradius is \((\sqrt2-1)a/2>a/8\), and the
+diameter and perimeter of \(P\) are bounded by absolute multiples of
+\(a\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.43]
+ \fill[black!15] (4,3)--(6,1)--(5,0)--(3,0)--(2,1)--cycle;
+ \foreach \y in {1,-1}{
+   \draw (4,4*\y)--(4,3*\y);
+   \draw (1,0)--(2,\y)--(4,3*\y)--(6,\y)--(7,0);
+   \draw (2,\y)--(3,0) (6,\y)--(5,0);
+ }
+ \draw (1,0)--(7,0);
+ \foreach \x in {1,3,5,7} \fill (\x,0) circle (2.6pt);
+ \node[right] at (4,4) {$t$};
+ \node[right] at (4,-4) {$s$};
+\end{tikzpicture}
+\caption{One replacement with four leaves, drawn as dots. The shaded
+face lies between the two middle leaves.}\label{fig:replacement}
+\end{figure}
+
+For each face we construct a uniformly bi-Lipschitz map from its
+hemisphere onto \(P\). On each boundary mesh edge this map is linear
+in arclength. To verify this, first map the
+hemisphere of radius \(R\) to a Euclidean disk of radius \(\pi R/2\)
+by preserving the distance and direction from the pole. This map is
+\(\pi/2\)-bi-Lipschitz by the polar length elements. On the boundary,
+assign the prescribed parametrization, whose arclength speed in the
+original spherical metric is either \(1\) or \(\sqrt 2\). Extend
+radially from the disk center to an incenter of \(P\).
+On each side of \(P\) the polar angle about the incenter has
+arclength derivative \(d/\rho^2\), where \(d\) is the distance
+to the supporting line and \(\rho\) is the distance to the point
+on the side. Both \(d\) and \(\rho\) lie between \(a/8\) and \(2a\),
+and \(R\) is comparable to \(a\). Consequently the angular map
+and its inverse have bounded Lipschitz constants, and the boundary
+radius as a function of angle has Lipschitz constant \(O(a)\).
+In polar coordinates the radial extension multiplies the radius by
+this boundary radius divided by \(\pi R/2\), a uniformly positive,
+bounded Lipschitz function of the angle. The polar length elements
+give an absolute \(K\) such that the cap map \(\Phi_P\) satisfies
+\begin{equation}\label{eq:cap-map}
+ K^{-1}d_{\rm cap}(x,y)\le |\Phi_P(x)-\Phi_P(y)|\le Kd_{\rm cap}(x,y).
+\end{equation}
+
+In particular two boundary points of \(P\) can be joined along its
+boundary at cost at most \(K\) times their Euclidean distance, for
+an absolute \(K\), by the corresponding bound on the round disk and the
+bi-Lipschitz parametrization. For two points of the immediate graph in \(D\),
+follow their straight segment, replacing each passage through a
+polygon interior by a shorter boundary arc. The sum of the chord
+lengths used in these detours does not exceed the segment length.
+Writing \(d_F\) for the immediate graph metric gives
+\begin{equation}\label{eq:detour}
+ |v-w|/\sqrt2\le d_F(v,w)\le K|v-w|\qquad(v,w\in F_m\cap D),
+\end{equation}
+where the lower bound follows from the edge speeds. These comparisons are
+unchanged by scaling the parent to length \(L\).
+
+Write \(D_k(e)\) for the descendant subgraph in \(G_k\) of an old
+edge \(e\). Distances between vertices of an immediate replacement
+are preserved in \(S_k\). Indeed, further subdivision preserves old
+vertex distances, and an excursion outside the replacement between
+its terminals costs at least \(|e|\), the length of an internal
+terminal geodesic. Any final side path replacing a single occurrence
+of \(e\) is therefore geodesic, since it still has length \(|e|\).
+Every point of \(D_k(e)\) is within \(A|e|\) of either endpoint for
+an absolute \(A\), by the geometric sum of the cost of reaching
+successive parent vertices as in Section~\ref{sec:one}. Enlarge
+\(A\) to cover all points of the hemispheres born inside \(e\):
+such a point first reaches its equator at cost at most \(|e|\),
+by \eqref{eq:fan-face} or the lengths of the two descents and the
+leaf edge. In particular \(\operatorname{diam}S_k\) is bounded
+absolutely.
+
+\emph{Upper area bound.}
+The areas of the caps born in a single replacement of \(e\) sum to
+at most \(C_0 |e|^2\), by their uniformly bi-Lipschitz
+parametrizations and the disjoint polygon interiors. If there are
+\(n=2^m\) leaves, the ratio of the sum of the squared child edge
+lengths to \(|e|^2\) is
+\[
+ 2n(m+1)q^2=(m+1)/(2n)\le 3/8\qquad(m\ge2).
+\]
+For a straight subdivision the ratio of squared lengths in this sum is \(1/M_j\le1/4\),
+and there are no new caps. Summing in the generations, the total area born inside \(e\) is at
+most \(2C_0 |e|^2\). This bounds the total area of \(S_k\) after
+adding the original cap.
+
+Consider a graph center \(x\) and \(16r<1\). Choose the last mesh
+\(L>16r\), with next mesh \(h\le16r\) if another subdivision occurs.
+The graph ball meets at most four subgraphs \(D_k(e)\) of this
+generation, since a path from \(x\) can change subgraphs only at an old vertex.
+The ball contains at most one such vertex, as \(2r<L\). If it meets
+several subgraphs, they are all incident to that vertex, of degree at most four.
+Partition the equators of faces already present at mesh \(L\) by
+their occurrences of mesh-\(L\) edges. There are at most eight
+occurrences on the reached subgraphs. The entry points in the ball
+on any one occurrence lie in a parameter interval of length at most
+\(2r\), by geodesicity of its final side path. A last boundary entry
+into an old cap lies within intrinsic distance \(r\) of the point
+reached. The intrinsic \(r\)-neighborhood of an equatorial interval
+of length \(2r\) has area \(O(r^2)\), by covering it with three
+round balls of radius \(2r\). This proves the bound if \(L\) is the
+final mesh.
+
+In a reached parent subgraph, mark each child edge whose descendants
+meet the graph ball. Take one marked endpoint \(v\). All marked
+endpoints are within \(2r+2Ah\) of \(v\) in the immediate graph.
+Their coordinates belong to the square lattice of spacing \(h\)
+up to translation (on a line for a straight subdivision), so there are \(O((1+r/h)^2)\) of them in the
+resulting Euclidean disk. By bounded degree and the preceding total
+area estimate, all faces subsequently born inside the marked child
+edges contribute \(O((r+h)^2)\).
+
+For each cap born in the immediate subdivision, use its parametrization
+onto its polygon, now reading boundary parameters along the final
+side path of each child edge. This gives the same map on the abstract
+hemisphere, since each old edge occurrence and the path replacing it have
+the same arclength parameter. A last entry in the
+ball maps within \(\sqrt2 h\) of a marked endpoint, and subsequent
+travel of length less than \(r\) inside the cap changes its planar
+image by \(O(r)\). Hence the images of all reached portions of these
+caps lie in one Euclidean disk about \(v\) of radius \(O(r+h)\).
+Their interiors are disjoint. Their total area is therefore also
+\(O((r+h)^2)=O(r^2)\). Any later cap reached has an entry on the
+descendants of its child edge and so was counted among the marked
+edges. For \(16r\ge1\) use the total area bound. If the center lies
+in an open face, either its ball stays in the intrinsic round ball
+of radius \(r\), or it lies inside a graph-centered ball of radius
+\(2r\).
+
+\emph{Lower area bound.}
+Choose \(K\ge1\) valid for the cap maps in \eqref{eq:cap-map} and the
+graph distances in \eqref{eq:detour}. Choose an absolute \(M>100(A+K+1)\) larger
+than the uniform diameter bound. For a graph center \(x\), choose
+consecutive meshes with \(h\le r/M<L\). If the final mesh is still
+larger than \(r/M\), any cap incident to \(x\) has perimeter at
+least \(r/M\) and gives the desired estimate. Indeed, a hemisphere
+of radius \(R\) supplies at least \(c_0\min(t,R)^2\) area within
+intrinsic distance \(t\) of any equator point, by the area formula
+for round disks and reflection.
+
+In the chosen subdivision, \(x\) is within \(Ah\) of a child vertex
+\(v\). If the subdivision is straight, or if \(v\) lies on a terminal stem, it occurs on an old
+equator of perimeter at least \(L\), so the cap estimate applies with
+\(t=r/2\). Otherwise \(v\) lies in the scaled square \(D\).
+Put \(\delta=r/M\). For \(w\in D\) within Euclidean distance
+\(\delta\) of \(v\) and in the interior of a polygon \(P\), let
+\(a_0\) be the point where \([v,w]\) enters \(P\). On a boundary
+mesh edge through \(a_0\) choose an endpoint \(u\). Its Euclidean
+distance from \(a_0\) is at most \(2h\). The immediate graph
+distance from \(v\) to \(u\) is at most \(K(\delta+2h)\). Lift a
+path with this bound between these vertices to the final graph.
+Along the final equator of \(P\), travel from \(u\) to the point
+over \(a_0\) at cost at most \(h\), then to the point over \(w\)
+inside its cap at cost at most \(K\delta\). Including the initial
+\(Ah\), this costs less than \(r\). Consequently the area of
+\(B(x,r)\) dominates a constant times the Euclidean area of
+\(D\cap B_{\rm Eucl}(v,\delta)\). The square \(D\) has side
+comparable to \(L\), so this intersection has area at least
+\(c_1\min(\delta,L)^2=c_1(r/M)^2\), also when \(v\) is a corner.
+For an interior center within distance \(r/2\) of the graph, use a
+ball of radius \(r/2\) about a nearest graph point. Otherwise the
+intrinsic round disk of radius \(r/2\) lies in the face and has
+area comparable to \(r^2\).
+
+\emph{Filling loops.}
+To join points outside a ball we shall rule out separating loops by
+filling them in controlled neighborhoods. First let a simple cycle in
+the final graph have length \(s\).
+Since the initial graph is an interval, there is a smallest
+descendant edge subgraph containing the cycle. In its immediate
+subdivision the cycle traverses at least two child subgraphs.
+Each traversal joins distinct terminals, as returning to the same
+vertex would violate simplicity. For the same reason the visited
+child edges form a simple cycle in the immediate graph, so none
+lies on a terminal stem. In particular this subdivision introduced trees, since a path has no
+cycle. Their planar drawing is a Jordan polygon
+in \(D\) of length at most \(\sqrt2 s\). Its bounded side lies in
+its convex hull, hence within Euclidean distance \(\sqrt2 s\) of
+a cycle vertex \(v\). The polygons it encloses therefore all have
+diameter at most \(2\sqrt2 s\).
+
+In the final sphere one side of the original simple cycle lies in
+the union of the caps of the enclosed polygons and the descendant
+graphs and caps of their incident edges, including the cycle edges.
+To see this, choose a thin closed disk about each immediate edge,
+tapered to its endpoints, with the disk interiors disjoint and with the
+same cyclic order at each vertex as in the drawing. Carry out all later
+replacements of that edge inside its disk. In a disk over a polygon
+edge traversed by the cycle, the chosen terminal arc and either boundary
+arc bound a Jordan disk. A homeomorphism of the edge disk fixed on its
+boundary carries the terminal arc to the original edge: extend the
+boundary correspondence separately across the two Jordan disks. These
+homeomorphisms agree at the terminals and extend by the identity off the
+edge disks. After this change of coordinates the bounded side is exactly
+the bounded side of the original polygon. Outside the edge disks its
+faces are the old enclosed faces. Disks over interior edges lie entirely
+on that side, and disks over exterior edges meet it at most at their
+terminals. This proves the asserted containment after undoing the
+homeomorphism. Each immediate vertex of an enclosed
+polygon is within graph distance \(K\sqrt2 s\) of \(v\) by the
+distance bound \eqref{eq:detour}. From any point of its
+cap a corner is reachable at cost \(O(s)\) by the polygon
+parametrization. On any incident child edge of length \(h\) the
+descendant graphs and caps are within \(Ah\) of an endpoint, and
+\(h\le s\). Thus the disk on this side of the final cycle is
+contained in \(B(v,C_2 s)\) with absolute \(C_2\).
+
+A finite graph walk splits into simple cycles and backtracks by
+cutting at repeated vertices. Its fillings consequently stay within
+\(O(s)\) of its starting point when its length is \(s\).
+For a rectifiable loop meeting the graph, start at a graph point
+and replace each face excursion by a shortest equatorial arc.
+An excursion of length \(a\) can be homotoped to its replacement
+within distance \(4a\) of its entrance. If \(a<\pi R/4\) for the
+hemisphere radius \(R\), use the convex spherical ball of radius
+\(a\) about the entrance intersected with the hemisphere. Otherwise
+the whole hemisphere has diameter at most \(4a\). For a loop of length
+\(a\) contained in a face, center the same contraction at any point
+on the loop. The homotopies of countably
+many excursions fit together continuously as their diameters tend
+to zero. Subdivide the final graph at the starting point of the
+resulting graph loop. Full edge traversals have length bounded below
+by the smallest edge length, and every partial-edge excursion that
+returns to its starting vertex contracts inside its image interval.
+The loop thus reduces to a finite walk. It follows that any loop
+of length \(s>0\) contracts within \(B(z,C_3s)\) about any of its
+points \(z\), for an absolute \(C_3\ge1\).
+
+Every continuous loop in \(B(x,t)\) contracts in \(B(x,4C_3t)\).
+Indeed, cover its compact image by topological disks contained in
+\(B(x,t)\), and subdivide the parameter circle so each subarc lies
+in one disk. Replace each subarc by a rectifiable path with the same
+endpoints inside that disk. Such paths exist since connected open
+subsets of a geodesic space are rectifiably path connected, and the
+replacement is a homotopy in the disk. Subdivide the resulting
+rectifiable loop into arcs of length at most \(t\) and join their
+endpoints to \(x\) by geodesics. Each resulting loop based at \(x\)
+has length at most \(3t\). Pasting its filling to the others gives
+the asserted contraction.
+
+Geodesics to the center give the first linear local connectivity
+condition. For the second, let \(y,z\) lie outside \(B(x,10C_3t)\).
+If the closed \(t\)-ball separates them, take a compact connected
+subsurface neighborhood of that ball inside \(B(x,2t)\), by taking
+a regular neighborhood of the triangles meeting the ball in a
+sufficiently fine triangulation. The subsurface also separates
+\(y,z\). Its complementary components are disks with distinct
+boundary circles, so one boundary circle separates \(y,z\).
+It cannot contract in their complement, whereas the preceding
+paragraph contracts it in \(B(x,8C_3t)\). Thus \(y,z\) belong
+to one component of the open complement of the closed \(t\)-ball
+and can be joined there by a path. This gives the second condition
+with \(\lambda=10C_3\).
+\end{proof}

@@ -1,5 +1,9 @@
 # History
 
+## 2027-01-01
+
+Added [045](preprints/045-lipschitz-dimension/) on Lipschitz dimension and Euclidean tangents with a partial Lean formalization. GitHub preprint only.
+
 ## 2026-12-31
 
 Added [044](preprints/044-nonbacktracking-windows/) on entropy and bounded mixing windows for nonbacktracking walks. This GitHub preprint has no DOI.

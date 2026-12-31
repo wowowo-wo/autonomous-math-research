@@ -376,3 +376,13 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/043-linear-rips/paper.pd
 For a connected nonbipartite Ramanujan graph of degree $d\ge3$ on $N$ vertices, start uniformly on any $k$ directed edges. The total variation transition occurs within a bounded distance of $\log_{d-1}(dN/k)$, depending only on $d$ and the target accuracy. An entropy estimate also controls the whole curve for nonuniform starts through the initial atom sizes. Lean proves the finite inequalities. The asymptotic result is in the article.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/044-nonbacktracking-windows/paper.pdf) · [Lean](lean/AutonomousMath/Entropic/) · [Checks](computational/044-nonbacktracking-windows/) · [日本語](research_notes/044-nonbacktracking-windows/) · [Citation](preprints/044-nonbacktracking-windows/CITATION.cff)
+
+## 045 · Lipschitz dimension and Euclidean tangents
+
+[A sharp covering threshold for Lipschitz dimension and surfaces with Euclidean tangents](preprints/045-lipschitz-dimension/)
+
+For geodesic spaces the threshold is $t\log t$. Below it, every distance function is Lipschitz light with uniform control. At the threshold, a compact example has infinite Lipschitz dimension even on every nonempty open subset. The paper also constructs surfaces with Euclidean measured tangents.
+
+**Partial formalization.** Lean verifies Theorem 1.1, the local obstruction and Hausdorff dimension in a coordinate construction for Theorem 1.2, and a strengthened form of Proposition 4.2 in that construction. The measured convergence argument for Theorem 1.3 depends on geometric hypotheses.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/045-lipschitz-dimension/paper.pdf) · [Lean](lean/AutonomousMath/Light/) · [Checks](computational/045-lipschitz-dimension/) · [日本語](research_notes/045-lipschitz-dimension/) · [Citation](preprints/045-lipschitz-dimension/CITATION.cff)

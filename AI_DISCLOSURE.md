@@ -2,7 +2,7 @@
 
 OpenAI Codex assisted with problem selection, mathematical exploration, proof development, Lean formalization, Python tests and manuscript preparation. Ryo Fukano is the credited author.
 
-Lean 4.36.0 checked 001–002 and 006–044. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
+Lean 4.36.0 checked 001–002 and 006–045. Prove2Me accepted 003–005 with Lean 4.33.1. No human has verified the results.
 
 For 001–002, two details affect the interpretation. The Lights Out counterexample relies on compiled computations for two finite boards. The spider theorem bounds the cost recorded by the formal algorithm. The [word RAM analysis](lean/AutonomousMath/SpiderCooling/CLOCK.md) is a separate written argument.
 
@@ -20,7 +20,7 @@ The [theorem catalogue](lean/CONTENTS.md) gives the exact declarations. For 006,
 
 Ryo Fukano provided the manuscript. OpenAI Codex assisted in developing the arguments, preparing the text and writing the Lean proofs and independent checks. [Theorem 1.1](preprints/016-flow-transport/paper.pdf) has a formally verified existence, quality and size guarantee. The finite transport theorem is also formalized. The deterministic running-time claim for rational input has a written proof in Section 5 and remains outside the formalization. The [proof guide](lean/AutonomousMath/FlowTransport/) explains the differences in the proofs. Independent human review is pending.
 
-## Preprints 017–044
+## Preprints 017–045
 
 Ryo Fukano directed the research. OpenAI Codex developed the mathematical arguments, wrote the papers, formalized the results and implemented the checks. The papers identify related work, including prior results on coloring and fitting ranks. No independent human assessment of the proofs, correspondence, novelty or priority is recorded.
 
@@ -52,5 +52,6 @@ Ryo Fukano directed the research. OpenAI Codex developed the mathematical argume
 * [042](lean/AutonomousMath/Exactness/) Codex developed the proofs, manuscript, formalization and finite checks. Lean checks the sharp support radius, oscillation on balls and the equivalences for ordinary and barycentric partitions, including the finite-set version of property A. The translation to the conventions of the cited paper is explained in the manuscript. No human peer review is claimed.
 * [043](lean/AutonomousMath/Rips/) Codex developed the manuscript, proofs, formalization and checks. Lean checks total size, realized homotopy equivalences, the two scale comparisons and a lower bound for factoring restrictions in simplicial cohomology. Lean also checks the upper and lower bounds for interleavings in ordered simplicial homology. Finite tests cover tied scores, transition faces and products of cycles.
 * [044](lean/AutonomousMath/Entropic/) Codex developed the manuscript, proofs, formalization and checks. Lean verifies finite entropy and mixing bounds from quadratic form and squared norm inequalities, including strict tail bounds for nonuniform starts. Lean derives these estimates from adjacency eigenvalues and treats the log information tails of directed-edge laws. The article discusses asymptotic cutoff. Finite checks include exact path counts and numerical entropy comparisons.
+* [045](lean/AutonomousMath/Light/) Codex developed the manuscript, proofs, formalization and checks. Partial formalization. Lean verifies Theorem 1.1, the local obstruction and Hausdorff dimension in a coordinate construction for Theorem 1.2, and a strengthened form of Proposition 4.2 in that construction. The measured convergence argument for Theorem 1.3 depends on geometric hypotheses. The integer checks concern finite replacement graphs.
 
 The logs record a clean build, standard-axiom audits of selected declarations and kernel replay of each module. The independent finite checks do not certify the infinite families.

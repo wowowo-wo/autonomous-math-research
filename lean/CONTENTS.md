@@ -993,3 +993,20 @@ Each entry links to the declaration and to its preprint.
 - [`Entropic.comparison`](AutonomousMath/Entropic/Entropic/Comparison.lean#L10)
 
 [Kernel replay and axiom reports](AutonomousMath/Entropic/lean-check.log) · [Formal scope](AutonomousMath/Entropic/)
+
+## [045 · A sharp covering threshold for Lipschitz dimension and surfaces with Euclidean tangents](../preprints/045-lipschitz-dimension/)
+
+Partial formalization. Lean verifies Theorem 1.1, the local obstruction and Hausdorff dimension in a coordinate construction for Theorem 1.2, and a strengthened form of Proposition 4.2 in that construction. The measured convergence argument for Theorem 1.3 depends on geometric hypotheses.
+
+- [`Light.Geodesic.interpolates`](AutonomousMath/Light/Light/RadialTheorem.lean#L14)
+- [`Light.radial_main`](AutonomousMath/Light/Light/RadialTheorem.lean#L24)
+- [`Light.radial_length_main`](AutonomousMath/Light/Light/RadialTheorem.lean#L29)
+- [`Light.radial_sharpness`](AutonomousMath/Light/Light/SharpExample.lean#L10)
+- [`Light.Twin.one_dimensional`](AutonomousMath/Light/Light/TwinMain.lean#L12)
+- [`Light.Twin.models_frequently`](AutonomousMath/Light/Light/TwinConclusion.lean#L9)
+- [`Light.Twin.midpoint_tangents`](AutonomousMath/Light/Light/TwinConclusion.lean#L25)
+- [`Light.Charts.AreaStage.bounds`](AutonomousMath/Light/Light/MeasuredDisks.lean#L37)
+- [`Light.Charts.AreaStages.density`](AutonomousMath/Light/Light/MeasuredDisks.lean#L55)
+- [`Light.Charts.measured_from_stages`](AutonomousMath/Light/Light/MeasuredDisks.lean#L61)
+
+[Kernel replay and axiom reports](AutonomousMath/Light/lean-check.log) · [Formal scope](AutonomousMath/Light/)

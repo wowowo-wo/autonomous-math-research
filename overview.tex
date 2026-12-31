@@ -3,7 +3,7 @@
 \hypersetup{hidelinks,pdfauthor={Ryo Fukano}}
 \title{Autonomous Mathematical Research}
 \author{Ryo Fukano}
-\date{Updated 31 December 2026}
+\date{Updated 1 January 2027}
 \begin{document}
 \maketitle
 \section*{001 \quad Quiet patterns on square boards}
@@ -364,8 +364,15 @@ graph, the counting prediction is accurate up to a bounded number
 of steps, even when many paths can meet on short cycles.
 An endpoint entropy estimate controls the effect of those meetings.
 
+\section*{045 \quad Lipschitz dimension}
+How fast must covering numbers grow for Lipschitz dimension to exceed one?
+The threshold for geodesic spaces is $t\log t$. The paper also constructs
+surfaces with Euclidean measured tangents and infinite Lipschitz dimension.
+The Lean formalization covers the radial theorem, a local obstruction,
+and midpoint curves. It is partial for the surface results.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--044. Lean 4.36.0 checked the formal statements of 001--002 and 006--044.
+OpenAI Codex researched and wrote papers 006--015 and 017--045. Lean 4.36.0 checked the formal statements of 001--002 and 006--045.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}

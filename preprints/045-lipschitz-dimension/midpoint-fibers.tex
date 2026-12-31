@@ -1,0 +1,88 @@
+\subsection{Midpoints in tangents of the target}\label{sec:target-tangents}
+
+The ordered leaves in the construction of \(X\) also give a necessary
+condition on a metric target. For \(a,b\) in a metric space write
+\[
+   M(a,b)=\{z:d(a,z)=d(b,z)=d(a,b)/2\}.
+\]
+We equip this set with the restricted metric.
+
+\begin{proposition}\label{prop:midpoint-target}
+Let \(U\) be a nonempty relatively open subset of \(X\), and let
+\(f:U\to Y\) be Lipschitz light, where \(Y\) is a proper doubling
+metric space. At some fixed point of \(f(U)\), an infinitesimal
+pointed Gromov--Hausdorff tangent \(Z\) contains distinct \(a,b\)
+such that \(M(a,b)\) admits a nonconstant Lipschitz light curve
+\([0,1]\to M(a,b)\).
+\end{proposition}
+
+\begin{proof}
+Choose a point of \(U\). By \eqref{eq:cell-size}, every sufficiently
+fine descendant cell containing this point lies entirely in \(U\).
+Choose one such cell. Start with its terminal edge of length \(l\).
+We select replacement paths on successively finer subdivisions of
+\([0,l]\). At a tree stage let an edge of length \(L\) have endpoint
+images \(A,B\) at distance \(D\). For a leaf with image \(w\), put
+\(u_w=d(A,w)\), \(v_w=d(B,w)\), and
+\[
+        e_w=L^{-2}\bigl(2u_w^2+2v_w^2-D^2\bigr).
+\]
+Choose a terminal path through a leaf maximizing \(e_w\). At a
+straight stage use the given subdivision. The terminal distances are
+preserved, so the union of the chosen meshes extends to a geodesic
+\(g:[0,l]\to U\).
+
+For a path with parameter mesh \(\mathcal I\), its energy satisfies
+\[
+  \sum_{I\in\mathcal I}\frac{d(fg(\inf I),fg(\sup I))^2}{|I|}
+       \le \operatorname{Lip}(f)^2 l .
+\]
+Subdividing any edge increases the energy by Cauchy--Schwarz. At a
+tree stage the increase on \(I\) is at least \(|I|\max_w e_w\),
+by first splitting at its midpoint. The triangle inequality gives
+\[
+  L^2 e_w=(u_w-v_w)^2+(u_w+v_w)^2-D^2
+       \ge (u_w-v_w)^2+(u_w+v_w-D)^2 .
+\]
+Integrating the nonnegative function \(\max_w e_w\), constant on
+each current interval, and summing over tree stages therefore gives
+a finite integral. For almost every \(t\in(0,l)\) outside the meshes,
+the maxima on the tree-stage intervals containing \(t\) tend to zero.
+Fix such a \(t\) and write \(L_j\) for these interval lengths.
+Uniformly over their leaves,
+\[
+        |u_w-D/2|+|v_w-D/2|=o(L_j).
+\]
+
+Rescale \(Y\) by \(L_j^{-1}\) about \(f(g(t))\). Properness and
+doubling give a pointed convergent subsequence. The endpoint images
+remain in a bounded ball and converge after passing to a subsequence
+to \(a,b\) in its limit \(Z\). The \(n_j\) leaves of the \(j\)th
+replacement form an isometric mesh with spacing \(L_j/n_j\):
+the leaf edges give the upper bound and the horizontal coordinate
+gives the lower bound. Excursions outside the cell preserve the
+distance bound, and all later stages preserve old vertex distances.
+Parametrize this mesh by \(i/n_j\), \(0\le i<n_j\). The rescaled
+restrictions of \(f\) have a common Lipschitz bound. Diagonal
+selection at a dense set of parameters and extension give a
+Lipschitz curve \(v:[0,1]\to Z\). In a common realization of the
+pointed convergence, images at parameters converging to \(s\)
+converge to \(v(s)\). The uniform midpoint estimate places \(v(s)\)
+in \(M(a,b)\).
+
+Lightness passes to the limit as in David \cite[Proposition~4.15]{David}.
+Indeed, fix an \(r\)-chain of parameters whose images
+under \(v\) have diameter at most \(r>0\). Approximate the finitely
+many parameters by mesh points. For every \(\delta>0\), the steps
+in the rescaled domain and the diameter of the rescaled images are
+at most \(r+\delta\) eventually. Apply \eqref{eq:light} to \(f\) and
+let \(\delta\downarrow0\). Thus \(v\) inherits the light constant
+of \(f\), say \(C\). For any \(r>\operatorname{diam}v([0,1])\),
+one can join 0 to 1 by an \(r\)-chain in \([0,1]\), giving \(1\le Cr\).
+Thus the midpoint curve has diameter at least \(1/C\) and \(a\ne b\).
+\end{proof}
+
+In particular \(X\) cannot map Lipschitz lightly into either surface
+of Theorem~\ref{thm:exact-flat}. Each of their infinitesimal tangents
+has a unique midpoint between any two points. The surfaces in
+Theorem~\ref{thm:main}, on the other hand, contain \(X\) isometrically.
