@@ -320,3 +320,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/036-four-balls/paper.pdf
 A square grid with selected vertical edges subdivided has only maximum-norm planes as asymptotic cones. Its injective hull contains every finite metric space, and one cone of the hull contains every separable metric space. Taking a ball and taking the hull in opposite orders gives the largest possible normalized Gromov–Hausdorff distance in the limit.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/037-grid-hulls/paper.pdf) · [Lean](lean/AutonomousMath/PlanarHull/) · [Checks](computational/037-grid-hulls/) · [日本語](research_notes/037-grid-hulls/) · [Citation](preprints/037-grid-hulls/CITATION.cff)
+
+## 038 · Counting graphs from local observations
+
+[Counting Graphs with Prescribed Rooted Balls](preprints/038-rooted-ball-counts/)
+
+For each vertex, keep the isomorphism type of its rooted radius-$R$ ball and forget how the balls overlap. The number of compatible connected graphs up to isomorphism is polynomially bounded in the order $n$, uniformly over all observations, exactly when $R(n)=\Omega(n)$. The same threshold holds if all candidates must be trees of maximum degree three.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/038-rooted-ball-counts/paper.pdf) · [Lean](lean/AutonomousMath/RootedBallCounts/) · [Checks](computational/038-rooted-ball-counts/) · [日本語](research_notes/038-rooted-ball-counts/) · [Citation](preprints/038-rooted-ball-counts/CITATION.cff)

@@ -1,5 +1,9 @@
 # History
 
+## 2026-12-31
+
+Added [038](preprints/038-rooted-ball-counts/) on the number of connected graphs with prescribed rooted balls. A uniform polynomial bound holds exactly at radii at least linear in the number of vertices, even for trees of maximum degree three. This GitHub preprint has no DOI.
+
 ## 2026-12-30
 
 Added [037](preprints/037-grid-hulls/) on a subdivided grid with planar asymptotic cones. One cone of its injective hull contains all separable metric spaces. The normalized distance between the two orders of taking a ball and taking the hull tends to one. This GitHub preprint has no DOI.

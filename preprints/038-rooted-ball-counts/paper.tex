@@ -1,0 +1,1098 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Counting Graphs with Prescribed Rooted Balls}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\DeclareMathOperator{\diam}{diam}
+\numberwithin{equation}{section}
+\title{Counting Graphs with Prescribed Rooted Balls}
+\author{Ryo Fukano}
+\date{Research note 038 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many nonisomorphic connected graphs on $n$ vertices have the
+same multiset of rooted induced balls of radius $R$?
+Put $q=n/R$. For graphs of maximum degree at most a fixed
+$\Delta\ge3$, we prove
+that the logarithm of the largest number has order
+$\min\{n\log n,q(\log n+\log^2(2q))\}$ for $1\le R\le c_\Delta n$.
+The same estimate holds for connected $\Delta$-regular graphs
+when $n\Delta$ is even. For $R\ge\log(2q)$ the logarithm is
+$O(q(\log n+\log^2(2q)))$ without a degree bound.
+For all connected graphs, the maximum at
+radii $R(n)$ is polynomially bounded precisely when $R(n)=\Omega(n)$.
+For $K_h$-minor-free graphs with fixed $h\ge3$ the logarithm has
+order $\min\{n,q\log n\}$ for $1\le R\le c_h n$. Trees of maximum degree three
+already attain this bound.
+\end{abstract}
+
+\section{Introduction}
+
+In graph shotgun assembly one tries to reconstruct a graph from
+neighborhoods of its vertices. Mossel and Ross~\cite{MR} studied
+this problem in several random models. If all rooted balls of
+radius $R-1$ are distinct, we can identify each neighbor of a vertex
+from the ball of radius $R$ about that vertex. This determines the
+graph. See also Johnston, Kronenberg, Roberts and Scott~\cite[Lemma~8]{JKRS}
+for this criterion and examples of nonuniqueness.
+
+At the other extreme, in a regular graph of girth greater than $2R+1$
+all the observed balls are copies of one rooted tree. Benjamini
+and Ellis~\cite{BE} discuss the uniform model on unlabeled graphs
+with prescribed local structure. Bordenave and Caputo~\cite{BC}
+count labeled graphs with prescribed frequencies of rooted tree
+neighborhoods and study their entropy at fixed depth. Here we allow
+arbitrary neighborhoods, let the radius vary with the order, and
+ask for the largest number of graphs compatible with one observation.
+
+\begin{definition}\label{deck}
+For a finite simple graph $G$, the rooted ball of radius $R$ at $v$
+is the graph induced on $B_R(v)=\{x:d_G(v,x)\le R\}$ with root $v$.
+The $R$-deck is the multiset of rooted isomorphism types of these balls,
+one per vertex. For a class $\mathcal C$ let $F_{\mathcal C}(n,R)$
+be the maximum, over decks, of the number of isomorphism classes
+of graphs in $\mathcal C$ of order $n$ with that deck.
+\end{definition}
+
+Our first result gives the order of the logarithm of this maximum
+throughout the range from fixed radii to small constant fractions
+of the order.
+
+\begin{theorem}\label{main}
+Fix an integer $\Delta\ge3$. Let $\mathcal C$ be either the connected
+graphs of maximum degree at most $\Delta$ or the connected
+$\Delta$-regular graphs. In the latter case assume $n\Delta$ even.
+There is a constant $c_\Delta>0$ such that, for all sufficiently large
+$n$ and all integers $1\le R\le c_\Delta n$, writing $q=n/R$, we have
+\[
+ \log F_{\mathcal C}(n,R)=
+ \Theta_\Delta\big(\min\{n\log n,\ q(\log n+\log^2(2q))\}\big).
+\]
+For $1\le R\le n$ the upper bound holds whenever the class at order $n$ is nonempty.
+\end{theorem}
+
+In particular, a radius proportional to $n$ allows at most polynomially
+many graphs. For a sufficiently small constant times $\log n$, there
+can still be $\exp(\Omega_\Delta(n\log n))$ possibilities. The
+high girth graphs needed in this latter range are known from work
+of Linial and Simkin~\cite[Theorem~1.2]{LS}. We give a
+different construction using covers, subdividing the edges to
+accommodate larger radii. There is a further source of ambiguity even for
+trees, since one can vary the distances between recognizable
+subgraphs on a path.
+
+The following upper estimate uses only the set of allowed rooted
+types. The multiplicities may vary from graph to graph.
+\begin{theorem}\label{dict}
+Let $n\ge2$, $1\le R\le n$, and $q=n/R$. Fix a list of at most $n$
+rooted graphs. The number $N$ of unlabeled connected graphs of order
+$n$ and maximum degree at most $\Delta$ whose rooted radius-$R$ balls
+all belong to the list satisfies, for an absolute constant $C$,
+\[
+ \log\max\{1,N\}\le C\big(q\log n+
+ n\log(2q)\min\{\Delta,(2q)^{C/R}-1\}\big).
+\]
+\end{theorem}
+
+For $R\ge\log(2q)$ we use $e^x-1\le e^C x$ for
+$x=C\log(2q)/R$. Thus even without a degree bound we obtain
+$O(q(\log n+\log^2(2q)))$. For fixed $\Delta$, adjacency lists
+give $O_\Delta(n\log n)$, which suffices for $R<\log(2q)$ since
+then $\log n=O(\log(2q))$. This proves the upper estimate in
+Theorem~\ref{main} subject to Theorem~\ref{dict}.
+
+A description of a graph by pieces of small diameter must specify
+how to join the pieces. We can read all edges from a vertex into
+one adjacent piece if we can locate the vertex in a ball containing
+that piece and its neighbors. In general there are too many such
+incidences to spend $\log n$ bits on each. We choose some pieces
+using distances to sets of weighted medians of triples. A weighted
+median minimizes a weighted sum of distances to three given
+vertices. For these
+pieces we can describe a boundary vertex in two different balls
+at a cost of $O(\log(2q))$ bits. Away from these median sets
+we prove a packing bound and use ordinary vertex indices.
+
+To see why the saving matters, suppose instead we use an ordinary
+maximal $s$-separated set, with $s$ proportional to $R$, and
+consecutive radii from $s$ to $2s$. Assign each vertex to the first
+ball that contains it in a fixed order of the centers. Separation
+gives $O(q)$ centers. Using the geometric weights of
+Section~\ref{cuts} on these consecutive radii gives
+$O(q\log(2q))$ incidences for $R\ge\log(2q)$.
+With ordinary indices this gives
+$O(q\log(2q)\log n)$ bits. For example, when
+$\log q$ has order $\sqrt{\log n}$, the median construction
+removes a factor of order $\sqrt{\log n}$ from this estimate.
+
+Excluding a clique minor permits a different estimate because a
+partition of small diameter can then be obtained with few crossing edges.
+\begin{theorem}\label{minor}
+For fixed $h\ge3$, let $\mathcal C$ be the graphs excluding $K_h$
+as a minor. Write $q=n/R$. For some absolute $c>0$, all sufficiently large $n$
+and $1\le R\le cn$,
+\[
+ \log F_{\mathcal C}(n,R)=\Theta_h(\min\{n,q\log n\}).
+\]
+The upper bound holds through $R=n$. The lower bound holds even
+for caterpillars of maximum degree three.
+\end{theorem}
+
+We now return to arbitrary connected graphs, with neither a
+degree bound nor an excluded minor. For small radii the count
+can grow much faster. We obtain a second upper bound for the
+list in Theorem~\ref{dict} by recording induced subgraphs of
+the observed balls.
+
+\begin{theorem}\label{power}
+With $N$ as in Theorem~\ref{dict}, for all $1\le R\le n$ we have
+\[
+ \log\max\{1,N\}\le 10n^{1+1/R}\log n.
+\]
+If $\mathcal C$ is the class of all connected graphs, then for
+$R\in\{2,3,5\}$ and sufficiently large $n$ we have
+$\log F_{\mathcal C}(n,R)\ge c_R n^{1+1/R}$ for some $c_R>0$.
+\end{theorem}
+
+The lower bound uses two copies of each vertex of a graph of
+large girth. We may vary the matching over every edge independently
+without changing the observed balls. For $R=1$ a balanced bipartite
+graph with arbitrary edges already gives a logarithmic count of
+order $n^2$. Indeed we can fix a spanning tree and vary all remaining
+cross edges. There are at most $n^n$ possible degree sequences,
+each determining the deck of stars, and at most $n!$ labelings per
+isomorphism class.
+
+We also consider listing all solutions. For a fixed degree bound
+$\Delta\ge3$, polynomial total time for every deck is possible
+precisely when $R=\Omega(n)$. Without a degree bound and for
+$\epsilon n\le R\le n$ with fixed $0<\epsilon\le1$, deciding
+whether a given deck has any connected realization is
+polynomial-time Turing equivalent to graph isomorphism.
+
+\paragraph{Organization.}
+In Section~\ref{charts} we construct the local descriptions needed
+for Theorem~\ref{dict}. In Section~\ref{cuts} we choose the radii
+of the pieces and recover the graph. In Section~\ref{trees} we prove
+Theorem~\ref{minor}. In Section~\ref{lower} we combine the tree
+examples with graphs of large girth and pass to regular graphs.
+In Section~\ref{powerproof} we prove Theorem~\ref{power}.
+In Section~\ref{alg} we use the descriptions of Section~\ref{cuts}
+to list all the graphs.
+
+\paragraph{Conventions and notation.}
+Graphs are finite, simple and unweighted. Radii of observed balls
+are integers. Throughout, $q=n/R$. We count graphs up to isomorphism. Distances between
+vertices in different components are infinite. Logarithms are
+natural unless a base is indicated. We count binary digits up to
+constant factors.
+
+\section{Locating a vertex in an observed ball}\label{charts}
+We first explain how to use a list of rooted graphs to describe
+a vertex near the boundary of a piece. Fix a graph counted in
+Theorem~\ref{dict} and discard from the list all disconnected
+entries and all entries of order greater than $n$. For bounded $R$ the
+result follows by increasing $C$ until $(2q)^{C/R}-1\ge n$ and
+using adjacency lists. We may thus suppose
+\[
+ s=\lfloor R/10000\rfloor\ge10^7,\quad \delta=s/10^5,\quad
+ Q=2\big(\lfloor 2\cdot10^6 n/s\rfloor+1\big).
+\]
+Then $n\le Qs$ and $Q\le10^{11}q$.
+We choose centers for neighborhoods covering the graph.
+We use $d(x,A)=\min_{a\in A}d(x,a)$, taking $d(x,\varnothing)=\infty$.
+A set is $t$-separated if distinct points are at distance at least $t$.
+
+\begin{definition}\label{med}
+For three vertices of diameter at most $10s$, give them weights
+$(1,1,1)$ or a permutation of $(1,9/5,1)$. Let $M$ consist of all
+vertices minimizing the weighted sum of distances to the three
+vertices, called terminals. We use $M$ as a center only if every
+point of $M$ has distance at least $\delta$ from each terminal.
+Let $U$ be the union of all sets $M$ satisfying this condition.
+\end{definition}
+By comparison with a terminal the minimum is at most $38s$, so
+every point of $M$ is within $40s$ of every terminal and
+$\diam M\le80s$. We show that the graph has bounded packing at
+scale $s$ away from $U$.
+
+\begin{lemma}\label{pack}
+In any ball of radius $2s+1$, an $s$-separated set of vertices
+at distance greater than $100s$ from $U$ has bounded cardinality
+with an absolute bound.
+\end{lemma}
+\begin{proof}
+Color each pair at distance $d\in[s,6s]$ by
+$\lfloor10^5d/s\rfloor$. Within a color the ratio of the largest
+to the smallest distance is at most $1+10^{-5}$. If the cardinality is large enough,
+by the finite Ramsey theorem applied to this coloring
+there are four points $a,b,c,e$ with distances in
+$[L,(1+10^{-5})L]$. Put $t=\lfloor L/10\rfloor$. On shortest
+paths from $a$ to $b,c,e$ choose $u,v,w$, respectively, at distance
+$t$ from $a$.
+
+The triples we use are $a,b,c$, $a,b,v$, their analogues under
+permutations of the paths, and $u,v,w$. They all have diameter
+at most $10s$ and lie within $6s$ of $a$. For terminals $t_i$
+of weights $w_i$, write $f$ for their weighted
+distance sum. It suffices to find $x$ with
+\[
+ f(x)+\delta\sum_i w_i<\min_i f(t_i).
+\]
+Indeed $f$ is Lipschitz with constant $\sum_i w_i$. All minimizers then belong to $U$, within $100s$
+of $a$ since the terminals lie within $6s$ of $a$.
+
+If $d(v,b)<L-.001t$, the sum of distances to $a,b,c$ at $v$ is
+less than $(2+10^{-5})L-.001t$. At each terminal it is at least
+$2L$, a difference greater than $3\delta$. We may therefore assume
+$d(v,b)\ge L-.001t$ and the same inequalities after permuting the
+three paths.
+
+Suppose $d(u,v)\le1.7t$. For the terminals $a,b,v$ with weights
+$1,1.8,1$, put $B=d(a,b)$. The cost at $u$ is at most
+$t+1.8(B-t)+1.7t=1.8B+.9t$. The costs at the terminals are at least
+\[
+ 1.8B+t,\qquad B+L-.001t,\qquad t+1.8(L-.001t),
+\]
+respectively. Since $.099L\le t\le .1L$ and $B\le1.00001L$,
+each difference exceeds $4\delta$. By symmetry we are left with
+three pair distances among $u,v,w$ greater than $1.7t$.
+For these three terminals with equal weights the cost at $a$ is
+$3t$ and each terminal costs more than $3.4t$, again a contradiction.
+\end{proof}
+
+We next specify which observed balls will be used.
+
+\begin{construction}\label{centers}
+Choose a maximal $50s$-separated subset of $U$. For each chosen
+point select one set $M$ from Definition~\ref{med} containing it.
+These sets form a family $\mathcal A$ of centers indexed by the
+chosen points. In the region farther
+than $150s$ from their union take a maximal $s$-separated set.
+Its singletons form a family $\mathcal B$. For each center the observed
+ball about its chosen point will be called its chart.
+\end{construction}
+
+The two families together have at most $Q$ centers. Indeed the disjoint balls of radius
+$\lfloor s/3\rfloor$ about the chosen points within a family each
+have at least $\lfloor s/3\rfloor$ vertices by connectivity.
+Each point chosen for $\mathcal B$ is farther than $100s$ from $U$ by maximality
+of the separated subset of $U$. By Lemma~\ref{pack}, only a bounded
+number lie in any ball of radius $2s+1$.
+
+We will use radii in $[150s,300s]$ for $\mathcal A$ and
+$[s,2s]$ for $\mathcal B$. The resulting neighborhoods cover the
+graph. Each neighborhood and all its neighbors are within $381s$
+of the chart root. To identify a boundary vertex in another chart
+we need to describe its distance to a center in $\mathcal A$ using only
+information available in that chart.
+
+\begin{lemma}\label{spheres}
+Fix a numbering of each rooted graph on the given list.
+In each chosen chart one can form, from the numbered chart alone,
+a list of at most $2Q^4$ sets with the following property. If $z$ lies
+within $381s$ of the root and $d(z,M)\le300s+1$ for $M\in\mathcal A$,
+some listed set has distance exactly $d(z,M)$ from $z$ in the chart.
+\end{lemma}
+\begin{proof}
+Use intrinsic distances in the chart.
+Take a maximal $\delta/10$-separated set by scanning in order.
+There are at most $Q$ points in it. Indeed the balls of radius
+$\lceil\delta/20\rceil-1$ about these points are disjoint, and
+each has at least $\lceil\delta/20\rceil$ vertices unless it is the
+entire chart, by connectivity. At each selected point choose a
+smallest sphere among integer radii in $[\delta/4,\delta/2]$,
+breaking ties by taking the least radius.
+There are at least $\delta/5$ such radii, so each selected sphere
+has at most $5n/\delta\le Q$ vertices. For every ordered triple
+on the sphere, allowing repetitions, list the full set of minimizers
+in the chart for weights $(1,1,1)$ and $(1,9/5,1)$.
+By reordering the terminals we can always place the largest weight
+second.
+
+Choose $x\in M$ nearest to $z$. Then $x$ is within $683s$ of the
+root. Shortest paths from $z$ to $x$ and from $x$ to the three
+terminals defining $M$ lie in the chart, since their lengths are
+at most $300s+1$ and $40s$, respectively. Choose a net point
+within $\delta/10$ of $x$ in the chart. Each of the three paths
+from $x$ to the terminals crosses its selected sphere, since
+the other endpoint is at least $\delta$ from $x$.
+
+Replace each terminal by a crossing point on its path and keep
+the weights. If the weighted total length removed is $D$, the
+new cost at $x$ is the old minimum minus $D$. At any other chart
+vertex $y$ the new cost is at least the old global cost at $y$
+minus $D$, by the triangle inequality. Thus the new minimizers
+contain $x$ and are all in $M$. Since the chart contains a shortest
+path from $z$ to $x$, their intrinsic distance from $z$ is $d(z,M)$.
+\end{proof}
+
+For each integer $r\in[150s,300s]$ count all occurrences of
+vertices at intrinsic distance $r$ or $r+1$ from a listed set,
+summing over all chosen charts and all their listed sets. The sum
+of these counts over the radii is at most
+\[
+  Q\cdot 2Q^4\cdot 2n\le 4sQ^6,
+\]
+since each vertex contributes at most twice for each set in its chart.
+Discard the radii with count greater than $Q^6$. At least $146s$
+radii remain. Retain the first $s$ of them in increasing order.
+
+Suppose that we have assigned a retained radius $r_M$ to every
+$M\in\mathcal A$. In each chart, list in numerical order the
+vertices at distance $r_M$ or $r_M+1$ from some listed set for
+at least one of the assigned radii $r_M$. There are at most $Q$
+such radii, so the list has size at most $Q^7$.
+If $d(z,M)\in\{r_M,r_M+1\}$, Lemma~\ref{spheres} shows that $z$
+occurs in the list of every chosen chart whose root is within $381s$
+of $z$. Thus once the charts and radii are known we can specify
+the position of $z$ in any such chart using $O(\log(2q))$ bits.
+
+\section{Encoding the partition}\label{cuts}
+To use the short descriptions of Section~\ref{charts}, we need
+to control how many parts meet the neighbors of a vertex.
+We adapt the ordered ball carving of Yu and Zhu~\cite{YZ}.
+For geometric radii see Linial and Saks~\cite{LinSaks} and
+Bernshteyn and Yu~\cite{BY}.
+For a related estimate on the number of clusters meeting a ball
+under exponential start times see Miller, Peng, Vladu and Xu~\cite[Lemma~2.2]{MPVX}.
+Here there may be gaps between successive retained radii.
+We use geometric weights on their indices to choose radii
+deterministically.
+
+\begin{proof}[Proof of Theorem~\ref{dict}]
+Order the centers of Construction~\ref{centers}, with $\mathcal A$
+preceding $\mathcal B$. Each vertex belongs to the part of
+the first center whose closed neighborhood of the chosen radius
+contains it. We record an incidence $(z,P)$ for each part $P$
+such that $z\notin P$ and $z$ has a neighbor in $P$.
+
+\paragraph{Counting incidences.}
+Fix $z$. We examine the neighborhoods in order and stop at the first
+one containing $B_1(z)$, or at the end of the list. We count a partial
+intersection if a neighborhood meets this ball without containing it.
+The number of incidences at $z$ equals the number of parts
+meeting $B_1(z)$ minus one, so it is bounded by the number of
+partial intersections examined. Each partial intersection at
+center $M$ with radius $r$ satisfies $d(z,M)\in\{r,r+1\}$.
+
+Let $h=s$. Index the retained radii in increasing order from $0$ to $h-1$. Put
+\begin{equation}\label{eq:rho}
+ \rho=\exp(-3\log(2Q)/h),\qquad
+ \eta=\frac{\rho^h}{1-\rho^h}.
+\end{equation}
+We first choose radii for the centers of $\mathcal A$, in order. At each step let $S$ consist of the
+vertices $z$ for which no earlier neighborhood contains $B_1(z)$.
+For the current center and $z\in S$, let $k_z$ be the first index
+at which the neighborhood contains $B_1(z)$, or $h$ if none does.
+A partial intersection is possible only when
+$k_z-2\le j<k_z$. Indeed the distances to the center on $B_1(z)$
+differ by at most two, and two steps in the list increase the
+radius by at least two.
+
+For each $j$ let $C_j$ count vertices in $S$ with $k_z-2\le j<k_z$,
+and let $D_j$ count those with $k_z\le j$. We claim that some index
+satisfies
+\[
+ C_j\le(\rho^{-2}-1)(D_j+\eta |S|).
+\]
+To see this, assign weight $\rho^j-\rho^{j+1}$ to index $j$.
+For $k=k_z$, the contribution of $z$ to the weighted sum of the
+$C_j$ is
+\[
+ \rho^{\max(0,k-2)}-\rho^k
+ \le (\rho^{-2}-1)\rho^k.
+\]
+Its contribution to the weighted sum of $D_j+\eta |S|$ is
+$\rho^k-\rho^h+\eta(1-\rho^h)=\rho^k$.
+The claim follows by summing over $S$.
+
+Choose such an index and remove the $D_j$ vertices from $S$.
+Each vertex is removed at most once. The total number of examined
+partial intersections from $\mathcal A$ is therefore at most
+\begin{equation}\label{eq:budget}
+ (\rho^{-2}-1)n(1+|\mathcal A|\eta)
+ = O\big(n((2q)^{C/R}-1)\big),
+\end{equation}
+since $|\mathcal A|\le Q$, $\rho^h=(2Q)^{-3}$,
+$Q\le10^{11}q$ and $R\le20000s$.
+
+For each center in $\mathcal B$ choose a radius in $[s,2s]$
+minimizing the number of partial intersections over all vertices,
+even those already removed. Only vertices within $2s+1$ of the
+center can contribute, each for at most two integer radii. Averaging
+over the $s+1$ radii and summing over centers gives $O(n/s)=O(q)$
+partial intersections, by Lemma~\ref{pack}. This is absorbed in
+the preceding bound since $e^x-1\ge x$ for $x\ge0$.
+Each vertex has at most $\Delta$ incidences, so in total there are
+\[
+ O\big(n\min\{\Delta,(2q)^{C/R}-1\}\big)
+\]
+incidences. Only $O(q)$ occur at vertices for which no neighborhood
+from $\mathcal A$ partially intersects the unit ball.
+
+\paragraph{Describing the graph.}
+Fix a numbered representative of every type in the list and choose
+a rooted isomorphism to the representative for each chart.
+We begin with a bit specifying whether only one part is nonempty.
+If so we send the index of its chart, which contains the entire graph.
+Otherwise, for each center we give its chart index in the list and its
+radius, in center order, at a total cost $O(q\log n)$.
+The two disjoint ranges of radii identify the two families.
+For an incidence $(z,P)$ give the two part indices and the positions
+of $z$ in its own chart and in the chart for $P$. Both chart roots
+are within $381s$ of $z$. If the neighborhood of $M\in\mathcal A$
+partially intersects $B_1(z)$, then $d(z,M)\in\{r_M,r_M+1\}$ for its retained
+radius $r_M$. Hence we can specify both positions
+as in Section~\ref{charts}, at cost $O(\log(2q))$. For the other
+$O(q)$ incidences ordinary vertex indices suffice. A bit distinguishes
+the two alternatives. The list lengths take $O(q\log n)$ bits.
+
+\paragraph{Recovery.}
+In each chart delete the vertices listed as exterior neighbors of
+its part. Keep the components containing a vertex specified as
+belonging to that part in some incidence. For a proper part this
+recovers its induced graph. Indeed no path can leave it after
+the deletions, and every component of the part has an edge leaving
+the part by connectivity of the original graph. Its inside endpoint
+was therefore specified in its own chart. Empty parts contribute
+nothing.
+
+For each $(z,P)$ read all the neighbors of the exterior copy of
+$z$ inside the recovered $P$, using the original chart of $P$.
+Join those vertices to the specified copy of $z$ in its own part.
+These are exactly the required crossing edges. The total bit length
+therefore gives the claimed bound.
+\end{proof}
+
+\section{Graphs excluding a clique minor}\label{trees}
+For these graphs we can afford to specify every crossing edge by
+ordinary vertex indices. We give two descriptions, one using the
+deck and one independent of the radius.
+
+\begin{proof}[Proof of Theorem~\ref{minor}]
+The decomposition method goes back to Klein, Plotkin and
+Rao~\cite{KPR}. For the first description we need a padding
+estimate. Applying Filtser~\cite[Theorem~15]{F} to each component, we obtain
+for $R$ larger than a constant depending on $h$ a random partition
+into connected induced
+subgraphs of diameter at most $R$ in which each unit ball is contained
+in a part with probability at least $\exp(-O_h(1/R))$.
+This is the padding estimate at relative radius $1/R$.
+Each edge is cut with probability $O_h(1/R)$, by considering
+the unit ball at one endpoint. We show below that there are $O_h(n)$
+edges. Hence some partition cuts $O_h(q)$ edges. For smaller $R$ we
+may take singletons.
+
+Components of order at most $R$ can be read directly from the deck.
+Indeed each ball in a larger component has more than $R$ vertices.
+Among the smaller entries forget roots and divide each multiplicity by
+the component order. There are at most $q$ other components, so after
+cutting we have only $O_h(q)$ pieces left to describe.
+
+For each such piece we specify an observed ball rooted in it.
+The whole piece is inside that ball. In a numbered representative
+of the ball list all visible edges leaving this piece. Their deletion
+leaves the piece as the component of the root. Each crossing edge
+is listed at most twice. We also give the global crossing edges by
+indices of pieces and vertices of the decoded copies, using the same
+isomorphisms as for the local deletions. This description takes
+$O_h(q\log n)$ bits.
+
+\paragraph{A linear bound independent of the radius.}
+Blandford, Blelloch and Kash~\cite[Theorem~4.1]{BBK} give
+linear-bit representations for classes with sublinear power
+separators. We include a direct count.
+By Alon, Seymour and Thomas~\cite[(1.2)]{AST}, a graph of order
+$m$ in this class is the union of two induced subgraphs overlapping
+in $s\le h^{3/2}\sqrt m$ vertices, each exclusive side having at
+most $2m/3$ vertices. We encode both children recursively and record
+their sizes and the corresponding pairs of vertices in the overlap.
+This costs $O_h(\sqrt m\log(2m))$ additional bits, since we may
+use a fixed numbering of each decoded child known to both parties and
+fixed-length fields determined by $m$.
+
+If the children have sizes $u,v$, then $u+v=m+s$ and, for large
+enough $m$, both are in $[m/3,3m/4]$. For $f(m)=m-m^{3/4}$,
+\[
+ f(m)-f(u)-f(v)
+ \ge ((4/3)^{1/4}-1)m^{3/4}-h^{3/2}\sqrt m.
+\]
+Thus by induction the length is at most $C_h f(m)$ for $m\ge2$,
+encoding directly below a fixed sufficiently large cutoff.
+The same induction bounds the number of edges, since every edge
+occurs in at least one child.
+
+\paragraph{Caterpillars.}
+To give the lower bound we vary a binary word while keeping
+the counts of its short contiguous factors fixed. For the relation
+with exchanges of intervals see Karhum\"aki, Puzynina, Rao and
+Whiteland~\cite{KPRW}. Put
+\[
+ p=\lfloor\log_2 n\rfloor+1,\qquad B=9R+p+2,\qquad
+ m=\lfloor n/(2B)\rfloor .
+\]
+For $n\ge2^{20}$ and $1\le R\le n/32$ we have $2B\le n$,
+as verified below, and $m=\Theta(n/(R+\log n))$.
+Choose $m$ distinct binary words $z$ of length $p$. In arbitrary
+order concatenate one block per word of the form
+\[
+ 0^{4R+j}\,1z1\,0^{5R-j},\qquad 0\le j\le R,
+\]
+choosing $j$ independently. The number $t$ of ones is fixed.
+Append $n-mB-t\ge0$ zeros. Take a path with one vertex per letter
+and attach a leaf at every one. Its order is $n$ and the original
+path is its unique diameter path, since each attachment is at least
+$4R$ positions from either end.
+
+Group each path vertex with its possible leaf. The groups within
+$R$ positions determine all rooted balls at a group. Whenever this
+interval meets a marked subword $1z1$, it stays within that block
+and meets no other marked subword. Thus we may match the groups
+by $z$ and offset from the beginning of $1z1$. The intervals near
+the two ends agree by the zero margins. All remaining intervals
+consist of zeros and their number is fixed. Hence the decks agree.
+
+The orientation is determined as well. At least the first $4R$ letters in the concatenation are zero,
+so $t\le mB-4R$. Since $n\ge2mB$, at least $4R$ zeros are appended.
+The first leaf attachment lies within $5R$ edges of the left endpoint,
+whereas every attachment is at least $8R$ edges from the right endpoint.
+Thus an isomorphism preserves the order of the spine. Block boundaries
+are fixed and the first one in each block determines $j$. We obtain
+$K=m!(R+1)^m$ different trees.
+
+To compare $K$ with $n$ we will show $n^m\le K^4$.
+First $[8(p+11)]^2\le n$ by induction on $p\ge21$ using
+$(u+8)^2\le2u^2$ for $u\ge24$. Consequently $2B\le n$, $m\ge1$
+and $n\le4mB$. Put $a=\lfloor m/2\rfloor+1$. From
+$B\le (p+11)(R+1)$ we get
+\[
+ n\le8(p+11)a(R+1),\qquad n\le [a(R+1)]^2.
+\]
+At least half the factors of $m!$ are at least $a$, so $a^m\le(m!)^2$.
+Hence $n^m\le K^4$, giving
+\begin{equation}\label{eq:tree}
+ 16(9R+\lfloor\log_2 n\rfloor+3)\log K\ge n\log n.
+\end{equation}
+
+Since $m=\Theta(n/(R+\log n))$, this yields
+$\log K=\Omega(\min\{n,q\log n\})$.
+\end{proof}
+
+\section{Graphs of maximum degree three and regular graphs}\label{lower}
+
+The caterpillars supply the $\log n$ term in the numerator of
+the next estimate. To obtain the squared logarithm we construct
+a small cubic graph with no short relations, count its connected
+covers and subdivide their edges. We then convert either family
+into regular graphs while preserving the number of isomorphism types.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{main}]
+For this proof put $\ell=\lfloor\log_2 n\rfloor$ and
+$k=\lfloor\log_2(n/R)\rfloor$. For $n\ge2^{20}$ and
+$1\le R\le n/32$ we construct $K$ pairwise nonisomorphic connected
+graphs of maximum degree three, all of order $n$ and with the same
+rooted radius-$R$ deck, such that
+\begin{equation}\label{eq:finite-lower}
+ n(\ell+k^2)\le 2^{20}(R+k)\lfloor\log_2 K\rfloor.
+\end{equation}
+For $R\ge k$ this gives a lower bound of order
+$(n/R)(\log n+\log^2(2n/R))$ on $\log K$.
+For $R<k$ we have $\ell\le R+k\le 2k$, giving order $n\log n$.
+
+\paragraph{A base graph with three edge colors.}
+Fix an integer $u\ge2$ and put $N=4^{u+1}+1$. Use the three
+involutions of $(\mathbb Z/N\mathbb Z)^3$ that change just one
+coordinate by
+\[
+ x_i\longmapsto 2(x_j+x_l)-x_i,\qquad \{i,j,l\}=\{1,2,3\}.
+\]
+These transformations come from the standard geometric representation
+of the universal Coxeter group on three generators. They are the
+reflection matrices of Tits reduced modulo $N$
+(see~\cite[p.~7]{Felikson} for the formula). We need only
+the following elementary calculation. A word is reduced if consecutive
+letters differ. Apply a reduced word of length at most $u+1$ to
+$(1,1,1)$ over the integers. All coordinates stay positive.
+At the first step the changed coordinate becomes $3$. At every
+subsequent step one of the two unchanged coordinates was the previous
+maximum, so the new coordinate strictly exceeds that maximum.
+The largest coordinate grows by a factor of at most four at each
+step. Hence no coordinate reaches $N$. From the final vector we
+can recover a nonempty word's last letter as the index of the
+unique maximum and undo the step. Thus the transformations defined
+by the reduced words of length at most $u+1$ are pairwise distinct.
+
+Take the graph on the generated group with one edge color per
+involution acting by left multiplication. Its order $B$ is at most
+$N^9$ since each transformation is determined by the images of the
+three coordinate vectors. It is connected, cubic and simple. From
+any start, two distinct reduced words of length at most $u+1$ have
+different endpoints, by cancellation.
+
+\paragraph{Counting connected covers.}
+Fix an integer $m\ge1$. Use permutation lifts as in~\cite[Section~2]{DFPS}. Replace each
+base vertex by $m$ copies. For each base edge orient it once and
+choose a permutation of the $m$ sheets. Join copy $j$ at the tail
+to the indicated copy at the head. Use the identity on a spanning
+tree and a fixed $m$-cycle on one further edge. These fixed edges
+already connect the whole lift. There remain $d=B/2$ free edges.
+Every lift inherits the three colors, and projecting paths to the
+base preserves the reduced-word property just proved.
+
+Put $M=Bm$. For a fixed uncolored target graph among the lifts, fix
+its colors from one realization. Given an isomorphism from another
+lift to that target, record the image of one vertex and, for each of
+the $3M$ directed incidences of the source indexed by vertex and color,
+the color of its image. This determines the isomorphism by propagation
+along the fixed connected spanning subgraph. It now determines the
+endpoint of every remaining incidence, hence every permutation.
+Consequently the number $K$ of uncolored isomorphism types satisfies
+\[
+ (m!)^d\le K M 27^M.
+\]
+
+\paragraph{Subdivision and padding.}
+For an integer $h\ge0$ replace every edge by a path of length $L=2h+3$. The resulting
+graph has $M W$ vertices, where $W=3(h+1)+1$. Each old vertex and
+its three incident arms of length $h+1$ form one cell. Adjacent
+cells are linked by a single edge between tips of the same color.
+For each $r\le Lu$, rooted radius-$r$ balls at the same position
+in corresponding cells are isomorphic, with the same arm colors.
+
+To see this, start at any vertex in a cell. Record the colors of
+the links crossed, canceling consecutive repetitions as they occur.
+If the final reduced word has length $s>0$, at least $s$ link
+crossings occurred. Between successive surviving crossings, the
+intervening walk returns to the cell of arrival before it exits by
+a different color. Excursions whose link words cancel can be erased,
+since an immediate reversal after earlier cancellations returns
+to the very same arm tip. Thus at least $2(h+1)$ internal steps
+are needed between successive surviving crossings, giving at least
+$(s-1)L+1$ steps in all. So $s\le u$ for a walk of length at most
+$Lu$. Match cells by reduced words from the initial cell.
+Words through length $u+1$ distinguish cells, which also identifies
+all links incident with these reached cells. This gives the required
+rooted isomorphism, including edges at the boundary.
+
+If $MW\le n$, attach a path of $n-MW$ new vertices at the first
+vertex of a fixed arm next to a branch vertex. Its degree was two.
+Suppose $2R+1\le Lu$. Before attachment the rooted ball of
+radius $2R+1$ at this position is common to all examples.
+It identifies the old radius-$R$ balls of the roots within distance
+$R$ of the attachment and also determines their new balls and
+those of the added vertices. All other old balls are unchanged.
+Removing these old contributions and adding the new ones therefore
+preserves equality of decks. Repeated deletion of leaves removes
+precisely the added path. The remaining degree-three vertices and
+the paths between them recover the uncolored core. Thus all $K$
+examples remain distinct.
+
+\paragraph{Choice of parameters.}
+For $k\ge256$ take
+\[
+ u=\lfloor k/128\rfloor,\qquad
+ h=\lfloor R/u\rfloor,\qquad m=\lfloor n/(BW)\rfloor .
+\]
+Then $2R+1\le Lu$, $W\le7R$ and $Wu\le4(R+k)$.
+The bound $B\le(4^{u+1}+1)^9\le2^{32u}$ gives
+$2^{64u}BW\le 2^{128u}R\le n$. In particular $m\ge2^{64u}$
+and $n\le2MW$. At least half the factors in $m!$ are at least
+$2^{56u}$. Even the weaker bound $4d\ge B$ gives
+$(m!)^d\ge2^{7uM}$. As $M27^M\le2^{6M}$, we have
+$\lfloor\log_2 K\rfloor\ge uM$. Using $k\le256u$ yields
+\[
+ nk^2\le 2\cdot256^2 (Wu)(Mu)
+ \le 2^{19}(R+k)\lfloor\log_2 K\rfloor.
+\]
+For the tree family of size $K_0$, inequality~\eqref{eq:tree}
+with $K=K_0$ implies
+$n\ell\le416(R+k)\lfloor\log_2 K_0\rfloor$, since $\ell\le R+k$
+and $K_0\ge2$. Indeed $\lfloor\log_2 R\rfloor\le R-1$ gives
+$\ell\le R+k$, so $9R+\ell+3\le13(R+k)$, and
+$\log_2 K_0\le2\lfloor\log_2 K_0\rfloor$.
+Choose the larger family. For $k<256$ the trees
+alone suffice, since $k^2\le255\ell$. This proves~\eqref{eq:finite-lower}.
+
+\paragraph{Regular graphs of prescribed order.}
+Put $d=\Delta$. For any family of $K>0$ pairwise nonisomorphic
+connected subcubic graphs on $m$ vertices with the same rooted
+radius-$(2R+4)$ deck and any positive integer $x$, we construct
+$K$ pairwise nonisomorphic connected $d$-regular graphs on
+\[
+ 2dm+(d+1)x
+\]
+vertices with the same rooted radius-$R$ deck.
+
+Replace each vertex by a block $K_{d,d}$ with indices $1,\ldots,d$
+on each side. Assign distinct indices to the edges incident to
+the vertex, and delete the diagonal edge at each assigned index.
+For each input edge join its two blocks by a link on each side
+between the vertices at its assigned indices. The resulting graph is
+$d$-regular. Each block is connected, since the off-diagonal edges
+connect any two vertices on the same side through a third index.
+The graph is therefore connected. It is triangle-free, since each
+vertex belongs to at most one link and the blocks are bipartite.
+
+To recognize the blocks without labels, mark an edge $ab$ if there
+is a walk $a,u,v,w,z,b$ with $u\ne b$, $v\ne a$ and $z\ne a$.
+Every internal edge is marked. For distinct endpoint indices $i,j$,
+alternate sides using the indices $i,k,j,i,k,j$ for a third index
+$k$. For equal indices use $i,k,l,k,l,i$ with $i,k,l$ distinct.
+For a link $ab$, the first and last steps of the walk must be
+internal by uniqueness of the link at a vertex. Since $a,b$ are
+on the same side, the middle three steps use either one or three
+links. With three consecutive links we would traverse the same
+edge repeatedly, giving $u=w$ and $v=z$.
+If the only link is the middle step, its departure vertex $v$ must
+be $a$, since it has the same side as $a$ and joins the same two
+blocks. In all other cases $u$ or $z$ is the opposite-side copy of
+$a$ or $b$ at its assigned index. This would require a deleted
+diagonal edge. Thus exactly the internal edges are marked.
+Contracting the marked components and suppressing parallel edges
+recovers the input graph.
+
+The new graphs have the same rooted radius-$(2R+2)$ deck.
+Indeed, match input roots by their radius-$(2R+4)$ neighborhoods.
+For each matched pair fix one rooted isomorphism. At each vertex
+within distance $2R+2$ this determines a bijection on incident
+edges, hence a permutation between index sets after the unused
+indices are arbitrarily matched. Use the same permutation on
+both sides. This matches all $2d$ roots above the chosen root and
+preserves their induced radius-$(2R+2)$ balls, since projection of
+any walk to the input graph cannot increase distance.
+
+To adjust the order, choose an oriented edge $ab$ of one output
+graph and its images in the other graphs under rooted isomorphisms
+at $a$ of radius $2R+2$. Replace that edge in each graph by a chain
+of $x$ copies of $K_{d+1}$ with an edge removed. Use the two
+endpoints of each missing edge as terminals, joining consecutive
+copies by one edge and the two free terminals to $a,b$, respectively.
+For $d=3$ this is replacement by a string of diamonds, as
+in Oum~\cite[p.~3]{Oum}. The operation preserves connectedness
+and regularity. The vertices on
+triangles are precisely the inserted vertices. Deleting them and
+joining the two old vertices that had neighbors among them
+recovers the graph before this operation.
+
+For the deck comparison, collapse the entire chain to $a$. This
+map does not increase distances. For every old vertex within
+distance $R+1$ of $a$ in the old graph, its old radius-$R$ ball
+and its new radius-$R$ ball are therefore determined by the
+marked neighborhood of radius $2R+2$ and the common chain.
+The same neighborhood determines all balls centered on the chain.
+The old and new contributions of these roots thus agree across
+the family. Farther old roots have unchanged balls. Subtracting
+the old contributions from the common deck and adding the new
+ones proves the claim.
+
+Now assume $nd$ is even,
+$n\ge\max\{8d(d+1),4d\,2^{20}\}$ and $1\le R\le n/(768d)$.
+Set
+\[
+ x=2d+\bigl(n(d+1)\bmod 2d\bigr),\qquad
+ m=\frac{n-(d+1)x}{2d}.
+\]
+Since $n(d+1)^2-n=2d(nd/2+n)$, $m$ is integral.
+As $x<4d$, we have $n/(4d)\le m\le n$. In particular
+$m\ge2^{20}$ and $m\ge192R\ge32(2R+4)$. Apply \eqref{eq:finite-lower} at order $m$
+and radius $2R+4$. Write $\ell',k'$ for its logarithms and
+$\ell,k$ for those at $n,R$. Then
+\[
+ \ell\le4d+\ell',\qquad k'\le k\le24d+k',
+\]
+by $n\le4dm$ and $2R+4\le6R$. Both primed logarithms are
+positive. The construction thus gives
+\[
+ n(\ell+k^2)
+ \le 24d(24d+1)^2\,2^{20}(R+k)\lfloor\log_2 K\rfloor.
+\]
+For fixed $d$ this has the same dependence on $n$ and $R$ as
+\eqref{eq:finite-lower}. This proves the lower bound in both classes.
+\end{proof}
+
+\section{Small radii without a degree bound}\label{powerproof}
+
+The upper bound of Theorem~\ref{dict} is useful for large radii
+because we pay for the boundary of a piece and can recover its
+interior from the chart. For small radii we can instead afford
+to name every vertex of a piece. This gives exponent $1+1/R$
+in Theorem~\ref{power}, with no unspecified constant in the exponent.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{power}]
+We use the ball growth argument of Halperin and Zwick for
+unweighted spanners, described in~\cite{Le} and discussed
+in~\cite{BKMP}. Here we record induced subgraphs of the
+given charts. Discard all entries larger than $n$ and number
+the vertices of each remaining entry. We also give the
+vertices of the graph $G$ to be described distinct labels in
+$\{1,\ldots,n\}$.
+
+Put $a=\lceil n^{1/R}\rceil$. Starting with $S=V(G)$, choose
+$x\in S$ while $S$ is nonempty. Let $T_j$ be its closed ball of
+radius $j$ \emph{in $G[S]$}. Since
+$|T_R|\le n\le a^R|T_0|$, some $0\le t<R$ satisfies
+\[
+ |T_{t+1}|\le a|T_t|.
+\]
+Every vertex of $T_{t+1}$ lies in the original radius-$R$ ball
+of $x$. Choose a rooted isomorphism of that ball to a listed
+chart. For each $y\in T_{t+1}$ record the labels of $x$ and $y$,
+the chart index, and the position of $y$ under this isomorphism.
+Then replace $S$ by $S\setminus T_t$.
+
+The records with first label $x$ specify the induced graph
+$G[T_{t+1}]$. Indeed, adjacency of two recorded positions can
+be read in the chart even when the paths to other vertices of the
+chart pass through vertices removed earlier. Taking the union of
+the decoded edge sets gives exactly $G$. Each edge is present at
+the first step that removes either of its endpoints.
+
+The sets $T_t$ removed at the successive steps partition $V(G)$.
+There are at most $an$ records, each with at most $n^4$ possible
+values. Padding with a blank symbol gives
+\[
+ \log\max\{1,N\}\le an\log(n^4+1)\le10n^{1+1/R}\log n .
+\]
+\end{proof}
+
+For the deck lower bound at radii two, three and five in
+Theorem~\ref{power} we use signed two-sheeted lifts, as in
+Bilu and Linial~\cite{BL}. We add vertices adjacent to both
+copies of a fixed base vertex. This ensures connectivity for
+every signing and allows arbitrary larger orders.
+
+\begin{lemma}\label{sign}
+Let $B$ be a connected graph on $v$ vertices with $m$ edges and
+girth greater than $2R+1$. If $n>2v$, there are at least $2^m/n!$
+nonisomorphic connected graphs of order $n$ with one $R$-deck.
+\end{lemma}
+
+\begin{proof}
+For every edge $xy$ choose $\sigma(xy)\in\mathbb Z/2\mathbb Z$
+independently. In the new graph join $(x,i)$ to
+$(y,i+\sigma(xy))$ for both values of $i$. Fix $p\in V(B)$.
+Add $n-2v$ vertices, each adjacent exactly to $(p,0)$ and $(p,1)$.
+Every vertex over $B$ can reach a copy of $p$ by lifting a path,
+so the resulting graph is connected.
+
+Map both copies of each vertex to that vertex and the new vertices
+to $p$. A walk of length at most $R$ from a vertex over $b$ projects
+into $B_R(b)$, since one step projects to an edge or a single vertex.
+The induced graph on $B_R(b)$ is a tree. Indeed a nontree edge of a
+breadth-first tree would give a cycle of length at most $2R+1$.
+
+On this tree write $f(x)$ for the sum of signs on the path from
+$b$ to $x$. Changing $(x,i)$ to $(x,i+f(x))$ and fixing the added
+vertices gives an isomorphism on the full inverse image of $B_R(b)$
+to the corresponding graph with all signs zero. It fixes every
+vertex over $b$, including any added vertices there. All walks
+of length at most $R$ from those roots stay in this inverse image
+in both graphs. Their rooted balls therefore agree. Different
+signings give different labeled graphs, and each isomorphism class
+accounts for at most $n!$ of them.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{power}]
+For $R=2$ we use the incidence graph of the projective plane over
+the field of order $u$, where $u$ is a power of two. It is
+$(u+1)$-regular of girth six, since two points determine a unique
+line and three noncollinear points give a cycle of length six.
+For $R=3,5$ we use Benson's graphs~\cite[Theorems~1 and~2]{Benson}
+of degree $u+1$ and girth $2R+2$. In each case the order is
+\[
+ v=2(1+u+\cdots+u^R).
+\]
+These graphs are connected. Indeed, counting vertices at distances
+up to $R$ from the two ends of an edge, without crossing that
+edge, gives at least $v$ vertices in its component by the girth bound.
+Choose the largest power of two with $2v<n$. Then $u=\Theta_R(n^{1/R})$
+and $m=v(u+1)/2=\Theta_R(n^{1+1/R})$. Lemma~\ref{sign} applies,
+and $\log(n!)=o(m)$.
+\end{proof}
+
+\section{Listing the graphs and deciding existence}\label{alg}
+
+The short descriptions used for Theorem~\ref{dict} can be
+enumerated even when the input has no realization. To verify a
+description we compare rooted graphs by isomorphism tests.
+
+\begin{theorem}\label{list}
+Let $1\le R\le n$ and fix $\Delta\ge3$. The input consists of
+$n,R$ and either an explicit $R$-deck or a list of at most $n$
+allowable rooted graphs. In either case every entry has at most
+$n$ vertices. We can list one
+representative of each compatible connected graph of order $n$ and
+maximum degree at most $\Delta$ in deterministic total time
+\[
+ \exp\!\left(O_\Delta\!\left(
+ \min\{n\log n,q(\log n+\log^2(2q))\}\right)\right).
+\]
+One may restrict the outputs to trees or to $\Delta$-regular graphs.
+Without a degree bound, for each fixed $0<\epsilon\le1$ and $R\ge\epsilon n$
+there is a polynomial-time listing algorithm with a graph isomorphism
+oracle. In this range existence is polynomial-time Turing equivalent
+to graph isomorphism, for either input convention.
+\end{theorem}
+
+\begin{proof}
+Use adjacency lists. If larger entries are allowed, add the
+time to scan the input to the bound. Larger entries can be discarded in the list
+case and preclude existence in the deck case. Disconnected entries
+and violations of the degree bound can be treated in the same way.
+Before doing any work polynomial in $n$, reject an input with
+no entry of order at least $\min\{R+1,n\}$. This is necessary
+by connectivity and can be done in time polynomial in the input
+length.
+Let $D$ be the imposed degree bound capped at $n-1$, or $n-1$
+when there is no degree restriction.
+
+\paragraph{Isomorphism tests.}
+Handle $n=1$ directly. For $n\ge2$ and fixed $D$ use the
+polynomial-time algorithm of
+Luks~\cite[Sections~2 and~3]{Luks}. In a rooted comparison we
+attach $D+1$ new leaves to the root in each graph. The root is
+then the unique vertex of degree greater than $D$. Removing any
+$D+1$ of its leaf neighbors recovers the original rooted graph up
+to isomorphism. The new maximum degree is at most $2D+1$.
+The same reduction works with the oracle when $D$ varies.
+
+\paragraph{Search.}
+For fixed $\Delta$ we may enumerate all adjacency lists in
+$\exp(O_\Delta(n\log n))$ time. This suffices if $R 2^R<2n$, since then
+$R=O(\log(2q))$.
+For $R<10^{11}$ the order is bounded when $R 2^R\ge2n$
+or $R\ge\epsilon n$, so direct enumeration also suffices there.
+
+Suppose now $R\ge10^{11}$ and $R 2^R\ge2n$, so $R\ge\log(2q)$.
+For fixed $\epsilon$ the case $R\ge\epsilon n$ and $R2^R<2n$
+also has bounded order.
+Using $Q$ and $s$ from Section~\ref{charts}, try each single
+chart as a full graph. Also try all ordered sequences of up to
+$Q$ charts with a division into the two families. Inside each
+chart the order on its vertices fixes the choices in
+Lemma~\ref{spheres}, breaking ties between radii by the least
+radius. Compute the retained radii and try all assignments to
+the centers, including the integer radii in $[s,2s]$ for the
+second family. These operations require polynomial time per
+sequence and assignment. They involve only distances, weighted
+sums with denominator five, and counts over polynomially many
+sets.
+
+For completeness we give computable bounds on the numbers of
+incidences to try. Let $P$ be a bound in Lemma~\ref{pack}.
+One can use $P=b_{3l+1}$ with $l=600001$, $b_0=0$ and
+$b_{j+1}=1+lb_j$. From more than $b_{j+1}$ points choose one
+and retain the largest class of the remaining points by color
+from the chosen point. More than $b_j$ points remain. Among
+$3l+1$ choices four have the same retained color.
+
+With $\rho$ and $\eta$ from~\eqref{eq:rho}, put
+\[
+ M=\frac{2Pn}{s+1},\qquad
+ J=(\rho^{-2}-1)n(1+Q\eta)+M.
+\]
+Try up to $\min\{nD,\lceil J\rceil\}$ incidences with both
+positions given by the short lists in Section~\ref{charts} and
+up to $\min\{nD,\lceil M\rceil\}$ with ordinary vertex indices.
+Indeed the $s+1$ choices for a center in $\mathcal B$ give
+at most two partial intersections per vertex within $2s+1$,
+and at most $P$ such centers occur per vertex. For $\mathcal A$ use
+\eqref{eq:budget} and $|\mathcal A|\le Q$.
+The cutoffs are computable by integer comparisons, since
+$\eta=1/((2Q)^3-1)$ and $\rho^{-2}=(2Q)^{6/s}$.
+To compare the latter number with a positive rational we raise
+both sides to the $s$th power.
+
+For each description apply the recovery procedure of
+Section~\ref{cuts}. Reject undefined positions and violations
+of order, simplicity, connectivity or degree. Compute all the
+rooted balls of the result and test the list condition or exact
+multiplicities. We output a passing graph only if it is
+nonisomorphic to every earlier passing graph. The proof of
+Theorem~\ref{dict} gives a description for every solution.
+Replaying earlier descriptions to remove repetitions at most
+squares the number of trials.
+
+Since $R\ge\log(2q)$, we have $J=O(q\log(2q))$ and $M=O(q)$.
+The descriptions thus have length $O(q(\log n+\log^2(2q)))$.
+In this range $q\log^2(2q)=O(n\log n)$, giving the claimed total
+time for fixed $\Delta$. If $R\ge\epsilon n$, the inequality
+$R\ge\log(2q)$ holds for all sufficiently large $n$, and the
+descriptions have length $O_\epsilon(\log n)$ even without a
+degree bound. For existence this gives a polynomial bound with
+the oracle also when $n$ is supplied in binary. After the initial test the
+input length is $\Omega_\epsilon(n)$.
+
+\paragraph{Reduction from graph isomorphism.}
+For graphs $G,H$ of the same positive order, add to each an
+isolated vertex and then a universal vertex. The resulting
+graphs $G',H'$ have a unique universal vertex, called the apex,
+and diameter at most two. They are isomorphic exactly when $G,H$
+are isomorphic, by deleting the apex and canceling one isolate.
+Let $n$ be their common order and take $R=n$.
+Use all nonapex rootings of $G'$ together with the apex rooting
+of $H'$. If $G\cong H$ this is a deck of $G'$.
+Conversely even under the list condition every solution must be
+isomorphic to one of the two underlying graphs, since each entry
+has order $n$. The apex of a solution must use the entry from
+$H'$ and any nonapex vertex must use one from $G'$. Thus
+$G'\cong H'$. The same construction works for any $2\le R\le n$.
+\end{proof}
+
+The tree examples determine the threshold for polynomial output
+size even when arbitrary connected graphs are allowed.
+
+\begin{corollary}\label{threshold}
+Let $1\le R(n)\le n$. The largest number of nonisomorphic
+connected graphs with one $R(n)$-deck is bounded by a polynomial
+in $n$ if and only if $R(n)=\Omega(n)$. The same criterion holds
+for trees of maximum degree three, and for polynomial total time
+to list all solutions with a fixed maximum degree bound
+$\Delta\ge3$.
+\end{corollary}
+\begin{proof}
+For $R(n)=\Omega(n)$ use Theorems~\ref{dict} and~\ref{list}.
+Otherwise some subsequence has $q\to\infty$. Along it the tree
+examples in Theorem~\ref{minor} give a logarithmic count divided
+by $\log n$ of order at least $\min\{n/\log n,q\}$, which tends to
+infinity. The input decks have polynomial size in $n$ and writing
+the outputs requires at least one operation per graph.
+\end{proof}
+
+\section*{Formal verification and disclosure}
+Lean verifies the full numerical bound of Theorem~\ref{dict}
+for families of pairwise nonisomorphic connected simple graphs
+whose induced rooted balls belong to the list. It also verifies the
+two bounds in Theorem~\ref{main} for both classes, the uniform
+lower bound for trees in Theorem~\ref{minor}, the upper estimate in
+Theorem~\ref{power}, Lemma~\ref{sign}, the graph isomorphism
+reduction in Theorem~\ref{list} and the polynomial count criterion
+in Corollary~\ref{threshold}.
+
+For the upper estimate in Theorem~\ref{minor}, the formal proof
+assumes the separator and padded partition properties stated in
+Section~\ref{trees}. The use of finite geometries in Theorem~\ref{power} and the
+running time analysis are given in the text.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\raggedright
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

@@ -47,6 +47,7 @@ jobs:
           - {result: "035", version: "4.36.0", flag: "--lean", mathlib: RobustWeights}
           - {result: "036", version: "4.36.0", flag: "--lean", mathlib: FourBalls}
           - {result: "037", version: "4.36.0", flag: "--lean", mathlib: PlanarHull}
+          - {result: "038", version: "4.36.0", flag: "--lean", mathlib: RootedBallCounts}
     steps:
       - uses: actions/checkout@v4
         with:

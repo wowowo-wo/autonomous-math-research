@@ -1,0 +1,595 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'RootedBallCounts.Assembly.extra_iso' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Assembly.delete_extra' depends on axioms: [Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.swap_isolates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.universal_iff' depends on axioms: [Quot.sound]
+'RootedBallCounts.Assembly.apex' does not depend on any axioms
+'RootedBallCounts.Assembly.only_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.aug_connected' does not depend on any axioms
+'RootedBallCounts.Assembly.aug_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.center_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.nonexpanding' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.BallCopy.inside' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.Listed.observed' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Eligible.hub' does not depend on any axioms
+'RootedBallCounts.Distances.Hub.close' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.Hub.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Hub.le_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Hub.root_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Hub.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.cross' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.Chart.crossing' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.Chart.dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.connected' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.exact_allows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.full_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.exact_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.reflect_cards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Assembly.isomorphism_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.ball_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.allowed_of_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.has_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.atBest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.short_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.dictionary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.deck_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.to_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.invol' depends on axioms: [propext]
+'RootedBallCounts.Lifts.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.local_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.power_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.power_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.fragment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.geodesic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.degree_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.finite_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.patch_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.patch_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.patch_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.slow_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Inside.flip' does not depend on any axioms
+'RootedBallCounts.Core.Inside.irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.charge_bound' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.charge_inside' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.charge_cross' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.initial' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reached.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Reached.commute' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Block.ports_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.Exit.unique' does not depend on any axioms
+'RootedBallCounts.Block.Exit.index' does not depend on any axioms
+'RootedBallCounts.Block.used_eq' does not depend on any axioms
+'RootedBallCounts.Block.Inside.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.Link.flip' does not depend on any axioms
+'RootedBallCounts.Block.Link.adj' depends on axioms: [Classical.choice]
+'RootedBallCounts.Block.Link.unique' does not depend on any axioms
+'RootedBallCounts.Block.Inside.cannot' does not depend on any axioms
+'RootedBallCounts.Block.through' does not depend on any axioms
+'RootedBallCounts.Block.find_link' does not depend on any axioms
+'RootedBallCounts.Block.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.align_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.exit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.used_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.adj_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.match_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.regular_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.Short.map' depends on axioms: [Quot.sound]
+'RootedBallCounts.Block.same_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.Link.not_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.Inside.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Block.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.at_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.at_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.restrict_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.edited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.regular_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.new_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.hit_unique' does not depend on any axioms
+'RootedBallCounts.Chain.hit_unique_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.key_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.old_key_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.old_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.new_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.old_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.Touch.map' depends on axioms: [Quot.sound]
+'RootedBallCounts.Chain.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Chain.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.read_popPush' does not depend on any axioms
+'RootedBallCounts.Core.reduced_popPush' does not depend on any axioms
+'RootedBallCounts.Core.popPush_length' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.chart_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Chart.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Chart.center' depends on axioms: [Quot.sound]
+'RootedBallCounts.Core.Chart.color' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.lifted_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.order_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.ones_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.order_padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.caterpillar_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.shift_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.shift_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.shift_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.shift_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.shift_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.cover_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.cover_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.tree_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.cycle_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.cover_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.edited_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.count_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.base_cost' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Frame.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.twice' does not depend on any axioms
+'RootedBallCounts.Core.Frame.moves' does not depend on any axioms
+'RootedBallCounts.Core.Frame.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.exists_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.index_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.other_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.trace_length' does not depend on any axioms
+'RootedBallCounts.Core.trace_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.trace_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.free_of_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.graph_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.walk_bound' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.graph_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.subcubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.graph_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.iso_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.subcubic_tree_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.total_estimate' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.adjacency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.lift_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.maps_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.balls_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.equal_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.next_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.local_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.ext_vertex' does not depend on any axioms
+'RootedBallCounts.Caterpillar.base_pos' depends on axioms: [propext]
+'RootedBallCounts.Caterpillar.base_ht' depends on axioms: [propext]
+'RootedBallCounts.Caterpillar.ht_le' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.self_d' depends on axioms: [propext]
+'RootedBallCounts.Caterpillar.symm_d' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.tri_d' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.Shift.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.Shift.unique' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.Shift.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.Agree.flip' does not depend on any axioms
+'RootedBallCounts.Caterpillar.Agree.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.same_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.deck_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.common_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.unique_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.describes_of_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Frame.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Reflection.act_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Reflection.coords_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Reflection.order_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Reflection.after_cancel' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.read_action' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.graph_free' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.graph_joined' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.padded_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.padded_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.padded_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.padded_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.Match.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.Match.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.arm_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.cross_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.sheets' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Estimate.rate' depends on axioms: [propext]
+'RootedBallCounts.large_girth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.mark_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.d_base' depends on axioms: [propext]
+'RootedBallCounts.Caterpillar.d_left' depends on axioms: [propext]
+'RootedBallCounts.Caterpillar.d_right' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.d_ends' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.Padded.long' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.Padded.inner' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.Padded.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.Isometric.symm' depends on axioms: [Quot.sound]
+'RootedBallCounts.Caterpillar.Padded.mark_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.Padded.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.layouts_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.Reflection.different' depends on axioms: [propext]
+'RootedBallCounts.Core.Reflection.split_color' depends on axioms: [propext]
+'RootedBallCounts.Core.Reflection.size' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.growth' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.reflect_bound' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.alter_twice' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.act_seed' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.Reflection.recover_word' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.TriangleAt.map' depends on axioms: [Quot.sound]
+'RootedBallCounts.Block.no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.regular_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.uniform_regular_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.Edit.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.Edit.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Patch.edit_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.scales' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Estimate.log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.compare_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.log_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Estimate.tree_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.tree_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.uniform_subcubic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.joined_of_connected' does not depend on any axioms
+'RootedBallCounts.Core.span_condition' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Core.transfer_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.arm_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.hub_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.degree_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.hub_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Tail.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Tail.edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Tail.new_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Tail.preserves_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Tail.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Tail.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Core.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.SameGraphDeck.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.SameGraphDeck.of_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.uniform_tree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.outside' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Caterpillar.rotate_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.signal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.layout_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.common_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.marked_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.common_spine_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Caterpillar.spine_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.best_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.cost_lipschitz' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.trim' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.sparse_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.sparse_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.small_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Remote.no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Remote.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Remote.no_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.power_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Peeling.power_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.mem_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.candidates_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.stars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.four_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.normalize_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.sharp_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.regular_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.regular_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.radii_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.radii_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.cut_mem' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.cut_from' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Distances.mem_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.sparse_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.crossing_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Plan.osc_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Plan.osc_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Plan.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Plan.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Distances.Plan.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.sizes_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.C_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.large_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.bounded_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.graph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.lift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.in_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.common_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Lifts.parity_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.adjacency_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.short_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.log_adjacency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.small_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.many_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.polynomial_outputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Graphs.output_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.pay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.ceilings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.exp_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.count_with_full_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.partition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.weighted_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.choose_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.carving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.same_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.tail_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.incidence_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.full_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.Join.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.Join.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.Join.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.letter_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.letter_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.log_messages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.padding_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.trivial_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.minor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.join_isos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.comp_eq' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Pieces.large_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.ball_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.large_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.label_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.large_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.small_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.count_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.sparse_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.split_of_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.label_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.inexpensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.padded_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.partition_view' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.partition_dictionary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.inside_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.Deck.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.Deck.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.Deck.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.reduced_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.deck_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.family_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.conditional_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.token_eq' depends on axioms: [propext, Quot.sound]
+'RootedBallCounts.Pieces.occurrence_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.match_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.owner_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.visits_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.incidence_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.link_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.Run.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.bill_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.partition_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.keep_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.key_of_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.store' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.injective' depends on axioms: [Quot.sound]
+'RootedBallCounts.Pieces.View.deleted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.joined_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.step_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Pieces.View.edge_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.lookup_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.pair_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Encoding.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.ChartCode.Realization.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.ChartCode.Realization.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.ChartCode.Realization.recover_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.ChartCode.Realization.recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.spos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.rpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.nlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.qpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.slot_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.Scale.log_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.Join.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.entropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.log_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.root_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.root_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.root_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.root_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Glue.step_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.toll_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.sparse_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.bills_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.visits_toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Numeric.from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.Schedule.threshold_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.Schedule.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.Schedule.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.empty_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.Run.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootedBallCounts.Carving.visit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed RootedBallCounts.Apex
+Replayed RootedBallCounts.Atlas
+Replayed RootedBallCounts.Balls
+Replayed RootedBallCounts.Boundaries
+Replayed RootedBallCounts.Centers
+Replayed RootedBallCounts.Chart
+Replayed RootedBallCounts.Code
+Replayed RootedBallCounts.Counting
+Replayed RootedBallCounts.Decision
+Replayed RootedBallCounts.Deck
+Replayed RootedBallCounts.Dictionary
+Replayed RootedBallCounts.DictionaryBound
+Replayed RootedBallCounts.Double
+Replayed RootedBallCounts.FixedRadius
+Replayed RootedBallCounts.Fragments
+Replayed RootedBallCounts.Graphs
+Replayed RootedBallCounts.Growth
+Replayed RootedBallCounts.LowerArms
+Replayed RootedBallCounts.LowerBlock
+Replayed RootedBallCounts.LowerBlockChart
+Replayed RootedBallCounts.LowerBlockDegree
+Replayed RootedBallCounts.LowerBlockLift
+Replayed RootedBallCounts.LowerBlockRecover
+Replayed RootedBallCounts.LowerBlockShort
+Replayed RootedBallCounts.LowerChain
+Replayed RootedBallCounts.LowerChainDeck
+Replayed RootedBallCounts.LowerChainFamily
+Replayed RootedBallCounts.LowerChainNew
+Replayed RootedBallCounts.LowerChainOld
+Replayed RootedBallCounts.LowerChainRecover
+Replayed RootedBallCounts.LowerCore
+Replayed RootedBallCounts.LowerCoreCount
+Replayed RootedBallCounts.LowerCount
+Replayed RootedBallCounts.LowerCover
+Replayed RootedBallCounts.LowerEdited
+Replayed RootedBallCounts.LowerFactorial
+Replayed RootedBallCounts.LowerFrame
+Replayed RootedBallCounts.LowerGirth
+Replayed RootedBallCounts.LowerGraph
+Replayed RootedBallCounts.LowerGrowth
+Replayed RootedBallCounts.LowerLift
+Replayed RootedBallCounts.LowerLocal
+Replayed RootedBallCounts.LowerMetric
+Replayed RootedBallCounts.LowerMultiplicity
+Replayed RootedBallCounts.LowerOrbit
+Replayed RootedBallCounts.LowerPadded
+Replayed RootedBallCounts.LowerPatch
+Replayed RootedBallCounts.LowerPaths
+Replayed RootedBallCounts.LowerRate
+Replayed RootedBallCounts.LowerRecovery
+Replayed RootedBallCounts.LowerReflect
+Replayed RootedBallCounts.LowerRegular
+Replayed RootedBallCounts.LowerRegularSharp
+Replayed RootedBallCounts.LowerReplacement
+Replayed RootedBallCounts.LowerResidue
+Replayed RootedBallCounts.LowerSharp
+Replayed RootedBallCounts.LowerStretch
+Replayed RootedBallCounts.LowerSuppress
+Replayed RootedBallCounts.LowerTail
+Replayed RootedBallCounts.LowerTailDegree
+Replayed RootedBallCounts.LowerUniform
+Replayed RootedBallCounts.LowerWindows
+Replayed RootedBallCounts.Main
+Replayed RootedBallCounts.Median
+Replayed RootedBallCounts.Net
+Replayed RootedBallCounts.Packing
+Replayed RootedBallCounts.PowerBound
+Replayed RootedBallCounts.Radii
+Replayed RootedBallCounts.Ramsey
+Replayed RootedBallCounts.RealLower
+Replayed RootedBallCounts.RegularSharp
+Replayed RootedBallCounts.Remote
+Replayed RootedBallCounts.Schedules
+Replayed RootedBallCounts.Sharp
+Replayed RootedBallCounts.SharpUpper
+Replayed RootedBallCounts.SheetCount
+Replayed RootedBallCounts.SheetDeck
+Replayed RootedBallCounts.Signs
+Replayed RootedBallCounts.Small
+Replayed RootedBallCounts.Threshold
+Replayed RootedBallCounts.UpperBudget
+Replayed RootedBallCounts.UpperCeil
+Replayed RootedBallCounts.UpperConsequences
+Replayed RootedBallCounts.UpperCount
+Replayed RootedBallCounts.UpperCuts
+Replayed RootedBallCounts.UpperEncoding
+Replayed RootedBallCounts.UpperExponential
+Replayed RootedBallCounts.UpperFull
+Replayed RootedBallCounts.UpperGlue
+Replayed RootedBallCounts.UpperLog
+Replayed RootedBallCounts.UpperMinor
+Replayed RootedBallCounts.UpperMinorAssemble
+Replayed RootedBallCounts.UpperMinorDeck
+Replayed RootedBallCounts.UpperMinorEstimate
+Replayed RootedBallCounts.UpperMinorInputs
+Replayed RootedBallCounts.UpperMinorLabels
+Replayed RootedBallCounts.UpperMinorPadding
+Replayed RootedBallCounts.UpperMinorParts
+Replayed RootedBallCounts.UpperMinorReduce
+Replayed RootedBallCounts.UpperMinorTheorem
+Replayed RootedBallCounts.UpperMinorTypes
+Replayed RootedBallCounts.UpperNumeric
+Replayed RootedBallCounts.UpperOwners
+Replayed RootedBallCounts.UpperPartition
+Replayed RootedBallCounts.UpperPieceCount
+Replayed RootedBallCounts.UpperPieces
+Replayed RootedBallCounts.UpperReaders
+Replayed RootedBallCounts.UpperRecovery
+Replayed RootedBallCounts.UpperScale
+Replayed RootedBallCounts.UpperSeparator
+Replayed RootedBallCounts.UpperSeparatorCount
+Replayed RootedBallCounts.UpperSeparatorScale
+Replayed RootedBallCounts.UpperSparse
+Replayed RootedBallCounts.UpperUniform
+Replayed RootedBallCounts.UpperVisits
+115 modules with kernel replay, 478 axiom reports PASS
