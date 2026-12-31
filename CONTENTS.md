@@ -352,3 +352,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/040-product-barycenters/
 A single nonexpansive projection preserves every matching of a realization and attains the least worst-case error. For two copies, the optimal realizations have the homotopy type of a Vietoris–Rips complex of the isometry group. Every sphere of nonnegative dimension occurs. Lean verifies the metric estimates and the pattern of intersections. The final topological argument is in the manuscript.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/041-isometric-matchings/paper.pdf) · [Lean](lean/AutonomousMath/OrbitRadius/) · [Checks](computational/041-isometric-matchings/) · [日本語](research_notes/041-isometric-matchings/) · [Citation](preprints/041-isometric-matchings/CITATION.cff)
+
+## 042 · Exactness on finite subspaces and large scale paracompactness
+
+[Exactness on Finite Subspaces and Large Scale Paracompactness](preprints/042-finite-exactness/)
+
+Suppose every finite subspace admits probability vectors supported within distance $S$ of their indices, subject to a common bound on variation at a given scale. On the whole space radius $2S$ suffices with the same bound. A countable example requires the factor two. A second construction controls the oscillation of all coordinates on a ball and gives affirmative answers to Problems 4.7 and 5.1 of Cencelj, Dydak and Vavpetič.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/042-finite-exactness/paper.pdf) · [Lean](lean/AutonomousMath/Exactness/) · [Checks](computational/042-finite-exactness/) · [日本語](research_notes/042-finite-exactness/) · [Citation](preprints/042-finite-exactness/CITATION.cff)

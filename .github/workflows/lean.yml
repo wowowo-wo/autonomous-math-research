@@ -51,6 +51,7 @@ jobs:
           - {result: "039", version: "4.36.0", flag: "--lean", mathlib: DeckOne}
           - {result: "040", version: "4.36.0", flag: "--lean", mathlib: ProductBarycenters}
           - {result: "041", version: "4.36.0", flag: "--lean", mathlib: OrbitRadius}
+          - {result: "042", version: "4.36.0", flag: "--lean", mathlib: Exactness}
     steps:
       - uses: actions/checkout@v4
         with:

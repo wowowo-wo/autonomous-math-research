@@ -1,0 +1,126 @@
+{
+  "Atomize": [
+    "Exactness.atom_total",
+    "Exactness.atomize"
+  ],
+  "Barycentric": [
+    "Exactness.Barycentric.ordinary",
+    "Exactness.Barycentric.oscillation",
+    "Exactness.strong_iff"
+  ],
+  "Centers": [
+    "Exactness.centers"
+  ],
+  "Charge": [
+    "Exactness.Charge.empty",
+    "Exactness.Charge.incr",
+    "Exactness.Charge.mono",
+    "Exactness.Charge.le_one",
+    "Exactness.Charge.off"
+  ],
+  "Compact": [
+    "Exactness.Charge.limit",
+    "Exactness.compact"
+  ],
+  "Consequences": [
+    "Exactness.Osc.cover",
+    "Exactness.Osc.near"
+  ],
+  "Deviation": [
+    "Exactness.deviation"
+  ],
+  "Envelope": [
+    "Exactness.Close.partial",
+    "Exactness.envelope"
+  ],
+  "FiniteCut": [
+    "Exactness.approx",
+    "Exactness.cut_mass",
+    "Exactness.cut_le",
+    "Exactness.atom_sum_le"
+  ],
+  "Global": [
+    "Exactness.patch",
+    "Exactness.global_kernel"
+  ],
+  "LawNear": [
+    "Exactness.law_near",
+    "Exactness.yu_small"
+  ],
+  "Median": [
+    "Exactness.Row.sum_eq",
+    "Exactness.Row.median"
+  ],
+  "Oscillation": [
+    "Exactness.rescale",
+    "Exactness.Exact.oscillation"
+  ],
+  "Packing": [
+    "Exactness.packing"
+  ],
+  "Paracompact": [
+    "Exactness.Slow.near",
+    "Exactness.CDV.exact",
+    "Exactness.Osc.upgrade",
+    "Exactness.exact_iff_CDV"
+  ],
+  "Recover": [
+    "Exactness.recovered"
+  ],
+  "Residual": [
+    "Exactness.atom_le",
+    "Exactness.atom_nonneg",
+    "Exactness.remnant_antitone",
+    "Exactness.finite_mass"
+  ],
+  "Restrict": [
+    "Exactness.Row.push_zero",
+    "Exactness.Row.push_mass",
+    "Exactness.Close.push",
+    "Exactness.finite_kernel"
+  ],
+  "RowMass": [
+    "Exactness.Row.full",
+    "Exactness.Row.finite_mass",
+    "Exactness.Close.all",
+    "Exactness.Close.l1",
+    "Exactness.Close.of_l1"
+  ],
+  "Scale": [
+    "Exactness.scale"
+  ],
+  "Sharp": [
+    "Exactness.Threshold.sharp"
+  ],
+  "Simplicial": [
+    "Exactness.Exact.simplicial"
+  ],
+  "Threshold": [
+    "Exactness.Threshold.near",
+    "Exactness.Threshold.local_rows",
+    "Exactness.Threshold.obstruction"
+  ],
+  "TotalLoss": [
+    "Exactness.Threshold.total_loss"
+  ],
+  "Trim": [
+    "Exactness.Charge.agree",
+    "Exactness.Row.trim",
+    "Exactness.exact_iff_tests",
+    "Exactness.exact_iff_partitions"
+  ],
+  "Uniform": [
+    "Exactness.Flat.compare",
+    "Exactness.Flat.round"
+  ],
+  "UniformSet": [
+    "Exactness.law_flat",
+    "Exactness.Flat.support"
+  ],
+  "Yu": [
+    "Exactness.Barycentric.yu",
+    "Exactness.Yu.barycentric",
+    "Exactness.yu_iff_strong"
+  ],
+  "Main": []
+}

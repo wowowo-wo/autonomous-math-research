@@ -1,0 +1,156 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiled Exactness.Charge
+Compiled Exactness.Residual
+Compiled Exactness.Compact
+Compiled Exactness.FiniteCut
+Compiled Exactness.Recover
+Compiled Exactness.Atomize
+Compiled Exactness.RowMass
+Compiled Exactness.Threshold
+Compiled Exactness.Global
+Compiled Exactness.Restrict
+Compiled Exactness.Sharp
+Compiled Exactness.Median
+Compiled Exactness.Trim
+Compiled Exactness.TotalLoss
+Compiled Exactness.Deviation
+Compiled Exactness.Scale
+Compiled Exactness.Consequences
+Compiled Exactness.Uniform
+Compiled Exactness.Simplicial
+Compiled Exactness.Envelope
+Compiled Exactness.Centers
+Compiled Exactness.Oscillation
+Compiled Exactness.Paracompact
+Compiled Exactness.Barycentric
+Compiled Exactness.UniformSet
+Compiled Exactness.LawNear
+Compiled Exactness.Packing
+Compiled Exactness.Yu
+Compiled Exactness.Main
+Checked Exactness.Charge 13
+Checked Exactness.Residual 6
+Checked Exactness.Compact 2
+Checked Exactness.FiniteCut 4
+Checked Exactness.Recover 1
+Checked Exactness.Atomize 7
+Checked Exactness.RowMass 10
+Checked Exactness.Threshold 24
+Checked Exactness.Global 2
+Checked Exactness.Restrict 6
+Checked Exactness.Sharp 1
+Checked Exactness.Median 3
+Checked Exactness.Trim 4
+Checked Exactness.TotalLoss 1
+Checked Exactness.Deviation 1
+Checked Exactness.Scale 1
+Checked Exactness.Consequences 2
+Checked Exactness.Uniform 2
+Checked Exactness.Simplicial 1
+Checked Exactness.Envelope 2
+Checked Exactness.Centers 1
+Checked Exactness.Oscillation 2
+Checked Exactness.Paracompact 4
+Checked Exactness.Barycentric 3
+Checked Exactness.UniformSet 6
+Checked Exactness.LawNear 4
+Checked Exactness.Packing 1
+Checked Exactness.Yu 3
+Checked Exactness.Main 0
+'Exactness.atom_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.atomize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Barycentric.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Barycentric.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.strong_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Charge.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Charge.incr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Charge.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Charge.le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Charge.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Charge.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Osc.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Osc.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Close.partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.cut_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.cut_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.atom_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.global_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.law_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.yu_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Row.sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Row.median' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Exact.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Slow.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.CDV.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Osc.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.exact_iff_CDV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.atom_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.atom_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.remnant_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.finite_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Row.push_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Row.push_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Close.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.finite_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Row.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Row.finite_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Close.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Close.l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Close.of_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Threshold.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Exact.simplicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Threshold.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Threshold.local_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Threshold.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Threshold.total_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Charge.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Row.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.exact_iff_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.exact_iff_partitions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Flat.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Flat.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.law_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Flat.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Barycentric.yu' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.Yu.barycentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactness.yu_iff_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Exactness.Charge
+Replayed Exactness.Residual
+Replayed Exactness.Compact
+Replayed Exactness.FiniteCut
+Replayed Exactness.Recover
+Replayed Exactness.Atomize
+Replayed Exactness.RowMass
+Replayed Exactness.Threshold
+Replayed Exactness.Global
+Replayed Exactness.Restrict
+Replayed Exactness.Sharp
+Replayed Exactness.Median
+Replayed Exactness.Trim
+Replayed Exactness.TotalLoss
+Replayed Exactness.Deviation
+Replayed Exactness.Scale
+Replayed Exactness.Consequences
+Replayed Exactness.Uniform
+Replayed Exactness.Simplicial
+Replayed Exactness.Envelope
+Replayed Exactness.Centers
+Replayed Exactness.Oscillation
+Replayed Exactness.Paracompact
+Replayed Exactness.Barycentric
+Replayed Exactness.UniformSet
+Replayed Exactness.LawNear
+Replayed Exactness.Packing
+Replayed Exactness.Yu
+Replayed Exactness.Main
+29 modules, 117 theorem constants, 67 named axiom reports PASS

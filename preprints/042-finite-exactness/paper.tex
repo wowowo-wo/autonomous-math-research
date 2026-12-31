@@ -1,0 +1,609 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+pdftitle={Exactness on Finite Subspaces and Large Scale Paracompactness}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eps}{\varepsilon}
+\title{Exactness on Finite Subspaces and Large Scale Paracompactness}
+\author{Ryo Fukano}
+\date{Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that a metric space is exact if and only if its finite subspaces
+are equi-exact. At any fixed scale, probability vectors supported in
+balls of radius $S$ on the finite subspaces give probability vectors on
+the whole space with the same bound on total variation and support radius
+$2S$. Even for countable spaces the factor two is optimal.
+We also show that on an exact space one can choose slowly varying
+partitions of unity with finite rows and uniformly bounded carriers
+so that every ball of a prescribed radius lies in a carrier.
+This proves the equivalence of exactness and large scale paracompactness.
+If one starts with rows uniform on finite sets, one can retain this
+condition as well. Thus Yu's finite-set property A is equivalent to
+strong property A. These results answer two questions of Cencelj,
+Dydak and Vavpeti\v c.
+\end{abstract}
+
+\section{Introduction}
+
+In the definition of exactness of a metric space due to Dadarlat and
+Guentner \cite{DG}, one seeks partitions of unity that vary little
+between nearby points. Each coordinate must vanish outside a set of
+bounded diameter, with one bound for all coordinates of the partition.
+If balls of bounded radius are finite, probability vectors supported
+near a fixed point lie in a compact simplex.
+We ask how to take limits of such vectors without the finiteness
+assumption. We also study the passage from overlap for pairs of
+nearby points to a coordinate common to every point of a ball.
+
+\begin{definition}[{\cite[Definitions~2.7 and~2.8]{DG}}]\label{exact}
+A partition of unity on $X$ is a family $q=(q_x)_{x\in X}$ of
+probability vectors on a common set $I$. Its \emph{carriers} are
+$U_i=\{x:q_x(i)>0\}$, $i\in I$. It is \emph{cobounded} if
+$\diam U_i\le D$ for all $i$ and some finite $D$.
+The space $X$ is \emph{exact} if for every $R,\eps>0$ there is a
+cobounded partition with
+\begin{equation}\label{tv}
+ d(x,y)\le R\quad\Longrightarrow\quad
+ \TV(q_x,q_y):=\tfrac12\|q_x-q_y\|_1\le\eps .
+\end{equation}
+A family is \emph{equi-exact} if $D$ can be chosen uniformly over
+the family for each $R,\eps$. The carriers themselves give the
+subordinating cover in \cite{DG}, with $\ell^1$ bound $2\eps$.
+\end{definition}
+
+One may take $I=X$ and require
+\begin{equation}\label{support}
+ \supp q_x\subseteq B_S(x)=\{y:d(x,y)\le S\}
+\end{equation}
+for some common radius $S$. Indeed, sending each used index to a point
+in its carrier and adding the weights with the same image preserves
+\eqref{tv} and gives \eqref{support} with $S=D$.
+Conversely, \eqref{support} gives $D=2S$.
+
+\subsection{Finite subspaces}
+For a discrete proper space, Sawicki \cite[Proposition~6.8]{Saw}
+obtains a partition on the whole space by taking limits on finite subspaces.
+At a fixed $x$, a limit of probability vectors on the finite set $B_S(x)$
+is again a probability vector. When this ball is infinite, every
+coordinate can tend to zero. Our first result gives the cost of
+retaining the total mass.
+
+\begin{theorem}\label{finite}
+Let $X$ be a metric space, $R>0$ and $S,\eps\ge0$.
+Suppose each finite subspace $F$ admits probability vectors on $F$
+satisfying \eqref{tv} and \eqref{support}.
+Then $X$ admits probability vectors on $X$ satisfying \eqref{tv} with
+support radius $2S$. Conversely, radius $S$ on $X$ suffices for
+radius $2S$ on every $F$, with the same $\eps$.
+In particular, $X$ is exact if and only if its finite subspaces
+are equi-exact.
+\end{theorem}
+
+In the direction from finite subspaces to $X$, the factor two is
+optimal even with any relaxed bound on total variation below one.
+In Proposition~\ref{sharp} we give a countable space on which every
+finite subspace admits $R=S=1$, $\eps=0$. On the whole space, for
+$R=1$ and any support radius less than two, every uniform bound on
+total variation is at least one.
+
+Bell and Nag\'orko \cite[Theorem~2.4 and Section~10]{BN} consider
+edge variation on countably infinite locally finite graphs exhausted
+by finite convex subgraphs. As in the discrete proper case, the support
+radius is preserved in taking a limit. In the other direction, they
+show that doubling the support radius suffices for restriction and
+give an example where the original radius fails
+\cite[Lemma~10.1 and Figure~8]{BN}.
+
+To prove Theorem~\ref{finite}, we take limits of the mass of every
+subset of $X$. The resulting probabilities are only finitely additive.
+We well-order the balls of radius $S$. To each ball we assign
+the infimum of the mass left after removing finitely many earlier
+balls, over all such finite choices. We prove that the
+assigned masses sum to one and that the total variation does not
+increase. A ball can receive mass from the row at $x$ only if it
+meets $B_S(x)$.
+
+\subsection{Partitions and covers}
+Cencelj, Dydak and Vavpeti\v c \cite{CDV} ask when one can arrange
+that every ball of a prescribed radius lies in some carrier.
+Total variation less than one gives a common positive coordinate
+for each pair. The coordinate can depend on the pair.
+
+\begin{definition}[{\cite[Definitions~2.16--2.20, 3.1 and~5.3]{CDV}}]\label{cdv}
+A partition is \emph{simplicial} if each row has finite support.
+It is \emph{barycentric} if each row is uniform on a finite nonempty
+set. A metric space $X$ is \emph{large scale paracompact} if for
+every $\eta>0$ it admits a cobounded simplicial partition $q$ with
+\begin{align}
+ \|q_x-q_y\|_1 &\le \eta d(x,y)+\eta &&(x,y\in X),\label{slow}\\
+ B_{1/\eta}(x)&\subseteq U_i &&\text{for some $i$ for each $x$.}\label{balls}
+\end{align}
+If one can always take $q$ barycentric, $X$ has \emph{strong property A}.
+\end{definition}
+
+For a fixed partition call a radius admissible if every ball of that
+radius lies in some carrier. For strong property A,
+\cite[Definitions~2.4 and~5.3]{CDV} require the supremum of admissible
+radii to be at least $1/\eta$. Applying this condition at $\eta/2$
+gives an admissible radius strictly greater than $1/\eta$, so
+\eqref{balls} holds even for closed balls. Conversely, \eqref{balls}
+implies the supremum bound. The same change of parameter allows
+either open or closed balls in large scale paracompactness.
+
+Can one omit the simplicial condition in large scale paracompactness
+\cite[Problem~4.7]{CDV}? Are cobounded barycentric partitions satisfying
+\eqref{slow} for every $\eta>0$ sufficient for large scale paracompactness
+\cite[Problem~5.1]{CDV}? We answer both questions affirmatively.
+
+\begin{theorem}\label{main}
+Let $X$ be a metric space.
+\begin{enumerate}
+\item $X$ is exact if and only if it is large scale paracompact.
+\item $X$ has strong property A if and only if for every $\eta>0$
+there exists a cobounded barycentric partition satisfying \eqref{slow}.
+\end{enumerate}
+\end{theorem}
+
+The first assertion permits us to drop both the simplicial condition
+and \eqref{balls} from the hypothesis in Problem~4.7.
+Indeed, \eqref{slow} for $\eta\le\eps/(R+1)$ implies \eqref{tv}.
+Cencelj, Dydak and Vavpeti\v c \cite[Theorem~4.9]{CDV} proved
+the implication from exactness under the additional assumption of
+large scale weak paracompactness. In the partition formulation
+of \cite[Proposition~4.3]{CDV}, this assumption supplies cobounded
+simplicial partitions satisfying \eqref{balls} without the variation
+estimate. See also Dydak \cite[Proposition~8.1]{Dydak} for the use of
+an auxiliary partition with such a covering property.
+
+The condition on the right in Theorem~\ref{main}(2) is equivalent
+to Yu's property A \cite{Yu} in the formulation of
+\cite[Definition~3.5 and Proposition~3.6]{CDV}.
+Here one uses finite nonempty sets $A_x\subseteq X\times\mathbb N$
+with $A_x\subseteq B_S(x)\times\mathbb N$ for a common $S$, and
+\begin{equation}\label{yu}
+ d(x,y)\le R\quad\Longrightarrow\quad
+ |A_x\triangle A_y|\le\eps|A_x\cap A_y|
+\end{equation}
+for prescribed $R,\eps>0$. The two sets must intersect for such
+pairs since they are nonempty. Thus one can retain the barycentric
+condition in the conclusion of Problem~5.1.
+The hypothesis in part (2) requires uniform rows. We do not deduce
+the existence of the sets $A_x$ from exactness.
+
+We prove both assertions by constructing partitions for which
+\begin{equation}\label{osc}
+ \sum_{i\in I}\sup_{y,z\in B_R(x)}|q_y(i)-q_z(i)|\le\eps
+ \qquad(x\in X).
+\end{equation}
+For $\eps<1$ some coordinate is positive throughout the ball.
+By comparison, \eqref{tv} at scale $2R$ bounds $\|q_y-q_z\|_1$ by
+$2\eps$ for each pair in the ball. In \eqref{osc} we take a separate
+supremum for each coordinate before summing.
+We take medians in each coordinate, with weights given by a
+second partition of unity. In the barycentric case we then take
+the uniform probability on the support of each vector of medians.
+
+\paragraph{Organization.}
+In Section~\ref{sec:finite} we prove Theorem~\ref{finite} and show
+why the radius must increase. Section~\ref{sec:osc} is independent of
+the finite subspace argument. In Proposition~\ref{build} we construct
+simplicial and, under the extra hypothesis, barycentric partitions
+satisfying \eqref{osc}. In
+Section~\ref{sec:cover} we apply these estimates to prove
+Theorem~\ref{main}.
+
+\paragraph{Conventions and notation.}
+All balls are closed.
+All subspaces have the induced metric. A probability vector on $I$ is
+a nonnegative element of $\ell^1(I)$ of norm one, with support the set
+of positive coordinates. Sums of nonnegative families are suprema of
+finite subsums. We write $p(A)=\sum_{i\in A}p(i)$.
+For probability vectors $p,q$,
+\begin{equation}\label{cuts}
+ \TV(p,q)=\sup_{A\subseteq I}(p(A)-q(A))
+ =\sup_{A\subseteq I,\ A\text{ finite}}(p(A)-q(A)),
+\end{equation}
+since the positive and negative parts of $p-q$ have equal mass.
+
+\section{Exactness on finite subspaces}\label{sec:finite}
+We begin with the passage from finite additivity to probability
+vectors. Taking limits on all subsets retains mass even when the
+singleton masses vanish. For instance, any free ultrafilter limit
+of the uniform laws on $\{1,\ldots,n\}$ gives mass one to $\mathbb N$
+and zero to every finite set. We will record the mass of sets that
+can be used as supports, in one order for all rows.
+
+\begin{lemma}\label{charge}
+Let $(C_i)_{i\in I}$ be subsets of a set $Z$. For every finitely
+additive probability $\mu$ on all subsets of $Z$ with $\mu(C_k)=1$
+for some $k$, one can choose a probability vector $p_\mu$ on $I$
+so that
+\begin{align}
+ p_\mu(i)>0 &\ \Longrightarrow\ \mu(C_i)>0,\label{positive}\\
+ \TV(p_\mu,p_\nu)&\le\sup_{A\subseteq Z}(\mu(A)-\nu(A))\label{contract}
+\end{align}
+for all such $\mu,\nu$.
+\end{lemma}
+
+\begin{proof}
+Fix a well-order on $I$. For a finite $F\subseteq I$, put
+$U_F=\bigcup_{j\in F}C_j$. Define
+\begin{equation}\label{residue}
+ p_\mu(i)=\inf_{F\subseteq\{j:j<i\},\ F\text{ finite}}
+             \mu(C_i\setminus U_F).
+\end{equation}
+The choice $F=\varnothing$ gives \eqref{positive}.
+Using all earlier sets in a single union could lose mass. For instance,
+in the example on $\mathbb N$ we could take first all singletons in
+their usual order and then $\mathbb N$. Only the last set receives
+positive mass by \eqref{residue}, and it receives mass one.
+
+Fix finite $J\subseteq I$. For each finite $F\supseteq J$ the sets
+\[
+ D_i(F)=C_i\setminus\bigcup_{\substack{j\in F\\j<i}}C_j,\qquad i\in J,
+\]
+are disjoint. As $F$ increases over finite supersets of $J$,
+$\mu(D_i(F))$ decreases to $p_\mu(i)$ for each $i\in J$, since any
+finite list of earlier indices can be included in $F$. Hence
+$\sum_{i\in J}p_\mu(i)\le1$. Applying the same limit to both
+probabilities on $\bigcup_{i\in J}D_i(F)$ gives
+\[
+ \sum_{i\in J}(p_\mu(i)-p_\nu(i))
+ \le\sup_{A\subseteq Z}(\mu(A)-\nu(A)).
+\]
+By \eqref{cuts}, it remains to prove that the total mass is one.
+
+We prove by transfinite induction on $i$ that
+\begin{equation}\label{recover}
+ \mu(U_J)\le\sum_{j\le i}p_\mu(j)
+ \qquad(J\subseteq\{j:j\le i\}\text{ finite}).
+\end{equation}
+For every nonempty finite set $E$ of earlier indices, the induction
+hypothesis at $\max E$ gives $\mu(U_E)\le\sum_{j<i}p_\mu(j)$.
+This holds also for $E=\varnothing$. Given any finite $F$ of earlier
+indices, take $E=F\cup(J\setminus\{i\})$. Then
+\[
+ \mu(U_J)\le \mu(U_E)+\mu(C_i\setminus U_E)
+ \le \sum_{j<i}p_\mu(j)+\mu(C_i\setminus U_F).
+\]
+Taking the infimum over $F$ proves \eqref{recover}. Finally take
+$i=k$ and $J=\{k\}$ in \eqref{recover}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Suppose first that every finite subspace admits the required
+probabilities. Fix an ultrafilter on the finite subsets of $X$ containing
+$\{F:F\supseteq E\}$ for each finite $E\subseteq X$. Such an ultrafilter
+exists since finitely many of these sets have nonempty intersection.
+For $x\in F$ extend the given row $q^F_x$ by zero to $X$. For
+$x\notin F$ put $q^F_x=\delta_x$. For every $x\in X$ and $A\subseteq X$
+take the limit in $[0,1]$ along the same ultrafilter,
+\[
+ \mu_x(A)=\lim_F q^F_x(A).
+\]
+Each $\mu_x$ is a finitely additive probability, and
+$\mu_x(B_S(x))=1$. When $d(x,y)\le R$, we have
+$\mu_x(A)\le\mu_y(A)+\eps$ since the corresponding inequality holds
+on all $F$ containing $x,y$.
+
+Apply Lemma~\ref{charge} to $C_i=B_S(i)$ for $i\in X$.
+By \eqref{contract}, the rows $p_{\mu_x}$ satisfy \eqref{tv}.
+For $d(x,i)>2S$ we have $C_i\cap C_x=\varnothing$, so
+$\mu_x(C_i)=0$ and $p_{\mu_x}(i)=0$ by \eqref{positive}.
+
+Conversely, suppose we have rows on $X$ and let $F$ be a nonempty
+finite subspace. Choose one nearest point map $\pi:X\to F$.
+For $x\in F$ push $q_x$ forward by $\pi$. The variation bound follows
+from \eqref{cuts} by taking inverse images, and if $q_x(z)>0$ then
+\[
+ d(x,\pi(z))\le d(x,z)+d(z,\pi(z))\le2d(x,z)\le2S .
+\]
+The empty subspace requires no rows. The equivalence follows from
+the radius formulation of Definition~\ref{exact}.
+\end{proof}
+
+For restriction the loss of radius occurs already on a finite star.
+At scale $R=2$ the point mass at the center works for all vertices
+with $S=1$, $\eps=0$. On the leaves alone a common probability is
+impossible with radius less than two if there are at least two leaves.
+For the passage to the whole space we need an infinite example.
+
+\begin{proposition}\label{sharp}
+There is a countable metric space of diameter two such that every
+finite subspace satisfies \eqref{tv} and \eqref{support} for
+$R=S=1$, $\eps=0$, whereas on the whole space these conditions are
+impossible for $R=1$, $S<2$ and $\eps<1$.
+\end{proposition}
+
+\begin{proof}
+Take points $a_j,b_j$ for $j\in\mathbb N$. The $a_j$ form a clique,
+the $b_j$ an independent set, and $b_i$ is adjacent to $a_j$ exactly
+when $i\le j$. Give distinct points distance one if adjacent and two
+otherwise. This is a metric since the sum of two positive distances is
+at least two.
+
+In a finite subspace containing some $a_j$, let $k$ be the largest
+such index. Assign $\delta_{a_k}$ to $a_k$ and to each of its neighbors.
+All remaining points are isolated in the induced graph and use their
+own point masses. The same rule for isolated points suffices if no
+$a_j$ occurs.
+
+Suppose now that $q$ works on the whole space for $S<2$, $\eps<1$.
+For each $i$, the support of $q_{b_i}$ lies in
+$\{b_i\}\cup\{a_j:j\ge i\}$. Choose a finite subset $J_i$ of this
+support of mass greater than $(1+\eps)/2$. We can select arbitrarily
+many pairwise disjoint $J_i$ by taking each new index larger than all
+indices used so far. For any $N$ sets so selected, take $k$ at least
+as large as their $N$ indexing integers $i$. Then
+\[
+ q_{a_k}(J_i)\ge q_{b_i}(J_i)-\eps>(1-\eps)/2
+\]
+for each selected set. This is impossible for $N>2/(1-\eps)$.
+\end{proof}
+
+\section{Oscillations on balls}\label{sec:osc}
+Theorem~\ref{finite} gives variation estimates on pairs.
+For the covering problem we need one estimate on an entire ball.
+For example, on $n\ge2$ points take $q_j$ uniform on all points except
+$j$. For distinct $j,k$ we have $\TV(q_j,q_k)=1/(n-1)$, yet no
+coordinate is positive on the whole space. The sum in \eqref{osc}
+on a ball containing all points is $n/(n-1)$.
+
+We will obtain \eqref{osc} by combining partitions at two scales.
+First we record how we use finite supports. Given exactness and any
+$R,\eps>0$, take rows $q_x$ on $X$ with support radius $S$ and total
+variation at most $\eps/2$ at scale $R$. For each $x$ choose a finite
+set $F_x$ with $q_x(X\setminus F_x)<\eps/4$ and move all the mass
+outside $F_x$ to $x$. The new rows have
+finite support, the same support radius and total variation at most
+$\eps$ at scale $R$. Compare \cite[Lemma~4.8]{CDV}. Here we have
+allowed slack in the variation bound. The unchanged bound in
+Theorem~\ref{finite} concerns $\ell^1$ rows.
+
+\subsection{Medians with a common error estimate}
+Let $p_y$ be probabilities of finite support on $X$. To modify a
+partition $u$ at $y$, we look at the values $u_z(i)$ with weights
+$p_y(z)$. We use a median among the observed values, since in the
+barycentric case we will need the size of a positive observation.
+
+\begin{lemma}\label{median}
+Let $R>0$, $S\ge0$, and suppose $p_y$ has finite support in $B_S(y)$
+for every $y$, with $\TV(p_x,p_y)\le1/8$ when $d(x,y)\le R$.
+Let $u$ be a simplicial partition with index set $I$ and
+$\TV(u_x,u_z)\le\delta$ when $d(x,z)\le S$.
+For every $y,i$, choose $m_y(i)$ among the values $u_z(i)$ with
+$p_y(z)>0$ such that
+\begin{equation}\label{tails}
+ p_y\{z:u_z(i)\le m_y(i)\}\ge\tfrac12,\qquad
+ p_y\{z:u_z(i)\ge m_y(i)\}\ge\tfrac12.
+\end{equation}
+Then $m_y$ has finite support. For each $x$ there are numbers
+$E_x(i)\ge0$ such that
+\begin{equation}\label{envelope}
+ |m_y(i)-u_x(i)|\le E_x(i)\quad (y\in B_R(x)),\qquad
+ \sum_i E_x(i)\le16\delta/3 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+One can take the smallest observed value satisfying the first inequality
+in \eqref{tails}, since the mass strictly below it is less than $1/2$.
+Also $\supp m_y\subseteq\bigcup_{z\in\supp p_y}\supp u_z$.
+Fix $x$ and let $y\in B_R(x)$. If $m_y(i)\ge u_x(i)$, then
+\[
+ p_x\{z:u_z(i)\ge m_y(i)\}\ge1/2-1/8=3/8 .
+\]
+If $m_y(i)\le u_x(i)$, use the other tail. In either case,
+\[
+ |m_y(i)-u_x(i)|\le
+ E_x(i):=\tfrac83\sum_z p_x(z)|u_z(i)-u_x(i)|.
+\]
+The right side is independent of $y$. Summing over $i$ gives
+$\sum_i E_x(i)\le(8/3)\cdot 2\delta$ since $p_x$ is supported in
+$B_S(x)$.
+\end{proof}
+
+The median need not have total mass one. In normalizing it we will
+also allow multiplication by a positive scalar depending on the
+center $x$ of the ball. This permits us to estimate an indicator
+function at the scale of the positive coordinates of $u_x$.
+
+\begin{lemma}\label{scale}
+Let $R>0$ and $0\le a<1$. Let $u$ be a partition on $X$ with index
+set $I$, and let $v_y:I\to[0,\infty)$ have finite support for each
+$y\in X$. Suppose that for each $x$ there exist $c_x>0$ and
+$e_x(i)\ge0$ such that
+\begin{equation}\label{scaled}
+ |c_x v_y(i)-u_x(i)|\le e_x(i)\quad(y\in B_R(x)),\qquad
+ \sum_i e_x(i)\le a .
+\end{equation}
+Then $q_y=v_y/\|v_y\|_1$ is defined for every $y$ and satisfies
+\eqref{osc} with $\eps=4a/(1-a)$.
+\end{lemma}
+
+\begin{proof}
+For $y\in B_R(x)$, put $t=c_x\|v_y\|_1$. Then $|t-1|\le a$,
+so $t>0$ and $q_y=c_xv_y/t$. Hence
+\[
+ |q_y(i)-u_x(i)|\le
+ \frac{|c_xv_y(i)-u_x(i)|+|1-t|u_x(i)}{t}
+ \le\frac{e_x(i)+a u_x(i)}{1-a}.
+\]
+Hence for $y,z\in B_R(x)$,
+\[
+ |q_y(i)-q_z(i)|\le 2\frac{e_x(i)+a u_x(i)}{1-a}.
+\]
+Taking the supremum and summing gives the result.
+\end{proof}
+
+\subsection{Simplicial and barycentric partitions}
+We first choose the weights $p_y$ at the prescribed scale $R$.
+Their support radius $S$ determines the scale at which we need the
+partition $u$. In the barycentric case we compare the support sizes
+of $u_x$ and $u_z$ for $z\in B_{S+R}(x)$.
+
+\begin{proposition}\label{build}
+Let $X$ be an exact metric space and let $R,\eps>0$.
+\begin{enumerate}
+\item There is a cobounded simplicial partition satisfying \eqref{osc}.
+\item If for every $\eta>0$ there is a cobounded barycentric partition
+satisfying \eqref{slow}, there is a cobounded barycentric partition
+satisfying \eqref{osc}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Choose $p$ as in Lemma~\ref{median} by exactness and the truncation
+at the beginning of Section~\ref{sec:osc}. Write $S$ for its support
+radius and put $a=\min\{\eps/8,1/2\}$. Then $4a/(1-a)\le\eps$.
+
+\noindent\textup{(1)}
+By exactness choose simplicial rows $u_z$ supported in $B_T(z)$
+for some $T$ and with total variation at most $\delta=3a/16$
+at scale $S+1$. For the medians of Lemma~\ref{median},
+\eqref{scaled} holds with $v_y=m_y$, $c_x=1$ and $e_x=E_x$.
+By Lemma~\ref{scale} their normalizations satisfy \eqref{osc}.
+If $m_y(i)>0$, then $u_z(i)>0$ for some $z\in B_S(y)$.
+Hence $d(y,i)\le S+T$.
+
+\noindent\textup{(2)}
+Take $\delta=3a/32$ and use \eqref{slow} with
+$\eta=\delta/(S+R+1)$ to choose a cobounded barycentric partition $u$
+such that
+\[
+ d(x,z)\le S+R\quad\Longrightarrow\quad\TV(u_x,u_z)\le\delta .
+\]
+Write $Q_x=\supp u_x$ and $c_x=1/|Q_x|$. For $d(x,z)\le S+R$,
+\begin{equation}\label{compare}
+ 1/2\le 1-\delta\le u_z(Q_x)\le |Q_x|c_z,\qquad c_x\le 2c_z.
+\end{equation}
+For the medians in Lemma~\ref{median} put $v_y=\mathbf 1_{\supp m_y}$.
+We claim that for $y\in B_R(x)$,
+\begin{equation}\label{round}
+ |c_xv_y(i)-u_x(i)|\le 2|m_y(i)-u_x(i)|.
+\end{equation}
+If $m_y(i)=0$, then $v_y(i)=0$.
+If $m_y(i)$ and $u_x(i)$ are positive, the left side is zero.
+It remains to consider $m_y(i)>0=u_x(i)$, so $m_y(i)=c_z$ for some
+$z\in B_S(y)$. Then $d(x,z)\le R+S$ and \eqref{round} follows
+from \eqref{compare}.
+
+By \eqref{envelope} and \eqref{round} we may take $e_x=2E_x$
+in \eqref{scaled}, since $32\delta/3=a$. By Lemma~\ref{scale}
+the resulting normalized rows are barycentric and satisfy \eqref{osc}.
+If the carriers of $u$ have diameter at most $D$, the carriers of
+these rows have diameter at most $2S+D$, since each positive
+coordinate at $y$ occurs in some $u_z$ with $z\in B_S(y)$.
+\end{proof}
+
+\section{Covering balls by carriers}\label{sec:cover}
+With the sum of oscillations bounded by less than one, there is
+a positive lower bound for the total mass common to all rows on
+each ball. In particular a single carrier contains that ball.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For both parts, fix $\eta>0$ and put
+\[
+ R=2/\eta,\qquad \eps=\min\{\eta/2,1/2\}.
+\]
+Every partition $q$ satisfying \eqref{osc} for these parameters has
+\[
+ \sum_i\inf_{y\in B_R(x)}q_y(i)\ge
+ \sum_i q_x(i)-\eps=1-\eps>0 .
+\]
+Thus \eqref{balls} holds. For $y\in B_R(x)$ we have
+$\|q_x-q_y\|_1\le\eps$, and for $d(x,y)>R$ we have
+$\|q_x-q_y\|_1\le2<\eta d(x,y)$. This gives \eqref{slow}.
+
+\noindent\textup{(1)}
+If $X$ is exact, take the partition in Proposition~\ref{build}(1).
+It is simplicial and cobounded and satisfies \eqref{slow} and
+\eqref{balls}, so $X$ is large scale paracompact.
+Conversely, given $R,\eps>0$, take $\eta=\eps/(R+1)$ in
+Definition~\ref{cdv}. The resulting partition satisfies \eqref{tv}.
+
+\noindent\textup{(2)}
+Strong property A implies the stated condition by omitting
+\eqref{balls}. Conversely, the condition implies exactness by the
+same choice of $\eta$ as in \textup{(1)}. For each $\eta>0$ the
+barycentric partition from Proposition~\ref{build}(2) with the
+parameters above satisfies \eqref{slow} and \eqref{balls}.
+\end{proof}
+
+\paragraph{The finite sets in property A.}
+For completeness we give the comparison of \cite[Proposition~3.6]{CDV}
+in our conventions, keeping track of the denominator in \eqref{yu}.
+Strict inequalities and open balls give the same property by increasing
+the test and support radii and decreasing the error.
+For nonempty finite sets $A,B$, put $M=\max\{|A|,|B|\}$ and
+$t=|A\cap B|$. The total variation $d_0$ between their uniform
+probabilities is $1-t/M$, since the common mass is $t/M$. Thus
+\begin{equation}\label{ratio}
+ d_0 M\le |A\triangle B|\le 2d_0 M .
+\end{equation}
+
+Given $R,\eps>0$, take a cobounded barycentric partition satisfying
+\eqref{slow} with $\eta(R+1)\le\min\{\eps/4,1/2\}$.
+Fix an enumeration of the finite support at each point.
+As in \cite[Proposition~2.24]{CDV}, assign each used index to one
+point of its carrier and label it by that point and its position
+in the fixed enumeration there. This gives distinct
+labels in $X\times\mathbb N$. The sets $A_x$ of labels used at $x$
+have support radius bounded by the carrier diameter bound. For
+$d(x,y)\le R$ we have $d_0\le\min\{\eps/4,1/2\}$ and hence
+$t\ge M/2$ for the two sets. By \eqref{ratio},
+$|A_x\triangle A_y|\le\eps M/2\le\eps t$.
+
+Conversely, take the sets in \eqref{yu} for $R=2/\eta$ and
+$\eps=\eta/2$. Their uniform laws have carrier diameter at most $2S$.
+By \eqref{ratio}, $d_0\le\eps t/M\le\eta/2$ for pairs at distance
+at most $R$. For the remaining pairs the $\ell^1$ distance is at
+most two. This proves \eqref{slow}.
+
+\paragraph{Verification.}
+The Lean development uses the namespace \texttt{Exactness}.
+The radius estimates of Theorem~\ref{finite} are proved in
+\texttt{global\_kernel} and \texttt{finite\_kernel}. The statements
+\texttt{exact\_iff\_tests} and \texttt{exact\_iff\_partitions}
+give the qualitative equivalence and the change from radius to
+diameter. In the namespace \texttt{Threshold}, the statement
+\texttt{total\_loss} gives the assertions about probabilities in
+Proposition~\ref{sharp}. Countability and diameter two follow
+directly from the construction.
+
+The two formal versions of Proposition~\ref{build} are both named
+\texttt{oscillation}, in the namespaces \texttt{Exact} and \texttt{Barycentric}.
+They give common nonnegative bounds for coordinate differences on
+each ball, with every finite subsum at most $\eps$. This implies
+\eqref{osc} by taking suprema. The statements \texttt{exact\_iff\_CDV}
+and \texttt{strong\_iff} give Theorem~\ref{main}. The statement
+\texttt{yu\_iff\_strong} includes the finite sets in \eqref{yu}.
+
+The accompanying Python examples use exact fractions. They check
+all subsets of the first five pairs of points in
+Proposition~\ref{sharp}, restriction to the leaves of a star, and
+finite examples of mass assignment, truncation and the median estimate.
+They do not test the infinite obstruction.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified
+the proofs or the correspondence between the formal statements
+and this text. This preprint has not been peer reviewed.
+The literature search does not establish priority.
+
+\raggedright
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

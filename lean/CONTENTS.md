@@ -942,3 +942,21 @@ Each entry links to the declaration and to its preprint.
 - [`OrbitRadius.GroupExamples.sphere_gap`](AutonomousMath/OrbitRadius/OrbitRadius/GroupGap.lean#L70)
 
 [Kernel replay and axiom reports](AutonomousMath/OrbitRadius/lean-check.log) · [Formal scope](AutonomousMath/OrbitRadius/)
+
+## [042 · Exactness on Finite Subspaces and Large Scale Paracompactness](../preprints/042-finite-exactness/)
+
+- [`Exactness.global_kernel`](AutonomousMath/Exactness/Exactness/Global.lean#L38)
+- [`Exactness.patch`](AutonomousMath/Exactness/Exactness/Global.lean#L10)
+- [`Exactness.finite_kernel`](AutonomousMath/Exactness/Exactness/Restrict.lean#L45)
+- [`Exactness.Threshold.total_loss`](AutonomousMath/Exactness/Exactness/TotalLoss.lean#L6)
+- [`Exactness.exact_iff_tests`](AutonomousMath/Exactness/Exactness/Trim.lean#L50)
+- [`Exactness.exact_iff_partitions`](AutonomousMath/Exactness/Exactness/Trim.lean#L61)
+- [`Exactness.Exact.oscillation`](AutonomousMath/Exactness/Exactness/Oscillation.lean#L42)
+- [`Exactness.exact_iff_CDV`](AutonomousMath/Exactness/Exactness/Paracompact.lean#L52)
+- [`Exactness.Barycentric.oscillation`](AutonomousMath/Exactness/Exactness/Barycentric.lean#L18)
+- [`Exactness.strong_iff`](AutonomousMath/Exactness/Exactness/Barycentric.lean#L73)
+- [`Exactness.Barycentric.yu`](AutonomousMath/Exactness/Exactness/Yu.lean#L15)
+- [`Exactness.Yu.barycentric`](AutonomousMath/Exactness/Exactness/Yu.lean#L29)
+- [`Exactness.yu_iff_strong`](AutonomousMath/Exactness/Exactness/Yu.lean#L51)
+
+[Kernel replay and axiom reports](AutonomousMath/Exactness/lean-check.log) · [Formal scope](AutonomousMath/Exactness/)
