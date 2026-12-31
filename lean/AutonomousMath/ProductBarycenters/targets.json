@@ -1,0 +1,122 @@
+{
+  "Alignment": [
+    "Split.aligned_iff"
+  ],
+  "Base": [
+    "Split.Space.nn",
+    "Split.Space.add"
+  ],
+  "Blocks": [
+    "Split.Relay.prescribe",
+    "Split.Block.data",
+    "Split.Block.prescribe"
+  ],
+  "Classification": [
+    "Split.prescribe_coupled",
+    "Split.tight_if_fixed",
+    "Split.rigid_iff"
+  ],
+  "Collapse": [
+    "Split.collapse"
+  ],
+  "Compact": [
+    "Split.compact_endpoints"
+  ],
+  "CoupledRigidity": [
+    "Split.CoupledSplits.flip",
+    "Split.CouplingBar.flip",
+    "Split.tight_coupledRigid"
+  ],
+  "Coupling": [
+    "Split.W_le_cost",
+    "Split.Bar.coupling",
+    "Split.couples_atom",
+    "Split.W_atom_cost",
+    "Split.CouplingBar.doss",
+    "Split.CouplingBar.bar_of_duality"
+  ],
+  "Dual": [
+    "Split.W_le",
+    "Split.le_W",
+    "Split.W_space",
+    "Split.W_atom"
+  ],
+  "Examples": [
+    "Split.tight_two",
+    "Split.tight_real",
+    "Split.not_tight_three"
+  ],
+  "Gap": [
+    "Split.gap",
+    "Split.gap_tight"
+  ],
+  "GeometricMain": [
+    "Split.space_dist",
+    "Split.separated_dist",
+    "Split.compact_tight",
+    "Split.geometric",
+    "Split.compact_rigidity"
+  ],
+  "Hyper": [
+    "Split.hyper_injective",
+    "Split.injective_hyper"
+  ],
+  "Joint": [
+    "Split.coupled_iff",
+    "Split.hyper_product"
+  ],
+  "Laws": [
+    "Split.Law.mono",
+    "Split.Law.add",
+    "Split.Law.push_push",
+    "Split.Law.nonempty"
+  ],
+  "Motion": [
+    "Split.motion",
+    "Split.smaller"
+  ],
+  "Prescribe": [
+    "Split.Bar.flip",
+    "Split.prescribe"
+  ],
+  "Projection": [
+    "Split.W_pure",
+    "Split.W_map",
+    "Split.W_joint",
+    "Split.W_pair",
+    "Split.W_replace",
+    "Split.W_rows",
+    "Split.W_row"
+  ],
+  "Relay": [
+    "Split.relay_of_injective",
+    "Split.relay_chain"
+  ],
+  "Rigidity": [
+    "Split.tight_rigid"
+  ],
+  "Sum": [
+    "Split.Relay.add"
+  ],
+  "SumMain": [
+    "Split.Block.second",
+    "Split.Block.rigidity",
+    "Split.sum_main"
+  ],
+  "TightSum": [
+    "Split.tight_add",
+    "Split.separated_add",
+    "Split.small_add"
+  ],
+  "Transfer": [
+    "Split.Bar.doss",
+    "Split.receive",
+    "Split.transfer"
+  ],
+  "Two": [
+    "Split.Two.bound",
+    "Split.first_two",
+    "Split.first_two_eq"
+  ],
+  "Main": []
+}

@@ -49,6 +49,7 @@ jobs:
           - {result: "037", version: "4.36.0", flag: "--lean", mathlib: PlanarHull}
           - {result: "038", version: "4.36.0", flag: "--lean", mathlib: RootedBallCounts}
           - {result: "039", version: "4.36.0", flag: "--lean", mathlib: DeckOne}
+          - {result: "040", version: "4.36.0", flag: "--lean", mathlib: ProductBarycenters}
     steps:
       - uses: actions/checkout@v4
         with:

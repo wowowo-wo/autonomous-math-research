@@ -1,0 +1,149 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiled ProductBarycenters.Base
+Compiled ProductBarycenters.Compact
+Compiled ProductBarycenters.Laws
+Compiled ProductBarycenters.Collapse
+Compiled ProductBarycenters.Motion
+Compiled ProductBarycenters.Hyper
+Compiled ProductBarycenters.Dual
+Compiled ProductBarycenters.Projection
+Compiled ProductBarycenters.Transfer
+Compiled ProductBarycenters.Rigidity
+Compiled ProductBarycenters.Coupling
+Compiled ProductBarycenters.Examples
+Compiled ProductBarycenters.TightSum
+Compiled ProductBarycenters.Prescribe
+Compiled ProductBarycenters.CoupledRigidity
+Compiled ProductBarycenters.Classification
+Compiled ProductBarycenters.Joint
+Compiled ProductBarycenters.Gap
+Compiled ProductBarycenters.Relay
+Compiled ProductBarycenters.Alignment
+Compiled ProductBarycenters.Sum
+Compiled ProductBarycenters.Blocks
+Compiled ProductBarycenters.SumMain
+Compiled ProductBarycenters.Two
+Compiled ProductBarycenters.GeometricMain
+Compiled ProductBarycenters.Main
+Checked ProductBarycenters.Base 6
+Checked ProductBarycenters.Compact 1
+Checked ProductBarycenters.Laws 16
+Checked ProductBarycenters.Collapse 1
+Checked ProductBarycenters.Motion 2
+Checked ProductBarycenters.Hyper 2
+Checked ProductBarycenters.Dual 8
+Checked ProductBarycenters.Projection 8
+Checked ProductBarycenters.Transfer 3
+Checked ProductBarycenters.Rigidity 2
+Checked ProductBarycenters.Coupling 6
+Checked ProductBarycenters.Examples 5
+Checked ProductBarycenters.TightSum 3
+Checked ProductBarycenters.Prescribe 3
+Checked ProductBarycenters.CoupledRigidity 5
+Checked ProductBarycenters.Classification 3
+Checked ProductBarycenters.Joint 2
+Checked ProductBarycenters.Gap 2
+Checked ProductBarycenters.Relay 2
+Checked ProductBarycenters.Alignment 1
+Checked ProductBarycenters.Sum 1
+Checked ProductBarycenters.Blocks 4
+Checked ProductBarycenters.SumMain 3
+Checked ProductBarycenters.Two 3
+Checked ProductBarycenters.GeometricMain 5
+Checked ProductBarycenters.Main 0
+'Split.aligned_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Space.nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Space.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Relay.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Block.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Block.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.prescribe_coupled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.tight_if_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.compact_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.CoupledSplits.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.CouplingBar.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.tight_coupledRigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_le_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Bar.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.couples_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_atom_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.CouplingBar.doss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.CouplingBar.bar_of_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.le_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.tight_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.tight_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.not_tight_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.gap_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.space_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.separated_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.compact_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.compact_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.hyper_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.injective_hyper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.coupled_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.hyper_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Law.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Law.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Law.push_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Law.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Bar.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_replace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.W_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.relay_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.relay_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.tight_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Relay.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Block.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Block.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.sum_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.tight_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.separated_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.small_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Bar.doss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.receive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.Two.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.first_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Split.first_two_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed ProductBarycenters.Base
+Replayed ProductBarycenters.Compact
+Replayed ProductBarycenters.Laws
+Replayed ProductBarycenters.Collapse
+Replayed ProductBarycenters.Motion
+Replayed ProductBarycenters.Hyper
+Replayed ProductBarycenters.Dual
+Replayed ProductBarycenters.Projection
+Replayed ProductBarycenters.Transfer
+Replayed ProductBarycenters.Rigidity
+Replayed ProductBarycenters.Coupling
+Replayed ProductBarycenters.Examples
+Replayed ProductBarycenters.TightSum
+Replayed ProductBarycenters.Prescribe
+Replayed ProductBarycenters.CoupledRigidity
+Replayed ProductBarycenters.Classification
+Replayed ProductBarycenters.Joint
+Replayed ProductBarycenters.Gap
+Replayed ProductBarycenters.Relay
+Replayed ProductBarycenters.Alignment
+Replayed ProductBarycenters.Sum
+Replayed ProductBarycenters.Blocks
+Replayed ProductBarycenters.SumMain
+Replayed ProductBarycenters.Two
+Replayed ProductBarycenters.GeometricMain
+Replayed ProductBarycenters.Main
+26 modules, 97 theorem constants, 69 named axiom reports PASS

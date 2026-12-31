@@ -1,0 +1,617 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+pdftitle={Prescribing Contracting Barycenters on Metric Sums}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Pp}{\mathcal P_1}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\W}{W_1}
+\newcommand{\R}{\mathbb R}
+\title{Prescribing Contracting Barycenters on Metric Sums}
+\author{Ryo Fukano}
+\date{Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+\begin{abstract}
+A contracting barycenter assigns a point to each Radon
+probability measure of finite first moment, fixes point masses
+and is nonexpansive for the first Wasserstein distance.
+On any $\ell^1$ sum of injective metric spaces we prove that
+one can prescribe its value at one such measure subject only
+to the distance inequalities against point masses.
+With at least two nonsingleton factors, we characterize when
+every contracting barycenter acts separately on the marginals.
+The obstruction is a measure and a point on one factor satisfying
+all the distance inequalities with a common positive margin.
+For compact factors, splitting holds precisely when each factor
+has two possibly coincident points with every point between
+them. For complete real trees the criterion is that each tree
+be an interval.
+\end{abstract}
+
+\section{Introduction}
+In a Banach space the mean of a probability measure of finite
+first moment depends nonexpansively on the measure for the first
+Wasserstein distance. This property and the values at point
+masses characterize the mean \cite[p.~173]{Basso}. In a metric
+space the same conditions can allow several choices, even at
+the average of two point masses \cite[Example~3.6]{Basso}.
+We ask which points can occur as the value at a given measure.
+
+Write $\Pp(X)$ for the Radon probability measures on a metric
+space $X$ with $\int d(x,z)\dd\mu(x)<\infty$ for one, hence
+every, $z\in X$. We use
+\[
+  \W(\mu,\nu)=\inf_{\pi}\int d(x,y)\dd\pi(x,y),
+\]
+where $\pi$ ranges over Radon probability measures with marginals
+$\mu,\nu$.
+
+\begin{definition}[{\cite[Definition~2.4 and p.~179]{Basso}}]\label{def:bar}
+A \emph{contracting barycenter} on $X$ is a nonexpansive map
+$\beta:\Pp(X)\to X$ with $\beta(\delta_z)=z$ for all $z$.
+The \emph{Doss expectation} of $\mu\in\Pp(X)$ is
+\[
+ D_X(\mu)=\left\{x\in X:
+   d(x,z)\le\int d(u,z)\dd\mu(u)\quad(z\in X)\right\}.
+\]
+\end{definition}
+
+Since the integral is $\W(\mu,\delta_z)$, every contracting
+barycenter satisfies $\beta(\mu)\in D_X(\mu)$.
+Recall that $X$ is injective if every nonexpansive map into $X$
+defined on a subset of any metric space extends nonexpansively to
+the whole space. In this case every $x\in D_X(\mu)$ is possible.
+Indeed, the assignment on the point masses and $\mu$ is
+nonexpansive. This is the argument of Basso~\cite[Lemma~3.5]{Basso}
+for measures on two points.
+
+We study sums with additive distances. For pointed spaces
+$(X_i,d_i,o_i)$ indexed by a set $I$ put
+\begin{equation}\label{sum}
+ X=\left\{x\in\prod_{i\in I}X_i:
+      \sum_i d_i(x_i,o_i)<\infty\right\},
+ \qquad d(x,y)=\sum_i d_i(x_i,y_i).
+\end{equation}
+Even for three real lines, $X$ need not be injective. In
+$\ell^1_3$ the four sign vectors with coordinate product one
+have pairwise distances four. Their closed balls of radius two
+have empty intersection, since the mean distance from any
+point to the four vectors is at least three. An extension
+from the leaves of a star with four edges of length two would
+supply a point of intersection.
+
+Given contracting barycenters $\beta_i$ on the factors, the
+rule $\beta(\mu)_i=\beta_i(\mu_i)$ on the marginals is
+nonexpansive by summing the costs of the projected couplings.
+This only permits values in $\prod_i D_{X_i}(\mu_i)$. In the
+first theorem we allow the full set $D_X(\mu)$.
+
+\begin{theorem}\label{one}
+Suppose every factor in \eqref{sum} is injective.
+For any $\mu\in\Pp(X)$ and $x\in D_X(\mu)$ there exists a
+contracting barycenter $\beta$ on $X$ with $\beta(\mu)=x$.
+It can be chosen so that $\beta(\nu)$ depends only on the
+family of marginals of $\nu$.
+\end{theorem}
+
+Dependence on all marginals together differs from dependence on
+one marginal at a time. For a metric space $Y$ define the
+margin at $y\in Y$ for $\nu\in\Pp(Y)$ by
+\begin{equation}\label{margin}
+ m_Y(\nu,y)=\inf_{z\in Y}
+ \left(\int d(u,z)\dd\nu(u)-d(y,z)\right).
+\end{equation}
+It is finite by the triangle inequality, and
+$y\in D_Y(\nu)$ exactly when $m_Y(\nu,y)\ge0$.
+
+\begin{theorem}\label{split}
+Suppose the factors in \eqref{sum} are injective and at least
+two contain more than one point. The following are equivalent.
+\begin{enumerate}
+\item Every contracting barycenter $\beta$ on $X$ splits, that
+is, there are contracting barycenters $\beta_i$ on $X_i$ such that
+$\beta(\mu)_i=\beta_i(\mu_i)$ for all $\mu\in\Pp(X)$ and all $i$.
+\item For each $i$, every $\nu\in\Pp(X_i)$ and every $y\in X_i$
+satisfy $m_{X_i}(\nu,y)\le0$.
+\end{enumerate}
+It suffices to test finitely supported laws in (2).
+\end{theorem}
+
+In Section~\ref{sec:examples} we give a geometric form of (2).
+For compact factors it requires that in each factor there
+exist $p,q$ with $d(p,z)+d(z,q)=d(p,q)$ for all $z$.
+For complete real trees it requires that each tree be an
+interval. A branch point gives a positive margin for the
+uniform law on three equidistant leaves of a tripod.
+
+On an arbitrary sum, fix a contracting barycenter $\beta$.
+There is a family of contracting barycenters $(\beta_i)_i$
+such that $\beta(\mu)_i=\beta_i(\mu_i)$ simultaneously for
+all laws $\mu$ supported on at most two points.
+Indeed, we will apply Lemma~\ref{fiber} using the fact that
+such laws never give a positive margin. We use this restriction
+to give two individually possible prescriptions which cannot be
+realized together.
+
+The idea of the proof of Theorem~\ref{one} is to add up the
+margins at the proposed coordinates. Their sum is nonnegative,
+although individual margins may be negative. In a factor with
+positive margin we extend the barycenter assignment with an
+extra real coordinate. We control the variation of this
+coordinate by the difference between the input and output
+distances. We can therefore use it in the other factors while
+keeping the whole map nonexpansive.
+
+\paragraph{Organization.}
+In Section~\ref{sec:sum} we express the Doss inequalities in
+terms of the marginals. In Section~\ref{sec:proof} we construct
+the extensions with an extra coordinate and prove
+Theorem~\ref{one}. In Section~\ref{sec:split} we compare a given
+barycenter with its restrictions to constant coordinates to
+prove Theorem~\ref{split}. Section~\ref{sec:examples} treats
+the geometric criterion, trees and joint prescription.
+
+\paragraph{Conventions and notation.}
+All metric spaces are nonempty. We use $d$ also for the
+distance in an individual space when the arguments specify it.
+Write $X\times_1 Y$ for the product with distance the sum of
+the two distances.
+All sums of nonnegative numbers are suprema over finite
+subsums.
+
+\section{The distance inequalities on a sum}\label{sec:sum}
+To work with the marginals in Theorem~\ref{one} we first check
+that all the relevant integrals can be computed on countable
+subsums. In \eqref{margin} we can then vary finitely many
+coordinates of the test point independently and bound the
+remaining terms by a summable tail.
+
+Every $x\in X$ agrees with $o=(o_i)_i$ outside a countable set
+of indices. The same countable set works for a separable subset
+of $X$, by taking a countable dense set and using continuity
+of the projections. A Radon probability measure is concentrated
+on a countable union of compact sets, hence on a separable set.
+These observations apply to couplings as well. For example,
+the product measure on the closed separable supports gives a
+Radon coupling, since products of compact sets carry arbitrarily
+large mass and the Borel algebra there is the product algebra.
+
+For a coupling of $\mu,\nu$ we may thus integrate the costs in
+\eqref{sum} term by term. Projecting to each coordinate and
+taking the infimum gives
+\begin{equation}\label{project}
+ \sum_i \W(\mu_i,\nu_i)\le \W(\mu,\nu).
+\end{equation}
+Taking $\nu=\delta_o$ gives equality and shows that
+$\sum_i\int d_i(u,o_i)\dd\mu_i(u)<\infty$.
+
+For a proposed value $x$ we need the corresponding identity
+for the signed differences in \eqref{margin}.
+
+\begin{lemma}\label{sum-margin}
+For $X$ in \eqref{sum}, $\mu\in\Pp(X)$ and $x\in X$,
+\[
+ m_X(\mu,x)=\sum_i m_{X_i}(\mu_i,x_i)
+\]
+with absolute convergence.
+\end{lemma}
+\begin{proof}
+Write $F_i(z)=\int d_i(u,z)\dd\mu_i(u)-d_i(x_i,z)$.
+For every test point $z$ in the factor,
+\[
+ |F_i(z)|\le M_i=\int d_i(u,x_i)\dd\mu_i(u),
+ \qquad \sum_i M_i=\W(\mu,\delta_x).
+\]
+The expression to minimize on $X$ is $\sum_i F_i(z_i)$.
+It is bounded below by the sum of the infima.
+For a finite $J\subseteq I$ vary $z_i$ for $i\in J$ and
+put $z_i=o_i$ elsewhere. Taking the infimum gives
+\[
+ m_X(\mu,x)\le\sum_{i\in J}\inf F_i+\sum_{i\notin J}M_i.
+\]
+The final sum can be made arbitrarily small.
+\end{proof}
+
+For example, the margin of $\delta_u$ at $x$ is $-d(u,x)$.
+Thus for a law $\mu$ on $U\times_1 V$ with marginals
+$\delta_u$ and $\nu$,
+\[
+ d(u,x)\le m_V(\nu,y)\quad\Longrightarrow\quad
+ (x,y)\in D_{U\times_1 V}(\mu).
+\]
+
+\section{Realizing one prescribed value}\label{sec:proof}
+The identity in Lemma~\ref{sum-margin} compares distances only
+to point masses. To compare arbitrary inputs we first prove
+two estimates on a single injective factor $Y$.
+Fix $\mu\in\Pp(Y)$ and $y\in Y$. If the margin is negative,
+we can realize the desired value by increasing the distance
+of the input from every point mass.
+
+\begin{lemma}\label{extra}
+If $a\ge0$ and $m_Y(\mu,y)\ge-a$, there is a nonexpansive
+map $F:\Pp(Y)\times_1[0,\infty)\to Y$ such that
+\[
+ F(\delta_z,0)=z\quad(z\in Y),\qquad F(\mu,a)=y .
+\]
+\end{lemma}
+\begin{proof}
+The prescriptions are nonexpansive since
+$d(y,z)\le\W(\mu,\delta_z)+a$. Extend by injectivity.
+\end{proof}
+
+For a positive margin the extra coordinate occurs in the output.
+We give the formula for the extra coordinate by shortening
+distances in the domain.
+
+\begin{lemma}\label{shorten}
+If $b\ge0$ and $m_Y(\mu,y)\ge b$, there is a nonexpansive
+map $(G,h):\Pp(Y)\to Y\times_1[0,b]$ such that
+\[
+ (G,h)(\delta_z)=(z,0)\quad(z\in Y),\qquad (G,h)(\mu)=(y,b).
+\]
+\end{lemma}
+\begin{proof}
+Write $q=\W$ and $t_+=\max\{t,0\}$. Put
+\[
+ s(\nu)=(q(\nu,\mu)-b)_+,\qquad
+ h(\nu)=(b-q(\nu,\mu))_+ .
+\]
+Both functions are nonexpansive. Use the pseudometric
+\[
+ q'(\nu,\eta)=\min\{q(\nu,\eta),s(\nu)+s(\eta)\}.
+\]
+Indeed, in the triangle inequality with intermediate point
+$\lambda$, if both terms use $q$ we use its triangle inequality.
+If one uses $q$ and one the sum of the $s$ values, use
+$s(\nu)\le q(\nu,\lambda)+s(\lambda)$ or its counterpart at
+$\eta$. Two sums suffice since $s\ge0$.
+
+Since $s(\delta_z)\ge d(y,z)$, the distance between point
+masses is unchanged. Also $q'(\mu,\delta_z)=s(\delta_z)$.
+We can therefore assign $\delta_z$ to $z$ and $\mu$ to $y$
+and extend to a map $G$ nonexpansive for $q'$, passing to the
+metric quotient first. Thus $G(\nu)=y$ whenever $s(\nu)=0$.
+If $h(\nu)=h(\eta)=0$, the bound by $q'$ suffices.
+Otherwise assume $h(\nu)>0$ and $h(\nu)\ge h(\eta)$. Since
+$s(\nu)=0$,
+\[
+\begin{aligned}
+ d(G(\nu),G(\eta))+|h(\nu)-h(\eta)|
+ &\le s(\eta)+h(\nu)-h(\eta)\\
+ &=q(\eta,\mu)-q(\nu,\mu)\le q(\nu,\eta).
+\end{aligned}
+\]
+At the point masses $h$ vanishes, and $h(\mu)=b$.
+\end{proof}
+
+The image of $(G,h)$ lies in
+$(Y\times\{0\})\cup(\{y\}\times[0,b])$.
+This is $Y$ with a segment attached at $y$.
+For more general gluings see Miesch~\cite{Miesch}.
+
+We now sum the scalar outputs of Lemma~\ref{shorten} and
+distribute the sum among the inputs of Lemma~\ref{extra}.
+
+\begin{proof}[Proof of Theorem~\ref{one}]
+Write $m_i=m_{X_i}(\mu_i,x_i)$, let $J=\{i:m_i>0\}$ and
+$K=I\setminus J$. By Lemma~\ref{sum-margin},
+\[
+ 0\le\sum_{i\in K}(-m_i)\le B=\sum_{i\in J}m_i<\infty.
+\]
+For $i\in J$ choose $(G_i,h_i)$ by Lemma~\ref{shorten}
+with $b=m_i$. For $i\in K$ choose $F_i$ by
+Lemma~\ref{extra} with $a=-m_i$. In both cases the prescription
+is at $\mu_i$ with value $x_i$ in the factor. For $i\in K$
+let $\lambda_i=-m_i/B$ when $B>0$ and $\lambda_i=0$ otherwise.
+Thus $\sum_{i\in K}\lambda_i\le1$ and $\lambda_i B=-m_i$.
+
+For any $\nu\in\Pp(X)$ put
+\[
+ H(\nu)=\sum_{i\in J}h_i(\nu_i),\qquad
+ \beta(\nu)_i=
+ \begin{cases}
+ G_i(\nu_i)&i\in J,\\
+ F_i(\nu_i,\lambda_i H(\nu))&i\in K .
+ \end{cases}
+\]
+We have $0\le H\le B$, $H(\mu)=B$ and $H(\delta_z)=0$.
+Thus the coordinate prescriptions hold at $\mu$ and at every
+point mass. For $\nu,\eta\in\Pp(X)$, write
+$D_i=d_i(\beta(\nu)_i,\beta(\eta)_i)$.
+By Lemma~\ref{shorten} on $J$ and Lemma~\ref{extra} on $K$,
+using $\sum_{i\in K}\lambda_i\le1$, we obtain
+\begin{align*}
+ \sum_{i\in J}D_i+|H(\nu)-H(\eta)|
+ &\le\sum_{i\in J}\W(\nu_i,\eta_i),\\
+ \sum_{i\in K}D_i
+ &\le\sum_{i\in K}\W(\nu_i,\eta_i)+|H(\nu)-H(\eta)|.
+\end{align*}
+Hence $\sum_i D_i\le\W(\nu,\eta)$ by \eqref{project}.
+Taking $\eta=\delta_o$ gives $\beta(\nu)\in X$. The construction
+only used the marginals of $\nu$.
+\end{proof}
+
+\section{When all barycenters split}\label{sec:split}
+To determine when $\beta(\mu)_i$ depends only on $\mu_i$,
+we compare $\mu$ with a law having the same marginal at $i$
+and constant coordinates elsewhere. We first carry out this
+comparison for two arbitrary metric spaces.
+
+\begin{lemma}\label{fiber}
+Let $\beta$ be a contracting barycenter on $U\times_1 V$.
+For $\nu\in\Pp(V)$ write $\nu^x$ for its image under
+$y\mapsto(x,y)$. Fix $x_0\in U$ and put
+\[
+ g(\nu)=\operatorname{pr}_V\beta(\nu^{x_0}).
+\]
+Then $g$ is a contracting barycenter on $V$. Let $\mu$ have
+marginals $\alpha,\nu$. If
+\[
+ m_U(\alpha,u)\le0,\quad m_V(\nu,v)\le0
+ \qquad (u\in U,\ v\in V),
+\]
+then $\operatorname{pr}_V\beta(\mu)=g(\nu)$.
+\end{lemma}
+\begin{proof}
+The map $g$ fixes point masses and is nonexpansive since we
+can lift any coupling to $\{x_0\}\times V$ at the same cost.
+Write $\beta(\nu^x)=(a,b)$. Comparison with $\delta_{(x,y)}$
+for all $y\in V$ gives
+\[
+ d(a,x)\le m_V(\nu,b)\le0.
+\]
+Thus $a=x$. Matching equal second coordinates gives
+$\W(\nu^x,\nu^{x_0})\le d(x,x_0)$, so
+$d(x,x_0)+d(b,g(\nu))\le d(x,x_0)$. This gives
+$\beta(\nu^x)=(x,g(\nu))$ for every $x$.
+
+Now write $\beta(\mu)=(u,v)$. Replacing the first coordinate
+of each input point by $x$ gives a coupling with $\nu^x$. Hence
+\[
+ d(u,x)+d(v,g(\nu))\le\int d(w,x)\dd\alpha(w).
+\]
+Taking the infimum after subtracting $d(u,x)$ yields
+$d(v,g(\nu))\le m_U(\alpha,u)\le0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{split}]
+$(1)\Rightarrow(2)$.
+Suppose $m_{X_i}(\nu,y)=r>0$. Choose another nonsingleton
+factor $X_j$ and points $p,q$ there with
+$0<d_j(p,q)\le r$. Such points exist since in an injective
+space an isometry from two endpoints of an interval extends
+nonexpansively to the interval, hence isometrically by the
+triangle inequality.
+Take a law with marginal $\nu$ at $i$, constant $p$ at $j$,
+and the base points elsewhere. By Lemma~\ref{sum-margin} its
+Doss expectation contains the point with coordinates $y,q$
+and the remaining base points. By Theorem~\ref{one} some
+contracting barycenter has this value. It cannot split since
+a contracting barycenter on $X_j$ sends $\delta_p$ to $p$.
+
+$(2)\Rightarrow(1)$.
+Fix $i$ and write $X=U\times_1 X_i$, with $U$ the sum of the
+other factors. By Lemma~\ref{sum-margin} every margin on $U$
+is nonpositive. Applying Lemma~\ref{fiber} with the base point
+of $U$ gives the required $\beta_i$.
+
+Finally, for fixed $y$ the function $m_Y(\cdot,y)$ is
+nonexpansive since every distance integral in \eqref{margin}
+is nonexpansive by integration against a coupling. Finitely
+supported laws are dense \cite[p.~175]{Basso}, so the
+restricted tests suffice.
+\end{proof}
+
+\section{Distances to two endpoints}\label{sec:examples}
+We first express the sign test of Theorem~\ref{split} in
+terms of finite sets of points. We use the equivalence of
+injectivity and hyperconvexity
+\cite[Definition~2.1 and Theorem~2.4]{Haettel}. Thus in an
+injective space a family of closed balls with nonnegative
+radii has a common point whenever each distance between
+centers is at most the sum of the corresponding radii.
+
+\begin{theorem}\label{geometry}
+Let $Y$ be injective. Then $m_Y(\nu,y)\le0$ for all
+$\nu\in\Pp(Y)$ and $y\in Y$ if and only if for every finite
+$A\subseteq Y$ and $\varepsilon>0$ there exist $p,q\in Y$ with
+\begin{equation}\label{approx}
+ d(p,z)+d(z,q)<d(p,q)+\varepsilon\qquad(z\in A).
+\end{equation}
+If $Y$ is compact this is equivalent to the existence of $p,q$
+with $Y=\{z:d(p,z)+d(z,q)=d(p,q)\}$.
+\end{theorem}
+\begin{proof}
+For $\nu\in\Pp(Y)$ put $R(p)=\int d(p,z)\dd\nu(z)$.
+The condition $m_Y(\nu,y)\ge r$ asks that $y$ belong to all
+balls of radii $R(p)-r$ centered at $p$. Thus
+\begin{equation}\label{gap}
+ \max_y m_Y(\nu,y)=
+ \tfrac12\inf_{p,q}\bigl(R(p)+R(q)-d(p,q)\bigr).
+\end{equation}
+Indeed the triangle inequality gives the upper bound. At the
+value on the right, taking $p=q$ shows that the radii are
+nonnegative, and hyperconvexity gives a common point.
+
+If all margins are nonpositive, the right side of \eqref{gap}
+vanishes. Take $\nu$ uniform on a nonempty finite set $A$.
+Choose $p,q$ so that the mean of the nonnegative differences
+$d(p,z)+d(z,q)-d(p,q)$ is below $\varepsilon/|A|$.
+Then \eqref{approx} holds. Conversely, \eqref{approx} applied
+to the support of any finite law gives zero in \eqref{gap}.
+The density argument in Theorem~\ref{split} applies to all
+laws in $\Pp(Y)$.
+
+For compact $Y$ use the closed subsets of $Y^2$ given by
+the weak inequality in \eqref{approx} for one $z$ and one
+positive $\varepsilon$. They have the finite intersection
+property, so some pair satisfies all the equalities. Such a
+pair in turn satisfies \eqref{approx}.
+\end{proof}
+
+The compact case also gives an application to distance
+potentials. Farkas and R\'ev\'esz~\cite{FR} study measures
+with constant distance potential in connection with rendezvous
+numbers. For examples
+and restrictions in Euclidean spaces see
+Steinerberger~\cite[Section~1.1]{Steinerberger}.
+Here a constant potential can always be realized with at most
+two atoms, provided it can be realized at all.
+
+\begin{corollary}\label{constant}
+A compact injective space $Y$ carries a probability measure
+$\lambda$ for which $\int d(z,p)\dd\lambda(p)$ is independent
+of $z\in Y$ if and only if there are $p,q\in Y$ with
+$d(p,z)+d(z,q)=d(p,q)$ for every $z\in Y$.
+\end{corollary}
+\begin{proof}
+Given such a measure, for every $\nu,y$ the integral in $p$
+of $\int d(u,p)\dd\nu(u)-d(y,p)$ is zero by Fubini's theorem.
+Hence the infimum is nonpositive. Apply Theorem~\ref{geometry}.
+Conversely take $\lambda=(\delta_p+\delta_q)/2$.
+\end{proof}
+
+For trees the geometry of three branches suffices without
+compactness. Recall that in a real tree the unique arc between
+two points is isometric to an interval. We use the fact that
+every complete real tree is injective
+\cite[Proposition~2.13]{Haettel}.
+
+\begin{corollary}\label{trees}
+On the sum \eqref{sum} of complete real trees with at least two
+nonsingleton factors, every contracting barycenter splits if and
+only if each tree is isometric to an interval in $\R$.
+\end{corollary}
+\begin{proof}
+On an interval test a finitely supported law at both extremes
+of its support. The sum of the two expected distances equals
+the distance between the extremes, so no positive margin is
+possible by the triangle inequality.
+
+A real tree without a branch point is an interval. Indeed, at
+any point the complement has at most two components. In each,
+the segments from the point are nested, since a divergence
+inside the component gives a branch point. Signed distance
+from the point, with opposite signs for the two components,
+gives the required isometry.
+
+At a branch point $v$ choose points $p_1,p_2,p_3$ at the same
+distance $r>0$ in three components of the complement. Let
+$\nu$ be uniform on these points. For any $z$, at least two
+distances $d(p_i,z)$ equal $r+d(v,z)$ and the remaining one
+is at least $d(v,z)-r$. Thus $m(\nu,v)\ge r/3$.
+Now apply Theorem~\ref{split}.
+\end{proof}
+
+We give an example where both projections are nonconstant on the support
+and the prescribed point lies outside the product of their
+Doss expectations. We use the plane with the sum metric,
+which is injective since $(s,t)\mapsto(s+t,s-t)$ is an
+isometry onto the sup plane. Indeed, real coordinates extend
+separately in the sup metric.
+
+\begin{example}\label{three}
+Let $V$ be the unit tripod with center $v$ and leaves
+$p_1,p_2,p_3$. On $\ell^1_2\times_1 V$ take the uniform law
+on $((i-2,0),p_i)$ for $1\le i\le3$.
+In the plane the margin at $(0,1/3)$ equals $-1/3$.
+The lower bound follows by convexity at the mean $(0,0)$ and
+the triangle inequality. Testing at $(1,0)$ gives equality.
+On the tripod the margin at $v$ equals $1/3$ by the proof of
+Corollary~\ref{trees} and the test at a leaf. Hence
+$((0,1/3),v)$ can be prescribed by Lemma~\ref{sum-margin}
+and Theorem~\ref{one}.
+The sum is not injective. Use the four vectors from the
+introduction with the third signs represented by $p_1,p_2$.
+The lower bound three for the mean distance still holds
+since $d(z,p_1)+d(z,p_2)\ge2$.
+\end{example}
+
+The test at the two extremes in the proof of
+Corollary~\ref{trees} works for a law on two points in any
+space. Thus in Lemma~\ref{fiber}, if both marginals have
+support of size at most two, the $V$ coordinate is $g(\nu)$
+for the same $g$ on all such inputs. Interchanging $U,V$
+gives the corresponding assertion for the first coordinate.
+If $\mu$ itself has support of size at most two, so do
+both marginals for each choice of $V=X_i$ with the remaining
+factors grouped into $U$. Thus the maps $g$ obtained for these
+groupings give the family $(\beta_i)_i$ in the introduction.
+In the next example two prescriptions cannot be realized
+together even though they define a nonexpansive map together
+with the prescribed values on point masses.
+
+\begin{example}\label{two}
+Take $U=[-1,1]\times[-1/2,1/2]$ with the sup metric.
+Clipping both coordinates gives a nonexpansive retraction
+from the sup plane, so $U$ is injective. Let
+$A=(-1,0)$, $B=(1,0)$ and $m_\pm=(0,\pm1/2)$.
+Both $m_\pm$ lie in the Doss expectation of the uniform law
+on $A,B$. Indeed, every point of $U$ is within distance one
+of each $m_\pm$ and its average distance to $A,B$ is at least one.
+
+With $V$ as in Example~\ref{three}, put
+\[
+ \mu^i=\tfrac12(\delta_{(A,p_1)}+\delta_{(B,p_i)})
+ \quad(i=2,3),\qquad
+ x_2=(m_+,v),\quad x_3=(m_-,v).
+\]
+The tripod center lies in the Doss expectation of each
+second marginal. For any test point at distance $s$ from $v$,
+the distances to the two leaves are $1+s$ and at least $s-1$
+in some order. Thus $x_i$ is possible at $\mu^i$ by
+Theorem~\ref{one}.
+Moreover $d(x_2,x_3)=1=\W(\mu^2,\mu^3)$. Matching the
+common atom gives the upper bound and the difference of the
+mean distances to $(B,p_2)$ gives the lower bound.
+Yet the two laws have the same first marginal. By
+Lemma~\ref{fiber} their images under any contracting barycenter
+have the same first coordinate.
+\end{example}
+
+\paragraph{Verification.}
+The accompanying Lean proofs treat finite sums and finitely
+supported laws with real weights. The statements \texttt{Split.Block.prescribe}
+and \texttt{Split.sum\_main} require the distance between the
+outputs to be at most the cost of every finite coupling. The construction
+uses the supremum of differences of integrals of nonexpansive
+real functions, bounded above by every coupling cost.
+The proof for finite sums passes an extra real coordinate
+between two consecutive factors. Fix a partition into two
+nonempty groups of nonsingleton factors. In \texttt{Split.sum\_main}
+the output on each group depends only on the marginal on that
+group for every contracting barycenter if and only if neither
+group admits a positive margin. The formalization also covers
+Theorem~\ref{geometry} for finite laws, including the compact
+case. The iteration to individual coordinates, the argument
+for arbitrary sums and Radon measures, and
+Corollary~\ref{constant} are proved in the text.
+A separate Python script checks
+the margins in each factor at the listed points in
+Examples~\ref{three} and~\ref{two}, using finitely many
+tests as justified in its documentation. It also checks the
+two matching costs and the distance witness in Example~\ref{two}.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction.
+No human has verified the proofs or the correspondence between
+the formal statements and this text. This preprint has not been
+peer reviewed. The literature search does not establish priority.
+
+\raggedright
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

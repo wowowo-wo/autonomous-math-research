@@ -336,3 +336,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/038-rooted-ball-counts/p
 How many connected graphs of order $n$ and maximum degree at most $d$ can give the same multiset of rooted one-neighborhoods? Put $m=\lfloor n/2\rfloor$ and $k=\min(d-2,\lfloor m/2\rfloor)$. The base-two logarithm of the maximum number of isomorphism classes is $(1+o(1))m^2H_2(k/m)$ uniformly for $3\le d\le n$, where $H_2$ is binary entropy. One list of at most $n$ allowed types gives the same leading term. A separate bound quantifies the loss for graphs far from bipartite.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/039-vertex-neighborhoods/paper.pdf) · [Lean](lean/AutonomousMath/DeckOne/) · [Checks](computational/039-vertex-neighborhoods/) · [日本語](research_notes/039-vertex-neighborhoods/) · [Citation](preprints/039-vertex-neighborhoods/CITATION.cff)
+
+## 040 · Barycenters and the sum metric
+
+[Prescribing Contracting Barycenters on Metric Sums](preprints/040-product-barycenters/)
+
+On a sum of injective metric spaces, a contracting barycenter can take a prescribed value at one measure exactly when the distance inequalities against all point masses hold. If at least two factors have more than one point, every contracting barycenter acts separately on the marginals exactly when no factor admits a measure and point with a uniform positive margin in these inequalities. On a compact injective factor this test asks if the space is a single metric interval. The formal splitting proof treats a given division of a finite product of nontrivial hyperconvex factors into two groups and uses finitely supported laws. The paper also treats infinite sums and Radon measures of finite first moment.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/040-product-barycenters/paper.pdf) · [Lean](lean/AutonomousMath/ProductBarycenters/) · [Checks](computational/040-product-barycenters/) · [日本語](research_notes/040-product-barycenters/) · [Citation](preprints/040-product-barycenters/CITATION.cff)
