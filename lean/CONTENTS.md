@@ -978,3 +978,18 @@ Each entry links to the declaration and to its preprint.
 - [`Rips.Lower.Pairing.factor_bound`](AutonomousMath/Rips/Rips/RankBound.lean#L47)
 
 [Kernel replay and axiom reports](AutonomousMath/Rips/lean-check.log) · [Formal scope](AutonomousMath/Rips/)
+
+## [044 · Entropy and Bounded Cutoff Windows for Nonbacktracking Walks on Ramanujan Graphs](../preprints/044-nonbacktracking-windows/)
+
+- [`Entropic.ramanujan_window`](AutonomousMath/Entropic/Entropic/Ramanujan.lean#L11)
+- [`Entropic.graph_directed_entropy`](AutonomousMath/Entropic/Entropic/Ramanujan.lean#L36)
+- [`Entropic.graph_entropy`](AutonomousMath/Entropic/Entropic/GraphEntropy.lean#L10)
+- [`Entropic.graph_profile`](AutonomousMath/Entropic/Entropic/GraphProfile.lean#L40)
+- [`Entropic.constants`](AutonomousMath/Entropic/Entropic/Bound.lean#L7)
+- [`Entropic.uniform_kl`](AutonomousMath/Entropic/Entropic/AllKL.lean#L22)
+- [`Entropic.Regular.two_step`](AutonomousMath/Entropic/Entropic/TwoStep.lean#L35)
+- [`Entropic.Regular.mix_law`](AutonomousMath/Entropic/Entropic/Mix.lean#L9)
+- [`Entropic.all_edges`](AutonomousMath/Entropic/Entropic/AllEdges.lean#L6)
+- [`Entropic.comparison`](AutonomousMath/Entropic/Entropic/Comparison.lean#L10)
+
+[Kernel replay and axiom reports](AutonomousMath/Entropic/lean-check.log) · [Formal scope](AutonomousMath/Entropic/)

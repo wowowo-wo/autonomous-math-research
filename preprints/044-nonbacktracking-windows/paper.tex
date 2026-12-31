@@ -1,0 +1,654 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+pdftitle={Entropy and Bounded Cutoff Windows for Nonbacktracking Walks on Ramanujan Graphs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\title{Entropy and Bounded Cutoff Windows for Nonbacktracking Walks on Ramanujan Graphs}
+\author{Ryo Fukano}
+\date{Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\begin{abstract}
+At each step a nonbacktracking walk on a $d$-regular graph
+chooses one of $d-1$ continuations. How close to the resulting
+counting bound does it mix?
+We prove that on every connected nonbipartite Ramanujan graph
+with $N$ vertices and $d\ge3$, the walk started uniformly on any
+$k$ directed edges mixes in total variation at
+$\log_{d-1}(dN/k)$ within a bounded window.
+The width depends only on the degree and the error tolerance.
+We impose no girth condition.
+At time $\lfloor\log_{d-1}(dN/k)\rfloor$ we bound the relative entropy from uniform
+by a constant depending only on $d$, even under the one-sided
+Ramanujan bound. We prove the entropy estimate by constructing
+a nonnegative solution of a Poisson equation from the endpoint
+laws at successive times.
+\end{abstract}
+
+\section{Mixing at the counting time}
+On a regular tree, distinct nonbacktracking paths from a fixed
+directed edge have distinct endpoints at each time. On a finite
+graph, many paths can end at the same edge. To understand mixing
+one must control the effect of these coincidences when the path
+count is comparable to the size of the state space.
+Lubetzky and Sly \cite{LS} proved a bounded cutoff window with
+high probability for random regular graphs of fixed degree.
+For nonbipartite Ramanujan graphs,
+Lubetzky and Peres \cite{LP} obtained a window of order at most
+$\log\log N$, where $N$ is the number of vertices.
+Nestoridi and Sarnak \cite{NS} proved a bounded window for
+the vertex distribution under the assumption that the girth is at least a fixed positive
+multiple of $\log N$.
+We prove a bounded window for the directed edge distribution
+without a girth assumption.
+
+Let $G$ be a finite simple $d$-regular graph on $N$ vertices,
+$d\ge3$, and write
+\[
+ q=d-1,\qquad r=\frac{2\sqrt q}{d}.
+\]
+Let $Q$ be normalized adjacency, with eigenvalues
+$1=\lambda_1\ge\cdots\ge\lambda_N$.
+For connected nonbipartite graphs the Ramanujan condition is
+$\max_{i\ge2}|\lambda_i|\le r$.
+The directed edges form a set $\Omega$ of size $dN$.
+From $(x,y)$ the walk moves to $(y,z)$ with probability $1/q$
+for each neighbor $z\ne x$ of $y$.
+Let $P$ act on laws by this update, with the initial edge at time
+zero. Each edge has $q$ predecessors, so the uniform law $\pi$
+on $\Omega$ is stationary. Write $\mu_E$ for the uniform law
+on $E\subseteq\Omega$, $k=|E|\ge1$.
+Since $P^t\mu_E$ has support of size at most $kq^t$,
+\begin{equation}\label{count}
+ \|P^t\mu_E-\pi\|_{\TV}\ge 1-\frac{kq^t}{dN}.
+\end{equation}
+We call $\lfloor\log_q(dN/k)\rfloor$ the counting time.
+In particular the placement of the initial edges plays no role
+in this lower bound. We show that it also plays no role in the
+time needed to mix up to a bounded additive error.
+
+\begin{theorem}\label{window}
+Suppose $\max_{i\ge2}|\lambda_i|\le r$.
+For every $\varepsilon>0$ there is a positive integer
+$b=b(d,\varepsilon)$ such that for every nonempty
+$E\subseteq\Omega$, with $j=\lfloor\log_q(dN/k)\rfloor$,
+\[
+ \|P^t\mu_E-\pi\|_{\TV}
+ \begin{cases}
+ \ge 1-\varepsilon &\text{if } t\le j-b,\\
+ \le \varepsilon &\text{if } t\ge j+b .
+ \end{cases}
+\]
+\end{theorem}
+
+Thus for fixed $d$ we obtain cutoff whenever $dN/k\to\infty$.
+Taking singletons and maximizing over initial edges gives worst-case
+cutoff at $\log_q(dN)$.
+If $k$ is at least a fixed positive fraction of $dN$, the upper bound instead
+gives a bounded mixing time.
+
+\subsection{Entropy before mixing}
+The quantity we control is the loss in entropy when paths are
+identified by their endpoints. Write $H(\nu)=-\sum_x\nu(x)\log\nu(x)$
+with natural logarithms and $0\log0=0$. Start at a vertex with
+law $\alpha$, choose a uniform first neighbor and then forbid
+immediate reversals. Let $K_i$ be the vertex law after $i$ steps,
+so $K_0=\alpha$ and $K_1=Q\alpha$.
+For $i\ge1$ the entropy of the whole path is
+$H(\alpha)+\log d+(i-1)\log q$.
+We bound its difference from $H(K_i)$ under a condition only
+on the upper end of the spectrum.
+
+\begin{theorem}\label{entropy}
+Suppose $\lambda_2\le r+\delta$, where $\delta\ge0$.
+Let $k\ge1$, $|\supp\alpha|\le k$ and $\|\alpha\|_\infty\le d/k$.
+Whenever $kq^i\le N$,
+\[
+ H(K_i)\ge \log k+i\log q-C_d(1+i\delta)
+\]
+for a constant $C_d$ depending only on $d$.
+\end{theorem}
+
+Under $\mu_E$ the head has at most $k$ possible values,
+each of probability at most
+$d/k$. We will compare the directed walk with a fresh walk from
+this head law. In particular, when $\lambda_2\le r$,
+\begin{equation}\label{introkl}
+ \log(dN)-H(P^t\mu_E)\le C_d
+ \quad\text{for } t\ge\lfloor\log_q(dN/k)\rfloor .
+\end{equation}
+A connected bipartite Ramanujan graph satisfies this upper spectral bound.
+From a single directed edge the head alternates between the two
+vertex classes, so the total variation distance stays at least
+$1/2$. To pass from \eqref{introkl} to Theorem~\ref{window}
+we use an absolute spectral gap.
+
+Lubetzky and Peres \cite{LP} proved for $k=1$ under the absolute
+Ramanujan bound that
+\[
+ \chi^2(P^t\mu_E,\pi)\le2dNq^{-t}(4qt^2+1)
+\]
+(see the last numbered estimate in the nonbipartite cutoff
+proof in Section~3.2 of arXiv:1507.04725v5).
+At $t=\lfloor\log_q(dN)\rfloor$, Jensen's inequality gives
+a relative entropy bound of $\log(1+\chi^2)=O_d(\log\log N)$.
+A constant entropy deficit alone gives no uniform bound on
+$\chi^2$.
+
+Altschuler \cite[Lemmas~3.2--3.3]{A} obtained entropy bounds
+on long-range expanders by estimating the growth of directed
+balls. In our notation, suppose that from every nonempty
+$S\subseteq\Omega$ at least $a\min\{dN,|S|q^\ell\}$
+states are reachable in at most $\ell$ steps, for all $\ell\ge0$.
+For fixed $a>0$ and $d$, Lemma~3.3 of \cite{A} then gives
+\[
+ H(P^t\mu_E)\ge\log k+t\log q-C\log(qt+1)
+ \quad\text{if }t+C_0\le\log_q(dN/k),
+\]
+where $C,C_0$ depend only on $a,d$.
+Under our one-sided spectral hypothesis, the error in
+\eqref{introkl} is independent of $t$.
+
+\subsection{Idea of the proof}
+For symmetric random walks on groups, Gou\"ezel, Math\'eus and Maucourant
+\cite[Theorem~1.2, (1.1)]{GMM} bounded the asymptotic entropy of
+a walk of finite entropy from below by
+$2u\operatorname{artanh}u$, where $u=\sqrt{1-\rho^2}$
+and $\rho$ is the spectral radius.
+Ozawa \cite{O} used spectral estimates on square roots of
+probability densities in an entropic proof of simple random walk
+cutoff. Here we need an estimate at a prescribed time with an
+additive error independent of that time.
+
+We form a nonnegative weighted sum $V$ of the laws
+$K_0,\ldots,K_{i-1}$ such that $(I-Q)V=2(\alpha-K_i)$.
+Testing against $\log(V+K_i)$ relates the endpoint entropy to
+an edge sum. A supporting line to the entropy curve at $\rho=r$
+gives the required coefficient of $i$. Two errors must stay
+bounded. Adding $K_i$ inside the logarithm costs a bounded
+amount even along edges with very unequal endpoint masses.
+For the contribution of the constant eigenfunction we use the
+growth of the supports at successive times to estimate
+$\sum_x\sqrt{V(x)+K_i(x)}$.
+
+\paragraph{Organization.}
+In Section~\ref{poisson} we construct $V$ and estimate the term
+at the starting vertices. In Section~\ref{energy} we prove
+Theorem~\ref{entropy} by summing the logarithmic inequality.
+Section~\ref{directed} passes to directed edges and proves
+Theorem~\ref{window} by truncation and contraction over two steps.
+Section~\ref{general} treats nonuniform starting laws.
+
+\paragraph{Conventions and notation.}
+All times are nonnegative integers. We use counting measure for
+norms and inner products, and write $m(f)=\sum_x f(x)$.
+For probability laws $\nu,\sigma$ on a common finite set,
+$\|\nu-\sigma\|_{\TV}=\frac12\|\nu-\sigma\|_1
+=\max_S(\nu(S)-\sigma(S))$.
+The constants $C_d$ may change from line to line.
+
+\section{A Poisson equation for the endpoint law}\label{poisson}
+Fix the initial vertex law $\alpha$, the parameter $k$ and the
+time $i$ of Theorem~\ref{entropy}. Our first task is to express
+$\alpha-K_i$ as the Laplacian of a nonnegative function. The
+coefficients of the successive endpoint laws matter here since
+we need the total mass to within an additive constant.
+
+Appending an unrestricted uniform step to the walk of length
+$\ell\ge1$ produces a reversal with probability $1/d$,
+independently of the path. In that case the endpoint has law
+$K_{\ell-1}$. Otherwise it has law $K_{\ell+1}$. Hence
+\begin{equation}\label{rec}
+ K_1=QK_0,\qquad dQK_\ell=K_{\ell-1}+qK_{\ell+1}\quad(\ell\ge1).
+\end{equation}
+For each $\ell$, the operator from $\alpha$ to $K_\ell$ is doubly
+stochastic by path reversal, since every legal path of a given
+length has the same conditional probability given its starting point.
+Thus $\|K_\ell\|_\infty\le\|\alpha\|_\infty$.
+Together with the count of paths from $\supp\alpha$, we obtain
+\begin{equation}\label{basic}
+ \|K_\ell\|_\infty\le d/k,\qquad
+ |\supp K_\ell|\le 2kq^\ell .
+\end{equation}
+
+We solve first for each difference $K_\ell-K_{\ell+1}$
+so that we can sum over $\ell$.
+
+\begin{construction}\label{construct}
+Starting with $D_0=2\alpha$, set
+\[
+ D_\ell=(2dK_\ell+D_{\ell-1})/q\quad(\ell\ge1),\qquad
+ V=\sum_{\ell=0}^{i-1}D_\ell,\qquad \nu=K_i,\qquad f=V+\nu .
+\]
+The empty sum for $i=0$ is zero.
+\end{construction}
+
+By \eqref{rec}, $(I-Q)D_0=2(K_0-K_1)$. Inductively,
+\[
+ q(I-Q)D_\ell
+ =2dK_\ell-2K_{\ell-1}-2qK_{\ell+1}
+    +2(K_{\ell-1}-K_\ell)
+ =2q(K_\ell-K_{\ell+1}).
+\]
+Thus
+\begin{equation}\label{flow}
+ (I-Q)V=2(\alpha-\nu),\qquad V\ge0 .
+\end{equation}
+Write $v=(q-1)/(2d)$. Taking total masses in
+Construction~\ref{construct} gives $q m(D_\ell)=2d+m(D_{\ell-1})$
+for $\ell\ge1$. Thus $m(D_\ell)=v^{-1}+(2-v^{-1})q^{-\ell}$ and
+\begin{equation}\label{mass}
+ m(V)=i/v+O_d(1).
+\end{equation}
+
+We will apply the spectral bound to both $V$ and $\sqrt f$.
+For $V$ we know its component along the constant eigenfunction
+from \eqref{mass}. For $\sqrt f$ we need the following estimate.
+
+\begin{lemma}\label{root}
+We have $m(\sqrt f)^2\le C_d kq^i$.
+\end{lemma}
+\begin{proof}
+In $V$ the coefficient of each $K_\ell$ is at most
+$2d\sum_{a\ge1}q^{-a}=1/v$, by summing the contributions to
+$D_\ell,\ldots,D_{i-1}$. For $\ell=0$ we use $2\le2d/q$ in the initial term.
+The coefficient of $K_i$ in $f$ is one.
+By subadditivity of the square root, Cauchy--Schwarz and \eqref{basic},
+\[
+ m(\sqrt f)\le v^{-1/2}\sum_{\ell=0}^i m(\sqrt{K_\ell})
+ \le v^{-1/2}\sum_{\ell=0}^i\sqrt{2kq^\ell}
+ \le C_d\sqrt{kq^i}.\qedhere
+\]
+\end{proof}
+
+Suppose $\lambda_2\le\rho$, with $\rho\ge0$.
+Projection off the constants gives, for every real vertex function $g$,
+\begin{equation}\label{ray}
+ \langle g,Qg\rangle\le\rho\|g\|_2^2+m(g)^2/N .
+\end{equation}
+We first use \eqref{ray} to estimate the initial term in
+$\langle\alpha-\nu,\log f\rangle$.
+We set $\log f(x)=0$ where $f(x)=0$.
+Indeed, at such $x$, \eqref{flow} gives
+$-QV(x)=2\alpha(x)$, so $\alpha(x)=0$ and
+$V(y)=0$ at every neighbor $y$.
+
+\begin{lemma}\label{initial}
+If $\lambda_2\le1-\eta$ with $0<\eta\le1$, then
+$\langle\alpha,\log f\rangle\le-\log k+C_{d,\eta}$.
+\end{lemma}
+\begin{proof}
+Set $a=\langle\alpha,V\rangle$. By \eqref{flow},
+$\langle V,(I-Q)V\rangle\le2a$. Thus \eqref{ray} and
+$\|\alpha\|_2^2\le d/k$ give
+\[
+ \eta\|V\|_2^2\le2a+m(V)^2/N,\qquad
+ 4\eta a\le \eta^2\|V\|_2^2+4d/k .
+\]
+Since $kq^i\le N$, by \eqref{mass} we have
+$m(V)^2/N\le C_d(i+1)^2q^{-i}/k\le C_d/k$.
+Consequently $a\le C_{d,\eta}/k$.
+By \eqref{basic}, $\langle\alpha,\nu\rangle\le d/k$.
+Jensen's inequality now gives
+$\langle\alpha,\log f\rangle\le\log\langle\alpha,f\rangle
+\le-\log k+C_{d,\eta}$.
+\end{proof}
+
+\section{Entropy from logarithmic differences}\label{energy}
+To estimate the terminal term in \eqref{flow}, we test the
+equation against $\log f$. The resulting edge product involves a
+difference of $V$ and a difference of $\log f$. We first find
+the sharp coefficient when both differences use $f$, then bound the
+cost of replacing $f$ by $V$ in the first one.
+
+Put
+\begin{equation}\label{slope}
+ c=\tfrac12\log q,\qquad A=1+c\coth c,\qquad
+ \kappa=A\cosh c-c\sinh c .
+\end{equation}
+Since $1/\cosh c=r$ and $\tanh c=2v$, we have
+\begin{equation}\label{rate}
+ A-\kappa r=v\log q .
+\end{equation}
+The point of choosing $c$ is that the next comparison is exact
+when $a/b=q$.
+
+\begin{lemma}\label{support}
+We have $0<A<\kappa$ and, for $a,b>0$,
+\[
+ 2A(a+b)-4\kappa\sqrt{ab}\le(a-b)(\log a-\log b).
+\]
+\end{lemma}
+\begin{proof}
+Set $x=|\log(a/b)|/2$. After division by $4\sqrt{ab}$
+the inequality reads
+$x\sinh x-A\cosh x\ge-\kappa$.
+The derivative of the left side for $x>0$ equals
+$(x\coth x-c\coth c)\sinh x$.
+The function $x\coth x$ is strictly increasing there, since
+$\sinh x\cosh x>x$. The minimum occurs at $c$, with value
+$-\kappa$, strictly below the value $-A$ at zero.
+\end{proof}
+
+To see the connection with the entropy curve in Section~1,
+put $z=2\sqrt{ab}/(a+b)$ and $u=\sqrt{1-z^2}=|a-b|/(a+b)$.
+Dividing the inequality in Lemma~\ref{support} by $2(a+b)$ gives
+\[
+ A-\kappa z\le u\operatorname{artanh}u .
+\]
+Equality holds at $z=r$, so this is a supporting line for
+half the group entropy bound as a function of the spectral radius.
+
+To sum over edges we need an error proportional to the mass
+added at the two endpoints. A direct expansion would multiply
+this mass by an unbounded logarithm.
+
+\begin{lemma}\label{edge}
+Let $0\le u\le a$ and $0\le w\le b$.
+Suppose $a=0$ implies $w=0$, and $b=0$ implies $u=0$.
+With logarithms at zero set to zero and $L=16(A+1)$,
+\[
+ 2A(a+b)-4\kappa\sqrt{ab}
+ \le (u-w)(\log a-\log b)+L(a-u+b-w).
+\]
+\end{lemma}
+\begin{proof}
+By symmetry let $a\ge b$. If $b=0$, then $u=w=0$ and
+$L\ge2A$. Otherwise put $\ell=\log(a/b)$.
+For $\ell\le L$, use Lemma~\ref{support} and
+$(a-b)\ell\le (u-w)\ell+L(a-u)$.
+For $\ell>L$, we have $Lb\le b\ell\le a-b$, hence $b<a/16$.
+The left side of Lemma~\ref{edge} is at most $4Aa$.
+We bound $(u-w)\ell+L(a-u+b-w)$ from below by $4Aa$.
+If $u\le a/2$, it is at least $-b\ell+La/2\ge -a+La/2$.
+If $u>a/2$, the product $(u-w)\ell$ alone exceeds
+$(a/2-a/16)L$. Both estimates suffice.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{entropy}]
+Write $\rho=r+\delta$.
+If $A\le\kappa\rho$, then $\log q-\kappa\delta/v\le0$
+by \eqref{rate}, and $H(\nu)\ge\log k-\log d$ by \eqref{basic}.
+In this case any $C_d\ge\max\{\log d,\kappa/v\}$ suffices.
+Otherwise $\rho<A/\kappa<1$. In Lemma~\ref{initial}
+we can therefore take $\eta=1-A/\kappa$, which depends only on $d$.
+
+Apply Lemma~\ref{edge} with
+$(a,b)=(f(x),f(y))$ and $(u,w)=(V(x),V(y))$ on every directed
+edge. The hypotheses at zero follow from \eqref{flow}.
+Multiplying by $Q(x,y)/4$ and summing over $x,y$, we get
+\begin{align}
+ A m(f)-\kappa\langle\sqrt f,Q\sqrt f\rangle
+ &\le \tfrac12\langle(I-Q)V,\log f\rangle+L/2 \notag\\
+ &=\langle\alpha-\nu,\log f\rangle+L/2 .\label{energyineq}
+\end{align}
+Indeed $Q$ is symmetric with unit row sums and $m(f-V)=1$.
+Since $f\ge\nu$, we have $-\langle\nu,\log f\rangle\le H(\nu)$.
+By \eqref{ray} and Lemma~\ref{root},
+\[
+ \langle\sqrt f,Q\sqrt f\rangle
+ \le\rho m(f)+C_d kq^i/N\le\rho m(f)+C_d .
+\]
+Substituting in \eqref{energyineq} and using Lemma~\ref{initial},
+\begin{align*}
+ H(\nu)&\ge\log k+(A-\kappa\rho)m(f)-C_d\\
+ &\ge\log k+i\log q-(\kappa/v)i\delta-C_d ,
+\end{align*}
+where we used \eqref{mass}, $m(f)=m(V)+1$ and \eqref{rate}.
+\end{proof}
+
+\section{Mixing on directed edges}\label{directed}
+We first pass from the vertex law in Theorem~\ref{entropy}
+to the directed law. For a law $p$ on $\Omega$ write
+$\D(p)=\log(dN)-H(p)$. Since $P$ is doubly stochastic,
+$\D(Pp)\le\D(p)$ by convexity of $x\log x$.
+
+\begin{lemma}\label{edgekl}
+Let $\lambda_2\le r+\delta$, $\delta\ge0$.
+For every nonempty $E\subseteq\Omega$ and
+$j=\lfloor\log_q(dN/|E|)\rfloor$,
+\[
+ \D(P^s\mu_E)\le C_d(1+j\delta)\qquad(s\ge j).
+\]
+\end{lemma}
+\begin{proof}
+If $k=|E|>N$, then $\D(\mu_E)=\log(dN/k)<\log d$.
+Otherwise put $i=\lfloor\log_q(N/k)\rfloor\le j$.
+Let $\alpha$ be the head law of $\mu_E$, and let $\beta$
+be the head law after $i$ steps from $\mu_E$.
+Since the graph is regular, $\|\alpha\|_\infty\le d/k$,
+and $|\supp\alpha|\le k$. Theorem~\ref{entropy} gives
+\[
+ \log N-H(K_i)\le\log q+C_d(1+i\delta)
+\]
+for the walk from $\alpha$ with a fresh first step.
+We have $\beta\le2K_i$ pointwise. Indeed for $i\ge1$,
+sample the initial edge and take a uniform step from its head.
+Conditional on avoiding its reversal, an event of probability
+$q/d$, the endpoint after $i$ steps has law $\beta$.
+For $i=0$ both laws equal $\alpha$.
+
+On the support of $\beta$,
+$\log(N\beta)\le\log 2+\log(NK_i)$.
+Discarding negative terms in the second logarithm and using
+$x\log x\ge-1/e$ gives
+\begin{align*}
+ \log N-H(\beta)
+ &\le\log2+2\sum_{NK_i(x)\ge1}K_i(x)\log(NK_i(x))\\
+ &\le\log2+2(\log N-H(K_i)+1).
+\end{align*}
+Since $H(P^i\mu_E)\ge H(\beta)$ by projection to the head,
+the result follows by monotonicity.
+\end{proof}
+
+
+To use Lemma~\ref{edgekl} we need contraction on signed functions
+of mass zero. One step preserves the $\ell^2$ norm of any function of the
+head. We show that the absolute vertex gap suffices over two steps.
+
+\begin{lemma}\label{two}
+Suppose $\max_{i\ge2}\lambda_i^2\le1-\gamma$, $0<\gamma\le1$.
+For $g$ on $\Omega$ with $m(g)=0$,
+\[
+ \|P^2g\|_2^2\le(1-\gamma/8)\|g\|_2^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $a(y)=d^{-1}\sum_{x\sim y}g(x,y)$ and
+$R(g)=\sum_{(x,y)\in\Omega}(g(x,y)-a(y))^2$.
+The forward update is
+\[
+ Pg(y,x)=a(y)-\frac{g(x,y)-a(y)}q .
+\]
+Summing squares first over $x$ gives
+\begin{equation}\label{loss}
+ \|g\|_2^2=d\|a\|_2^2+R(g),\qquad
+ \|g\|_2^2-\|Pg\|_2^2=(1-q^{-2})R(g).
+\end{equation}
+Let $b(x)$ be the incoming average of $Pg$ at $x$.
+For each $x$ the least squares approximation to $a(y)$ by a
+constant on $y\sim x$ is $Qa(x)$. Since $m(a)=0$,
+\begin{align*}
+ d\gamma\|a\|_2^2
+ &\le d(\|a\|_2^2-\|Qa\|_2^2)
+ \le\sum_{(y,x)\in\Omega}(a(y)-b(x))^2\\
+ &\le 2q^{-2}R(g)+2R(Pg),
+\end{align*}
+where we subtracted and added $Pg(y,x)$.
+Thus $\gamma\|g\|_2^2\le3(R(g)+R(Pg))$.
+Applying \eqref{loss} twice proves the claim since $q\ge2$.
+\end{proof}
+
+Even when $\D(p)$ is bounded, $dN\|p\|_2^2$ can be large. We remove its largest entries before applying
+Lemma~\ref{two}.
+
+\begin{lemma}\label{truncate}
+Under the hypotheses on $G$ in Lemma~\ref{two}, for any law
+$p$ on $\Omega$, $M>0$ and integer $b\ge0$,
+\[
+ \|P^{2b}p-\pi\|_{\TV}
+ \le\frac{\D(p)+1}{M}+
+ \tfrac12(1-\gamma/8)^{b/2}e^{M/2}.
+\]
+\end{lemma}
+\begin{proof}
+Write $n=dN$. Let $h$ agree with $p$ where $np\le e^M$
+and vanish elsewhere. Using $x\log x\ge-1/e$ on the retained
+entries gives $M(1-m(h))\le\D(p)+1$.
+Since $P$ preserves the mass of $p-h\ge0$,
+\[
+ \tfrac12\|P^{2b}(p-h)-(1-m(h))\pi\|_1\le 1-m(h).
+\]
+For the remaining term use Cauchy--Schwarz and Lemma~\ref{two},
+\[
+ \tfrac12\|P^{2b}(h-m(h)\pi)\|_1
+ \le\tfrac{\sqrt n}2(1-\gamma/8)^{b/2}\|h\|_2 .
+\]
+Now $\|h\|_2^2\le e^M/n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{window}]
+We give the upper bound for the more general assumptions
+\begin{equation}\label{assume}
+ \lambda_2\le r+\delta,\quad \delta\ge0,\qquad
+ \max_{i\ge2}\lambda_i^2\le1-\gamma,\quad 0<\gamma\le1 .
+\end{equation}
+Take $0<\varepsilon\le1/2$ and put $D=C_d(1+j\delta)$
+as in Lemma~\ref{edgekl}. Choose $M=2(D+1)/\varepsilon$
+and $a=\lceil(16/\gamma)(M/2+\log(1/\varepsilon))\rceil$.
+For $t\ge j+2a$ apply Lemma~\ref{truncate} with
+$p=P^{t-2a}\mu_E$ and $b=a$. By Lemma~\ref{edgekl} and
+$(1-\gamma/8)^{a/2}\le e^{-\gamma a/16}$ we have
+\begin{equation}\label{late}
+ \|P^t\mu_E-\pi\|_{\TV}\le\varepsilon
+ \quad\text{if}\quad
+ t\ge j+C_{d,\gamma}(1+j\delta)/\varepsilon .
+\end{equation}
+For Theorem~\ref{window} take $\delta=0$ and $\gamma=1-r^2$.
+The early bound follows from \eqref{count} as soon as
+$j-t\ge\log_q(1/\varepsilon)$. We may take a common integer
+width by rounding up the larger shift.
+\end{proof}
+
+More generally, \eqref{late} gives bounded windows for fixed
+$d,\gamma$ along sequences with $j\delta=O(1)$.
+
+
+\section{Nonuniform initial laws}\label{general}
+For a uniform start on $k$ edges the counting time depends on
+$k$ through the common atom size $1/k$. We now allow different
+atom sizes. The total mass of the atoms above a threshold
+determines the distance to uniform up to a shift in time and
+an additive error.
+
+\begin{theorem}\label{tail}
+Assume \eqref{assume}. Let $\mu$ be any law on $\Omega$,
+let $X$ have law $\mu$ and set $I=\log_q(dN\mu(X))$.
+For $0<\varepsilon\le1/2$, put
+\[
+ L=\log_q(1/\varepsilon),\qquad
+ A=C_{d,\gamma}(1+\delta\min\{t,\log_q(dN)\})/\varepsilon .
+\]
+For a sufficiently large choice of $C_{d,\gamma}$ we have
+\[
+ \Pr(I>t+L)-\varepsilon
+ \le\|P^t\mu-\pi\|_{\TV}
+ \le\Pr(I>t-A)+\varepsilon .
+\]
+\end{theorem}
+\begin{proof}
+Write $n=dN$. Fewer than $nq^{-t-L}$ initial edges have mass
+greater than $q^{t+L}/n$. Their descendants at time $t$ occupy
+at most $nq^{-L}$ states. Testing on this set gives the lower bound.
+
+To use \eqref{late}, suppose first that a law $p$ has
+$\|p\|_\infty\le1/k$ for an integer $1\le k\le n$.
+For any event $S$ choose $E$ consisting of the $k$ edges
+with largest values of $a(x)=(P^t\mu_{\{x\}})(S)$, breaking
+ties arbitrarily. With $c=\min_{x\in E}a(x)$,
+\[
+ (P^tp)(S)-(P^t\mu_E)(S)
+ =\sum_x(p(x)-\mu_E(x))(a(x)-c)\le0.
+\]
+Thus \eqref{late} holds for $p$ as well, by maximizing over $S$.
+
+Retain the atoms of $\mu$ of size at most $u=q^{t-A}/n$,
+with total mass $z$. If $z\le\varepsilon$ the upper bound
+is immediate. Otherwise put $k=\max\{1,\lfloor z/u\rfloor\}$.
+Since $z\le nu$, we have $k\le n$.
+Each conditional probability on the retained atoms is at most
+$\min\{1,u/z\}\le 1/k$.
+As $k\ge z/(2u)$, its counting time satisfies
+\[
+ j=\lfloor\log_q(n/k)\rfloor
+ \le t-A+\log_q(2/\varepsilon).
+\]
+Choose $C_{d,\gamma}$ in $A$ large enough that
+$A\ge\log_q(2/\varepsilon)$, so $j\le\min\{t,\log_q n\}$.
+Increasing this constant if needed, we have
+$A-\log_q(2/\varepsilon)\ge C'_{d,\gamma}(1+j\delta)/\varepsilon$
+with $C'_{d,\gamma}$ the constant from \eqref{late}.
+The conditional law is therefore within $\varepsilon$ of uniform
+at time $t$. The remaining mass is $1-z=\Pr(I>t-A)$,
+which proves the upper bound by convexity.
+\end{proof}
+
+\paragraph{Verification.}
+The accompanying Lean proofs use finite simple regular graphs.
+On the mean-zero subspace, the spectral theorem gives the quadratic
+form and squared norm estimates from the adjacency eigenvalue bounds.
+The declarations \texttt{graph\_entropy} and \texttt{ramanujan\_window}
+in the namespace \texttt{Entropic} give Theorems~\ref{entropy}
+and~\ref{window}. The latter uses the floor of $\log_q(dN/k)$.
+The proof of Theorem~\ref{tail} in \texttt{Entropic.graph\_profile}
+takes a law on directed edges. It converts both strict atom thresholds
+$q^t/(dN\varepsilon)$ and $\exp((t-A)\log q)/(dN)$ to strict
+inequalities for the information variable. Zero atoms contribute
+nothing to either tail.
+In the formal proof we choose $b$ so that
+Lemma~\ref{truncate} gives error at most $\varepsilon$
+for every law with deficit at most
+$C_d(1+\delta\min\{t,\log_q(dN)\})$ from Lemma~\ref{edgekl}.
+For $2b\le t$ we use $k=\lceil dN/q^{t-2b}\rceil$,
+and for $2b>t$ we bound the retained mass directly by
+$\varepsilon$.
+The spectral interpretation and asymptotic cutoff statements
+are arguments in this paper.
+
+Separate Python checks compare endpoint recursions with path
+enumeration through radius five on the complete graphs $K_4,K_5$,
+the complete bipartite graph $K_{3,3}$, the cube and a cycle
+of length 40 with opposite vertices joined.
+Directed tests check \eqref{count} through five steps past
+the counting time and test $\D(P^t\mu_E)\le\log(2d)$
+from the counting time through that horizon.
+They use all $4095$ nonempty directed edge sets on $K_4$.
+On $K_5$, the Petersen graph, $K_{3,3}$ and the cube they use
+two prefixes per size, ordered by tail and by head, and two
+additional sets per graph, allowing repeats. The functions
+\texttt{transitions} and \texttt{samples} in
+\texttt{test\_window.py} specify the two orders and extra sets.
+For the late total variation bound they use only the nonbipartite
+examples, with width three at error $1/3$.
+Further tests on $K_4,K_5$ compare the two tails for the eight
+laws in \texttt{laws} in \texttt{test\_tails.py} through time 12 at errors $1/2,1/3,1/4$ with trial shift
+$2/\varepsilon$. These finite checks use exact counts and numerical
+logarithms. The programs are outside the Lean verification.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified
+the proofs or the correspondence between the formal statements
+and this text. This preprint has not been peer reviewed.
+The literature search does not establish priority.
+
+\raggedright
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

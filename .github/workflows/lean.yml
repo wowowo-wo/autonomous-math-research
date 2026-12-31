@@ -53,6 +53,7 @@ jobs:
           - {result: "041", version: "4.36.0", flag: "--lean", mathlib: OrbitRadius}
           - {result: "042", version: "4.36.0", flag: "--lean", mathlib: Exactness}
           - {result: "043", version: "4.36.0", flag: "--lean", mathlib: Rips}
+          - {result: "044", version: "4.36.0", flag: "--lean", mathlib: Entropic}
     steps:
       - uses: actions/checkout@v4
         with:

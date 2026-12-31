@@ -2,6 +2,8 @@
 
 ## 2026-12-31
 
+Added [044](preprints/044-nonbacktracking-windows/) on entropy and bounded mixing windows for nonbacktracking walks. This GitHub preprint has no DOI.
+
 Added [043](preprints/043-linear-rips/) on linear-size approximation of persistence in all dimensions. This GitHub preprint has no DOI.
 
 Added [042](preprints/042-finite-exactness/) on finite tests for exactness and large scale paracompactness.

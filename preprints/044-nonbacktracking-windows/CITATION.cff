@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this version with its Git commit when using the manuscript or proofs."
+type: software
+title: "Entropy and Bounded Cutoff Windows for Nonbacktracking Walks on Ramanujan Graphs"
+version: "0.1.0-rc1"
+url: "https://github.com/wowowo-wo/autonomous-math-research/tree/main/preprints/044-nonbacktracking-windows"
+repository-code: "https://github.com/wowowo-wo/autonomous-math-research"
+authors:
+  - family-names: Fukano
+    given-names: Ryo

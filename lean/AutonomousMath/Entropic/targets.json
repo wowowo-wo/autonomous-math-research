@@ -1,0 +1,274 @@
+{
+  "Adjacency": [
+    "Entropic.graph_neighbors",
+    "Entropic.graph_bound"
+  ],
+  "AllEdges": [
+    "Entropic.all_edges"
+  ],
+  "AllKL": [
+    "Entropic.Regular.initial",
+    "Entropic.horizon_nn",
+    "Entropic.uniform_kl",
+    "Entropic.all_kl"
+  ],
+  "Average": [
+    "Entropic.avg_add",
+    "Entropic.avg_sub",
+    "Entropic.avg_mul",
+    "Entropic.avg_end",
+    "Entropic.avg_cross",
+    "Entropic.avg_sym",
+    "Entropic.avg_both"
+  ],
+  "Bound": [
+    "Entropic.constants"
+  ],
+  "Cap": [
+    "Entropic.Regular.walk_directed",
+    "Entropic.Regular.walk_sum",
+    "Entropic.Regular.capped_tv"
+  ],
+  "Center": [
+    "Entropic.Regular.center_legal",
+    "Entropic.Regular.sum_legal",
+    "Entropic.Regular.sq_legal",
+    "Entropic.Regular.center_zero",
+    "Entropic.Regular.center_sq",
+    "Entropic.Regular.center_le",
+    "Entropic.Regular.move_centered"
+  ],
+  "Comparison": [
+    "Entropic.comparison"
+  ],
+  "CountingTime": [
+    "Entropic.countingTime_spec"
+  ],
+  "DartLaw": [
+    "Entropic.dartLift_sum",
+    "Entropic.dartLift_information"
+  ],
+  "Delay": [
+    "Entropic.delay"
+  ],
+  "Diagonal": [
+    "Entropic.diagonal_upper",
+    "Entropic.diagonal_absolute"
+  ],
+  "Directed": [
+    "Entropic.Regular.head_mass",
+    "Entropic.Regular.head_law",
+    "Entropic.Regular.head_neigh",
+    "Entropic.Regular.move_legal",
+    "Entropic.Regular.move_mass",
+    "Entropic.Regular.move_law",
+    "Entropic.Regular.move_entropy"
+  ],
+  "Dirichlet": [
+    "Entropic.Flow.test",
+    "Entropic.Flow.zero"
+  ],
+  "Drift": [
+    "Entropic.directed_constants"
+  ],
+  "Early": [
+    "Entropic.Regular.early"
+  ],
+  "Edge": [
+    "Entropic.ratio",
+    "Entropic.edge"
+  ],
+  "EdgeAverage": [
+    "Entropic.Flow.sink_log",
+    "Entropic.Flow.estimate"
+  ],
+  "EdgeCount": [
+    "Entropic.Regular.reach_size"
+  ],
+  "EdgeLoss": [
+    "Entropic.Regular.residual_nn",
+    "Entropic.Regular.reverse_sum",
+    "Entropic.Regular.rows_sq",
+    "Entropic.Regular.bar_eq",
+    "Entropic.Regular.variance",
+    "Entropic.Regular.split_norm",
+    "Entropic.Regular.move_center",
+    "Entropic.Regular.move_row",
+    "Entropic.Regular.move_variance",
+    "Entropic.Regular.loss"
+  ],
+  "EdgeSource": [
+    "Entropic.Regular.head_size",
+    "Entropic.Regular.head_max",
+    "Entropic.Regular.dominated",
+    "Entropic.Regular.head_dom",
+    "Entropic.Regular.edge_source"
+  ],
+  "Endpoint": [
+    "Entropic.Regular.endpoint"
+  ],
+  "Flat": [
+    "Entropic.flat_ip",
+    "Entropic.Flow.log_test",
+    "Entropic.Flow.initial"
+  ],
+  "Gap": [
+    "Entropic.ip_nonnegative",
+    "Entropic.ip_young",
+    "Entropic.Flow.poincare",
+    "Entropic.Flow.source_bound"
+  ],
+  "GraphEntropy": [
+    "Entropic.graph_entropy"
+  ],
+  "GraphProfile": [
+    "Entropic.graph_spectral_bounds",
+    "Entropic.Regular.information",
+    "Entropic.graph_profile"
+  ],
+  "GraphTime": [
+    "Entropic.graph_legal",
+    "Entropic.graph_counting"
+  ],
+  "Head": [
+    "Entropic.Regular.entropy_head",
+    "Entropic.Regular.entropy_dom",
+    "Entropic.Regular.legal",
+    "Entropic.Regular.directed_law",
+    "Entropic.Regular.directed_mono"
+  ],
+  "Information": [
+    "Entropic.informationTail_eq",
+    "Entropic.information_early",
+    "Entropic.information_late"
+  ],
+  "Iterate": [
+    "Entropic.Regular.advance_dir",
+    "Entropic.Regular.move_le",
+    "Entropic.Regular.advance_le",
+    "Entropic.Regular.advance_legal",
+    "Entropic.Regular.advance_mass",
+    "Entropic.Regular.advance_sq"
+  ],
+  "Kernel": [
+    "Entropic.Kernel.row",
+    "Entropic.Kernel.reverse",
+    "Entropic.Kernel.mass"
+  ],
+  "Lower": [
+    "Entropic.Regular.lower"
+  ],
+  "LowerTail": [
+    "Entropic.Regular.walk_legal",
+    "Entropic.Regular.walk_total",
+    "Entropic.Regular.walk_pos",
+    "Entropic.Regular.walk_le_scaled",
+    "Entropic.Regular.space_total",
+    "Entropic.Regular.space_pos",
+    "Entropic.Regular.lower_tail"
+  ],
+  "MeanZero": [
+    "Entropic.Kernel.centered_inner",
+    "Entropic.Kernel.symmetric_restricted",
+    "Entropic.Kernel.restricted_bound",
+    "Entropic.Kernel.absolute_of_eigenvalues",
+    "Entropic.Kernel.upper_of_eigenvalues"
+  ],
+  "Mix": [
+    "Entropic.Regular.mix_law",
+    "Entropic.Regular.mix"
+  ],
+  "Radial": [
+    "Entropic.Radial.support_D",
+    "Entropic.Radial.root_V",
+    "Entropic.Radial.root_total",
+    "Entropic.radial"
+  ],
+  "RadialFlow": [
+    "Entropic.Radial.dpos",
+    "Entropic.Radial.mass_add",
+    "Entropic.Radial.mass_step",
+    "Entropic.Radial.mass_zero",
+    "Entropic.Radial.mass_bound",
+    "Entropic.Radial.mass_error",
+    "Entropic.Radial.balance",
+    "Entropic.Radial.flow"
+  ],
+  "Radius": [
+    "Entropic.radius_sq",
+    "Entropic.Flow.radius"
+  ],
+  "Ramanujan": [
+    "Entropic.ramanujan_window",
+    "Entropic.graph_directed_entropy"
+  ],
+  "Regular": [
+    "Entropic.Regular.card",
+    "Entropic.Regular.flip",
+    "Entropic.Regular.big",
+    "Entropic.Regular.q_two",
+    "Entropic.Regular.dp",
+    "Entropic.Regular.qp",
+    "Entropic.Regular.act",
+    "Entropic.Regular.first",
+    "Entropic.Regular.update",
+    "Entropic.Regular.outgoing",
+    "Entropic.Regular.step",
+    "Entropic.Regular.edge_pos",
+    "Entropic.Regular.law"
+  ],
+  "RegularBounds": [
+    "Entropic.Regular.edge_max",
+    "Entropic.Regular.maximum",
+    "Entropic.Regular.size"
+  ],
+  "RegularRadial": [
+    "Entropic.Regular.occupation"
+  ],
+  "Selection": [
+    "Entropic.selection"
+  ],
+  "Shift": [
+    "Entropic.shift"
+  ],
+  "Space": [
+    "Entropic.Regular.mem_space",
+    "Entropic.Regular.space_card"
+  ],
+  "Spectral": [
+    "Entropic.root_energy",
+    "Entropic.Flow.spectral",
+    "Entropic.Law.basic",
+    "Entropic.error_ge"
+  ],
+  "Support": [
+    "Entropic.support"
+  ],
+  "SupportCurve": [
+    "Entropic.curve_min"
+  ],
+  "Tails": [],
+  "Threshold": [
+    "Entropic.threshold"
+  ],
+  "TopScore": [
+    "Entropic.Regular.top_score"
+  ],
+  "Truncate": [
+    "Entropic.truncate_tv"
+  ],
+  "TwoStep": [
+    "Entropic.Regular.two_step"
+  ],
+  "UpperTail": [
+    "Entropic.Regular.upper_tail"
+  ],
+  "Variational": [
+    "Entropic.Upper.rayleigh",
+    "Entropic.upper_of_absolute"
+  ],
+  "Window": [
+    "Entropic.bounded_window"
+  ],
+  "Main": []
+}

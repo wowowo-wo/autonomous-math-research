@@ -368,3 +368,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/042-finite-exactness/pap
 One filtration with at most $104N$ nonempty simplices approximates both Vietoris–Rips and intrinsic Čech persistence on any $N$-point metric space. The factor is of order $\sqrt{\log N}$. For each fixed positive degree, examples force this order even under a linear dimension bound at each scale. The proof uses a joint estimate for faces across all dimensions and a matching obstruction over every field.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/043-linear-rips/paper.pdf) · [Lean](lean/AutonomousMath/Rips/) · [Checks](computational/043-linear-rips/) · [日本語](research_notes/043-linear-rips/) · [Citation](preprints/043-linear-rips/CITATION.cff)
+
+## 044 · Entropy and nonbacktracking walks
+
+[Entropy and Bounded Cutoff Windows for Nonbacktracking Walks on Ramanujan Graphs](preprints/044-nonbacktracking-windows/)
+
+For a connected nonbipartite Ramanujan graph of degree $d\ge3$ on $N$ vertices, start uniformly on any $k$ directed edges. The total variation transition occurs within a bounded distance of $\log_{d-1}(dN/k)$, depending only on $d$ and the target accuracy. An entropy estimate also controls the whole curve for nonuniform starts through the initial atom sizes. Lean proves the finite inequalities. The asymptotic result is in the article.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/044-nonbacktracking-windows/paper.pdf) · [Lean](lean/AutonomousMath/Entropic/) · [Checks](computational/044-nonbacktracking-windows/) · [日本語](research_notes/044-nonbacktracking-windows/) · [Citation](preprints/044-nonbacktracking-windows/CITATION.cff)

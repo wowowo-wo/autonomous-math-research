@@ -1,0 +1,333 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiled Entropic.CountingTime
+Compiled Entropic.Diagonal
+Compiled Entropic.Edge
+Compiled Entropic.Information
+Compiled Entropic.SupportCurve
+Compiled Entropic.Kernel
+Compiled Entropic.DartLaw
+Compiled Entropic.Support
+Compiled Entropic.MeanZero
+Compiled Entropic.Regular
+Compiled Entropic.Average
+Compiled Entropic.RadialFlow
+Compiled Entropic.Truncate
+Compiled Entropic.Adjacency
+Compiled Entropic.RegularBounds
+Compiled Entropic.Directed
+Compiled Entropic.Dirichlet
+Compiled Entropic.Radial
+Compiled Entropic.Head
+Compiled Entropic.Space
+Compiled Entropic.EdgeLoss
+Compiled Entropic.EdgeAverage
+Compiled Entropic.Gap
+Compiled Entropic.RegularRadial
+Compiled Entropic.EdgeSource
+Compiled Entropic.EdgeCount
+Compiled Entropic.Center
+Compiled Entropic.TopScore
+Compiled Entropic.GraphTime
+Compiled Entropic.TwoStep
+Compiled Entropic.Radius
+Compiled Entropic.Flat
+Compiled Entropic.Variational
+Compiled Entropic.Lower
+Compiled Entropic.Cap
+Compiled Entropic.Iterate
+Compiled Entropic.Spectral
+Compiled Entropic.Tails
+Compiled Entropic.Mix
+Compiled Entropic.Endpoint
+Compiled Entropic.LowerTail
+Compiled Entropic.Bound
+Compiled Entropic.Early
+Compiled Entropic.UpperTail
+Compiled Entropic.Drift
+Compiled Entropic.GraphEntropy
+Compiled Entropic.Threshold
+Compiled Entropic.Window
+Compiled Entropic.AllKL
+Compiled Entropic.AllEdges
+Compiled Entropic.Delay
+Compiled Entropic.Ramanujan
+Compiled Entropic.Shift
+Compiled Entropic.Selection
+Compiled Entropic.Comparison
+Compiled Entropic.GraphProfile
+Compiled Entropic.Main
+Checked Entropic.CountingTime 1
+Checked Entropic.Diagonal 2
+Checked Entropic.Edge 5
+Checked Entropic.Information 3
+Checked Entropic.SupportCurve 3
+Checked Entropic.Kernel 15
+Checked Entropic.DartLaw 3
+Checked Entropic.Support 2
+Checked Entropic.MeanZero 19
+Checked Entropic.Regular 32
+Checked Entropic.Average 11
+Checked Entropic.RadialFlow 16
+Checked Entropic.Truncate 4
+Checked Entropic.Adjacency 7
+Checked Entropic.RegularBounds 8
+Checked Entropic.Directed 11
+Checked Entropic.Dirichlet 2
+Checked Entropic.Radial 7
+Checked Entropic.Head 13
+Checked Entropic.Space 4
+Checked Entropic.EdgeLoss 13
+Checked Entropic.EdgeAverage 3
+Checked Entropic.Gap 5
+Checked Entropic.RegularRadial 1
+Checked Entropic.EdgeSource 6
+Checked Entropic.EdgeCount 2
+Checked Entropic.Center 13
+Checked Entropic.TopScore 6
+Checked Entropic.GraphTime 2
+Checked Entropic.TwoStep 7
+Checked Entropic.Radius 2
+Checked Entropic.Flat 3
+Checked Entropic.Variational 4
+Checked Entropic.Lower 1
+Checked Entropic.Cap 6
+Checked Entropic.Iterate 8
+Checked Entropic.Spectral 10
+Checked Entropic.Tails 0
+Checked Entropic.Mix 2
+Checked Entropic.Endpoint 2
+Checked Entropic.LowerTail 7
+Checked Entropic.Bound 1
+Checked Entropic.Early 1
+Checked Entropic.UpperTail 1
+Checked Entropic.Drift 1
+Checked Entropic.GraphEntropy 1
+Checked Entropic.Threshold 3
+Checked Entropic.Window 4
+Checked Entropic.AllKL 6
+Checked Entropic.AllEdges 5
+Checked Entropic.Delay 3
+Checked Entropic.Ramanujan 4
+Checked Entropic.Shift 1
+Checked Entropic.Selection 2
+Checked Entropic.Comparison 3
+Checked Entropic.GraphProfile 3
+Checked Entropic.Main 0
+'Entropic.graph_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.all_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.horizon_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.uniform_kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.all_kl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.avg_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.avg_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.avg_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.avg_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.avg_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.avg_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.avg_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.walk_directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.walk_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.capped_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.center_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.sum_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.sq_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.center_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.center_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.center_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.countingTime_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.dartLift_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.dartLift_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.diagonal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.diagonal_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.head_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.head_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.head_neigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.directed_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.sink_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.reach_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.residual_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.reverse_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.rows_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.bar_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.split_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.head_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.head_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.head_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.edge_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.flat_ip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.log_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.ip_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.ip_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.source_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.graph_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.graph_spectral_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.information' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.graph_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.graph_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.graph_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.entropy_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.entropy_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.directed_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.directed_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.informationTail_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.information_early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.information_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.advance_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.move_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.advance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.advance_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.advance_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.advance_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.walk_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.walk_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.walk_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.walk_le_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.space_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.space_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.lower_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.centered_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.symmetric_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.restricted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.absolute_of_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Kernel.upper_of_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.mix_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.support_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.root_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.root_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.dpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.mass_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.mass_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.mass_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Radial.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.radius_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.ramanujan_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.graph_directed_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.q_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.qp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.edge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.edge_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.occupation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.mem_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.space_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.root_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Flow.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Law.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.error_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.curve_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.top_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.truncate_tv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.two_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Regular.upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.Upper.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.upper_of_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entropic.bounded_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Entropic.CountingTime
+Replayed Entropic.Diagonal
+Replayed Entropic.Edge
+Replayed Entropic.Information
+Replayed Entropic.SupportCurve
+Replayed Entropic.Kernel
+Replayed Entropic.DartLaw
+Replayed Entropic.Support
+Replayed Entropic.MeanZero
+Replayed Entropic.Regular
+Replayed Entropic.Average
+Replayed Entropic.RadialFlow
+Replayed Entropic.Truncate
+Replayed Entropic.Adjacency
+Replayed Entropic.RegularBounds
+Replayed Entropic.Directed
+Replayed Entropic.Dirichlet
+Replayed Entropic.Radial
+Replayed Entropic.Head
+Replayed Entropic.Space
+Replayed Entropic.EdgeLoss
+Replayed Entropic.EdgeAverage
+Replayed Entropic.Gap
+Replayed Entropic.RegularRadial
+Replayed Entropic.EdgeSource
+Replayed Entropic.EdgeCount
+Replayed Entropic.Center
+Replayed Entropic.TopScore
+Replayed Entropic.GraphTime
+Replayed Entropic.TwoStep
+Replayed Entropic.Radius
+Replayed Entropic.Flat
+Replayed Entropic.Variational
+Replayed Entropic.Lower
+Replayed Entropic.Cap
+Replayed Entropic.Iterate
+Replayed Entropic.Spectral
+Replayed Entropic.Tails
+Replayed Entropic.Mix
+Replayed Entropic.Endpoint
+Replayed Entropic.LowerTail
+Replayed Entropic.Bound
+Replayed Entropic.Early
+Replayed Entropic.UpperTail
+Replayed Entropic.Drift
+Replayed Entropic.GraphEntropy
+Replayed Entropic.Threshold
+Replayed Entropic.Window
+Replayed Entropic.AllKL
+Replayed Entropic.AllEdges
+Replayed Entropic.Delay
+Replayed Entropic.Ramanujan
+Replayed Entropic.Shift
+Replayed Entropic.Selection
+Replayed Entropic.Comparison
+Replayed Entropic.GraphProfile
+Replayed Entropic.Main
+57 modules, 310 theorem constants, 160 named axiom reports PASS

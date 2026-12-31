@@ -1,0 +1,19 @@
+import Lean.Util.CollectAxioms
+import Lean.Elab.Command
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let standard := [``propext, ``Classical.choice, ``Quot.sound]
+  for modName in [MODULE_NAMES] do
+    let some i := env.getModuleIdx? modName | throwError "Missing {modName}"
+    let data := env.header.moduleData[i.toNat]!
+    let mut count : Nat := 0
+    for c in data.constants do
+      if let .axiomInfo _ := c then throwError "New axiom {c.name}"
+      if c.isTheorem then
+        let used ← collectAxioms c.name
+        for a in used do
+          unless standard.contains a do throwError "{c.name} depends on {a}"
+        count := count + 1
+    logInfo m!"Checked {modName} {count}"
