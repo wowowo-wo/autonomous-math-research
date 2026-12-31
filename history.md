@@ -2,6 +2,8 @@
 
 ## 2026-12-31
 
+Added [039](preprints/039-vertex-neighborhoods/) on the uniform leading term for counts of graphs with prescribed vertex neighborhoods and a stability bound for graphs far from bipartite. This GitHub preprint has no DOI.
+
 Added [038](preprints/038-rooted-ball-counts/) on the number of connected graphs with prescribed rooted balls. A uniform polynomial bound holds exactly at radii at least linear in the number of vertices, even for trees of maximum degree three. This GitHub preprint has no DOI.
 
 ## 2026-12-30

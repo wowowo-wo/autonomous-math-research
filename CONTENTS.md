@@ -328,3 +328,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/037-grid-hulls/paper.pdf
 For each vertex, keep the isomorphism type of its rooted radius-$R$ ball and forget how the balls overlap. The number of compatible connected graphs up to isomorphism is polynomially bounded in the order $n$, uniformly over all observations, exactly when $R(n)=\Omega(n)$. The same threshold holds if all candidates must be trees of maximum degree three.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/038-rooted-ball-counts/paper.pdf) · [Lean](lean/AutonomousMath/RootedBallCounts/) · [Checks](computational/038-rooted-ball-counts/) · [日本語](research_notes/038-rooted-ball-counts/) · [Citation](preprints/038-rooted-ball-counts/CITATION.cff)
+
+## 039 · Counting graphs from radius-one observations
+
+[Counting Graphs from Lists of Vertex Neighborhoods](preprints/039-vertex-neighborhoods/)
+
+How many connected graphs of order $n$ and maximum degree at most $d$ can give the same multiset of rooted one-neighborhoods? Put $m=\lfloor n/2\rfloor$ and $k=\min(d-2,\lfloor m/2\rfloor)$. The base-two logarithm of the maximum number of isomorphism classes is $(1+o(1))m^2H_2(k/m)$ uniformly for $3\le d\le n$, where $H_2$ is binary entropy. One list of at most $n$ allowed types gives the same leading term. A separate bound quantifies the loss for graphs far from bipartite.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/039-vertex-neighborhoods/paper.pdf) · [Lean](lean/AutonomousMath/DeckOne/) · [Checks](computational/039-vertex-neighborhoods/) · [日本語](research_notes/039-vertex-neighborhoods/) · [Citation](preprints/039-vertex-neighborhoods/CITATION.cff)

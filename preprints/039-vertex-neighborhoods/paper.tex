@@ -1,0 +1,546 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+  pdftitle={Counting Graphs from Lists of Vertex Neighborhoods}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\DeclareMathOperator{\diam}{diam}
+\numberwithin{equation}{section}
+\title{Counting Graphs from Lists of Vertex Neighborhoods}
+\author{Ryo Fukano}
+\date{Research note 039 $\cdot$ Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose every induced vertex neighborhood of an $n$-vertex graph
+must be isomorphic to one of $n$ given graphs. We prove that there
+are at most $2^{n^2/4+O(n^{3/2}\log n)}$ labeled realizations.
+Requiring at least $h$ edge deletions to reach a bipartite graph
+reduces the exponent in this bound by an absolute constant times
+$h$. Both estimates extend to a prescribed edge budget.
+We determine the leading logarithm of the maximum number of
+nonisomorphic connected realizations uniformly over all degree
+bounds from three to $n$. The same leading term holds when the
+multiplicities of the neighborhoods are prescribed as well.
+The proof uses labels on present edges to determine whether the
+third edge of a triangle is present.
+\end{abstract}
+
+\section{Introduction}
+
+For a vertex $v$ of a finite simple graph $G$, write $N_G(v)$ for its
+set of neighbors. The \emph{card} at $v$ is the isomorphism type of
+$G[N_G(v)]$. Equivalently, one may retain the induced ball of radius
+one with its center marked. Deleting the center or adding a new
+universal root converts one convention to the other.
+
+The \emph{deck} of $G$ is the multiset of its cards. A graph
+\emph{fits} a list if each card occurs on the list, with repetitions
+allowed in using an entry. Thus all triangle-free graphs on $n$
+vertices fit the list of edgeless graphs of orders $0,\ldots,n-1$.
+For this list the deck specifies just the degree multiset.
+Even the $2^{\lfloor n^2/4\rfloor}$ subgraphs of a fixed balanced
+complete bipartite graph fit the list. Could allowing triangles
+substantially increase this count? A single card can contain
+quadratically many bits. To read off the adjacency of a particular
+pair of neighbors, we need to identify their positions in the card.
+
+Let $F(n,d)$ be the maximum number of pairwise nonisomorphic
+connected graphs on $n$ vertices of maximum degree at most $d$
+with a common deck. Define $L(n,d)$ by replacing the common deck
+by a common list of at most $n$ cards. All logarithms are to base two.
+Write $H(x)=-x\log x-(1-x)\log(1-x)$ with $0\log 0=0$, and put
+\[
+ m=\lfloor n/2\rfloor,\qquad k=\min\{d-2,\lfloor m/2\rfloor\},
+ \qquad B=m^2 H(k/m).
+\]
+The subtraction of two reflects the degree sum $2(n-1)$
+of a spanning tree. It matters even in the leading
+term when $d$ is fixed.
+
+\begin{theorem}\label{main}
+For $6\le n$ and $3\le d\le n$,
+\[
+ B-O(n\log(d+1))\le \log F(n,d)\le\log L(n,d)
+ \le B+O\bigl(\min\{nd,n^{3/2}\log n\}\bigr).
+\]
+In particular both logarithms are $(1+o(1))B$ uniformly in $d$.
+\end{theorem}
+
+In fact $F(n,d)\le L(n,d)\le\binom{2n-1}{n}F(n,d)$.
+Each list allows at most $\binom{2n-1}{n}$ decks by counting
+multiplicity vectors. Thus the difference of the logarithms is
+less than $2n$ even before estimating them.
+
+For fixed $d$ both logarithms are $(d/2-1)n\log n+O_d(n)$.
+If $d/n\to\alpha>0$, each logarithm divided by $n^2$ tends to
+$H(\min\{2\alpha,1/2\})/4$. Thus the unrestricted leading term
+already occurs at $d\sim n/4$.
+
+The upper estimate with error $O(n^{3/2}\log n)$ comes from a
+bound for labeled graphs that allows disconnected realizations.
+Let $\tau(G)$ be the minimum
+number of edges to delete to make $G$ bipartite, or equivalently
+the minimum number of edges internal to the sides of a cut.
+Put $q=\lfloor n^2/4\rfloor$ and
+\[
+ D=(n^6+1)^{36n(\lfloor\sqrt n\rfloor+1)},\qquad
+ A=n(n+1)^n+2^n .
+\]
+
+\begin{theorem}\label{tail}
+Fix $n\ge12$ and a list of at most $n$ cards. For nonnegative
+integers $M,h$, let $K$ count the labeled graphs fitting the list
+with at most $M$ edges and $\tau(G)\ge h$. Then
+\begin{align}
+ K &\le D\sum_{j=0}^{\min(M,q)}\binom qj,\label{cap}\\
+ K &\le DA\,2^{qH(p)-\lfloor h/400000\rfloor},
+       \qquad p=\min\{M/q,1/2\},\label{weight}\\
+ K &\le DA\,2^{q-\lfloor h/100000\rfloor}.\label{plain}
+\end{align}
+\end{theorem}
+
+For example, take any family counted in the definition of $L(n,d)$
+with size at least $2^{B-u}$, $u\ge0$. With $M=\lfloor nd/2\rfloor$
+we have $qH(p)=B+O(n\log n)$, as shown in Section~\ref{bounds}.
+Taking one labeling per graph in~\eqref{weight}, the fraction with
+$\tau(G)\ge h$ is at most
+\[
+ 2^{u-h/400000+O(n^{3/2}\log n)} .
+\]
+In a largest family for either problem, all but a fraction
+$2^{-\Omega(n^{3/2}\log n)}$ can therefore be made bipartite by
+deleting $O(n^{3/2}\log n)$ edges. This is useful for dense graphs.
+It gives no assertion of exact bipartiteness.
+
+\subsection*{Earlier work}
+
+In graph shotgun assembly one tries to reconstruct a graph from
+its rooted balls~\cite{MR,JKRS}. Huang and Tikhomirov~\cite[Theorem~1.2]{HT}
+prove uniqueness with high probability from radius-one data
+in $G(n,p)$ for $n^{-1/2}(\log n)^C\le p\le c$ with absolute
+constants $C,c>0$. Here we maximize the number of realizations
+over the data. For fixed $d\ge3$, the order of $\log F(n,d)$
+and its dependence on the observation radius are studied
+in~\cite[Theorem~1.2]{balls}. At radius one this gives order
+$n\log n$. The harder case here is growing $d$.
+Local enumeration results include counts for a single prescribed
+type of ball~\cite{BE} and counts at bounded average degree with
+specified frequencies of tree neighborhoods~\cite[Corollary~4.10]{BC}.
+
+The list of edgeless cards connects the problem to triangle-free
+enumeration. The hypergraph container method~\cite{BMS,ST}
+covers all triangle-free graphs by $n^{O_\epsilon(n^{3/2})}$
+graphs with at most $\epsilon n^3$ triangles each
+\cite[Theorem~2.1]{survey}. Balogh, Morris and Samotij
+\cite[proof of Theorem~1.7]{BMS} show that for fixed $\delta>0$
+and $M\ge C_\delta n^{3/2}$ the number of labeled triangle-free
+graphs with exactly $M$ edges and $\tau(G)>\delta M$ is at most
+\[
+ (1-\epsilon_\delta)^M
+ \binom{\lceil\binom{n}{2}/2\rceil}{M}
+\]
+for some $\epsilon_\delta>0$. At $M$ of order $n^{3/2}$ our error
+term can dominate the saving. For $M\sim n^{3/2}\sqrt{\ln n}$,
+Jenssen, Perkins and Potukuchi~\cite[Theorem~1.6]{JPP} show
+that a uniformly chosen labeled triangle-free graph with $M$
+edges has a unique maximum cut with high probability.
+Our estimate applies to arbitrary lists,
+including those that allow dense graphs with many triangles.
+
+For the unrestricted leading term there is a short argument
+using a classical theorem of Erd\H{o}s, Kleitman and Rothschild
+\cite[Theorem~1]{EKR}. They show that for each fixed $\eta>0$
+the number of labeled graphs with at most $\eta n^3$ triangles
+is at most $2^{(1/4+f(\eta))n^2}$ for large $n$, where
+$f(\eta)\to0$ as $\eta\to0$. As long as some neighborhood
+contains at least $\eta n^2$ still undisclosed edges, record the
+center, card and assignment of names to its vertices. Disclose
+all pairs in that neighborhood. At most $1/\eta$ records cost
+$O_\eta(n\log n)$ bits. The remaining undisclosed edges form a
+graph with at most $\eta n^3/3$ triangles, by counting at each
+center. Applying the theorem and then letting $\eta\to0$ gives
+$n^2/4+o(n^2)$ bits.
+
+One might give each present edge a color specifying the positions
+of its endpoints in each other's cards. Multicolor containers
+\cite[Theorem~2.6]{FOU} handle forbidden color patterns with
+constants depending on the number of colors. Here that number
+grows with $n$, and we count only the graphs obtained by
+forgetting the colors.
+
+\paragraph{Organization.}
+We keep track of pairs whose status is unresolved.
+The auxiliary graph and the recording of positive answers in
+Section~\ref{queries} follow the container method. A positive answer
+can now force other positive answers. We use labels from the list
+only on the queried edges that are present. We continue until
+each free pair belongs to few triangles of free pairs. An
+inequality of Bollob\'as and Nikiforov~\cite{BN} then gives a
+cut with few internal free pairs if their total number is close
+to $q$. Even so, the already disclosed edges could lie inside
+the two sides. Section~\ref{distance} uses the cards a second
+time to control this obstruction. In Section~\ref{bounds}
+connectivity supplies the extra savings for sparse unlabeled
+graphs and a spanning path ensures connectivity in the lower bound.
+
+\paragraph{Conventions and notation.}
+A labeled graph has vertex set $\{1,\ldots,n\}$.
+A cut partitions this set into two sides, possibly empty.
+A cross pair has one endpoint on each side. A free pair is one
+whose bit may vary in the subcube under consideration, whether
+or not every such variation fits the list.
+
+\section{Predicting a third bit}\label{queries}
+
+We separate the query argument from the geometry of the graph.
+Think of each vertex pair as a bit position and the three pairs
+of a triangle as a triple of positions. We will cover a family
+of strings by subcubes with a restriction on the free positions.
+
+A subcube of $\{0,1\}^E$ fixes all bits outside some free set
+$U\subseteq E$. Here $E$ is finite. Let $\mathcal T$ be a collection of triples
+of elements of $E$, with each pair lying in at most one triple.
+For $a\in U$, its \emph{link} in $U$ consists of the pairs
+$\{f,g\}\subset U$ completing $a$ to a triple. These pairs form
+a matching.
+
+Consider a family of binary strings on $E$. Give each position with value one in
+each string a label in a fixed nonempty finite set $Y$. The labels may depend on
+the whole string. Suppose that for every triple $\{a,f,g\}$, if two
+strings both have ones at $a,f$ with the same respective labels,
+then they agree at $g$. We impose this condition for all orders of
+the triple. Agreement of the bit at $g$ need not imply agreement
+of its label.
+
+\begin{lemma}\label{cover}
+Let $t,b$ be positive integers with $b\le t^2$ and
+$\mathcal P$ a property of subsets of $E$. Assume that in
+every $U$ failing $\mathcal P$, some $a\in U$ has a link covering
+at least $b$ vertices in $U$. Then the family is covered by at most
+\[
+ (|E||Y|+1)^{\lfloor 3t|E|/b\rfloor}
+\]
+subcubes whose free sets satisfy $\mathcal P$.
+\end{lemma}
+
+\begin{proof}
+Start with $U=E$ and an empty auxiliary graph $J$ on $U$. Each
+edge $fg$ of $J$ will record that the third position $a$ of
+$\{a,f,g\}$ was previously queried and found to be one. We then
+know its label. When removing positions from $U$, remove them
+from $J$ as well. Fix orders to settle all choices.
+
+While $U$ fails $\mathcal P$, proceed as follows.
+\begin{enumerate}
+\item If some $f$ has degree at least $t$ in $J$, query $f$.
+For a zero, remove just $f$. For a one, record $f$ and its label.
+These data determine every bit at a neighbor $g$ of $f$ in $J$,
+using the earlier label at $a$. Remove $f$ and all these neighbors.
+\item Otherwise query a position $a$ whose link covers at least
+$b$ vertices. Remove $a$. For a one, record $a$ and its label,
+then add its link to $J$. For a zero, add nothing.
+\end{enumerate}
+
+The added edges are new since the pair $fg$ has a unique
+completion and we never query a position twice. The matching
+property ensures that the maximum degree stays at most $t$.
+The nonnegative quantity
+\[
+ 3t|U|-2|E(J)|
+\]
+drops by at least $t$ per removed vertex, before any addition
+to $J$. A queried one thus costs at least $t^2$ in step (1)
+and at least $b$ in step (2). There are at most
+$\lfloor3t|E|/b\rfloor$ records.
+
+Pad the sequence of records with a blank symbol to this length.
+In replay, a queried position absent from the records has bit zero.
+Bits inferred in step (1) cause no further queries, even
+when they are ones. Thus the records determine $U$ and every bit
+outside it. Counting the record sequences proves the claim.
+\end{proof}
+
+\subsection*{The free pairs}
+
+Apply Lemma~\ref{cover} to all unordered pairs of distinct vertices, with
+the edge sets of triangles as triples. For each realization select
+at each vertex $v$ a list entry and an isomorphism from the actual
+neighborhood to that entry, whose vertices have fixed position
+numbers. We may discard entries too large to occur.
+For each present edge $vw$, include in its label the entry at $v$
+and the position of $w$ there, and the corresponding data at $w$,
+in endpoint order. There are at most $n^4$ labels. The labels at
+$vw,vz$ tell us whether the positions of $w,z$ in the entry at
+$v$ are adjacent. This proves the prediction hypothesis.
+
+We view a set $U$ of free pairs as a graph on all $n$ vertices.
+The next estimate follows from a count of triangles sharing
+an edge by Bollob\'as and Nikiforov~\cite[eq.~(8)]{BN}. We include it to
+keep track of the cut.
+
+\begin{lemma}\label{book}
+If every edge of $U$ belongs to at most $n/12$ triangles of $U$,
+then $u=|U|\le q$ and $U$ has a cut with at most
+$2(n^2/4-u)$ internal edges.
+\end{lemma}
+\begin{proof}
+For $e=vw\in U$, let $c_e$ count vertices adjacent to both ends
+and $z_e$ those adjacent to neither. Write $C=\sum_e c_e$,
+$Z=\sum_e z_e$ and let $d_v$ be the degrees in $U$. For each
+triangle and each vertex, at least two vertices of the triangle
+agree in adjacency to that vertex. Counting such agreements gives
+\[
+ n C/3\le\sum_e c_e(c_e+z_e)\le n(C+Z)/12.
+\]
+Hence $Z\ge3C$. Since $z_e-c_e=n-d_v-d_w$,
+\[
+ 0\le Z-C=nu-\sum_v d_v^2\le nu-4u^2/n.
+\]
+This yields $u\le n^2/4$. Consequently
+$Z+C\le2(Z-C)\le2n(n^2/4-u)$.
+Splitting at the neighborhood in $U$ of a uniformly chosen
+vertex gives exactly $(Z+C)/n$ internal edges in expectation.
+\end{proof}
+
+Use $t=\lfloor\sqrt n\rfloor+1$, $b=\lfloor n/6\rfloor$ in
+Lemma~\ref{cover}, stopping when every link covers fewer than
+$b$ vertices. A link covers twice the number of triangles through
+its edge. Since $b\ge n/12$ for $n\ge12$, the number of subcubes
+is at most $D$, and Lemma~\ref{book} applies to each free set.
+Choosing up to $M$ ones among its at most $q$ free bits proves
+\eqref{cap}.
+
+\section{Distance from bipartite graphs}\label{distance}
+
+Fix one of the subcubes. Write $s=q-u$ for the deficit in its
+number of free pairs. Use the cut from Lemma~\ref{book}. The
+number $r$ of internal free pairs is an integer, so $r\le 2s$,
+even for odd $n$. At most $3s$ cross pairs are missing from
+$U$, since there are at most $q$ cross pairs in total.
+
+We first show how many actual internal edges lead to restrictions
+on the free pairs. All neighborhoods and degrees in the next lemma
+refer to the actual graph $G$, including edges outside $U$.
+
+\begin{lemma}\label{alternative}
+Let $\ell$ be a positive integer. Suppose $s<\ell$ and $G$ has at
+least $h\ge100000\ell$ internal edges. Then at least one of the
+following holds.
+\begin{enumerate}
+\item Some neighborhood contains both endpoints of at least
+$\ell$ free pairs.
+\item For some set of vertices $W$, the set $R$ of free cross
+pairs meeting $W$ has size at least $4\ell$, and at most $|R|/8$
+of these pairs are edges of $G$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $\ell\le n^2/200000$. There are at least $q-3s>n^2/8$
+free cross pairs, so both sides have size at least $n/8$.
+Let $W$ consist of vertices of internal degree at least $h/n$.
+The internal degree sum is at least $2h$, and vertices outside
+$W$ contribute at most $h$. Thus $|W|n\ge h$.
+
+If some $v\in W$ has cross degree at least $n/400$, its
+neighborhood contains at least $h/400$ cross pairs, fewer than
+$3\ell$ of which are missing from $U$. This gives (1).
+Otherwise at most $|W|n/400$ cross edges meet $W$. Counting cross
+pairs from $W$ with multiplicity at most two gives
+\[
+ |R|\ge |W|n/16-3\ell\ge |W|n/32\ge4\ell.
+\]
+This implies (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tail}, continued]
+The case $M=0$ is immediate. Take $0<p\le1/2$, for now arbitrary.
+Independently set each free bit to one with probability $p$.
+Write $f$ for the number of fixed ones outside $U$. Call a string
+qualifying if its completion with the fixed bits is one of the
+graphs counted by $K$ in Theorem~\ref{tail}. If every qualifying
+string belongs to an event $\mathcal E$ on the free bits,
+their number is at most
+\begin{equation}\label{coin}
+ Z_p(1-p)^s \left(\frac{p}{1-p}\right)^f
+ \Pr(\mathcal E),\qquad
+ Z_p=(1-p)^{-q}\left(\frac{1-p}{p}\right)^M.
+\end{equation}
+Indeed a string with $j\le M-f$ free ones has probability
+$(1-p)^u(p/(1-p))^j$, at least its value with $j=M-f$.
+
+Set $a=\lfloor h/400000\rfloor$. We will bound the count in
+\eqref{coin} by $AZ_p2^{-a}$. We may assume $a>0$.
+
+\emph{Fewer ones, $p\le4/9$.}
+Let $X$ count the ones among the $r$ internal free pairs.
+Every qualifying string satisfies $X+f\ge h$. Taking this as
+$\mathcal E$ and applying Markov's inequality to $(5/4)^X$
+bounds \eqref{coin} divided by $Z_p$ by
+\[
+ (5/4)^{-h}
+ \left(\frac{5p}{4(1-p)}\right)^f
+ (1-p)^s(1+p/4)^r\le (5/4)^{-h}\le 2^{-a}.
+\]
+Here $(1-p)(1+p/4)^2\le1$ and $r\le2s$.
+
+\emph{Nearly fair bits, $4/9\le p\le1/2$.}
+When $s\ge2a$, the factor $(1-p)^s$ already gives $2^{-a}$.
+Otherwise use Lemma~\ref{alternative} with $\ell=4a$.
+For (1), choose one of the $n$ or fewer list entries. Give each
+vertex one of at most $n+1$ symbols, namely a position in the
+entry, a distinct symbol for the center, or a null symbol for
+vertices outside the ball. Among these at most $n(n+1)^n$
+specifications, each witness to (1) fixes at least $\ell$ free
+pairs within the neighborhood, an event of probability at most
+$(1-p)^\ell\le2^{-a}$.
+
+For (2), fix $W$, put $j=|R|$ and let $Y$ count
+the ones on $R$. Then
+\[
+ \Pr(Y\le j/8)
+ \le 4^{j/8}\mathbb E[4^{-Y}]
+ =\bigl(4^{1/8}(1-3p/4)\bigr)^j\le 2^{-j/4}.
+\]
+The last inequality follows from $2\sqrt2\le3$.
+There are at most $2^n$ choices of $W$. Adding the two bounds
+gives the claimed factor $A2^{-a}$.
+
+Take $p=\min\{M/q,1/2\}$, so $Z_p=2^{qH(p)}$.
+Summing over the at most $D$ subcubes proves~\eqref{weight}.
+For~\eqref{plain}, take $p=1/2$ and $\ell=\lfloor h/100000\rfloor$.
+If $s\ge\ell$ use the factor $2^{-s}$. Otherwise the two cases
+of Lemma~\ref{alternative} cost at most $2^{-\ell}$ per
+specification, since (1) fixes at least $\ell$ bits and
+(2) has $j\ge4\ell$. This proves~\eqref{plain}.
+\end{proof}
+
+\section{The leading logarithm}\label{bounds}
+
+We now return to connected graphs up to isomorphism. To match
+the upper estimate we need many graphs that share a whole deck.
+A balanced bipartite graph provides the choices of edges. Leaving
+two degrees available at every vertex lets us add a spanning path.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We start with labeled parts of sizes $m$ and
+$n-m$. First put an arbitrary $k$-regular bipartite graph between
+the $m$ vertices on the left and the first $m$ on the right.
+
+\emph{Counting the initial graphs.}
+Among all $m$ by $m$ zero-one matrices with row sums $k$, the
+vector of column sums $(k,\ldots,k)$ occurs most often.
+This is the unit transfer argument for bipartite degree lists
+\cite[Theorem~10]{Berger}. Indeed, take two column sums differing
+by at least two. Fix all other columns. In the two remaining
+columns some rows are forced and the others have a single one to
+place. Moving one unit from the larger column sum to the smaller
+moves the binomial coefficient for these placements toward its
+maximum. Summing over the fixed columns proves the assertion by
+iteration, since the sum of squares of the column sums decreases.
+
+The number of possible column sum vectors is at most
+$\binom{mk+m}{m}\le(e(k+1))^m$. Also
+\[
+ \log\binom mk\ge mH(k/m)-\log(4k+2).
+\]
+To see this, a binomial random variable with parameters $m,k/m$
+has a mode at $k$ by the ratio of successive masses. At least half
+the mass lies between $0$ and $2k$ by Markov's inequality.
+Its mass at $k$ is $\binom mk 2^{-mH(k/m)}$.
+Dividing the number $\binom{m}{k}^{m}$ of row choices by the number of
+column sum vectors therefore leaves at least
+$2^{B-O(n\log(d+1))}$ initial graphs.
+
+\emph{Connectivity and a common deck.}
+Take the union of each initial graph with the same alternating
+spanning path on all $n$ vertices, including the extra vertex on
+the right when $n$ is odd. Each resulting graph has maximum degree
+at most $k+2\le d$ and has at most $2^{n-1}$ preimages since only
+path edges are obscured. Keep a most frequent ordered degree
+sequence, losing a factor at most $(d+1)^n$. All remaining graphs
+have the same deck by bipartiteness.
+
+For a fixed representative, at most $nd^{n-1}$ labeled graphs
+with our specified path are isomorphic to it. The image of the
+path under an isomorphism into the representative is a spanning
+walk with at most $n$ choices at the start and at most $d$ at
+each step. That image determines the whole labeled graph.
+All losses together cost $O(n\log(d+1))$ bits. This proves the
+lower bound for $F(n,d)$, which is at most $L(n,d)$.
+
+\emph{Two upper estimates.}
+With $M=\lfloor nd/2\rfloor$ and $p=\min\{M/q,1/2\}$, we have
+$|p-k/m|=O(1/n)$ uniformly in $d$, by $m=n/2+O(1)$ and
+$q=n^2/4+O(1)$. Concavity on $[0,1/2]$ gives
+$|H(x)-H(y)|\le H(|x-y|)$ there. Hence
+$qH(p)=B+O(n\log n)$ since $q=m^2+O(n)$.
+Equation~\eqref{weight} at $h=0$ gives the $O(n^{3/2}\log n)$ upper error,
+enlarging constants for $n<12$.
+
+For the $O(nd)$ error, we may assume $d\le n/5$, as otherwise
+even the total number of labeled graphs suffices. A connected graph on $n$ vertices of
+maximum degree at most $d$ has at most $nd^{n-1}$ automorphisms.
+Order its vertices along a spanning tree with parents before children.
+There are at most $n$ images for the root, then at most $d$
+choices for each child among the neighbors of its parent's image.
+Each isomorphism class thus has at least $n!/(nd^{n-1})$
+labelings. Put $N=\binom n2$. Ignoring the cards gives
+\[
+ L(n,d)\le \frac{nd^{n-1}}{n!}
+ \sum_{j=0}^M\binom Nj
+ \le \frac{nd^{n-1}}{n!}(M+1)(eN/M)^M.
+\]
+Here $M\le N/2$. Using $n!\ge(n/e)^n$ and $N/M=O(n/d)$ gives
+\[
+ \log L(n,d)\le (d/2-1)n\log(n/d)+O(nd).
+\]
+In this range $k=d-2$ and
+$B=mk\log(m/k)+O(mk)=(d/2-1)n\log(n/d)+O(nd)$.
+This proves both estimates.
+
+Finally $B\ge mk\log(m/k)$ and $k$ is bounded below by an
+absolute positive multiple of $d$. For $d\le n^{3/4}$, $B$
+has order at least $nd\log n$ as $n\to\infty$, and for larger
+$d$ it is at least a constant times $n^{7/4}$. Using the smaller
+error in each range gives uniform relative error tending to zero.
+\end{proof}
+
+\section{Formal statements}
+
+The Lean development uses rooted balls for cards.
+In the namespace \texttt{DeckOne}, the definition \texttt{maximum}
+takes a Boolean argument, true for decks and false for lists.
+The theorems \texttt{finite\_entropy} and \texttt{uniform\_entropy}
+give Theorem~\ref{main} using natural logarithms and the corresponding
+entropy. The first uses explicit constants.
+
+For Theorem~\ref{tail}, \texttt{list\_count} gives~\eqref{cap},
+and \texttt{list\_tail} gives~\eqref{plain}. The theorem
+\texttt{weighted\_tail} proves the bound $DAZ_p2^{-\lfloor h/400000\rfloor}$
+with $Z_p$ as in~\eqref{coin}, after clearing denominators for $p=x/(x+y)$ with integers
+$0<x\le y$. The substitution giving~\eqref{weight} and the
+consequences for fractions of families are made in the text.
+The formal proof uses integer sums in place of probabilities.
+The results \texttt{covering} and \texttt{list\_cover} give
+Lemma~\ref{cover} and its application with the cut condition.
+
+OpenAI Codex carried out the research, writing, formalization and
+computations under the author's direction. No human has verified the
+proofs or the correspondence between the formal statements and the
+paper. This preprint has not been peer reviewed. The literature
+search does not establish priority.
+
+\raggedright
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

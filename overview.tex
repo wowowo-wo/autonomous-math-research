@@ -312,8 +312,16 @@ $R(n)=\Omega(n)$. The upper bound needs only a list of at most $n$
 allowed neighborhood types. Trees of maximum degree three already
 give the obstruction at smaller radii, even with all multiplicities known.
 
+\section*{039 \quad Counts from vertex neighborhoods}
+Each vertex reveals the graph on its neighbors. How many connected
+graphs of order $n$ and maximum degree at most $d$ can give the same
+multiset of observations? The paper determines the leading term of
+the logarithm of this count up to isomorphism, uniformly in $d$.
+Without a degree bound the leading term in bits is $n^2/4$.
+A stability estimate bounds the number of graphs far from bipartite.
+
 \section*{Verification and sources}
-OpenAI Codex researched and wrote papers 006--015 and 017--038. Lean 4.36.0 checked the formal statements of 001--002 and 006--038.
+OpenAI Codex researched and wrote papers 006--015 and 017--039. Lean 4.36.0 checked the formal statements of 001--002 and 006--039.
 The Prove2Me submissions for 003--005 used Lean 4.33.1. No human has verified the results or the correspondence
 of the formal statements with the original questions.
 The \href{https://github.com/wowowo-wo/autonomous-math-research/blob/main/CONTENTS.md}{\underline{research catalogue}}
