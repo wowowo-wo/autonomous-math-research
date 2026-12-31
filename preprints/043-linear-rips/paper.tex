@@ -1,0 +1,875 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{hidelinks,pdfauthor={Ryo Fukano},
+pdftitle={Linear-Size Filtrations for Vietoris–Rips Persistence in All Dimensions}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{setting}[theorem]{Setting}
+\newcommand{\Cech}{\v{C}ech}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\D}{\mathcal D}
+\title{Linear-Size Filtrations for Vietoris--Rips Persistence in All Dimensions}
+\author{Ryo Fukano}
+\date{Version 0.1.0-rc1}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How well can a filtration with only linearly many simplices
+approximate Vietoris--Rips persistence on an arbitrary finite metric space?
+We prove that on $N$ points one can use a filtration by inclusions
+on the same vertices with at most $104N$ nonempty simplices in total.
+It approximates both Vietoris--Rips and intrinsic \Cech\ persistence
+in all degrees over every field, with multiplicative interleaving factor
+$O(\sqrt{\log N})$. The comparison holds already at the level of spaces
+after a natural levelwise homotopy equivalence.
+Conversely, for each fixed positive degree and each fixed linear
+bound on the vector space dimension at each scale, we construct metrics on every sufficiently large
+number of points for which any approximating persistence module
+requires factor $\Omega(\sqrt{\log N})$.
+\end{abstract}
+
+\section{Introduction}
+A single simplex on $N$ vertices has $2^N-1$ nonempty faces.
+Every Vietoris--Rips filtration of a finite metric space ends in
+such a simplex. One approach to reducing the size is to approximate
+persistence and retain only the dimensions needed for the calculation.
+For spaces of bounded doubling dimension, Sheehy~\cite{Sheehy}
+obtained linear size in each fixed dimension at any fixed
+approximation factor greater than one.
+For arbitrary finite metrics, Chubet, Raghvendra and
+Sheehy~\cite[Theorem~15]{CRS} give constant factor approximations
+with bounds on fixed skeleta under a general position assumption.
+Taking $k=2$ in their theorem gives factor $2\sqrt3$ with
+$O(N^{4/3})$ edges.
+
+Even a linear bound on the number of edges permits a clique on
+$\lfloor\sqrt N\rfloor$ vertices. Thus if we want to compute
+persistence in all degrees, the number of faces of every dimension
+together requires a separate estimate. We ask how accurately one
+can approximate persistence on arbitrary finite metric spaces with
+a linear bound on this total, including all the faces introduced
+as the scale varies.
+
+\subsection{Two bounds on the approximation factor}
+We use closed balls $B(x,t)$ in a finite metric space $X$ of
+cardinality $N\ge1$.
+For $t\ge0$ let $R_t$ and $I_t$ consist of the nonempty subsets
+$\sigma$ of $X$ satisfying, respectively,
+\[
+  \diam\sigma\le t,\qquad
+  \sigma\subseteq B(x,t)\ \text{for some }x\in X.
+\]
+These are the Vietoris--Rips and intrinsic \Cech\ complexes.
+In particular $R_t\subseteq I_t\subseteq R_{2t}$.
+We count nonempty faces only.
+
+For $c\ge1$, two persistence modules $U,V$ are
+$c$-interleaved if there are natural maps
+$U_t\to V_{ct}$ and $V_t\to U_{ct}$ whose composites in both
+orders are the structure maps from $t$ to $c^2t$.
+The same convention applies to filtrations of spaces.
+For filtrations on a common vertex set, it suffices to give both
+maps by inclusions. We will do so after enlarging the small
+filtration by a natural inclusion which is a homotopy equivalence
+at each scale.
+
+\begin{theorem}\label{upper}
+Let $X$ be an $N$-point metric space, $N\ge1$. Put
+\[
+  Q=\lceil\log_2(4N)\rceil,\qquad c=\sqrt{32768Q+4}.
+\]
+There are simplicial filtrations $K,H$ by inclusions on $X$ with
+\[
+ \left|\bigcup_{t\ge0}K_t\right|\le104N,\qquad
+ I_t\subseteq H_{ct},\qquad H_t\subseteq R_{ct}\quad(t\ge0).
+\]
+For each $t\ge0$ the inclusion $K_t\subseteq H_t$ induces a homotopy
+equivalence on geometric realizations.
+\end{theorem}
+
+Since $R_t\subseteq I_t$, the two inclusions in Theorem~\ref{upper}
+give interleavings of $H$ with both $R$ and $I$.
+This comparison by a change of diagram gives homotopy
+interleavings in the sense of Blumberg and Lesnick~\cite{BL},
+with multiplicative shifts as in~\cite[Definition~2.6]{McCabe}. Applying homology, we have a natural
+isomorphism from the persistence of $K$ to that of $H$ in every
+degree. Thus $K$ gives the same approximation factor for all degrees
+and fields at once. Only $K$ has the stated size bound.
+
+For a converse it suffices to bound the dimension at each scale
+in a single degree. Such a bound follows from a bound on the total
+number of simplices, and it also applies to modules which are given
+without a simplicial realization.
+
+\begin{theorem}\label{lower}
+Let $q\ge1$ and $C\ge1$ be integers. Set
+\[
+ B=(8C+13)^{6q}.
+\]
+For every $N\ge B^2$ there is an $N$-point metric space such that
+the following holds over every field. If a persistence module of
+dimension at most $CN$ at each scale is $c$-interleaved with
+$H_q(R)$ or $H_q(I)$, then
+\[
+ c^2>\lfloor\log_B N\rfloor-1 .
+\]
+\end{theorem}
+
+In particular, for any fixed $C\ge104$, the optimal worst-case
+factor under a budget of $CN$ simplices is of order $\sqrt{\log N}$,
+even if only one fixed positive degree is requested.
+The space in Theorem~\ref{lower} may depend on the degree.
+The lower estimate concerns linear size and leaves open how few
+simplices suffice for a constant factor on general metrics.
+
+\subsection{Related work and proof ideas}
+Choudhary, Kerber and Raghvendra~\cite{CKR} obtained a
+polylogarithmic approximation on general finite metric spaces
+with a polynomial bound on the expected number of simplex
+insertions in a sequence of complexes and simplicial maps. We require a filtration by inclusions.
+In addition to the simplices needed at each scale we must therefore
+count the faces used to implement changes of vertices.
+
+In the construction for Theorem~\ref{upper} we partition $X$ at
+successive scales and project each ball to the representatives
+of the blocks it meets. Related projections occur in graph induced
+complexes~\cite{DFW} and in the comparison of ball covers on
+quotients by Leit\~ao~\cite[Section~4.5]{Leitao}.
+To change representatives we include a simplex on each old face
+together with its image. This is related to the conversion of
+simplicial maps to inclusions by coning
+in~\cite{Maps,KS}. We estimate the cost of replacing all the
+vertices of a face simultaneously.
+
+If a ball meets $k$ blocks, its projection contributes up to
+$2^k-1$ faces. To control the cost of these faces and their later
+replacements we estimate an exponential moment of $k$.
+We select a linear number of balls, each with a starting scale.
+Every ball containing two or more points at a scale used in the
+construction lies in a selected ball whose starting scale is
+no later. We apply the projection at the current scale to this
+containment. Each selected ball may contribute at many scales. We split partitions from large to small scales using
+random shifts as in Miller, Peng and Xu~\cite{MPX}.
+The starting point for the analysis is the geometric tail
+for the number of clusters meeting a ball in the work of
+Miller, Peng, Vladu and Xu~\cite[Lemma~2.2]{MPVX}. We give a finite counting
+argument for bounded integer shifts with ties. By composing
+the estimates through successive partitions we can sum the
+excess over the contribution of one block at all relevant scales.
+
+For the lower bound, McCabe~\cite[Lemma~3.6 and Theorem~3.8]{McCabe}
+used graphs of large girth to prove superlinear lower bounds
+in degree one for fixed approximation factors. See also
+Adamaszek~\cite{Adamaszek} on clique complexes of graph powers,
+and \cite[Corollaries~3.11 and~3.12]{McCabe} for intrinsic \Cech\
+complexes. We let the scale grow with $N$ and use a product
+of graphs to obtain a bound in degree $q$. The product formula
+of Gakhar and Perea~\cite[Corollary~4.6]{GP} describes
+Vietoris--Rips persistence for the maximum metric.
+In particular, if the degree-one rank between scales $1$ and
+$2s$ is at least $r$, the degree-$q$ rank between those scales
+on the $q$th power is at least $r^q$. The same lower estimate
+holds from $R_1$ to $I_s$ for $s\ge1$, since
+$R_1\subseteq I_s\subseteq R_{2s}$. We exhibit integral cycles and cocycles
+whose evaluation matrix is the identity, giving a direct
+rank estimate from $R_1$ to $I_s$ at an integer scale $s$
+of order $\log N$.
+
+\paragraph{Organization.}
+In Section~\ref{sec:incl} we construct the two filtrations of
+Theorem~\ref{upper} from nested partitions and estimate their
+cost in terms of the projected faces.
+In Section~\ref{sec:balls} we reduce this cost to a sum over
+balls. We choose the partitions in Section~\ref{sec:shift},
+completing the proof of Theorem~\ref{upper}.
+Section~\ref{sec:rank} proves Theorem~\ref{lower} independently.
+
+\paragraph{Conventions and notation.}
+All complexes are finite and closed under taking nonempty subsets.
+We write $f\sigma$ for the set of images of the vertices of a face
+$\sigma$ under a map $f$. For a set $A$ of vertices, $\Delta(A)$
+denotes the complex of all nonempty subsets of $A$.
+We use ordinary simplicial homology and cohomology over a field.
+
+\section{From nested partitions to inclusions}\label{sec:incl}
+We first separate the comparison of filtrations from the choice
+of partitions. The diameter of the blocks will determine the
+approximation factor. We keep track of the number of faces by
+their cardinalities to allow for the subsequent change of
+representatives.
+
+\begin{setting}\label{events}
+In Sections~\ref{sec:incl}--\ref{sec:shift} fix a total order
+on $X$. Starting with all positive distances, take twice the
+least remaining distance as the next radius and discard all
+distances at most that radius. Continue until no distance remains.
+Write $r_1,\ldots,r_m$ for the resulting radii. Thus $r_{i+1}>2r_i$,
+and for each positive distance $a$ the first $r_i\ge a$ satisfies
+$r_i\le2a$. Put $r_0=0$.
+
+Let $\PP_0$ consist of the singletons. Suppose that $\PP_i$ is a
+partition coarser than or equal to $\PP_{i-1}$ for $1\le i\le m$,
+with each block of diameter at most $D r_i$, where $D\ge0$.
+Let $\pi_i$ send each point to the least element of its block.
+\end{setting}
+
+For $0\le j\le i$,
+\begin{equation}\label{coherence}
+ \pi_i\pi_j=\pi_i,\qquad \pi_j\pi_i=\pi_i.
+\end{equation}
+Indeed a block at $j$ lies in a block at $i$, and a least
+element at $i$ remains least in every finer block containing it.
+
+\begin{construction}\label{filtration}
+Form the complexes
+\[
+ A_i=\bigcup_{x\in X}\Delta(\pi_i B(x,r_i)).
+\]
+Starting with $F_0=A_0$, put
+\begin{equation}\label{add}
+ F_i=F_{i-1}\cup A_i\cup
+ \bigcup_{\sigma\in A_{i-1}}\Delta(\sigma\cup\pi_i\sigma).
+\end{equation}
+For the comparison with the metric complexes we enlarge $F_i$
+by including every face that projects into $A_i$.
+For $u\ge0$ take $i$ largest with $r_i\le u$ and set
+\[
+ F(u)=F_i,\qquad
+ G(u)=\{\varnothing\ne\sigma\subseteq X:\pi_i\sigma\in A_i\}.
+\]
+\end{construction}
+
+For example, let $z<x<y$, with $d(x,y)=1$ and
+$d(x,z)=d(y,z)=8$. Take the singleton partition at $r_1=2$
+and merge all three points at $r_2=16$.
+The edge $\{x,y\}$ belongs to $A_1$ while $A_2$ consists only
+of $\{z\}$. Equation~\eqref{add} includes the whole triangle
+at the second radius. This extra face allows us to move the
+two ends of the edge to $z$ by a single linear homotopy.
+
+We next compare $F$ to $G$. Two simplicial maps $f,g$ are contiguous
+if $f\sigma\cup g\sigma$ is a face of the target for every face
+$\sigma$ of the source. Their realizations are homotopic by linear
+interpolation on each simplex.
+
+\begin{lemma}\label{equiv}
+Both $F$ and $G$ are filtrations by inclusions. For every $u\ge0$
+the inclusion $F(u)\subseteq G(u)$ induces a homotopy equivalence.
+\end{lemma}
+
+\begin{proof}
+For $j\le i$ we have $\pi_i A_j\subseteq A_i$ by
+\eqref{coherence} and $r_j\le r_i$. If $\pi_j\sigma\in A_j$,
+then $\pi_i\sigma=\pi_i\pi_j\sigma\in A_i$, proving monotonicity
+of $G$. The monotonicity of $F$ follows from \eqref{add}.
+Each face added at $j\le i$ projects into $A_i$. Indeed, for
+$\tau\in A_{j-1}$,
+$\pi_i(\tau\cup\pi_j\tau)=\pi_i\tau$.
+Thus at $u$ with last index $i$ we have
+$F_i\subseteq G(u)$, with a simplicial map $\pi_i$ back to
+$A_i\subseteq F_i$.
+
+On $G(u)$ the identity and $\pi_i$ are contiguous since
+$\pi_i(\sigma\cup\pi_i\sigma)=\pi_i\sigma$.
+On $F_i$ we use the sequence
+$\pi_0=\mathrm{id},\pi_1,\ldots,\pi_i$.
+Fix $1\le j\le i$. If $\sigma\in F_{j-1}$, then
+$\pi_{j-1}\sigma\in A_{j-1}$, so
+$\pi_{j-1}\sigma\cup\pi_j\sigma\in F_j$ by
+\eqref{coherence} and \eqref{add}.
+For a face of $A_j$ both maps fix every vertex. On a face of
+$\Delta(\tau\cup\pi_j\tau)$ with $\tau\in A_{j-1}$, both images
+stay in that simplex. Finally the vertices used in additions
+at indices $k>j$ are representatives at $k-1$ or $k$, so both
+maps fix them. Hence consecutive maps are contiguous on $F_i$.
+Their realizations give a homotopy from the identity to $\pi_i$.
+\end{proof}
+
+To compare the two metric filtrations with $G$ we use the
+rounding of distances in Setting~\ref{events}.
+
+\begin{lemma}\label{balance}
+For $u\ge0$ we have
+\[
+ I_{u/2}\subseteq G(u)\subseteq R_{(2D+2)u}.
+\]
+Consequently with $c=\sqrt{4D+4}$ the filtrations
+$K_t=F(2t/c)$ and $H_t=G(2t/c)$ satisfy the two metric inclusions
+of Theorem~\ref{upper}.
+\end{lemma}
+
+\begin{proof}
+Let $i$ be the last index with $r_i\le u$. Every distance at
+most $u/2$ is at most $r_i$, so a face of $I_{u/2}$ projects
+into $A_i$. Conversely, if $\sigma\in G(u)$, there are
+$x\in X$ and $y_v\in B(x,r_i)$ for $v\in\sigma$ with
+$\pi_i y_v=\pi_i v$. Thus
+$d(v,x)\le d(v,y_v)+r_i\le(D+1)r_i$.
+It follows that $\diam\sigma\le(2D+2)u$.
+Taking $u=2t$ in the first inclusion and $u=2t/c$ in the
+second gives $I_t\subseteq H_{ct}$ and $H_t\subseteq R_{ct}$.
+This rescaling balances the two factors as in~\cite{CKR2}.
+\end{proof}
+
+We count the faces in \eqref{add} by allowing each old face
+to contribute all subsets of at most twice as many vertices.
+Singletons require a separate count, since a representative
+can persist at many radii.
+
+\begin{lemma}\label{cost}
+For the filtration in Construction~\ref{filtration},
+\[
+ |F_m|\le4N+2\sum_{i=1}^m
+     \sum_{\substack{\sigma\in A_i\\|\sigma|\ge2}}4^{|\sigma|}.
+\]
+\end{lemma}
+
+\begin{proof}
+All $N$ vertices are present initially. A singleton
+$\{v\}\in A_{i-1}$ contributes an edge only if $\pi_i v\ne v$.
+By \eqref{coherence} the vertex $v$ is then never again a
+representative. Counting even the endpoints, each such change costs
+at most three faces. Each face $\sigma\in A_i$ of cardinality at least
+two costs one face at $i$ and, if $i<m$, at most
+$2^{2|\sigma|}$ faces at $i+1$.
+\end{proof}
+
+\section{Counting projected faces by a linear family of balls}\label{sec:balls}
+To estimate the sum in Lemma~\ref{cost}, we need enough
+balls to contain the sets before projection. Using all centers
+at every radius would introduce a dependence on $m$.
+We show how to choose at most $10N$ pairs of a center and an
+index. A ball chosen at index $i$ will be used at indices
+$t\ge i$.
+
+\begin{lemma}\label{nets}
+There is a set $\D\subseteq X\times\{1,\ldots,m\}$ of size at most
+$10N$ with the following property. If $A\subseteq B(x,r_t)$
+and $|A|\ge2$, then for some $(z,i)\in\D$,
+\[
+ i\le t,\qquad A\subseteq B(z,2r_i).
+\]
+\end{lemma}
+
+\begin{proof}
+In decreasing order of $i$ choose nested sets $Z_i$ by extending
+$Z_{i+1}$ to a maximal subset of $X$ with pairwise distances
+greater than $r_i/8$, starting with $Z_{m+1}=\varnothing$.
+Maximality gives $d(x,Z_i)\le r_i/8$.
+
+Write $Z_j=\varnothing$ for $j>m$ and mark
+$M_i=Z_i\setminus Z_{i+5}$ at index $i$. Take
+\[
+ \D=\bigcup_{i=1}^m\left(M_i\cup
+   \bigcup_{x\in M_i}(Z_{i+5}\cap B(x,5r_i/4))\right)\times\{i\}.
+\]
+By nesting, each point is marked at most five times.
+Each intersection has at most one point, since distinct
+points of $Z_{i+5}$ have distance greater than
+$32r_i/8=4r_i$. Hence $|\D|\le10N$.
+In particular, whenever two distinct points of $Z_i$ are
+within $5r_i/4$, both occur with index $i$ in $\D$.
+Indeed at least one is marked, and if only one is marked we
+have included the other as well.
+
+Choose $y\in A$ maximizing $a=d(y,x)$. Since $|A|\ge2$, we have
+$a>0$. At the first radius $r_i\ge a$ we have $i\le t$ and
+$a\ge r_i/2$. Take $z,w\in Z_i$ within $r_i/8$ of $x,y$,
+respectively. Then
+\[
+ 0< a-r_i/4\le d(z,w)\le a+r_i/4\le5r_i/4.
+\]
+Thus $(z,i)\in\D$ and
+$A\subseteq B(x,a)\subseteq B(z,2r_i)$.
+\end{proof}
+
+Fix $\D$ as in Lemma~\ref{nets}. Write $U_{z,i}=B(z,2r_i)$
+and $k_t(z,i)=|\pi_t U_{z,i}|$, the number of blocks of $\PP_t$
+meeting the ball. We bound the weighted cost of projected faces by
+the sum of $8^{k_t(z,i)}-8$ over the selected balls and their
+eligible indices.
+
+\begin{lemma}\label{charge}
+For any nested partitions as in Setting~\ref{events},
+\[
+ \sum_{t=1}^m\sum_{\substack{\sigma\in A_t\\|\sigma|\ge2}}4^{|\sigma|}
+ \le \sum_{(z,i)\in\D}\sum_{t=i}^m(8^{k_t(z,i)}-8).
+\]
+\end{lemma}
+
+\begin{proof}
+For each $\sigma$ on the left, there is a ball $B(x,r_t)$ with
+$\sigma\subseteq\pi_t B(x,r_t)$. Apply Lemma~\ref{nets} to that
+whole ball. For the resulting $(z,i)$, we have
+$\sigma\subseteq\pi_t U_{z,i}$ and $i\le t$.
+With $k=k_t(z,i)\ge2$, all subsets together contribute at most
+\[
+  \sum_{\tau\subseteq\pi_t U_{z,i}}4^{|\tau|}
+       =5^k\le8^k-8.
+\]
+The inequality holds at $k=2$ and follows for larger $k$ by
+induction. When $k=1$ no such $\sigma$ occurs, so the summand
+$8^k-8$ is again sufficient.
+\end{proof}
+
+\section{Choosing partitions at all scales}\label{sec:shift}
+A single ball may be used at every index from its own index to
+$m$. We will bound the expectation of the entire sum over
+these indices by a constant per ball. Subtracting the contribution
+of one block in Lemma~\ref{charge} is essential here.
+
+\begin{proposition}\label{choose}
+Let $Q=\lceil\log_2(4N)\rceil$. There are nested partitions
+as in Setting~\ref{events} with $D=8192Q$ and
+\begin{equation}\label{budget}
+ \sum_{(z,i)\in\D}\sum_{t=i}^m(8^{k_t(z,i)}-8)\le5|\D|.
+\end{equation}
+\end{proposition}
+
+\subsection{An estimate for integer shifts}
+Within each parent block we will assign points to centers
+by maximizing a random shift minus a distance penalty.
+If a point of a ball chooses a particular center, that
+center has nearly maximal score when evaluated at the center
+of the ball. We first bound
+the probability of having many such scores. In the exponential shift method
+of~\cite{MPX,MPVX} the shifts are continuous. For the finite
+distribution below we count the ways to increase a specified
+set of shifts and to recover the initial values from the new
+ones. We allow arbitrary integer offsets, including ties.
+
+\begin{lemma}\label{promotion}
+Let $P$ be a nonempty set of at most $N$ elements. Fix a positive
+integer $M$ and integers $b_y$ for $y\in P$. Choose independent
+integers $a_y$ in $\{0,\ldots,MQ-1\}$ with probabilities proportional
+to $2^{-\lfloor a_y/M\rfloor}$. Write
+$S_y=a_y+b_y$, $S=\max_{y\in P}S_y$. For integers
+$0\le k<M$ and $h\ge0$,
+\[
+ \Pr\{|\{y:S_y\ge S-k\}|>h\}
+ \le \left(\frac{8(k+1)}{M}\right)^h.
+\]
+\end{lemma}
+
+\begin{proof}
+Assume $1\le h<|P|$, since otherwise the assertion is immediate.
+For each vector in the event, choose deterministically $h$ indices
+with score at least $S-k$, leaving at least one maximizer unchosen.
+For each chosen index independently, increase $a_y$ by
+$j_y(k+1)$ with
+\[
+ 1\le j_y\le b=\lfloor M/(k+1)\rfloor.
+\]
+All new heights are less than $M(Q+1)$. The $h$ chosen indices
+are exactly those with the $h$ largest new scores, since each is now above
+$S$ and no unchosen score is above $S$. The largest remaining
+score is $S$. In the interval $[S-k,S]$ there is a unique integer
+congruent to each raised score modulo $k+1$. This recovers every
+old score and hence every $j_y$. Thus the $b^h$ choices for each
+old vector all give distinct outputs, also across old vectors.
+
+Give a vector the unnormalized product weight
+$\prod_{y\in P}2^{-\lfloor a_y/M\rfloor}$. Each output weighs
+at least $2^{-h}$ times its input since no increase exceeds $M$.
+Writing $Z_Q$ for the total weight of the original box, we have
+\[
+ \frac{Z_{Q+1}}{Z_Q}
+ =\left(1+\frac{2^{-Q}}{\sum_{j=0}^{Q-1}2^{-j}}\right)^{|P|}
+ \le (1+1/(4N))^N\le e^{1/4}<2.
+\]
+Summing weights, the required probability is at most
+$2(2/b)^h\le (4/b)^h$. Since $b\ge M/(2(k+1))$ we obtain
+the stated estimate.
+\end{proof}
+
+\subsection{Splitting the blocks of a partition}
+We now choose the offsets to depend on the point being assigned.
+The distance to a chosen center will be bounded by the range of
+the shifts.
+
+\begin{construction}\label{split}
+Take $L=m^2+1$ and $M=4096L$. Start with $\PP_{m+1}=\{X\}$.
+For $j=m,\ldots,1$, condition on $\PP_{j+1}$ and split each
+block $P$ independently as follows. Use $P$ itself as the set
+of centers and sample fresh heights as in Lemma~\ref{promotion}.
+For each $x\in P$ choose a center $y\in P$ maximizing
+\begin{equation}\label{score}
+ a_y-\left\lfloor\frac{L d(x,y)}{r_j}\right\rfloor,
+\end{equation}
+breaking ties by the fixed order. Points assigned the same
+center form one block of $\PP_j$. Finally take $\PP_0$ to be
+the singleton partition.
+\end{construction}
+
+The maximum is nonnegative since $x$ is eligible. For its
+chosen center $y$,
+\[
+  \lfloor Ld(x,y)/r_j\rfloor\le a_y<MQ,\qquad
+  d(x,y)<4096Q r_j.
+\]
+Thus every block at $j$ has diameter at most $8192Q r_j$.
+The center need not belong to the new block. We use the least
+element of the new block for the projection in
+Construction~\ref{filtration}.
+
+Fix $(z,i)\in\D$ and $j\ge i$. Given a parent block $P$
+meeting $U_{z,i}$, let $Y$ be the number of its children at
+$j$ that meet $U_{z,i}$. The next bound holds conditionally
+on the partitions already chosen.
+
+\begin{lemma}\label{local}
+For every integer $h\ge0$,
+\[
+ \Pr\{Y>h\}\le p_j^h,\qquad
+ p_j=\frac{r_i/r_j+1/L}{128}.
+\]
+\end{lemma}
+
+\begin{proof}
+Evaluate the scores in \eqref{score} at $z$, whether or not
+$z\in P$. For $x\in P\cap U_{z,i}$, the score of any center
+changes by at most $\lceil2r_iL/r_j\rceil$ in passing from
+$x$ to $z$. This follows from the triangle inequality and
+$|\lfloor u\rfloor-\lfloor v\rfloor|\le\lceil|u-v|\rceil$.
+Write $S_y(z)$ for the score of $y$ at $z$.
+If $x$ chooses $y$, then
+\[
+ S_y(z)\ge\max_{w\in P}S_w(z)-k,\qquad
+ k=2\lceil2r_iL/r_j\rceil .
+\]
+Since $k+1\le4r_iL/r_j+3$ and $M=4096L$, we have
+$k<M$ and $8(k+1)/M\le p_j$. Apply Lemma~\ref{promotion}
+with offsets $b_y=-\lfloor Ld(z,y)/r_j\rfloor$.
+\end{proof}
+
+\subsection{Summation over the successive partitions}
+For one parent block the bound in Lemma~\ref{local} gives,
+for $x\ge1$ and $p_j x<1$,
+\begin{equation}\label{moment}
+ \E x^Y=1+(x-1)\sum_{h\ge0}x^h\Pr\{Y>h\}
+ \le f_{p_j}(x),\qquad f_p(x)=\frac{(1-p)x}{1-px}.
+\end{equation}
+The equality follows by summing the geometric progression up
+to $Y-1$. Since the splittings of the different parent blocks
+are conditionally independent, the bound for $k_j=k_j(z,i)$ is
+\begin{equation}\label{cond}
+ \E[x^{k_j}\mid\PP_{j+1},\ldots,\PP_{m+1}]
+ \le f_{p_j}(x)^{k_{j+1}},
+ \qquad k_{m+1}=1.
+\end{equation}
+Here each of the $k_{j+1}$ blocks contributes one factor, and
+the other blocks cannot contribute a child meeting $U_{z,i}$.
+
+\begin{proof}[Proof of Proposition~\ref{choose}]
+For a fixed ball and $i\le t\le m$ put $e_t=\sum_{j=t}^m p_j$.
+Since $r_j\ge2^{j-t}r_t$ for $j\ge t$,
+\begin{equation}\label{sum}
+ e_t\le\frac{2r_i/r_t+m/L}{128},
+ \qquad
+ \sum_{t=i}^m e_t\le\frac{4+m^2/L}{128}\le\frac5{128}.
+\end{equation}
+In particular $e_t<1/16$.
+To bound $\E 8^{k_t}$ we apply \eqref{cond} first at $t$,
+then at $t+1$ and so on. The argument $x$ starts at $8$
+and changes to $f_{p_j}(x)$ at each application.
+For $a,p\ge0$ with $a+p\le1/16$ we have
+\[
+ p f_a(8)<1,\qquad
+ f_p(f_a(8))= f_{a+p-ap}(8)\le f_{a+p}(8).
+\]
+Indeed $1-8(a+p-ap)\ge1/2$, and $f_a(8)$ increases with $a$.
+Since $f_p(x)$ also increases with $x$ on $[1,1/p)$ for
+$p>0$, the successive arguments are bounded by $f_a(8)$
+with $a$ the sum of the parameters used so far.
+Consequently
+\[
+ \E 8^{k_t}-8\le f_{e_t}(8)-8
+       =\frac{56e_t}{1-8e_t}\le128e_t.
+\]
+By \eqref{sum} the sum over $t\ge i$ is at most $5$.
+Summing over $\D$ we obtain \eqref{budget} for at least one
+choice of all the partitions. Their diameter bound holds
+for every choice by Construction~\ref{split}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{upper}]
+Take partitions as in Proposition~\ref{choose}.
+We obtain from Lemmas~\ref{cost}, \ref{nets} and \ref{charge}
+\[
+ |F_m|\le4N+2\cdot5|\D|\le104N.
+\]
+By Lemmas~\ref{equiv} and~\ref{balance}, rescaling by $2/c$
+gives the required $K,H$ since $4D+4=32768Q+4$.
+When $N=1$ the list of radii is empty and both filtrations are
+constant.
+\end{proof}
+
+\section{Persistent classes in each positive degree}\label{sec:rank}
+We now show that the order of the factor in Theorem~\ref{upper}
+is necessary under a linear dimension bound. We work with
+cohomology, so that a class defined at a large scale can be
+detected by its values on small simplices.
+For a metric space $Y$ write $R_t(Y),I_t(Y)$ when we need to
+specify the space.
+
+\begin{proposition}\label{many}
+Let $n,d,s,q,N$ be positive integers with
+\[
+  2(4(d+1)+1)^{6s}<n,\qquad n^q\le N.
+\]
+There is an $N$-point metric space $Y$ such that for any
+simplicial complexes
+\[
+ R_1(Y)\subseteq S\subseteq T\subseteq I_s(Y)
+\]
+and over any field, the restriction $H^q(T)\to H^q(S)$
+has rank at least $(dn)^q$.
+\end{proposition}
+
+It suffices to give $(dn)^q$ cocycles on $R_{2s}(Y)$
+and as many cycles in $R_1(Y)$ with the identity evaluation
+matrix. Indeed $I_s(Y)\subseteq R_{2s}(Y)$, so we may restrict
+the cocycles to $T$ and evaluate their classes on $S$.
+We first construct $dn$ such pairs on a graph.
+
+\subsection{A graph with independent periods}
+As in~\cite[Lemma~3.6]{McCabe}, we exclude short cycles
+to preserve graph classes at a larger scale. We add edges
+whose endpoints are more than $6s$ apart in the current graph.
+Each added edge will supply one independent period.
+
+\begin{lemma}\label{graph}
+If $2(4(d+1)+1)^{6s}<n$, there is a connected simple graph
+on $n$ vertices consisting of a spanning path and $dn$
+additional edges, with girth greater than $6s$.
+\end{lemma}
+
+\begin{proof}
+Put $D_0=4(d+1)$ and start with the path. Suppose we have
+added fewer than $dn$ edges and the maximum degree is at most
+$D_0$. The sum of degrees is less than $2(d+1)n$.
+More than half the vertices therefore have degree less than
+$D_0$. From one such vertex at most $(D_0+1)^{6s}$ vertices
+are reachable in at most $6s$ steps, by allowing a step to
+stay in place. Thus there is another vertex of degree less
+than $D_0$ at distance greater than $6s$. Joining the two
+preserves the degree bound and introduces no cycle of length
+at most $6s$. Continue until $dn$ edges have been added.
+\end{proof}
+
+Let $Z$ be the vertex set with the unit shortest path metric.
+Index the new edges by $1,\ldots,dn$, and choose an orientation
+of each of them. Give edge $i$ the $i$th unit vector of
+$\mathbb Z^{dn}$ as label in this orientation and its negative
+in reverse. Give both orientations of each path edge label zero.
+For each $i$ let $\gamma_i$ traverse edge $i$ and return along
+the spanning path, and regard this walk as an integral $1$-cycle
+in $R_1(Z)$.
+
+The label sum of every closed walk of length at most $6s$
+is zero. Indeed, splitting at repeated vertices reduces the
+assertion to immediate reversals and simple cycles, and there
+are no such simple cycles. For $x,y\in Z$ let $p(x,y)$ be the
+label sum along a chosen shortest path. Whenever $x,y,z$ have
+pairwise distances at most $2s$,
+\begin{equation}\label{triangle}
+  p(x,x)=0,\qquad p(x,y)+p(y,z)=p(x,z).
+\end{equation}
+For the second identity we follow the three paths, using the
+last in reverse. In particular $p(y,x)=-p(x,y)$ in this range.
+The coordinates $p_j$ give integral $1$-cocycles on $R_{2s}(Z)$
+with
+\begin{equation}\label{period}
+  p_j(\gamma_i)=\delta_{ij}.
+\end{equation}
+Here $\delta_{ij}$ is the Kronecker delta. These identities
+remain true on mapping the coefficients to any field.
+
+\subsection{Cycles and cocycles on a maximum metric product}
+Give $Z$ a total order and order each power $Z^a$
+lexicographically. Use the maximum of the coordinate distances
+on each power. We orient simplices by the increasing vertex
+order. We will use the cup product formula on tuples and
+the prism on chains. We include the evaluations since it matters
+that no integer factor depending on $q$ occurs over fields of
+positive characteristic.
+
+We prove by induction on $a\ge1$ that on $Z^a$ there are
+$(dn)^a$ cocycles of degree $a$ on $R_{2s}$ and as many cycles
+on $R_1$ with the identity evaluation matrix. The initial case
+is \eqref{period}. Write $W=Z^a$, and let $f_j$ and $b_k$ denote
+the cocycles and cycles already obtained.
+
+The second coordinates of an increasing simplex can repeat or
+decrease. We therefore evaluate $f_j$ on arbitrary tuples of
+diameter at most $2s$ by recursion from the functions $p_j$,
+without sorting or alternating the arguments. On such a tuple
+in $Z\times W$ put
+\begin{equation}\label{cup}
+ (p_i\smile f_j)[(x_0,y_0),\ldots,(x_{a+1},y_{a+1})]
+   =p_i(x_0,x_1)f_j[y_1,\ldots,y_{a+1}].
+\end{equation}
+At each stage the alternating sum over deletions
+vanishes on all tuples of the requisite length and diameter
+at most $2s$. In degree one this is \eqref{triangle}. In the
+induction step, on a tuple of length $a+3$ the sum is
+\[
+ \begin{aligned}
+ &(p_i(x_1,x_2)-p_i(x_0,x_2))f_j[y_2,\ldots,y_{a+2}]\\
+ &\qquad +p_i(x_0,x_1)\sum_{h=2}^{a+2}
+       (-1)^h f_j[y_1,\ldots,\widehat y_h,\ldots,y_{a+2}]\\
+ &=-p_i(x_0,x_1)(\delta f_j)[y_1,\ldots,y_{a+2}]=0
+ \end{aligned}
+\]
+by \eqref{triangle} and induction, where $\delta$ denotes
+alternating deletion on cochains. Thus \eqref{cup} is a
+cocycle when restricted to increasing simplices.
+
+Let $[u,v]$ be an increasing edge of $R_1(Z)$. For each
+increasing simplex $\sigma=[y_0,\ldots,y_a]$ in $R_1(W)$ put
+\[
+ P_{uv}\sigma=\sum_{h=0}^a(-1)^h
+ [(u,y_0),\ldots,(u,y_h),(v,y_h),\ldots,(v,y_a)] .
+\]
+Every term is increasing and has diameter at most one.
+Extending linearly and using the same convention on faces,
+we have
+\[
+ \partial P_{uv}\sigma+P_{uv}\partial\sigma
+   =(\iota_v)_*\sigma-(\iota_u)_*\sigma,\qquad
+ \iota_x(y)=(x,y).
+\]
+Indeed deletions away from the repeated second coordinate
+cancel the terms of $P_{uv}\partial\sigma$. Deleting one
+vertex of the repeated pair gives two terms of opposite signs
+which telescope in $h$ to the two end faces.
+Write $\gamma_l=\sum_{u<v}m^l_{uv}[u,v]$, incorporating
+orientation signs in the coefficients. Since $\partial b_k=0$
+and $\partial\gamma_l=0$, the chain
+$\sum_{u<v}m^l_{uv}P_{uv}b_k$ is a cycle.
+Only $h=0$ contributes to \eqref{cup} on a prism, since otherwise
+the first two vertices have the same first coordinate. Hence
+\[
+ (p_i\smile f_j)\left(\sum_{u<v}m^l_{uv}P_{uv}b_k\right)
+   =p_i(\gamma_l) f_j(b_k)=\delta_{li}\delta_{kj}.
+\]
+This proves the induction step.
+
+\begin{proof}[Proof of Proposition~\ref{many}]
+Apply the product construction with $a=q$. For an exact count
+of $N$ points take $Z^q\times\{0\}$ and add the points
+$(x,h)$ for a fixed $x\in Z^q$ and $1\le h\le N-n^q$ in
+$Z^q\times\mathbb R$ with the maximum metric.
+The inclusion of the original points and the coordinate
+projection back are nonexpansive, so they give simplicial
+maps on Rips complexes at both scales. Their composite on
+$Z^q$ is the identity. Pulling the cocycles back by projection
+and mapping the cycles by inclusion therefore preserves the
+identity matrix. This gives the asserted rank for every
+$S,T$ in the proposition.
+\end{proof}
+
+\subsection{The obstruction at a logarithmic scale}
+We now choose the graph size so that the rank exceeds the
+dimension available at an intermediate scale. The factorization
+argument is the one in~\cite[Lemma~3.1]{McCabe}. We give it for
+arbitrary persistence modules under the stated dimension bound.
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+Put $d=2(C+1)$ and $A=4(d+1)+1$, so that $B=A^{6q}$.
+For $N\ge B^2$ let
+\[
+ s=\lfloor\log_B N\rfloor-1,\qquad
+ n=2^{\lfloor\log_{2^q} N\rfloor}.
+\]
+Thus $s\ge1$ and $n^q\le N<(2n)^q$. If $n\le2A^{6s}$ then
+$2n\le4A^{6s}\le A^{6(s+1)}$ and consequently
+$N<(2n)^q\le B^{s+1}\le N$, a contradiction.
+Apply Proposition~\ref{many} to these parameters. Its rank
+bound satisfies
+\[
+ CN<(C+1)(2n)^q\le(dn)^q.
+\]
+
+Suppose $c^2\le s$ and take $J=R$ or $I$ on the resulting
+space. Then
+\[
+ R_1\subseteq J_1\subseteq J_{c^2}\subseteq I_s.
+\]
+The restriction $H^q(J_{c^2})\to H^q(J_1)$ has rank greater
+than $CN$. Over a field this map is dual to the homology
+map in the opposite direction, by naturality of evaluation
+and the universal coefficient theorem. A $c$-interleaving
+of $H_q(J)$ with a module $V$ would factor the homology map as
+\[
+ H_q(J_1)\longrightarrow V_c\longrightarrow H_q(J_{c^2}).
+\]
+If $\dim V_c\le CN$ the rank is at most $CN$, a contradiction.
+\end{proof}
+
+\section*{Verification}
+In Lean 4, \texttt{Rips.all\_vertices} gives Theorem~\ref{upper},
+including the presence of all vertices at every scale.
+The realized maps use barycentric coordinates. The forward
+homotopy equivalences are the coordinate inclusions.
+For Proposition~\ref{choose} the formal proof uses finite weighted
+sums and selects the splittings successively by averaging the
+sum of the bounds for all balls and target indices.
+
+For the graph construction the formal proof maintains zero
+label sum on short closed walks directly. The cochains are
+functions on lists of vertices, with cocycle and coboundary
+conditions tested on strictly increasing simplices of the
+appropriate lengths. The quotient ignores all other values,
+since a function vanishing on the relevant simplices agrees
+there with the coboundary of zero.
+The declaration \texttt{Rips.Lower.lower\_bound} proves the
+rank bound of Proposition~\ref{many}. It also proves that
+any finite-dimensional space through which this restriction
+factors linearly has dimension at least $(dn)^q$.
+The declaration \texttt{Rips.Lower.optimal} proves the inequality
+in Theorem~\ref{lower} assuming that the cohomology restriction
+factors through a space of dimension at most $CN$.
+There is also a direct proof on homology. In the ordered simplicial
+chain model, \texttt{Rips.Lower.simultaneous} gives both interleavings
+for the same small filtration in every degree over every field.
+To handle maps that change the vertex order, the proof normalizes
+each tuple by coning its normalized boundary to its least vertex.
+The prism identity then shows that contiguous maps induce the same
+map on homology. For the lower bound,
+\texttt{Rips.Lower.optimal\_interleaving} pairs cycles with cocycles
+to obtain Theorem~\ref{lower} directly from either interleaving.
+
+Separate Python checks enumerate the shift vectors and the changes
+of heights in Lemma~\ref{promotion} for the following inputs
+$(b,M,k,Q)$, where $b$ is the vector of offsets,
+\[
+\begin{array}{ll}
+ ((-5),1,0,2), & ((0,0),2,0,3),\\
+ ((0,0,0),9,0,4), & ((0,0,0,0),2,1,4),\\
+ ((-4,0,3),5,1,4), & ((0,-3),17,1,3),\\
+ ((0,-48),16,1,3), & ((0,-49),16,1,3).
+\end{array}
+\]
+They also enumerate faces and test inclusions and contiguity
+on five line metrics with prescribed projections, and check
+the prism evaluation on the product of cycles of lengths
+eight and nine. The accompanying scripts specify the individual
+inputs. These examples are outside the formal proofs.
+
+OpenAI Codex carried out the research, writing, formalization
+and computations under the author's direction. No human has verified the proofs or their
+correspondence with the formal statements. This preprint has
+not been peer reviewed. The literature search does not establish
+priority.
+
+\raggedright
+\bibliographystyle{abbrv}
+\bibliography{references}
+\end{document}

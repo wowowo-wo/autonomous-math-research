@@ -48,10 +48,11 @@
 | 040 · 和距離の積で重心を指定する条件 | [PDF](preprints/040-product-barycenters/paper.pdf) | [解説](research_notes/040-product-barycenters/) | [CITATION.cff](preprints/040-product-barycenters/CITATION.cff) |
 | 041 · 最適な距離の復元方法の全体に現れる球面 | [PDF](preprints/041-isometric-matchings/paper.pdf) | [解説](research_notes/041-isometric-matchings/) | [CITATION.cff](preprints/041-isometric-matchings/CITATION.cff) |
 | 042 · 有限部分だけで空間全体の性質がわかるか | [PDF](preprints/042-finite-exactness/paper.pdf) | [解説](research_notes/042-finite-exactness/) | [CITATION.cff](preprints/042-finite-exactness/CITATION.cff) |
+| 043 · 全次元の面を合わせて何個まで減らせるか | [PDF](preprints/043-linear-rips/paper.pdf) | [解説](research_notes/043-linear-rips/) | [CITATION.cff](preprints/043-linear-rips/CITATION.cff) |
 
 特定の結果を引用する場合は、各論文の著者・表題・版を使います。その版に DOI があれば併記し、未登録なら対象コミットへの固定リンクを使います。[ルートの引用情報](CITATION.cff)はリポジトリ全体のものです。
 
-001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜042 は DOI なしで GitHub に公開しています。
+001・002 の版（0.1.0-rc1）を引用するときは [001 の DOI](https://doi.org/10.5281/zenodo.25697964) または [002 の DOI](https://doi.org/10.5281/zenodo.25698018) を使います。001〜005 の全版共通の DOI は各論文の README に記載しています。006〜043 は DOI なしで GitHub に公開しています。
 
 ## 手元で確かめる
 
@@ -73,13 +74,13 @@ python verify.py 001 --lean /path/to/lean
 
 003〜005 は各証明のディレクトリで `lake exe cache get` を実行した後、ルートで `python verify.py 003 --lean433 /path/to/lean` のように Lean 4.33.1 を指定します。詳しくは[再現手順](REPRODUCING.md)を参照してください。
 
-011、013、016〜042 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜042 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
+011、013、016〜043 は、先に [Mathlib の準備](REPRODUCING.md#mathlib) が必要です。001、002、006〜043 の場合は、最後のコマンドに Lean 4.36.0 の実行ファイルを指定します。PATH にあれば `python verify.py 001` でも実行できます。PowerShell では、たとえば `python verify.py 001 --lean "C:\Lean\bin\lean.exe"` のパスを実際の場所に置き換えます。
 
 [主要定理の一覧](lean/CONTENTS.md)から Lean の宣言を確認できます。001 の反例は二つのコンパイル済み計算に依存します。002 のワード RAM との対応は文書で論じています。原問題との対応、先取性、人手による検証については[検証範囲](AI_DISCLOSURE.md)を参照してください。
 
 ## 人が原問題と照合するとき
 
-006〜042 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
+006〜043 の結果と原問題との対応は、まだ人間が確認していません。下表は読み始める箇所の提案です。検証が済んだことを示す記録でも、外部サービスの登録要件でもありません。各論文の参考文献、[形式化した定理](lean/CONTENTS.md)、論文中の証明の順に見比べると、定義の違いや形式化の外にある議論を確認できます。
 
 | 論文 | 最初の照合箇所 |
 | --- | --- |
@@ -120,6 +121,7 @@ python verify.py 001 --lean /path/to/lean
 | [040](preprints/040-product-barycenters/) | 重心を指定できる条件を示す。全ての重心写像が座標ごとに分かれるかを、各因子での距離だけから判定する。Leanは有限個の非自明な超凸因子と有限支持の分布を検証。任意の直和と一般のラドン確率測度は英語稿で扱う。 |
 | [041](preprints/041-isometric-matchings/) | 複数の等長対応を保ったまま推定誤差を最小にする。Leanは誤差の閾値、変形の評価、二コピーの交叉条件、変位距離の実現と球面の面構造を検証。神経定理によるホモトピー型の同定は本文で扱う。 |
 | [042](preprints/042-finite-exactness/) | 有限部分から空間全体へ確率分布を移す際に必要な支持半径を決定。球内の全点対に共通の誤差評価を作り、大尺度パラコンパクト性に関する二つの問いに答える。Lean で半径の上界と反例、二つの同値定理、Yu の有限集合による定式化との対応を検証。 |
+| [043](preprints/043-linear-rips/) | 任意の有限距離空間で、全次元を合わせて点数の104倍以内の面を使い、Rips と内在的 Čech の変化を同時に近似する。Lean では面数、ホモトピー同値と次数ごとの制限写像の下界を検証。同じ小さな複体の全次数の持続ホモロジーに対する上界と、次数を指定した下界も検証した。 |
 
 ## 研究を追加・改訂する
 

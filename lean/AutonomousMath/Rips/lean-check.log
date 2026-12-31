@@ -1,0 +1,434 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiled Rips.Cochain
+Compiled Rips.Events
+Compiled Rips.Family
+Compiled Rips.Heights
+Compiled Rips.Moment
+Compiled Rips.NetFamily
+Compiled Rips.Pivot
+Compiled Rips.Representatives
+Compiled Rips.Routes
+Compiled Rips.ScaleLog
+Compiled Rips.Normalize
+Compiled Rips.Pairing
+Compiled Rips.Prism
+Compiled Rips.NetCharge
+Compiled Rips.Decode
+Compiled Rips.RouteMetric
+Compiled Rips.GraphBall
+Compiled Rips.Chord
+Compiled Rips.Cohom
+Compiled Rips.Pull
+Compiled Rips.Cup
+Compiled Rips.OrderedPrism
+Compiled Rips.Nets
+Compiled Rips.Offsets
+Compiled Rips.PathStart
+Compiled Rips.RankBound
+Compiled Rips.Cross
+Compiled Rips.Covers
+Compiled Rips.Injection
+Compiled Rips.Greedy
+Compiled Rips.Homology
+Compiled Rips.Full
+Compiled Rips.PivotTail
+Compiled Rips.PeriodGraph
+Compiled Rips.Coordinates
+Compiled Rips.Last
+Compiled Rips.Filtration
+Compiled Rips.Records
+Compiled Rips.Cost
+Compiled Rips.Powers
+Compiled Rips.Sandwich
+Compiled Rips.Natural
+Compiled Rips.Contiguous
+Compiled Rips.Size
+Compiled Rips.Winner
+Compiled Rips.Budget
+Compiled Rips.Pad
+Compiled Rips.Realize
+Compiled Rips.Choice
+Compiled Rips.Homotopy
+Compiled Rips.Local
+Compiled Rips.Split
+Compiled Rips.Residue
+Compiled Rips.Stage
+Compiled Rips.Layers
+Compiled Rips.Cascade
+Compiled Rips.Charges
+Compiled Rips.Linear
+Compiled Rips.Inclusion
+Compiled Rips.Realized
+Compiled Rips.Approximation
+Compiled Rips.LowerBound
+Compiled Rips.Supplement
+Compiled Rips.ChainAction
+Compiled Rips.Optimal
+Compiled Rips.ContiguousAction
+Compiled Rips.SimplicialBoundary
+Compiled Rips.Persistence
+Compiled Rips.RetractHomology
+Compiled Rips.Dimensions
+Compiled Rips.InterleavingBound
+Compiled Rips.Transfer
+Compiled Rips.Simultaneous
+Compiled Rips.Main
+Checked Rips.Cochain 0
+Checked Rips.Events 2
+Checked Rips.Family 3
+Checked Rips.Heights 7
+Checked Rips.Moment 15
+Checked Rips.NetFamily 11
+Checked Rips.Pivot 7
+Checked Rips.Representatives 15
+Checked Rips.Routes 5
+Checked Rips.ScaleLog 10
+Checked Rips.Normalize 30
+Checked Rips.Pairing 28
+Checked Rips.Prism 19
+Checked Rips.NetCharge 14
+Checked Rips.Decode 11
+Checked Rips.RouteMetric 16
+Checked Rips.GraphBall 5
+Checked Rips.Chord 14
+Checked Rips.Cohom 15
+Checked Rips.Pull 10
+Checked Rips.Cup 9
+Checked Rips.OrderedPrism 4
+Checked Rips.Nets 3
+Checked Rips.Offsets 4
+Checked Rips.PathStart 13
+Checked Rips.RankBound 11
+Checked Rips.Cross 11
+Checked Rips.Covers 14
+Checked Rips.Injection 1
+Checked Rips.Greedy 11
+Checked Rips.Homology 14
+Checked Rips.Full 2
+Checked Rips.PivotTail 4
+Checked Rips.PeriodGraph 7
+Checked Rips.Coordinates 3
+Checked Rips.Last 12
+Checked Rips.Filtration 28
+Checked Rips.Records 9
+Checked Rips.Cost 6
+Checked Rips.Powers 3
+Checked Rips.Sandwich 2
+Checked Rips.Natural 9
+Checked Rips.Contiguous 6
+Checked Rips.Size 7
+Checked Rips.Winner 9
+Checked Rips.Budget 6
+Checked Rips.Pad 4
+Checked Rips.Realize 6
+Checked Rips.Choice 1
+Checked Rips.Homotopy 3
+Checked Rips.Local 3
+Checked Rips.Split 2
+Checked Rips.Residue 6
+Checked Rips.Stage 2
+Checked Rips.Layers 4
+Checked Rips.Cascade 1
+Checked Rips.Charges 1
+Checked Rips.Linear 7
+Checked Rips.Inclusion 10
+Checked Rips.Realized 9
+Checked Rips.Approximation 24
+Checked Rips.LowerBound 15
+Checked Rips.Supplement 3
+Checked Rips.ChainAction 11
+Checked Rips.Optimal 3
+Checked Rips.ContiguousAction 10
+Checked Rips.SimplicialBoundary 2
+Checked Rips.Persistence 27
+Checked Rips.RetractHomology 1
+Checked Rips.Dimensions 3
+Checked Rips.InterleavingBound 2
+Checked Rips.Transfer 16
+Checked Rips.Simultaneous 6
+Checked Rips.Main 0
+'Rips.vr_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.total_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.sum_total_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.total_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.sum_env_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.cascade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.tuple_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.on_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.normalized_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.action_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.test_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.action_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.select_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.add_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_subset_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.full_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.strip_delta' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.prism_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.strip_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.strip_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.action_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.touch_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.chain_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.mem_simplices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.chain_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.bias_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.mem_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.mem_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.nonsing_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.test_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.test_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.delta_snd' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.cup_delta' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.cup_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Code.lead'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Code.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.simplex_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.homology_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.small_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.events' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.near_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.find_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.insert_sym' depends on axioms: [propext]
+'Rips.Lower.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Pairing.homology_factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.touch_homotopic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.chain_homotopic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.retracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Pairing.obstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.optimal_interleaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.last_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.last_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.proj_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.proj_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.level_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.level_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.mem_Hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Layers.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.prob_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.vr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.intrinsic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.tuples_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.small_vr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.intrinsic_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.env_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.env_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.env_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.env_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.transform_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.proj_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.level_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.F_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.level_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.level_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.level_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Hull_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.level_Hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Hull_contiguous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.NetFamily.lost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.NetFamily.charges_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.NetFamily.listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.net_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.nets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.deletion' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.delta_congr' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.delta_add' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.delta_smul' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.delta_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.delta_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.cone_apply' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.cone_delta' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.norm_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.nonempty_of_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.normalize_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.normalize_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Ordered.normalize_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.offsets_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.offsets_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.weight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Obstruction.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.lexOrder_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.ordered_prism_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.ordered_prism_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Periods.ordered_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Periods.ordered_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Periods.ordered_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.path_sym' depends on axioms: [propext]
+'Rips.Lower.path_safe' depends on axioms: [propext]
+'Rips.Lower.path_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.path_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.uniform_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.period_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.pushH_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.pushH_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.by_inclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.vr_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.intrinsic_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.upper_persistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.unique_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.choose_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.shift_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.pivot_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.prism_add' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.prism_smul' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.prism_delta' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.prism_cup' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.prism_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.delta_map' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.small_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Pairing.evaluate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Pairing.factor_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Pairing.factor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Pairing.range_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Pairing.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.push_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.continuous_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.push_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.push_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.push_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.embed_natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.cone_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.records_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.records_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.pre_zero' depends on axioms: [propext, Quot.sound]
+'Rips.pre_succ' depends on axioms: [propext, Quot.sound]
+'Rips.label_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rep_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rep_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rep_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rep_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rep_earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.changed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rem_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rem_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rem_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.rem_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.retract_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.exists_route' depends on axioms: [propext]
+'Rips.Lower.shortest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.short_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.Route.single' depends on axioms: [propext]
+'Rips.Lower.Route.append' depends on axioms: [propext]
+'Rips.Lower.Route.reverse' depends on axioms: [propext]
+'Rips.Lower.Route.mono' depends on axioms: [propext]
+'Rips.hull_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.hull_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.scale_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.scale_budget' depends on axioms: [propext, Quot.sound]
+'Rips.Lower.Ordered.boundaries_are_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.full_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.event_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Approximation.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.all_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.FaceTheory.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.Lower.upper_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.wins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.assign_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.assign_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.box_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rips.assign_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Rips.Cochain
+Replayed Rips.Events
+Replayed Rips.Family
+Replayed Rips.Heights
+Replayed Rips.Moment
+Replayed Rips.NetFamily
+Replayed Rips.Pivot
+Replayed Rips.Representatives
+Replayed Rips.Routes
+Replayed Rips.ScaleLog
+Replayed Rips.Normalize
+Replayed Rips.Pairing
+Replayed Rips.Prism
+Replayed Rips.NetCharge
+Replayed Rips.Decode
+Replayed Rips.RouteMetric
+Replayed Rips.GraphBall
+Replayed Rips.Chord
+Replayed Rips.Cohom
+Replayed Rips.Pull
+Replayed Rips.Cup
+Replayed Rips.OrderedPrism
+Replayed Rips.Nets
+Replayed Rips.Offsets
+Replayed Rips.PathStart
+Replayed Rips.RankBound
+Replayed Rips.Cross
+Replayed Rips.Covers
+Replayed Rips.Injection
+Replayed Rips.Greedy
+Replayed Rips.Homology
+Replayed Rips.Full
+Replayed Rips.PivotTail
+Replayed Rips.PeriodGraph
+Replayed Rips.Coordinates
+Replayed Rips.Last
+Replayed Rips.Filtration
+Replayed Rips.Records
+Replayed Rips.Cost
+Replayed Rips.Powers
+Replayed Rips.Sandwich
+Replayed Rips.Natural
+Replayed Rips.Contiguous
+Replayed Rips.Size
+Replayed Rips.Winner
+Replayed Rips.Budget
+Replayed Rips.Pad
+Replayed Rips.Realize
+Replayed Rips.Choice
+Replayed Rips.Homotopy
+Replayed Rips.Local
+Replayed Rips.Split
+Replayed Rips.Residue
+Replayed Rips.Stage
+Replayed Rips.Layers
+Replayed Rips.Cascade
+Replayed Rips.Charges
+Replayed Rips.Linear
+Replayed Rips.Inclusion
+Replayed Rips.Realized
+Replayed Rips.Approximation
+Replayed Rips.LowerBound
+Replayed Rips.Supplement
+Replayed Rips.ChainAction
+Replayed Rips.Optimal
+Replayed Rips.ContiguousAction
+Replayed Rips.SimplicialBoundary
+Replayed Rips.Persistence
+Replayed Rips.RetractHomology
+Replayed Rips.Dimensions
+Replayed Rips.InterleavingBound
+Replayed Rips.Transfer
+Replayed Rips.Simultaneous
+Replayed Rips.Main
+74 modules, 627 theorem constants, 210 named axiom reports PASS

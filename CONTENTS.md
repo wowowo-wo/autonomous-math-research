@@ -360,3 +360,11 @@ Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/041-isometric-matchings/
 Suppose every finite subspace admits probability vectors supported within distance $S$ of their indices, subject to a common bound on variation at a given scale. On the whole space radius $2S$ suffices with the same bound. A countable example requires the factor two. A second construction controls the oscillation of all coordinates on a ball and gives affirmative answers to Problems 4.7 and 5.1 of Cencelj, Dydak and Vavpetič.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/042-finite-exactness/paper.pdf) · [Lean](lean/AutonomousMath/Exactness/) · [Checks](computational/042-finite-exactness/) · [日本語](research_notes/042-finite-exactness/) · [Citation](preprints/042-finite-exactness/CITATION.cff)
+
+## 043 · Persistence in all dimensions
+
+[Linear-Size Filtrations for Vietoris–Rips Persistence in All Dimensions](preprints/043-linear-rips/)
+
+One filtration with at most $104N$ nonempty simplices approximates both Vietoris–Rips and intrinsic Čech persistence on any $N$-point metric space. The factor is of order $\sqrt{\log N}$. For each fixed positive degree, examples force this order even under a linear dimension bound at each scale. The proof uses a joint estimate for faces across all dimensions and a matching obstruction over every field.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/043-linear-rips/paper.pdf) · [Lean](lean/AutonomousMath/Rips/) · [Checks](computational/043-linear-rips/) · [日本語](research_notes/043-linear-rips/) · [Citation](preprints/043-linear-rips/CITATION.cff)

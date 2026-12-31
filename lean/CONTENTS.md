@@ -960,3 +960,21 @@ Each entry links to the declaration and to its preprint.
 - [`Exactness.yu_iff_strong`](AutonomousMath/Exactness/Exactness/Yu.lean#L51)
 
 [Kernel replay and axiom reports](AutonomousMath/Exactness/lean-check.log) · [Formal scope](AutonomousMath/Exactness/)
+
+## [043 · Linear-Size Filtrations for Vietoris–Rips Persistence in All Dimensions](../preprints/043-linear-rips/)
+
+- [`Rips.Lower.simultaneous`](AutonomousMath/Rips/Rips/Simultaneous.lean#L21)
+- [`Rips.Lower.optimal_interleaving`](AutonomousMath/Rips/Rips/InterleavingBound.lean#L24)
+- [`Rips.Lower.retract_bijective`](AutonomousMath/Rips/Rips/RetractHomology.lean#L9)
+- [`Rips.Lower.Ordered.boundaries_are_cycles`](AutonomousMath/Rips/Rips/SimplicialBoundary.lean#L9)
+- [`Rips.approximation`](AutonomousMath/Rips/Rips/Approximation.lean#L42)
+- [`Rips.linear`](AutonomousMath/Rips/Rips/Linear.lean#L17)
+- [`Rips.charges`](AutonomousMath/Rips/Rips/Charges.lean#L10)
+- [`Rips.retracts`](AutonomousMath/Rips/Rips/Inclusion.lean#L41)
+- [`Rips.Lower.optimal`](AutonomousMath/Rips/Rips/Optimal.lean#L24)
+- [`Rips.Lower.lower_bound`](AutonomousMath/Rips/Rips/LowerBound.lean#L57)
+- [`Rips.Lower.uniform_graph`](AutonomousMath/Rips/Rips/PeriodGraph.lean#L37)
+- [`Rips.Lower.powers`](AutonomousMath/Rips/Rips/Powers.lean#L6)
+- [`Rips.Lower.Pairing.factor_bound`](AutonomousMath/Rips/Rips/RankBound.lean#L47)
+
+[Kernel replay and axiom reports](AutonomousMath/Rips/lean-check.log) · [Formal scope](AutonomousMath/Rips/)

@@ -1,0 +1,356 @@
+{
+  "Approximation": [
+    "Rips.vr_sub",
+    "Rips.approximation"
+  ],
+  "Budget": [
+    "Rips.total_nonneg",
+    "Rips.total_le",
+    "Rips.sum_total_le",
+    "Rips.total_small",
+    "Rips.sum_env_le"
+  ],
+  "Cascade": [
+    "Rips.cascade"
+  ],
+  "ChainAction": [
+    "Rips.Lower.Ordered.tuple_face",
+    "Rips.Lower.Ordered.on_face",
+    "Rips.Lower.Ordered.normalized_boundary",
+    "Rips.Lower.Ordered.action_boundary",
+    "Rips.Lower.Ordered.test_eq",
+    "Rips.Lower.Ordered.action_id"
+  ],
+  "Charges": [
+    "Rips.charges"
+  ],
+  "Choice": [
+    "Rips.select_weighted"
+  ],
+  "Chord": [
+    "Rips.Lower.add_safe"
+  ],
+  "Cochain": [],
+  "Cohom": [],
+  "Contiguous": [
+    "Rips.F_chain",
+    "Rips.F_nonempty",
+    "Rips.F_subset_full",
+    "Rips.full_eventually"
+  ],
+  "ContiguousAction": [
+    "Rips.Lower.Ordered.strip_delta",
+    "Rips.Lower.Ordered.prism_mem",
+    "Rips.Lower.Ordered.strip_mem",
+    "Rips.Lower.Ordered.strip_cycle",
+    "Rips.Lower.Ordered.action_difference",
+    "Rips.Lower.Ordered.touch_difference",
+    "Rips.Lower.Ordered.chain_difference"
+  ],
+  "Coordinates": [
+    "Rips.Lower.mem_simplices",
+    "Rips.Lower.chain_coordinates"
+  ],
+  "Cost": [
+    "Rips.width_bound",
+    "Rips.bias_le"
+  ],
+  "Covers": [
+    "Rips.mem_ball",
+    "Rips.mem_active",
+    "Rips.nonsing_le"
+  ],
+  "Cross": [
+    "Rips.Lower.test_delta",
+    "Rips.Lower.test_cup"
+  ],
+  "Cup": [
+    "Rips.Lower.delta_snd",
+    "Rips.Lower.cup_delta",
+    "Rips.Lower.cup_closed"
+  ],
+  "Decode": [
+    "Rips.Code.lead'",
+    "Rips.Code.unique"
+  ],
+  "Dimensions": [
+    "Rips.Lower.simplex_bound",
+    "Rips.Lower.homology_dimension",
+    "Rips.Lower.small_bounded"
+  ],
+  "Events": [
+    "Rips.events"
+  ],
+  "Family": [
+    "Rips.family"
+  ],
+  "Filtration": [
+    "Rips.F_mono",
+    "Rips.F_down",
+    "Rips.F_project",
+    "Rips.F_contiguous"
+  ],
+  "Full": [],
+  "GraphBall": [
+    "Rips.Lower.near_bound",
+    "Rips.Lower.find_pair"
+  ],
+  "Greedy": [
+    "Rips.Lower.insert_sym",
+    "Rips.Lower.greedy"
+  ],
+  "Heights": [
+    "Rips.box_pos",
+    "Rips.box_bound",
+    "Rips.weight_le"
+  ],
+  "Homology": [
+    "Rips.Lower.Pairing.homology_factor_bound"
+  ],
+  "Homotopy": [
+    "Rips.touch_homotopic",
+    "Rips.chain_homotopic"
+  ],
+  "Inclusion": [
+    "Rips.projected",
+    "Rips.retracts"
+  ],
+  "Injection": [
+    "Rips.amplify"
+  ],
+  "InterleavingBound": [
+    "Rips.Lower.Pairing.obstruct",
+    "Rips.Lower.optimal_interleaving"
+  ],
+  "Last": [
+    "Rips.last_none",
+    "Rips.last_some",
+    "Rips.proj_none",
+    "Rips.proj_some",
+    "Rips.level_none",
+    "Rips.level_some",
+    "Rips.mem_Hull"
+  ],
+  "Layers": [
+    "Rips.Layers.push"
+  ],
+  "Linear": [
+    "Rips.linear"
+  ],
+  "Local": [
+    "Rips.prob_nn",
+    "Rips.local_bound"
+  ],
+  "LowerBound": [
+    "Rips.Lower.vr_iff",
+    "Rips.Lower.intrinsic_iff",
+    "Rips.Lower.tuples_mono",
+    "Rips.Lower.small_vr",
+    "Rips.Lower.intrinsic_small",
+    "Rips.Lower.lower_bound"
+  ],
+  "Moment": [
+    "Rips.moment",
+    "Rips.env_one",
+    "Rips.env_mono",
+    "Rips.env_excess",
+    "Rips.env_small",
+    "Rips.transform_env"
+  ],
+  "Natural": [
+    "Rips.proj_later",
+    "Rips.level_F",
+    "Rips.F_level",
+    "Rips.level_map",
+    "Rips.level_fix",
+    "Rips.level_nonempty",
+    "Rips.Hull_mono",
+    "Rips.level_Hull",
+    "Rips.Hull_contiguous"
+  ],
+  "NetCharge": [
+    "Rips.NetFamily.lost_bound",
+    "Rips.NetFamily.charges_bound",
+    "Rips.NetFamily.listed"
+  ],
+  "NetFamily": [
+    "Rips.net_exists"
+  ],
+  "Nets": [
+    "Rips.nets"
+  ],
+  "Normalize": [
+    "Rips.Lower.Ordered.deletion",
+    "Rips.Lower.Ordered.delta_congr",
+    "Rips.Lower.Ordered.delta_add",
+    "Rips.Lower.Ordered.delta_smul",
+    "Rips.Lower.Ordered.delta_sub",
+    "Rips.Lower.Ordered.delta_sq",
+    "Rips.Lower.Ordered.cone_apply",
+    "Rips.Lower.Ordered.cone_delta",
+    "Rips.Lower.Ordered.norm_step",
+    "Rips.Lower.Ordered.nonempty_of_length",
+    "Rips.Lower.Ordered.normalized",
+    "Rips.Lower.Ordered.normalize_congr",
+    "Rips.Lower.Ordered.normalize_id",
+    "Rips.Lower.Ordered.normalize_delta"
+  ],
+  "Offsets": [
+    "Rips.offsets_card",
+    "Rips.offsets_mem",
+    "Rips.weight_nonneg"
+  ],
+  "Optimal": [
+    "Rips.Lower.Obstruction.excludes",
+    "Rips.Lower.optimal"
+  ],
+  "OrderedPrism": [
+    "Rips.Lower.lexOrder_lt",
+    "Rips.Lower.ordered_prism_support",
+    "Rips.Lower.ordered_prism_zero"
+  ],
+  "Pad": [
+    "Rips.Lower.pad",
+    "Rips.Lower.padded"
+  ],
+  "Pairing": [
+    "Rips.Lower.Periods.ordered_support",
+    "Rips.Lower.Periods.ordered_kills",
+    "Rips.Lower.Periods.ordered_dual"
+  ],
+  "PathStart": [
+    "Rips.Lower.path_sym",
+    "Rips.Lower.path_safe",
+    "Rips.Lower.path_degree",
+    "Rips.Lower.path_connected"
+  ],
+  "PeriodGraph": [
+    "Rips.Lower.uniform_graph",
+    "Rips.Lower.period_graph"
+  ],
+  "Persistence": [
+    "Rips.Lower.pushH_comp",
+    "Rips.Lower.pushH_square",
+    "Rips.Lower.by_inclusions",
+    "Rips.Lower.vr_mono",
+    "Rips.Lower.intrinsic_mono",
+    "Rips.Lower.upper_persistence"
+  ],
+  "Pivot": [
+    "Rips.unique_lead",
+    "Rips.choose_set",
+    "Rips.shift_lead"
+  ],
+  "PivotTail": [
+    "Rips.pivot_tail"
+  ],
+  "Powers": [
+    "Rips.Lower.powers"
+  ],
+  "Prism": [
+    "Rips.Lower.prism_add",
+    "Rips.Lower.prism_smul",
+    "Rips.Lower.prism_delta",
+    "Rips.Lower.prism_cup",
+    "Rips.Lower.prism_zero"
+  ],
+  "Pull": [
+    "Rips.Lower.delta_map",
+    "Rips.Lower.small_map"
+  ],
+  "RankBound": [
+    "Rips.Lower.Pairing.evaluate_witness",
+    "Rips.Lower.Pairing.factor_independent",
+    "Rips.Lower.Pairing.factor_bound",
+    "Rips.Lower.Pairing.range_independent",
+    "Rips.Lower.Pairing.rank_bound"
+  ],
+  "Realize": [
+    "Rips.push_id",
+    "Rips.continuous_push",
+    "Rips.push_sum",
+    "Rips.push_nonneg",
+    "Rips.push_zero"
+  ],
+  "Realized": [
+    "Rips.embed_natural"
+  ],
+  "Records": [
+    "Rips.cone_card",
+    "Rips.records_cover",
+    "Rips.records_card"
+  ],
+  "Representatives": [
+    "Rips.pre_zero",
+    "Rips.pre_succ",
+    "Rips.label_rep",
+    "Rips.rep_le",
+    "Rips.rep_eq_iff",
+    "Rips.rep_card",
+    "Rips.rep_later",
+    "Rips.rep_earlier",
+    "Rips.changed_bound"
+  ],
+  "Residue": [
+    "Rips.rem_nn",
+    "Rips.rem_le",
+    "Rips.rem_erase",
+    "Rips.rem_last"
+  ],
+  "RetractHomology": [
+    "Rips.Lower.retract_bijective"
+  ],
+  "RouteMetric": [
+    "Rips.Lower.exists_route",
+    "Rips.Lower.shortest",
+    "Rips.Lower.len_le",
+    "Rips.Lower.short_eq",
+    "Rips.Lower.cocycle"
+  ],
+  "Routes": [
+    "Rips.Lower.Route.single",
+    "Rips.Lower.Route.append",
+    "Rips.Lower.Route.reverse",
+    "Rips.Lower.Route.mono"
+  ],
+  "Sandwich": [
+    "Rips.hull_lower",
+    "Rips.hull_upper"
+  ],
+  "ScaleLog": [
+    "Rips.Lower.scale_log",
+    "Rips.Lower.scale_budget"
+  ],
+  "SimplicialBoundary": [
+    "Rips.Lower.Ordered.boundaries_are_cycles"
+  ],
+  "Simultaneous": [
+    "Rips.Lower.simultaneous"
+  ],
+  "Size": [
+    "Rips.full_bound"
+  ],
+  "Split": [
+    "Rips.split"
+  ],
+  "Stage": [
+    "Rips.event_mono",
+    "Rips.stage"
+  ],
+  "Supplement": [
+    "Rips.Approximation.vertices",
+    "Rips.all_vertices"
+  ],
+  "Transfer": [
+    "Rips.Lower.FaceTheory.transfer",
+    "Rips.Lower.upper_transfer"
+  ],
+  "Winner": [
+    "Rips.wins",
+    "Rips.assign_near",
+    "Rips.assign_card",
+    "Rips.box_lt",
+    "Rips.assign_dist"
+  ],
+  "Main": []
+}
