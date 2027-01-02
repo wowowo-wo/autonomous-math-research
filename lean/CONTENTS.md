@@ -1010,3 +1010,15 @@ Partial formalization. Lean verifies Theorem 1.1, the local obstruction and Haus
 - [`Light.Charts.measured_from_stages`](AutonomousMath/Light/Light/MeasuredDisks.lean#L61)
 
 [Kernel replay and axiom reports](AutonomousMath/Light/lean-check.log) · [Formal scope](AutonomousMath/Light/)
+
+## [046 · Growth and uniqueness of visual boundaries of injective metric spaces](../preprints/046-straight-tracking/)
+
+Lean checks versions of Theorems 1.1–1.3. It uses hyperconvexity for injectivity, finite separated sets for packing numbers and based paths for the visual closure. The third theorem uses radial path families and allows the geometric condition on either side of a rough isometry.
+
+- [`Bic.Rank.growth_closure`](AutonomousMath/Bic/Bic/Identity.lean#L62)
+- [`Bic.critical_visual_boundaries`](AutonomousMath/Bic/Bic/VisualMetric.lean#L42)
+- [`Bic.Rank.boundary_invariance`](AutonomousMath/Bic/Bic/Invariance.lean#L23)
+- [`Bic.Rank.fifth_or_block`](AutonomousMath/Bic/Bic/Fifth.lean#L43)
+- [`Bic.critical_switch`](AutonomousMath/Bic/Bic/Critical.lean#L60)
+
+[Kernel replay and axiom reports](AutonomousMath/Bic/lean-check.log) · [Formal scope](AutonomousMath/Bic/)

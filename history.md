@@ -1,5 +1,9 @@
 # History
 
+## 2027-01-02
+
+Added [046](preprints/046-straight-tracking/) on the growth of injective metric spaces and uniqueness of their visual boundaries. Lean covers the three main theorems. GitHub preprint only.
+
 ## 2027-01-01
 
 Added [045](preprints/045-lipschitz-dimension/) on Lipschitz dimension and Euclidean tangents with a partial Lean formalization. GitHub preprint only.

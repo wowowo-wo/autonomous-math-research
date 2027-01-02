@@ -1,0 +1,1066 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\title[Growth and visual boundaries]{Growth and uniqueness of visual boundaries\\of injective metric spaces}
+\author{Ryo Fukano}
+\date{January 2, 2027}
+\begin{document}
+\begin{abstract}
+For a fixed injective metric space we ask whether different choices
+of geodesics give the same visual boundary. Let $P(R)$ be the packing
+number at scale one of the ball of radius $R$ about a fixed point.
+We prove that if $\log P(R)=O(R^\alpha)$ for some $\alpha<1/2$,
+the identity extends to a homeomorphism between the visual closures
+of any two consistent conical geodesic bicombings.
+We construct a proper injective space with $\log P(R)$ of order
+$\sqrt R$ whose visual boundary can be a point or contain a Hilbert cube.
+The main estimate relates the distance between straight paths to
+the dimension of cubes near them. We also prove invariance of the
+visual boundary under rough isometries for spaces satisfying a
+higher-rank hyperbolicity condition.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Descombes and Lang \cite[Section~5]{DL} defined a visual boundary
+for metric spaces with a consistent convex geodesic bicombing.
+In a complete Gromov hyperbolic space their visual closure is
+independent of the bicombing. They suggested that in general both
+the boundary and the closure might depend on the choice.
+Karlsson \cite[p.~503]{K} noted that uniqueness of the visual
+compactification was unclear even for proper injective spaces.
+We give a sharp sufficient condition for uniqueness in terms of
+the growth of packing numbers about one basepoint.
+
+For each ordered pair $x,y\in X$, a \emph{geodesic bicombing}
+$\sigma$ specifies a constant speed geodesic
+$\sigma_{xy}\colon[0,1]\to X$ from $x$ to $y$. It is \emph{conical} if
+\begin{equation}\label{conical}
+ d(\sigma_{xy}(t),\sigma_{uv}(t))
+ \le (1-t)d(x,u)+t d(y,v)
+\end{equation}
+for all $x,y,u,v\in X$ and $0\le t\le1$.
+It is \emph{consistent} if each subsegment, reparametrized
+in the original orientation, is the chosen segment between
+its endpoints. Under consistency, \eqref{conical} is equivalent
+to convexity of the left side in $t$. We assume both consistency
+and conicality throughout. Reversibility means that
+$\sigma_{yx}(t)=\sigma_{xy}(1-t)$.
+
+For a complete space $X$, fix a basepoint $o$. We represent each
+$x\in X$ by the chosen segment from $o$ to $x$, traversed at unit
+speed and continued constantly after reaching $x$. The boundary
+$\partial_\sigma X$ consists of the unit speed rays from $o$
+whose finite subsegments are chosen. Each bounded distance class
+of chosen rays has a unique representative from $o$
+\cite[Proposition~5.2]{DL}. The visual closure
+$\overline X_\sigma=X\cup\partial_\sigma X$ carries the topology
+of uniform convergence on bounded time intervals.
+For proper $X$, that is, when closed balls are compact, this is a
+compactification of $X$.
+
+Recall that $X$ is \emph{injective} if every $1$-Lipschitz map into
+$X$ from a subset of a metric space extends with the same bound to
+the whole space. These spaces are complete. For $R>0$ write
+\[
+ P_o(R)=\sup\{\#S:S\subset B(o,R)\text{ finite},\
+                 d(x,y)\ge1\text{ for distinct }x,y\in S\}.
+\]
+Balls are closed. We allow $P_o(R)=\infty$. Our first theorem gives the sharp power
+of $R$ in a sufficient condition for uniqueness.
+
+\begin{theorem}\label{main}
+Let $X$ be injective.
+If $\log P_o(R)=O(R^\alpha)$ as $R\to\infty$ for some $\alpha<1/2$,
+the identity on $X$ extends to a homeomorphism
+$\overline X_\sigma\to\overline X_\tau$ for every two bicombings
+$\sigma,\tau$ and arbitrary basepoints.
+\end{theorem}
+
+In fact it suffices to bound the size of equilateral sets of
+side one in $B(o,R)$, and a summability condition suffices in
+place of a power bound. See Corollary~\ref{local}.
+For example, the conclusion holds on every proper cocompact
+injective space, irrespective of the volume growth or invariance
+of the chosen geodesics. Indeed any such equilateral set is
+contained in a unit ball, and cocompactness and properness give
+a uniform bound on its size.
+
+For the example at the limiting power we use the metric
+\begin{equation}\label{visual}
+ D_o(\gamma,\eta)=\int_0^\infty d(\gamma(t),\eta(t)) e^{-t}\,dt
+\end{equation}
+of \cite[Section~5]{DL} on based rays. Like uniform convergence on
+bounded intervals, this metric defines the visual topology.
+
+\begin{theorem}\label{first}
+Some proper injective space $X$ has a point $o$ with
+$\log P_o(R)\asymp\sqrt R$ as $R\to\infty$ and two reversible
+bicombings $\sigma,\tau$ such that $\partial_\tau X$ is a point
+and $(\partial_\sigma X,D_o)$ is isometric to the unit sphere
+about $o$ in $X$. The sphere is compact, injective and contains
+a subspace homeomorphic to the Hilbert cube.
+\end{theorem}
+
+In Theorem~\ref{first} even the topology of the boundary changes
+while the entire metric is fixed. Danielski \cite[Theorem~IV]{D}
+constructed two proper injective spaces with geometric actions of
+the same group and nonhomeomorphic visual boundaries. His
+Proposition~4.8 gives an extension of the identity when two
+bicombings for different complete metrics inducing the same
+topology have the same trajectories. Our uniqueness result allows
+different trajectories.
+
+A second sufficient condition is higher rank hyperbolicity in
+the sense of J{\o}rgensen and Lang \cite[Definition~1.1]{JL}.
+For $n\ge1$ and $\delta\ge0$, a metric space is
+\emph{$(n,\delta)$-hyperbolic} if, for every family of points
+$x_i$ indexed by $I=\{\pm1,\dots,\pm(n+1)\}$, some permutation
+$\pi$ of $I$ other than $i\mapsto-i$ satisfies
+\[
+ \sum_{i\in I}d(x_i,x_{-i})\le
+ \sum_{i\in I}d(x_i,x_{\pi(i)})+2\delta.
+\]
+A rough isometry $f:X\to Y$ changes all distances by at most
+some $e\ge0$ and has $e$-dense image.
+
+\begin{theorem}\label{rough}
+Let $X,Y$ be complete metric spaces with bicombings, and let
+$f:X\to Y$ be a rough isometry. Suppose one of the spaces is
+$(n,\delta)$-hyperbolic or is injective and satisfies the
+growth bound of Theorem~\ref{main}. There is a unique homeomorphism of
+their visual boundaries sending each based ray $\gamma$ to
+a based ray $\eta$ satisfying
+$d(f(\gamma(t)),\eta(t))=o(t)$. The map on visual closures
+given by $f$ and this boundary map is continuous at each
+boundary point.
+\end{theorem}
+
+This homeomorphism also preserves the distance
+\[
+ d_\infty(\gamma,\gamma')=\lim_{t\to\infty}d(\gamma(t),\gamma'(t))/t.
+\]
+Indeed the ratio is nondecreasing by convexity and bounded
+by two. This defines a metric by separation at any time
+when the rays differ. Its invariance follows from sublinear
+tracking and bounded distortion. The visual topology in
+the theorem refers throughout to convergence on bounded
+time intervals.
+
+The theorem applies to every ray, without properness or an
+assumption that the ray belongs to a flat. For comparison,
+Kleiner and Lang \cite[Theorem~11.2]{KL} study quasi-isometric
+embeddings and limit sets of top-dimensional cycles in proper
+spaces of finite asymptotic rank.
+
+The common estimate concerns two paths for which the distance
+to every fixed point is convex. Descombes and Lang
+\cite[Propositions~4.2 and~4.3]{DL} proved convexity of their
+synchronous distance in finite combinatorial dimension.
+We quantify the obstruction to convexity by finding many pairs
+of points at which the distance is the sum of two weights.
+The weights have a uniform surplus on all unmatched pairs.
+This surplus both detects higher rank and produces large cubes
+in injective spaces. Its size is independent of the number of
+pairs. Ordering the contacts makes it
+possible to construct the weights recursively.
+
+In order to construct a map of boundaries one needs estimates
+near the beginning of long segments. An $o(L)$ bound over
+an entire segment of length $L$ need not suffice at times
+$t\ll L$. Our relative errors are summable over dyadic
+prefix lengths. This yields an $o(t)$ estimate at time $t$
+uniform in the length of the segment.
+
+Basso and Miesch \cite[Example~4.4]{BM} found different
+consistent conical bicombings on a bounded space. To see a
+difference at infinity we prescribe two families of geodesics
+in a narrow planar sector. We use a variant of the norm with
+flat and curved parts in \cite[Section~2]{BM}. One family uses ordinary dilations. The other contracts
+the transverse coordinate quadratically. We extend each family
+to the injective hull and estimate packing there by discretizing
+the supporting functionals of the norm.
+
+\section{Comparison of two paths}
+
+Write $a,b:[0,L]\to X$ with $L>0$, and put
+$h(s,t)=d(a(s),b(t))$. Fix $e\ge0$. Assume
+$d(a(s),a(t))\le |s-t|+e$ and the same inequality for $b$.
+In each variable assume that $h$ at a midpoint is at most
+the average of the two endpoint values plus $e$.
+Let $F(w)=h(w,w)$, let $\ell$ be its chord on $[0,L]$,
+and write $D=\sup(F-\ell)$.
+
+\begin{theorem}\label{ordered}
+For any integer $n\ge1$ and $\varepsilon>0$ with $\varepsilon\ge e$,
+at least one of the following holds.
+\begin{enumerate}
+\item $D\le8e$ or $D^5\le2^{76}n^2\varepsilon L^4$.
+\item There are $n+1$ pairs of path points carrying real
+weights whose sum equals the distance on each matched pair
+and exceeds the distance by at least $16\varepsilon$ on every
+other pair, including each point paired with itself.
+\end{enumerate}
+\end{theorem}
+
+On an $(n,\delta)$-hyperbolic space the first conclusion holds with
+$\varepsilon=\delta+e$. Indeed for $\varepsilon>\delta+e$
+each permutation different from the prescribed reversal loses
+at least $16\varepsilon$ on summing the weight inequalities.
+Now let $\varepsilon$ decrease to $\delta+e$.
+
+\begin{proof}
+We first locate points where $h$ nearly touches a quadratic
+upper bound along a line of slope one. Varying the line and
+the linear term in the bound gives two parameters.
+Assume \(D>8e\). Comparing \(F\) to each endpoint and using the slope bound
+\(2+2e/L\) on the chord gives \(F(w)-\ell(w)\le4\min(w,L-w)+4e\), so \(D\le4L\).
+Set
+\[
+ \rho=\sqrt{\varepsilon D},\qquad \kappa=D/L^2,\qquad A=2^{18}.
+\]
+If \(\rho>10^{-6}D^2/L\) then \(D^3<10^{12}\varepsilon L^2\)
+and the asserted fifth-power bound follows. Otherwise \(\rho\le4\cdot10^{-6}D\) and
+\(\varepsilon\le 1.6\cdot10^{-11}D\).
+
+Use slopes \(p\in(\varepsilon/D)\mathbb Z\) of modulus at most \(D/(32L)\)
+and offsets \(d\in\rho\mathbb Z\) of modulus at most \(D/128+\rho\). Put
+\[
+ \begin{aligned}
+ J_p(w)&=\ell(w)+\kappa w(L-w)+pw,\\
+ U_p(d)&=\sup_{|d|\le w\le L-|d|}\{h(w+d,w-d)-J_p(w)\}.
+ \end{aligned}
+\]
+Choose a center \(w\) within \(\varepsilon\) of the supremum in value for every label \((p,d)\).
+The corresponding times are \(s=w+d,t=w-d\).
+Near-maximizers of \(F-\ell\) are admissible by the endpoint estimate.
+Thus \(U_p(d)\ge3D/4-D/32-2|d|-2e>0.69D\).
+At each center this gives \(h(s,t)>0.65D\) and \(F(w)-\ell(w)>0.62D\).
+Both endpoint margins of \(w\) exceed \(D/8\).
+In particular adjacent suprema differ by at most \(2\rho+3\varepsilon\le3\rho\)
+by testing either center at the other offset. Define the nonnegative error
+\[
+ E_p(v)=U_p(d)-h(s+v,t+v)+J_p(w+v)
+\]
+whenever the shifts are admissible. In particular \(E_p(0)\le\varepsilon\).
+
+For each slope consider the \(m\) offsets with \(|d|\le D/128\).
+Write \(T=U_p(d+\rho)+U_p(d-\rho)-2U_p(d)\).
+Holding the first time fixed and shifting the second by \(\pm2\rho\)
+gives \(T\ge -2\varepsilon-2e+2\kappa\rho^2\ge-4\varepsilon\) by midpoint comparison.
+The sum of \(T\) telescopes to at most \(6\rho\).
+As \(m\ge D/(128\rho)\), the nonnegative quantities \(T+4\varepsilon\)
+average at most \(772\varepsilon\). At least half the contacts have \(T\le2^{15}\varepsilon\).
+Call these good. Since there are at least \(D^2/(32L\varepsilon)\) slopes,
+the number of good labels is at least
+\[
+ D^3/(8192L\rho\varepsilon).
+\]
+Twice applying midpoint comparison on the four corners \((s\pm\rho,t\pm\rho)\)
+bounds four times the center value by the sum of the corners plus \(8e\).
+Use the adjacent suprema on the two off-diagonal corners. The result is
+\[
+ E_p(\rho)+E_p(-\rho)\le T+4\varepsilon+8e-2\kappa\rho^2\le(2^{15}+12)\varepsilon .
+\]
+
+\smallskip\noindent\emph{Choosing a scale.}
+
+For each good label take the first \(r\) among \(\rho,2\rho,4\rho,\ldots\) such that
+
+\begin{enumerate}
+\item \(\kappa r^2\ge A\varepsilon\), or
+\item another good label \((q,d)\) has center \(w'\) with \(|w'-w|\le r/2\) and \(|p-q|\ge A\varepsilon/r\).
+\end{enumerate}
+
+In the second case the witness can have any assigned scale. The difference
+\(E_p(v)-E_q(w+v-w')=U_p(d)-U_q(d)+(p-q)(w+v)\)
+is at least \(-\varepsilon\) at \(v=w'-w\). Thus
+\[
+ E_p(v)\ge(p-q)(w+v-w')-\varepsilon .
+\]
+At \(r=\rho\) the second test would contradict the preceding error sum by choosing
+\(v=\rho\,\mathrm{sgn}(p-q)\), and the first fails since \(\kappa\rho^2\le16\varepsilon\).
+Consequently
+\[
+ 2\rho\le r\le 2\sqrt A\rho L/D<D/512.
+\]
+
+\smallskip\noindent\emph{Choosing the weights.}
+
+In an interval of centers of length \(r/4\), select labels assigned the same \(r\)
+with offsets separated by at least \(3r\). Index them by increasing offset.
+Let \(M_{ij}=h(s_i,t_j)\). For all \(j,k>i\), including \(j=k\), we have
+\[
+ M_{ii}+M_{kj}-M_{ij}-M_{ki}>32\varepsilon. \tag{1}\label{swap-est}
+\]
+Indeed put \(x=s_k-s_i,\ y=t_i-t_j\). Both are at least \(2r\) and at most \(D/64+r/4\).
+The shifts \(x,-y\) are admissible by the endpoint margins.
+Each separate chord inequality costs at most \(2e\), since the bounded supremum \(V\) of
+the excess over the chord on an interval satisfies \(V\le V/2+e\) by using one endpoint in a midpoint comparison.
+As in \cite[proof of Proposition~4.3]{DL}, interpolate \(M_{ki}\) between \(M_{kj}\) and \(h(s_i+x,t_i+x)\),
+and \(M_{ij}\) between \(M_{kj}\) and \(h(s_i-y,t_i-y)\).
+The left side of (1) is therefore at least
+\[
+ \kappa xy+\frac{yE_p(x)+xE_p(-y)}{x+y}-\varepsilon-4e,
+\]
+with the errors at contact \(i\). The first test gives \(\kappa xy\ge4A\varepsilon\).
+Under the second test, if \(p>q\), the error at \(x\) is at least
+\(3A\varepsilon x/(4r)-\varepsilon\). For \(p<q\) use the error at \(-y\) in the same way.
+Since \(xy/(x+y)\ge\min(x,y)/2\ge r\), either test gives (1), even for very unequal shifts.
+
+For a nonempty selection, construct \(u_i+v_i=M_{ii}\)
+in decreasing index order such that \(u_i+v_j\ge M_{ij}+16\varepsilon\) for \(i\ne j\).
+Start with any split at the largest index. At each remaining index set
+\[
+ u_i=\max_{j>i}(M_{ij}+16\varepsilon-v_j),\qquad v_i=M_{ii}-u_i.
+\]
+For every \(j,k>i\), (1) and \(u_k+v_j\ge M_{kj}\) give
+\(M_{ij}+16\varepsilon-v_j\le M_{ii}+u_k-M_{ki}-16\varepsilon\).
+Thus the new column inequalities hold as well. Equivalently, eliminating the least index
+of a nontrivial cycle by changing \(k\to i\to j\) to \(k\to j\) and \(i\to i\)
+gains more than \(32\varepsilon\) at every step.
+
+Shift all first weights by a common constant and the second weights by its negative
+to have \(u_1=v_1=M_{11}/2\). Each side has diameter at most \(D/64+r/4+e<D/32\).
+By the row and column inequalities with index 1, each weight is at least
+\(M_{11}/2-D/32>D/4\). Hence every same-side pair has margin greater than
+\(16\varepsilon\) as required. In particular labels giving these weights have distinct points,
+since coinciding points in two different matched pairs contradict the cross inequalities
+upon interchanging the two coincident points.
+
+\smallskip\noindent\emph{Counting the contacts.}
+
+Assume the weight alternative fails. Each separated selection has size at most \(n\).
+A maximal one covers all offsets in the interval by \(n\) intervals of radius \(3r\),
+each with at most \(7r/\rho\) lattice points. At a fixed offset, the failed test at \(r/2\)
+bounds the diameter of the slopes in that interval by \(2A\varepsilon/r\), hence their
+number by \(1+2AD/r\le3AD/r\). At most \(5L/r\) intervals are needed at scale \(r\).
+Summing over dyadic \(r\ge2\rho\) gives at most \(105AnLD/\rho^2\) good labels.
+The lower count implies
+\[
+ D^2\rho\le 8192\cdot105An L^2\varepsilon .
+\]
+Square and cancel \(\varepsilon\). The constant before squaring is less than \(2^{38}\).
+
+\end{proof}
+
+\section{Cubes and visual boundaries}
+
+We now turn the weight inequalities into a bound in terms of
+local packing. We use the ball intersection characterization
+of injectivity \cite{AP}. Every family of closed balls for which
+each pair of radii sums to at least the distance between their
+centers has nonempty intersection.
+
+Suppose \(X\) is injective and all the path points lie in a fixed closed ball \(B(o,R)\).
+Under the weight alternative of Theorem~\ref{ordered}, the ball itself contains an isometric copy of
+\([-8\varepsilon,8\varepsilon]^{n+1}\) in the sup norm. Here is a direct variant of
+the tight pair construction in \cite[Lemmas~3.3 and~4.2]{JL}. Denote the endpoints of pair \(i\) by \(z_i^+,z_i^-\)
+and the weights by \(f_i^+,f_i^-\). Prescribe distances
+\[
+ d(g(x),z_i^\pm)=f_i^\pm\pm x_i.
+\]
+They are nonnegative by the loop inequalities. They satisfy the ball intersection inequalities
+by the matching equalities and the other margins. Any choice meeting the upper bounds has equality
+by the triangle inequality on each matched pair.
+
+To choose \(g\) nonexpansively, extend a partial choice at a new \(x\) by intersecting these balls
+with \(B(o,R)\) and with the balls centered at all previous \(g(y)\) of radii \(\lVert x-y\rVert_\infty\).
+All pairwise radius inequalities hold, in particular the prescribed radii change by at most
+\(\lVert x-y\rVert_\infty\). Hyperconvexity gives the point, and the union of a chain of choices
+is a choice, so maximality supplies the whole cube. The distances to the \(z_i^+\) give the lower isometry bound.
+Taking vertices produces \(2^{n+1}\) points at mutual distance exactly \(16\varepsilon\).
+
+For \(e=0\), write \(P(R,r)\) for the supremum of the cardinalities of finite subsets of
+\(B(o,R)\) with all nonzero distances equal to \(2r\), and set
+\(n(R,r)=\max\{1,\lfloor\log_2 P(R,r)\rfloor\}\) when it is finite. For any such \(r>0\) we have
+\[
+ D^5\le 2^{73}n(R,r)^2 r L^4. \tag{2}\label{cube-est}
+\]
+Indeed set \(\varepsilon=r/8\). The cube test would contradict the definition of \(P\).
+A bound on the packing of small subsets suffices here, since a set of mutual distance \(2r\)
+lies in a ball of radius \(2r\) about any of its members.
+
+Fix \(o\) in an injective space. Suppose two convex consistent geodesic bicombings are given.
+Use the visual closures represented by
+the chosen unit speed rays and stopped segments from \(o\), with convergence uniform
+on compact time intervals. For \(m\ge0\), let \(b_m\) be the supremum of \(D/L\) over pairs
+of unit straight segments from \(o\) of common length \(2^m\le L<2^{m+1}\).
+Use zero for an empty family. Straight means convex distance to every fixed point.
+Restrictions of selected rays and segments qualify.
+
+If \(\sum b_m<\infty\), the identity extends to a homeomorphism between the closures.
+Define \(\eta(t)=2\sum_{m\ge\lfloor\log_2 t\rfloor} b_m\) for \(t\ge1\).
+For a pair of length \(L\ge t\), apply comparison to prefixes. Halve the length from $L$
+until the remaining length belongs to $[t,2t)$. Compare once more at $t$. This gives
+\[
+ F(t)/t\le F(L)/L+\eta(t).
+\]
+Each step costs at most twice the corresponding \(b_m\) since the length ratio is at most two,
+and the larger lengths of distinct steps lie in distinct dyadic bands.
+
+For a ray of the first choice, take the segments of the second choice to its points at times
+\(T\to\infty\). At time \(S\le T\), \(S\ge1\), the two paths to the same endpoint at \(T\)
+differ by at most \(S\eta(S)\). Consistency and conicality of the second choice bound the distance at
+\(t\le S\) of the second segments to the ray points at \(T\) and \(S\) by \(t\eta(S)\).
+Completeness gives a limit uniformly on bounded intervals. It is a selected unit ray
+by continuity and consistency of the bicombing. Its distance from the first ray is sublinear.
+Two such rays within one choice coincide by convexity of their distance from each other.
+Interchanging the choices gives inverse correspondences. At any ray, the image paths of all inputs
+of length at least \(S\), finite or infinite, are approximated uniformly on \([0,t]\) within
+\(t\eta(S)\) by the second segments to the input points at time \(S\).
+For fixed \(S\) the approximation is continuous, proving continuity at the ray by letting \(S\) increase.
+At a finite stopped path, convergence forces eventual boundedness of the lengths by evaluation
+one unit after the stopping time. This reduces continuity to convergence of the endpoints.
+
+Thus \eqref{cube-est} gives the following criterion.
+
+\begin{corollary}\label{local}
+The identity extends to a homeomorphism of visual closures if
+there are $r_m>0$ with $P(2^{m+1},r_m)$ finite and
+\[
+ \sum_{m\ge0}
+ \left(2^{-m} r_m n(2^{m+1},r_m)^2\right)^{1/5}<\infty.
+\]
+In particular, a fixed \(r>0\) and \(\log P(R,r)=O(R^\alpha)\) with \(\alpha<1/2\)
+suffice.
+\end{corollary}
+
+No uniform bound on the dimensions of all asymptotic cones is assumed.
+
+Changing basepoints within one bicombing gives the standard identification of visual closures \cite[Section~5]{DL}. Taking $r_m=1/2$ proves Theorem~\ref{main}.
+
+Conversely, if the identity does not extend to a homeomorphism, the series \(\sum b_m\)
+must diverge. There are arbitrarily large integers \(m\) with \(b_m>m^{-6/5}\).
+Choose a witnessing pair with \(D/L>m^{-6/5}\), and put \(R=L\).
+In the same ball \(B(o,R)\), for every \(r>0\), there is a sup norm cube of radius \(r\)
+and dimension at least
+\[
+ \left\lfloor 2^{-37}\sqrt{R/r}\,(\log_2 R)^{-3}\right\rfloor.
+\]
+For a positive floor take it as \(n\) in the weight alternative with \(\varepsilon=r/8\).
+Indeed \(2^{73}n^2 r R^4\le R^5/(2m^6)<D^5\).
+A zero-dimensional cube is a singleton. This gives one unbounded sequence of radii \(R\)
+working for every cube scale, without requiring compatibility of the embeddings.
+The power 3 in the logarithm can be replaced by any fixed power greater than \(5/2\)
+by changing the summable sequence used in the divergence test.
+
+
+\subsection{Rough isometries}
+
+The comparison applies also to an image path that need not
+be continuous. We detail the passage to the boundary.
+
+\begin{proof}[Proof of Theorem~\ref{rough}]
+Choose $g:Y\to X$ with $d(fg(y),y)\le e$.
+We have $d(gf(x),x)\le2e$. Use basepoints $o$ and $f(o)$.
+
+For $x\in X$ of radius $L$, write $a$ for its chosen path
+and $b$ for the chosen path to $f(x)$, both at unit speed.
+The latter has length $L'$ with $|L'-L|\le e$.
+On the common interval $[0,U]$, $U=\min(L,L')$, compare
+$fa$ to $b$ if our hypothesis holds on $Y$, and $a$ to
+$gb$ if it holds on $X$. For fixed $y\in Y$,
+$d(fa(s),y)$ differs from $d(a(s),g(y))$ by at most $2e$.
+Thus either comparison uses paths of speed at most one
+up to additive error $3e$, and the hypotheses of
+Theorem~\ref{ordered} hold with error $4e$. The distance
+at either endpoint is at most $4e$. In the hyperbolicity
+case, consider each prefix of length $0<V\le U$. Its excess over the chord is bounded by
+\[
+ 32e+2^{76/5}n^{2/5}(\delta+4e)^{1/5}V^{4/5}.
+\]
+In the growth case take $\varepsilon=\max(4e,1/16)$.
+For a prefix of length $V\ge1$ the two paths stay in
+a ball of radius $V+5e$ about the basepoint of the comparison
+space. A change of basepoint preserves the growth bound by
+inclusion. Take $n$ to be the larger of one and the integer
+part of the base two logarithm of the unit packing number
+of this ball. The cube vertices have separation
+$16\varepsilon\ge1$, so the weight alternative is impossible.
+Since $n=O(V^\alpha)$, the excess is $O(V^{1-\beta})$
+where $\beta=(1-2\alpha)/5>0$, taking $\alpha\ge0$.
+Use $\beta=1/5$ in the hyperbolicity case.
+
+Apply the halving argument to the chord excess, retaining
+the initial distance term, whose contribution at time $S$
+is bounded by $4e$. The two synchronous distances differ by
+at most $2e$, so in either case, uniformly for
+$L\ge S$ as $S\to\infty$,
+\[
+ d(fa(S),b(S))\le C(1+S^{1-\beta}),
+\]
+with $C$ independent of $x$ and $S$. If $S>U$ we use
+the stopped path and the distortion bound directly.
+
+For $y\in Y$ denote by $B_t(y)$ the point at time $t$ of
+its stopped path. If $0\le t\le r$, $r>0$, and $y,z$ have radii at least $r$,
+\[
+ d(B_t(y),B_t(z))\le (2t/r)d(y,z).
+\]
+Indeed truncate the longer segment at the shorter length
+and use \eqref{conical}. Applied to $fa(S)$ and $b(S)$,
+this shows that $B_t(fa(S))$ approximates $b(t)$ within
+$C' t S^{-\beta}$ for $S\ge2t+2e+1$.
+Using $x=\gamma(T)$ for $T\ge S$ proves that
+$B_t(f\gamma(T))$ has a limit as $T\to\infty$, uniformly
+on bounded time intervals. The limit is a chosen ray
+and the comparison at time $S$ gives sublinear tracking.
+It is unique by convexity.
+
+For any sequence of finite or infinite paths converging
+to $\gamma$, the distances at time $S$ between their
+images under $f$ and $f\gamma(S)$ have upper limit at most
+$e$. The approximation and the estimate for $B_t$ therefore
+bound the upper limit of distances of the output paths on
+$[0,t]$ by $2C'tS^{-\beta}+2te/(S-e)$. Let $S$ tend to
+infinity. This proves continuity at every ray.
+Changing a basepoint replaces the ray by one at bounded
+distance and preserves the topology. Applying the construction
+to $g$ gives an inverse since both composites of the rough
+isometries are at bounded distance from the identity and
+sublinear errors remain sublinear under either map.
+\end{proof}
+\section{Prescribing geodesics}\label{extension}
+
+In the sector we shall prescribe only the segments starting at a
+single point. We first explain which families of segments can
+be extended to a bicombing.
+
+\begin{definition}[{\cite[Section~1]{DLF}}]\label{coherent}
+Let $\mathcal F$ consist of geodesics $[0,1]\to X$ parametrized
+at constant speed. We call $\mathcal F$ \emph{coherent} if
+for all $a,b\in\mathcal F$ the function
+\[
+ (s,t)\longmapsto d(a(s),b(t))
+\]
+is convex on $[0,1]^2$.
+\end{definition}
+
+For a reversible consistent conical bicombing the chosen segments
+form a coherent family. Indeed, one can apply \eqref{conical} to
+arbitrary oriented subsegments. Conversely, coherence suffices for
+the following prescription on proper injective spaces.
+
+\begin{lemma}\label{prescribe}
+Let $X$ be proper and injective. Every coherent family of geodesics
+in $X$ containing all constant paths is contained in a reversible
+consistent conical bicombing on $X$.
+\end{lemma}
+
+We use the barycenter construction and the discrete geodesics
+of Basso \cite[Lemmas~2.5 and~5.2]{B}. For extension of a partial
+barycenter map see also \cite[Section~3]{B}.
+
+\begin{proof}
+By Zorn's lemma we may take our family $\mathcal F$ maximal, since
+the union of a chain of coherent families is coherent.
+Every affine reparametrization of a member, including each reversed
+subsegment, belongs to $\mathcal F$. Two members with the same
+endpoints coincide by convexity. It suffices to join any given
+$x,y\in X$ by a member of $\mathcal F$.
+
+We first construct an auxiliary conical bicombing which agrees with
+$\mathcal F$. On the space of probability measures with finite first
+moment use the $1$-Wasserstein distance, the infimum of the mean
+distance over couplings. Prescribe
+\[
+ h((1-t)\delta_{a(0)}+t\delta_{a(1)})=a(t)
+ \qquad(a\in\mathcal F,\ 0\le t\le1).
+\]
+For paths $a,b$ and parameters $t,u$, a coupling of the two endpoint
+measures gives weights on the four corners of $[0,1]^2$ with mean
+$(t,u)$. For coincident endpoints we split the mass in the stated
+proportions. By Jensen's inequality $d(a(t),b(u))$ is at most the
+cost of this coupling. Thus $h$ is well defined and $1$-Lipschitz.
+Since $X$ is injective, we can extend $h$ with this bound to all
+probabilities with finite first moment. It takes $\delta_z$ to $z$
+for every $z\in X$. By \cite[Lemma~2.5]{B},
+$\beta_{vw}(t)=h((1-t)\delta_v+t\delta_w)$ defines a conical
+bicombing.
+
+For every integer $n\ge2$, by \cite[Lemma~5.2]{B} there is a
+constant speed geodesic $c_n$ from $x$ to $y$ whose points
+$p_i=c_n(i/n)$ satisfy
+\[
+ p_i=\beta_{p_{i-1}p_{i+1}}(1/2) \qquad(0<i<n).
+\]
+By properness and Arzel\`a--Ascoli a subsequence converges uniformly
+to a geodesic $c$.
+Let $a\in\mathcal F$, $0\le i<j\le n$ and $s,t\in[0,1]$.
+For $i\le k\le j$ put $u_k=s+(t-s)(k-i)/(j-i)$.
+Since $\beta$ agrees with all oriented subsegments of $a$,
+\eqref{conical} gives
+\[
+ 2d(p_k,a(u_k))\le d(p_{k-1},a(u_{k-1}))+d(p_{k+1},a(u_{k+1}))
+ \qquad(i<k<j).
+\]
+Thus each term is bounded by linear interpolation between the end
+terms. Taking $i/n,j/n$ to any two distinct ordered times and
+$(k-i)/(j-i)$ to any number in $[0,1]$ proves joint convexity of
+$d(c(v),a(u))$. At equal first times use the constant path at $c(v)$.
+Also $d(c(v),c(u))=|v-u|d(x,y)$. Hence
+$\mathcal F\cup\{c\}$ is coherent, so $c\in\mathcal F$.
+\end{proof}
+
+One can also obtain Lemma~\ref{prescribe} directly from the
+auxiliary bicombing $\beta$ by \cite[Theorem~1.2(ii)]{H}.
+On a proper space with a conical bicombing, that theorem gives
+a reversible consistent conical bicombing preserving all closed
+subsets convex for the original choice. The image of each prescribed
+segment is closed and contains the $\beta$-segment between any two
+of its points. Inside this image the geodesic is unique.
+
+\section{Two visual boundaries of an injective hull}\label{sector}
+
+We now choose a sector on which the two families of radial segments
+are coherent separately. We first prove properness of its injective
+hull, as required in Lemma~\ref{prescribe}. The same computation will
+describe the sphere in Theorem~\ref{first}.
+
+\subsection{Distances in the hull}
+We use the function model of the injective hull due to
+Isbell \cite{I}, in the form of Lang \cite[Section~3]{L}.
+For a nonempty metric space $C$ the hull $E(C)$ is the space of
+pointwise minimal functions $f\colon C\to\R$ satisfying
+$f(u)+f(v)\ge d(u,v)$ for all $u,v\in C$, with the supremum
+metric. We identify $v\in C$ with $d(v,\cdot)$. The space $E(C)$
+is injective, and each $f\in E(C)$ satisfies
+\begin{equation}\label{extremal}
+ d(f,v)=f(v)=\sup_{u\in C}\bigl(d(v,u)-f(u)\bigr)
+ \qquad(v\in C).
+\end{equation}
+We also use the characterization of injectivity by Aronszajn and
+Panitchpakdi \cite{AP}, see \cite[Proposition~2.3]{L}. A metric space
+is injective if and only if it is hyperconvex, that is, every family
+of closed balls $B(x_i,r_i)$ with $d(x_i,x_j)\le r_i+r_j$ for all
+$i,j$ has nonempty intersection. We call such balls compatible.
+
+\begin{construction}\label{choice}
+For the rest of the paper put $\epsilon=1/100$ and
+\[
+ C=\{(r,x)\in\R^2:r\ge0,\ 0\le x\le\epsilon r\},
+ \qquad
+ \|(r,x)\|=\max\{|r|,\sqrt{r^2/4+x^2}\}.
+\]
+Give $C$ the distance induced by this norm and put
+$X=E(C)$, $e_r=(r,0)$, $o=e_0$ and $K=\{f\in X:|f|=1\}$.
+\end{construction}
+
+The norm has a flat part on which the distance depends only on
+the difference of the radii. Indeed, if $v=(r,x)$ and $u=(s,y)$
+belong to $C$, then $|v|=r$ and
+\begin{equation}\label{farC}
+ d(v,u)\le\max(r,s),\qquad
+ d(v,u)=r-s\quad\text{if } r\ge2s.
+\end{equation}
+Both assertions follow from $|x-y|\le\epsilon\max(r,s)$.
+For a point of the hull the last equality holds with a larger
+separation of radii.
+
+\begin{lemma}\label{far}
+If $f\in X$ and $v\in C$ with $|v|\ge4|f|$, then
+$d(f,v)=|v|-|f|$. Moreover, $X$ is proper and
+\[
+ K=B(o,1)\cap B(e_4,3).
+\]
+In particular $K$ is compact, injective and contractible.
+\end{lemma}
+
+\begin{proof}
+Write $r=|v|$, $R=|f|$ and $s=|u|$ in \eqref{extremal}.
+By \eqref{farC},
+\[
+ d(v,u)-f(u)\le
+ \begin{cases}
+ r-s-|s-R|\le r-R & (s\le r/2),\\
+ \max(r,s)-s+R\le r/2+R\le r-R & (s\ge r/2).
+ \end{cases}
+\]
+Equality in the supremum follows by taking $u=o$.
+
+On $B(o,M)$ in $X$, the supremum distance between two functions
+is attained on the compact subset $\{v\in C:|v|\le4M\}$, since
+outside this set their absolute difference equals that at $o$.
+The restrictions are $1$-Lipschitz and bounded by $5M$.
+The ball is complete since $X$ is injective, hence compact by
+Arzel\`a--Ascoli.
+
+For $|f|=1$ we have $d(f,e_4)=3$. Conversely, $d(o,e_4)=4$,
+so any point in the intersection has radius one.
+An intersection of closed balls in a hyperconvex space is
+hyperconvex whenever it is nonempty. Indeed, any compatible family
+with centers in the intersection remains compatible on adjoining
+the defining balls. Finally, $K$ is contractible by the segments
+from any fixed point given by Lemma~\ref{prescribe} on $K$.
+\end{proof}
+
+\subsection{Convexity of distances between the prescribed segments}
+For $v=(r,x)\in C$ consider the two paths
+\begin{equation}\label{rules}
+ P_t v=(tr,tx),\qquad Q_t v=(tr,t^2x)
+ \qquad(0\le t\le1).
+\end{equation}
+Both are geodesics from $o$ to $v$, since the change of the second
+coordinate is at most $2\epsilon$ times that of the first.
+For $P$ the required joint convexity follows from convexity of the
+norm. For $Q$ it remains to examine the part of the plane on which
+the square root in Construction~\ref{choice} is larger than the
+absolute value of the first coordinate.
+
+\begin{lemma}\label{parabolas}
+Each of the two families in \eqref{rules}, together with all constant
+paths in $X$, is coherent.
+\end{lemma}
+
+\begin{proof}
+Since every point of $C$ is an endpoint, joint convexity between
+members of either family implies convexity of distance to any fixed
+point of $C$. This extends to fixed points of $X$ by the supremum
+in \eqref{extremal}, as in \cite[Lemma~3.1]{DL}. We therefore need
+only compare two $Q$-paths. If one is constant, the distance is the
+radius along the other.
+
+In arclength parameters the two paths have the form
+$(r,ar^2)$ and $(s,bs^2)$ with $a,b\ge0$ and
+$ar,bs\le\epsilon$. Put
+\[
+ h=r-s,\qquad z=ar^2-bs^2,\qquad F=\sqrt{h^2/4+z^2}.
+\]
+Their distance is $\max\{|h|,F\}$. At a point with $F>|h|$,
+interchange the paths if necessary so that $z>0$. Then
+\[
+ |h|<2z\le 2\epsilon r,\qquad
+ r/2<s<2r,\qquad b(r+s)\le3\epsilon.
+\]
+In particular
+\begin{equation}\label{ab}
+ (a-b)r^2=z-bh(r+s)>z/2,\qquad
+ ab\le 2\epsilon^2/r^2,\qquad F^2<4z^2/3.
+\end{equation}
+
+We shall show that the Hessian of $F$ is positive definite here.
+Put $U=z-2arh$ and $V=z-2bsh$. In a direction $(p,q)$,
+differentiation gives
+\[
+ 4F^3 \frac{d^2}{dt^2}\bigg|_{t=0}F(r+tp,s+tq)
+   =(Up-Vq)^2+8zF^2(ap^2-bq^2).
+\]
+Indeed, for the norm of $(h/2,z)$ the first term on the right
+is $(zh'-hz')^2$ and $z''=2(ap^2-bq^2)$.
+The coefficient of $p^2$ is positive. The determinant of the
+matrix on the right is
+\[
+ 8zF^2\bigl(aV^2-bU^2-8zF^2ab\bigr).
+\]
+On expanding,
+\[
+ aV^2-bU^2=(a-b)z^2+4ab h^2(z+bs^2-ar^2)=(a-b)z^2.
+\]
+By \eqref{ab}, $(a-b)z>z^2/(2r^2)$ and
+$8F^2ab\le(64/3)\epsilon^2z^2/r^2$, so the determinant is positive.
+
+Along any line segment of the parameter rectangle the chord of the
+distance dominates $|h|$. On each component where $F>|h|$ it also
+dominates $F$ at the two ends, hence throughout by convexity and
+continuity. This proves the assertion.
+\end{proof}
+
+By Lemmas~\ref{prescribe}, \ref{far} and~\ref{parabolas} we can
+fix bicombings $\sigma,\tau$ on $X$ with
+\[
+ \sigma_{ov}(t)=P_t v,\qquad \tau_{ov}(t)=Q_t v\qquad(v\in C).
+\]
+We now determine all their rays based at $o$. The conclusions hold
+for any two extensions with these prescriptions.
+
+\subsection{Rays for the linear prescription}
+For $\lambda>0$ the dilation $D_\lambda v=\lambda v$ of $C$
+extends to an onto similarity of $X$ by
+\[
+ (D_\lambda f)(v)=\lambda f(D_{1/\lambda}v).
+\]
+Indeed the formula preserves minimality by rescaling the defining
+inequalities in both directions, and $D_\lambda D_\mu=D_{\lambda\mu}$.
+Put $D_0 f=o$.
+
+\begin{lemma}\label{linear}
+The $\sigma$-rays from $o$ are exactly the maps $t\mapsto D_t f$
+with $f\in K$. Evaluation at time one is an isometry from
+$(\partial_\sigma X,D_o)$ onto $K$.
+\end{lemma}
+
+\begin{proof}
+For $f\in X$, $v\in C$ and $0<t\le1$, \eqref{conical} gives
+\[
+ d(D_{1/t}\sigma_{of}(t),v)
+ =t^{-1}d(\sigma_{of}(t),P_t v)\le f(v).
+\]
+By minimality $D_{1/t}\sigma_{of}(t)=f$. Consequently, for $f\in K$
+the path $s\mapsto D_s f$ on $[0,R]$ is the chosen segment to
+$D_R f$ at unit speed. Consistency gives a chosen ray. Conversely,
+for any chosen ray $\gamma$ from $o$ and $R\ge1$ we have
+$\gamma(1)=D_{1/R}\gamma(R)$, which determines the whole ray.
+The isometry assertion follows from \eqref{visual} and
+$\int_0^\infty t e^{-t}\,dt=1$.
+\end{proof}
+
+\subsection{Rays for the quadratic prescription}
+For $r>0$ and $0<t\le1$, the ratio of the second coordinate
+to the first at $Q_t(r,x)$ is $tx/r$. To obtain an estimate
+valid on all of $X$ we use distance to $e_r$ at radius $r$.
+
+\begin{lemma}\label{quadratic}
+For $f\in X$, $R=|f|$ and $A=d(f,e_R)$ we have
+\[
+ A\le\epsilon R,\qquad
+ d(\tau_{of}(1/4),e_{R/4})\le \frac14\cdot\frac78 A.
+\]
+The only $\tau$-ray from $o$ is $t\mapsto e_t$.
+\end{lemma}
+
+\begin{proof}
+For $u=(s,y)\in C$ put $h=R-s$. Since $f(u)\ge |h|$,
+\[
+ d(e_R,u)-f(u)\le\max\{0,y-|h|/2\}\le\epsilon R.
+\]
+Taking the supremum over $u$ gives the first estimate. We claim
+that for $0\le x\le\epsilon R$,
+\begin{equation}\label{decrease}
+ f(R,x)\le\max\{x,A-x/2\}.
+\end{equation}
+If $y<x$, then $d((R,x),u)\le |h|+x$. If $y\ge x$ and this
+distance equals $|h|$, its contribution to \eqref{extremal} is
+nonpositive. Otherwise $y-x>(\sqrt3/2)|h|$ and the derivative
+of $w\mapsto\sqrt{h^2/4+w^2}$ on $[y-x,y]$ is at least $1/2$.
+In this case
+\[
+ d((R,x),u)-f(u)\le d(e_R,u)-x/2-f(u)\le A-x/2.
+\]
+This proves \eqref{decrease}.
+
+With $x=A/2$ we have $v=(R,x)\in C$ and $f(v)\le3A/4$.
+By \eqref{conical} and \eqref{rules},
+\[
+ d(\tau_{of}(t),e_{tR})\le t f(v)+t^2x
+ \le t(3/4+t/2)A.
+\]
+Taking $t=1/4$ proves the second estimate. Thus if $\gamma$ is a
+$\tau$-ray from $o$ and $a(r)=d(\gamma(r),e_r)/r$ for $r>0$, then
+\[
+ 0\le a(r)\le (7/8)^k a(4^k r)\le (7/8)^k\epsilon
+ \qquad(k\in\N).
+\]
+Hence $\gamma(r)=e_r$, and the axis is chosen by \eqref{rules}.
+\end{proof}
+
+
+\subsection{Packing the hull}
+
+We estimate the number of profiles needed to distinguish
+points at distance one in a ball. The extremality identity
+reduces this problem to counting integer sequences on a circle.
+
+\begin{lemma}\label{count}
+For the space in Construction~\ref{choice},
+$\log P_o(R)\asymp\sqrt R$.
+\end{lemma}
+
+\begin{proof}
+Fix $R\ge1$ and $f\in B(o,R)$. By Lemma~\ref{far},
+differences of profiles at points of $C$ of radius at least
+$4R$ are already attained in absolute value at $o$. For $|v|\le4R$
+we can restrict the supremum in \eqref{extremal} to $|u|\le8R$.
+Indeed, at every larger radius the contribution is $|f|-|v|$
+by \eqref{farC} and Lemma~\ref{far}, as at $e_{8R}$.
+
+Put $m=\lceil100\sqrt R\rceil$ and take the linear forms
+$\lambda(r,x)=\pm r$ and
+\[
+ \lambda_i(r,x)=\tfrac12r\cos(2\pi i/m)+x\sin(2\pi i/m)
+ \qquad(i\in\Z/m\Z).
+\]
+On the differences $v-u$ under consideration their maximum
+underestimates the norm by at most
+$12R(1-\cos(\pi/m))<1/16$, by using the direction closest
+to a maximizing one. For each form record
+\[
+ a(\lambda)=\lfloor16g(\lambda)\rfloor,\qquad
+ g(\lambda)=\max_{u\in C,\ |u|\le8R}(-\lambda(u)-f(u)).
+\]
+The maximum of $\lambda(v)+a(\lambda)/16$ approximates
+$f(v)$ from below with error less than $1/8$. Thus the
+records distinguish all members of a unit separated set.
+
+Each entry is $O(R)$ in absolute value. Write $a_i=a(\lambda_i)$.
+Testing the two neighboring maxima at a maximizer for $i$
+gives
+\[
+ g(\lambda_{i+1})+g(\lambda_{i-1})-2g(\lambda_i)
+ \ge -8R(2\pi/m)^2.
+\]
+It follows that $a_{i+1}+a_{i-1}-2a_i+4$ are nonnegative
+integers summing to $4m$. There are at most $2^{5m}$
+such lists by counting weak compositions. Given the first
+two entries, the second differences determine the entire
+sequence. Including the two forms $\pm r$, the total number
+of records is $O(R^4)2^{5m}$.
+
+For the reverse bound let $p=(R/2,\epsilon R/4)$,
+$\rho=\epsilon R/16$ and take directions
+$v_i=(2\sin\theta_i,\cos\theta_i)$ with angles equally
+spaced by $8/\sqrt\rho$ in $[0,1/10]$.
+For large $R$ there are at least $c\sqrt R$ such directions
+for an absolute $c>0$. All $p_i^\pm=p\pm\rho v_i$ lie in $C$
+and each matched pair is at distance $2\rho$.
+Distances between different pairs are at most $2\rho-2$.
+Indeed, the radial differences are at most $0.4\rho$
+and the elliptical parts are bounded by
+$2\rho\cos(4/\sqrt\rho)\le2\rho-2$ for large $\rho$.
+For each vector of signs $s_i\in\{-1,1\}$ intersect
+$B(p,1/2)$ with the balls of centers $p_i^\pm$ and
+radii $\rho\pm s_i/2$. These balls are compatible, and
+equality is forced in both distances of each matched pair.
+Points chosen for distinct vectors are at distance exactly
+one and lie in $B(o,R)$. This proves the lower bound.
+\end{proof}
+
+\subsection{A Hilbert cube in the unit sphere}
+To finish Theorem~\ref{first} we use the strictly convex part of the
+norm to find infinitely many pairs of points whose mutual distances
+allow independent variations of the radii of balls.
+
+\begin{proof}[Proof of Theorem~\ref{first}]
+By Lemmas~\ref{far}, \ref{linear}, \ref{quadratic} and~\ref{count} it remains
+to embed a Hilbert cube in $K$. Put $p=(1,\epsilon/2)$,
+$\rho=\epsilon/8$, and for $i\in\N$ let
+\[
+ \theta_i=2^{-i}/10,\qquad v_i=(2\sin\theta_i,\cos\theta_i),
+ \qquad p_i^\pm=p\pm\rho v_i .
+\]
+The first coordinate of $v_i$ has absolute value below $1/4$,
+so $p_i^\pm\in C$. Each $v_i$ has norm one for the elliptical
+norm $\sqrt{r^2/4+x^2}$, hence also for the norm of $C$.
+Thus $d(p_i^+,p_i^-)=2\rho$. For each $i$ there is $g_i>0$ with
+\[
+ d(p_i^\alpha,p_j^\beta)\le2\rho-g_i
+ \qquad(j\ne i,\ \alpha,\beta\in\{+,-\}).
+\]
+Indeed, $\{\pm v_j:j\ne i\}$ has compact closure disjoint from
+$\{\pm v_i\}$. Strict convexity gives the strict inequality for
+the elliptical norm on this closure, while the first coordinate
+differences are at most $1/2$ before scaling.
+
+Choose $0<\delta_i\le\min(g_i/3,\rho/4,2^{-i})$.
+For $z\in\prod_i[-\delta_i,\delta_i]$ consider the balls
+\[
+ B(p_i^+,\rho+z_i),\quad B(p_i^-,\rho-z_i)\quad(i\in\N),
+ \qquad B(o,1),\quad B(e_4,3).
+\]
+The balls are compatible. For different indices the deficit from
+$2\rho$ is at least $\max(g_i,g_j)\ge\delta_i+\delta_j$.
+For the last two balls use
+$\bigl||p_i^\pm|-1\bigr|\le\rho/4$ and
+$d(p_i^\pm,e_4)=4-|p_i^\pm|$.
+
+We can choose points $f_z$ in the intersections so that
+$d(f_z,f_w)\le\|z-w\|_\infty$. Indeed, given a partial choice
+satisfying this bound, adjoin at a new $z$ all the balls
+$B(f_w,\|z-w\|_\infty)$ for previously chosen $w$.
+These are mutually compatible by the bound and the triangle
+inequality. They are compatible with the original balls since
+each radius varies by at most $\|z-w\|_\infty$.
+Hyperconvexity and Zorn's lemma give the desired choice.
+By Lemma~\ref{far}, $f_z\in K$. Because the two radii at index $i$
+sum to $2\rho$,
+\[
+ d(f_z,p_i^\pm)=\rho\pm z_i.
+\]
+Hence $d(f_z,f_w)\ge\|z-w\|_\infty$. The supremum metric gives
+the product topology since $\delta_i\to0$. This proves the claim
+and gives closed cubes of every finite dimension in $K$.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AP}
+N.~Aronszajn and P.~Panitchpakdi,
+\href{https://doi.org/10.2140/pjm.1956.6.405}{Extension of uniformly
+continuous transformations and hyperconvex metric spaces},
+Pacific J. Math. \textbf{6} (1956), 405--439.
+
+\bibitem{B}
+G.~Basso,
+\href{https://doi.org/10.4171/LEM/1043}{Extending and improving conical bicombings},
+Enseign. Math. \textbf{70} (2024), 165--196.
+
+\bibitem{BM}
+G.~Basso and B.~Miesch,
+\href{https://doi.org/10.1515/advgeom-2018-0008}{Conical geodesic
+bicombings on subsets of normed vector spaces},
+Adv. Geom. \textbf{19} (2019), 151--164.
+
+\bibitem{H}
+\emph{Consistent bicombings on proper metric spaces},
+contributed by G.~Basso, preprint (2026),
+\href{https://hexagonmath.org/2612.11389v1}{hexagon:2612.11389v1}.
+
+\bibitem{D}
+D.~Danielski,
+\href{https://arxiv.org/abs/2503.06673v2}{On boundaries of bicombable spaces},
+preprint, arXiv:2503.06673v2.
+
+\bibitem{DL}
+D.~Descombes and U.~Lang,
+\href{https://doi.org/10.1007/s10711-014-9994-y}{Convex geodesic
+bicombings and hyperbolicity},
+Geom. Dedicata \textbf{177} (2015), 367--384.
+
+\bibitem{DLF}
+D.~Descombes and U.~Lang,
+\href{https://doi.org/10.1515/agms-2016-0003}{Flats in spaces with
+convex geodesic bicombings},
+Anal. Geom. Metr. Spaces \textbf{4} (2016), 68--84.
+
+\bibitem{I}
+J.~R.~Isbell,
+\href{https://doi.org/10.1007/BF02566944}{Six theorems about injective metric spaces},
+Comment. Math. Helv. \textbf{39} (1964), 65--76.
+
+\bibitem{JL}
+M.~J{\o}rgensen and U.~Lang,
+\href{https://doi.org/10.4171/CMH/574}{A combinatorial higher-rank hyperbolicity condition},
+Comment. Math. Helv. \textbf{99} (2024), 613--639.
+
+\bibitem{K}
+A.~Karlsson,
+\href{https://doi.org/10.1007/s00039-024-00658-x}{A metric fixed point theorem
+and some of its applications}, Geom. Funct. Anal. \textbf{34} (2024), 486--511.
+
+\bibitem{KL}
+B.~Kleiner and U.~Lang,
+\href{https://doi.org/10.1007/s00222-020-00955-w}{Higher rank hyperbolicity},
+Invent. Math. \textbf{221} (2020), 597--664.
+
+\bibitem{L}
+U.~Lang,
+\href{https://doi.org/10.1142/S1793525313500118}{Injective hulls of
+certain discrete metric spaces and groups},
+J. Topol. Anal. \textbf{5} (2013), 297--331.
+\end{thebibliography}
+\end{document}

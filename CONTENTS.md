@@ -386,3 +386,15 @@ For geodesic spaces the threshold is $t\log t$. Below it, every distance functio
 **Partial formalization.** Lean verifies Theorem 1.1, the local obstruction and Hausdorff dimension in a coordinate construction for Theorem 1.2, and a strengthened form of Proposition 4.2 in that construction. The measured convergence argument for Theorem 1.3 depends on geometric hypotheses.
 
 Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/045-lipschitz-dimension/paper.pdf) · [Lean](lean/AutonomousMath/Light/) · [Checks](computational/045-lipschitz-dimension/) · [日本語](research_notes/045-lipschitz-dimension/) · [Citation](preprints/045-lipschitz-dimension/CITATION.cff)
+
+## 046 · Growth and visual boundaries
+
+[Growth and uniqueness of visual boundaries of injective metric spaces](preprints/046-straight-tracking/)
+
+Fix a metric space and choose geodesics in two different ways. Can the visual boundary change? For consistent conical bicombings on an injective space, the answer depends on how many separated points fit in a ball.
+
+Let $P(R)$ denote the packing number at scale one in the ball of radius $R$ about a fixed point. If $\log P(R)=O(R^\alpha)$ for some $\alpha<1/2$, the identity extends to a homeomorphism of the two visual closures. A proper injective example with $\log P(R)$ of order $\sqrt R$ admits a one-point boundary and another boundary containing a Hilbert cube.
+
+Rough isometries preserve the boundary and its asymptotic distance when either space satisfies the growth and injectivity assumptions or a higher-rank hyperbolicity condition. Lean checks versions of Theorems 1.1–1.3. It uses hyperconvexity for injectivity, finite separated sets for packing numbers and based paths for the visual closure. The third theorem uses radial path families and allows the geometric condition on either side of a rough isometry.
+
+Version 0.1.0-rc1 · GitHub preprint · [PDF](preprints/046-straight-tracking/paper.pdf) · [Lean](lean/AutonomousMath/Bic/) · [Checks](computational/046-straight-tracking/) · [日本語](research_notes/046-straight-tracking/) · [Citation](preprints/046-straight-tracking/CITATION.cff)

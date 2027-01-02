@@ -1,0 +1,387 @@
+{
+  "ProperBoundary": [
+    "Bic.Sector.sphere_cube",
+    "Bic.proper_boundary_switch"
+  ],
+  "CubeSelect": [
+    "Bic.cube_of_pairs"
+  ],
+  "Basic": [
+    "Bic.mix_mem"
+  ],
+  "UnitSphere": [
+    "Bic.Sector.axis_ray",
+    "Bic.Sector.sphere_hyper"
+  ],
+  "Hull": [
+    "Bic.pseudoHull"
+  ],
+  "Lift": [
+    "Bic.straight_lift",
+    "Bic.lift"
+  ],
+  "Prescribe": [
+    "Bic.step",
+    "Bic.extension",
+    "Bic.existence"
+  ],
+  "Extend": [
+    "Bic.extend_of_step"
+  ],
+  "FromPoint": [
+    "Bic.of_singletons"
+  ],
+  "Families": [
+    "Bic.initial_good"
+  ],
+  "Balls": [
+    "Bic.balls_hit",
+    "Bic.cap_family",
+    "Bic.hit_inter"
+  ],
+  "Minimal": [
+    "Bic.minimal_good"
+  ],
+  "Centers": [
+    "Bic.halve",
+    "Bic.singletons"
+  ],
+  "Cut": [
+    "Bic.make_cut",
+    "Bic.far_convex"
+  ],
+  "Clip": [
+    "Bic.clip"
+  ],
+  "Separation": [
+    "Bic.Sector.cross"
+  ],
+  "Endpoints": [
+    "Bic.Sector.opposite",
+    "Bic.Sector.width_zero"
+  ],
+  "Proper": [
+    "Bic.Hyper.complete",
+    "Bic.Sector.dist_far",
+    "Bic.Sector.proper"
+  ],
+  "Ray": [
+    "Bic.Tight.constant",
+    "Bic.Rect.Model.select"
+  ],
+  "Rectangle": [
+    "Bic.Rect.gauge_tri",
+    "Bic.Rect.Model.joint"
+  ],
+  "Sector": [
+    "Bic.Sector.gauge_tri"
+  ],
+  "Local": [
+    "Bic.sqConvexOn_of_halving_family",
+    "Bic.centered_halved_of_slopes"
+  ],
+  "Axis": [
+    "Bic.Sector.quarter",
+    "Bic.Sector.only_axis"
+  ],
+  "Transverse": [
+    "Bic.Sector.transverse",
+    "Bic.Sector.improve_axis"
+  ],
+  "SectorSelect": [
+    "Bic.Sector.Model.select",
+    "Bic.Sector.cone"
+  ],
+  "Dilation": [
+    "Bic.Tight.scale",
+    "Bic.Cone.realizes",
+    "Bic.Cone.ray_scale"
+  ],
+  "SectorJoint": [
+    "Bic.Sector.quadratic",
+    "Bic.Sector.Model.joint"
+  ],
+  "Parabola": [
+    "Bic.Sector.centered"
+  ],
+  "Curvature": [
+    "Bic.Sector.active_support"
+  ],
+  "Support": [
+    "Bic.Sector.support"
+  ],
+  "Quadratic": [
+    "Bic.Sector.det_bound",
+    "Bic.Sector.pos_matrix"
+  ],
+  "Main": [],
+  "Invariance": [
+    "Bic.Rank.boundary_invariance"
+  ],
+  "Identity": [
+    "Bic.Rank.Hyperconvex.complete",
+    "Bic.Rank.PackingGrowth.sparse",
+    "Bic.Rank.growth_closure"
+  ],
+  "Bicombing": [
+    "Bic.Rank.Comb.radial"
+  ],
+  "RoughBoundary": [
+    "Bic.Rank.JL.pullback",
+    "Bic.Rank.Radial.boundary_equivalence",
+    "Bic.Rank.Radial.boundary_close"
+  ],
+  "BoundaryMap": [
+    "Bic.Rank.Radial.Tracks.boundary_uniform",
+    "Bic.Rank.Radial.rough_boundary"
+  ],
+  "InfinitePath": [
+    "Bic.Rank.Radial.Follows.comp",
+    "Bic.Rank.Radial.Follows.unique",
+    "Bic.Rank.Radial.Tracks.boundary_unique"
+  ],
+  "ExtendVisual": [
+    "Bic.Rank.Radial.change",
+    "Bic.Rank.Radial.change_point",
+    "Bic.Rank.Radial.change_unique"
+  ],
+  "Truncation": [
+    "Bic.Rank.Radial.Tracks.compatible",
+    "Bic.Rank.Radial.CompatibleMap.point",
+    "Bic.Rank.Radial.CompatibleMap.estimate"
+  ],
+  "Visual": [
+    "Bic.Rank.Radial.closure_eq",
+    "Bic.Rank.Radial.earlier",
+    "Bic.Rank.Radial.infinite_iff",
+    "Bic.Rank.Radial.ray_segment"
+  ],
+  "Radial": [
+    "Bic.Rank.Radial.radial_bound",
+    "Bic.Rank.Radial.projection"
+  ],
+  "Endpoint": [
+    "Bic.Rank.initial_bound",
+    "Bic.Rank.finite_rank_tracking"
+  ],
+  "Contact": [
+    "Bic.Rank.global_bound"
+  ],
+  "Approximate": [
+    "Bic.Rank.rough_tent",
+    "Bic.Rank.RoughTest.reverse"
+  ],
+  "Tracking": [
+    "Bic.Rank.gap_cont",
+    "Bic.Rank.chord_nn",
+    "Bic.Rank.joint_bound",
+    "Bic.Rank.gap_tent",
+    "Bic.Rank.gap_local",
+    "Bic.Rank.rank_two_tracking"
+  ],
+  "RankGap": [
+    "Bic.Rank.TestPath.cont"
+  ],
+  "Barrier": [
+    "Bic.Rank.barrier"
+  ],
+  "TwoPairs": [
+    "Bic.Rank.left_margin",
+    "Bic.Rank.right_margin",
+    "Bic.Rank.six_point"
+  ],
+  "Matching": [
+    "Bic.Rank.forbid",
+    "Bic.Rank.forbid_pairs",
+    "Bic.Rank.same_side"
+  ],
+  "Growth": [
+    "Bic.Rank.exponent_eq",
+    "Bic.Rank.Contact.block"
+  ],
+  "ThickMatching": [
+    "Bic.Rank.Block.impossible",
+    "Bic.Rank.Block.grow"
+  ],
+  "Transport": [
+    "Bic.Rank.Radial.rough_tracking",
+    "Bic.Rank.Radial.tracks"
+  ],
+  "RoughMap": [
+    "Bic.Rank.Rough.image",
+    "Bic.Rank.Rough.inverse"
+  ],
+  "RayDistance": [
+    "Bic.Rank.Radial.asymptotic_limit",
+    "Bic.Rank.Radial.asymptotic_separates",
+    "Bic.Rank.Radial.asymptotic_preserved"
+  ],
+  "ContinuityAtInfinity": [
+    "Bic.Rank.Radial.CompatibleMap.atInfinity"
+  ],
+  "SparseBoundary": [
+    "Bic.Rank.Radial.sparse_closure",
+    "Bic.Rank.Radial.sparse_boundary"
+  ],
+  "PackingTracks": [
+    "Bic.Rank.Radial.packing_tracking",
+    "Bic.Rank.Radial.sparse_tracks"
+  ],
+  "PowerEndpoint": [
+    "Bic.Rank.endpoint_power"
+  ],
+  "PackingPower": [
+    "Bic.Rank.PowerBound.excess_bound"
+  ],
+  "LocalPacking": [
+    "Bic.Rank.PathBlock.binary",
+    "Bic.Rank.fifth_of_packing"
+  ],
+  "Fifth": [
+    "Bic.Rank.Trial.combine",
+    "Bic.Rank.fifth_or_block",
+    "Bic.Rank.fifth_of_rank"
+  ],
+  "CountScale": [
+    "Bic.Rank.Grid.all_scales"
+  ],
+  "CountBin": [
+    "Bic.Rank.Grid.bin_bound"
+  ],
+  "Counting": [
+    "Bic.Rank.Grid.separate"
+  ],
+  "Grid": [
+    "Bic.Rank.Grid.row_mass"
+  ],
+  "Shoulders": [
+    "Bic.Rank.Touch.error_pair"
+  ],
+  "FindTouch": [
+    "Bic.Rank.Trial.find"
+  ],
+  "Touch": [
+    "Bic.Rank.Regime.mesh_small"
+  ],
+  "ChordError": [
+    "Bic.Rank.RoughTest.chord_bound"
+  ],
+  "OrderedTrial": [
+    "Bic.Rank.Grid.selection"
+  ],
+  "Mixed": [
+    "Bic.Rank.Touch.mixed"
+  ],
+  "Ordered": [
+    "Bic.Rank.ordered_split",
+    "Bic.Rank.ordered_block"
+  ],
+  "Exchange": [
+    "Bic.Rank.Touch.exchange_cost"
+  ],
+  "ChooseScale": [
+    "Bic.Rank.Grid.Sample.choose_scale"
+  ],
+  "Trigger": [
+    "Bic.Rank.Grid.Sample.first"
+  ],
+  "DenseGrid": [
+    "Bic.Rank.Grid.samples"
+  ],
+  "GridChoice": [
+    "Bic.Rank.Grid.mass_bound",
+    "Bic.Rank.Grid.mass_test"
+  ],
+  "Equilateral": [
+    "Bic.Rank.Block.vertices"
+  ],
+  "CompatibleBalls": [
+    "Bic.Rank.Hyperconvex.fill"
+  ],
+  "Sharp": [
+    "Bic.Rank.JL.quot",
+    "Bic.Rank.StraightUnit.test",
+    "Bic.Rank.sharp_metric"
+  ],
+  "Twin": [
+    "Bic.Rank.Twin.arm_eq",
+    "Bic.Rank.Twin.arm_dist",
+    "Bic.Rank.Twin.straight",
+    "Bic.Rank.Twin.testPath",
+    "Bic.Rank.Twin.compact",
+    "Bic.Rank.Twin.separation",
+    "Bic.Rank.Twin.at_zero",
+    "Bic.Rank.Twin.at_end",
+    "Bic.Rank.Twin.at_mid",
+    "Bic.Rank.Twin.sharp"
+  ],
+  "TwinComparison": [
+    "Bic.Rank.Twin.height_bound",
+    "Bic.Rank.Twin.cross_bounds",
+    "Bic.Rank.Twin.compare"
+  ],
+  "TwinMetric": [
+    "Bic.Rank.Twin.pos",
+    "Bic.Rank.Twin.scale",
+    "Bic.Rank.Twin.height_nonneg",
+    "Bic.Rank.Twin.height_lip",
+    "Bic.Rank.Twin.d_self",
+    "Bic.Rank.Twin.dist_def"
+  ],
+  "Plane": [
+    "Bic.Rank.jl_of_plane"
+  ],
+  "ArcMesh": [
+    "Bic.Sector.Arc.lip",
+    "Bic.Sector.Arc.second"
+  ],
+  "ArcDual": [
+    "Bic.Sector.Arc.approximation"
+  ],
+  "ArcRegular": [
+    "Bic.Sector.Arc.first_diff",
+    "Bic.Sector.Arc.second_diff"
+  ],
+  "ArcProfiles": [
+    "Bic.Sector.Arc.profile_second"
+  ],
+  "ArcRecover": [
+    "Bic.Sector.Arc.indistinguishable"
+  ],
+  "ArcRound": [
+    "Bic.Sector.Arc.rise_lt"
+  ],
+  "ArcCode": [
+    "Bic.Sector.Arc.record_eq",
+    "Bic.Sector.Arc.records_card"
+  ],
+  "ArcPacking": [
+    "Bic.Sector.Arc.code_card",
+    "Bic.Sector.Arc.log_card"
+  ],
+  "SectorGap": [
+    "Bic.Sector.middle",
+    "Bic.Sector.binary_at"
+  ],
+  "Critical": [
+    "Bic.Sector.critical",
+    "Bic.critical_switch"
+  ],
+  "HilbertCube": [
+    "Bic.box_embedding",
+    "Bic.sphere_embedding"
+  ],
+  "BasedPaths": [
+    "Bic.ExtendsBicombing.based",
+    "Bic.ExtendsBicombing.from_based",
+    "Bic.ExtendsBicombing.singleton"
+  ],
+  "SphereBoundary": [
+    "Bic.ExtendsBicombing.evalHomeo"
+  ],
+  "VisualMetric": [
+    "Bic.integral_weight",
+    "Bic.ExtendsBicombing.visual_eq",
+    "Bic.critical_visual_boundaries"
+  ]
+}

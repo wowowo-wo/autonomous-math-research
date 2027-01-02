@@ -1,0 +1,487 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiled Bic.Barrier
+Compiled Bic.Matching
+Compiled Bic.Basic
+Compiled Bic.TwoPairs
+Compiled Bic.Plane
+Compiled Bic.TwinMetric
+Compiled Bic.ThickMatching
+Compiled Bic.Local
+Compiled Bic.Balls
+Compiled Bic.Clip
+Compiled Bic.Extend
+Compiled Bic.CubeSelect
+Compiled Bic.RankGap
+Compiled Bic.TwinComparison
+Compiled Bic.Growth
+Compiled Bic.CompatibleBalls
+Compiled Bic.Ordered
+Compiled Bic.Sector
+Compiled Bic.Families
+Compiled Bic.Tracking
+Compiled Bic.Twin
+Compiled Bic.Equilateral
+Compiled Bic.Quadratic
+Compiled Bic.Support
+Compiled Bic.ArcMesh
+Compiled Bic.Cut
+Compiled Bic.Minimal
+Compiled Bic.FromPoint
+Compiled Bic.Approximate
+Compiled Bic.Sharp
+Compiled Bic.Curvature
+Compiled Bic.ArcDual
+Compiled Bic.Centers
+Compiled Bic.Contact
+Compiled Bic.ChordError
+Compiled Bic.Parabola
+Compiled Bic.ArcRegular
+Compiled Bic.Prescribe
+Compiled Bic.Endpoint
+Compiled Bic.Touch
+Compiled Bic.Lift
+Compiled Bic.Radial
+Compiled Bic.FindTouch
+Compiled Bic.Rectangle
+Compiled Bic.Hull
+Compiled Bic.RoughMap
+Compiled Bic.Visual
+Compiled Bic.Shoulders
+Compiled Bic.Ray
+Compiled Bic.Transport
+Compiled Bic.Grid
+Compiled Bic.Proper
+Compiled Bic.SectorJoint
+Compiled Bic.Dilation
+Compiled Bic.Transverse
+Compiled Bic.Truncation
+Compiled Bic.GridChoice
+Compiled Bic.Counting
+Compiled Bic.Endpoints
+Compiled Bic.ArcProfiles
+Compiled Bic.SectorSelect
+Compiled Bic.ExtendVisual
+Compiled Bic.DenseGrid
+Compiled Bic.Separation
+Compiled Bic.ArcRecover
+Compiled Bic.Axis
+Compiled Bic.InfinitePath
+Compiled Bic.Trigger
+Compiled Bic.ArcRound
+Compiled Bic.UnitSphere
+Compiled Bic.BoundaryMap
+Compiled Bic.ChooseScale
+Compiled Bic.ArcCode
+Compiled Bic.ProperBoundary
+Compiled Bic.RoughBoundary
+Compiled Bic.Exchange
+Compiled Bic.Bicombing
+Compiled Bic.Mixed
+Compiled Bic.OrderedTrial
+Compiled Bic.CountBin
+Compiled Bic.CountScale
+Compiled Bic.Fifth
+Compiled Bic.LocalPacking
+Compiled Bic.PackingPower
+Compiled Bic.PowerEndpoint
+Compiled Bic.PackingTracks
+Compiled Bic.SparseBoundary
+Compiled Bic.ContinuityAtInfinity
+Compiled Bic.RayDistance
+Compiled Bic.Identity
+Compiled Bic.Invariance
+Compiled Bic.ArcPacking
+Compiled Bic.SectorGap
+Compiled Bic.Critical
+Compiled Bic.HilbertCube
+Compiled Bic.BasedPaths
+Compiled Bic.SphereBoundary
+Compiled Bic.VisualMetric
+Compiled Bic.Main
+Checked Bic.Barrier 4
+Checked Bic.Matching 7
+Checked Bic.Basic 10
+Checked Bic.TwoPairs 6
+Checked Bic.Plane 6
+Checked Bic.TwinMetric 27
+Checked Bic.ThickMatching 35
+Checked Bic.Local 41
+Checked Bic.Balls 6
+Checked Bic.Clip 4
+Checked Bic.Extend 15
+Checked Bic.CubeSelect 4
+Checked Bic.RankGap 4
+Checked Bic.TwinComparison 9
+Checked Bic.Growth 23
+Checked Bic.CompatibleBalls 6
+Checked Bic.Ordered 3
+Checked Bic.Sector 31
+Checked Bic.Families 7
+Checked Bic.Tracking 6
+Checked Bic.Twin 19
+Checked Bic.Equilateral 4
+Checked Bic.Quadratic 2
+Checked Bic.Support 1
+Checked Bic.ArcMesh 7
+Checked Bic.Cut 3
+Checked Bic.Minimal 3
+Checked Bic.FromPoint 3
+Checked Bic.Approximate 7
+Checked Bic.Sharp 5
+Checked Bic.Curvature 1
+Checked Bic.ArcDual 9
+Checked Bic.Centers 9
+Checked Bic.Contact 6
+Checked Bic.ChordError 2
+Checked Bic.Parabola 3
+Checked Bic.ArcRegular 6
+Checked Bic.Prescribe 3
+Checked Bic.Endpoint 12
+Checked Bic.Touch 21
+Checked Bic.Lift 3
+Checked Bic.Radial 18
+Checked Bic.FindTouch 7
+Checked Bic.Rectangle 28
+Checked Bic.Hull 33
+Checked Bic.RoughMap 11
+Checked Bic.Visual 8
+Checked Bic.Shoulders 3
+Checked Bic.Ray 4
+Checked Bic.Transport 4
+Checked Bic.Grid 7
+Checked Bic.Proper 9
+Checked Bic.SectorJoint 9
+Checked Bic.Dilation 10
+Checked Bic.Transverse 5
+Checked Bic.Truncation 7
+Checked Bic.GridChoice 12
+Checked Bic.Counting 5
+Checked Bic.Endpoints 18
+Checked Bic.ArcProfiles 9
+Checked Bic.SectorSelect 4
+Checked Bic.ExtendVisual 12
+Checked Bic.DenseGrid 1
+Checked Bic.Separation 10
+Checked Bic.ArcRecover 4
+Checked Bic.Axis 4
+Checked Bic.InfinitePath 8
+Checked Bic.Trigger 9
+Checked Bic.ArcRound 7
+Checked Bic.UnitSphere 5
+Checked Bic.BoundaryMap 7
+Checked Bic.ChooseScale 10
+Checked Bic.ArcCode 15
+Checked Bic.ProperBoundary 4
+Checked Bic.RoughBoundary 3
+Checked Bic.Exchange 2
+Checked Bic.Bicombing 18
+Checked Bic.Mixed 2
+Checked Bic.OrderedTrial 4
+Checked Bic.CountBin 3
+Checked Bic.CountScale 12
+Checked Bic.Fifth 4
+Checked Bic.LocalPacking 2
+Checked Bic.PackingPower 7
+Checked Bic.PowerEndpoint 4
+Checked Bic.PackingTracks 3
+Checked Bic.SparseBoundary 3
+Checked Bic.ContinuityAtInfinity 1
+Checked Bic.RayDistance 7
+Checked Bic.Identity 4
+Checked Bic.Invariance 2
+Checked Bic.ArcPacking 2
+Checked Bic.SectorGap 12
+Checked Bic.Critical 4
+Checked Bic.HilbertCube 6
+Checked Bic.BasedPaths 4
+Checked Bic.SphereBoundary 7
+Checked Bic.VisualMetric 3
+Checked Bic.Main 0
+'Bic.Sector.sphere_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.proper_boundary_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.cube_of_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.mix_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.axis_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.sphere_hyper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.pseudoHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.straight_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.extend_of_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.of_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.initial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.balls_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.cap_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.hit_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.minimal_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.halve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.make_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.far_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.width_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Hyper.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.dist_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Tight.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rect.Model.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rect.gauge_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rect.Model.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.gauge_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.sqConvexOn_of_halving_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.centered_halved_of_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.only_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.improve_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Model.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Tight.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Cone.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Cone.ray_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Model.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.active_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.det_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.pos_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.boundary_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Hyperconvex.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.PackingGrowth.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.growth_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Comb.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.JL.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.boundary_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.boundary_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.Tracks.boundary_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.rough_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.Follows.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.Follows.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.Tracks.boundary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.change_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.change_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.Tracks.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.CompatibleMap.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.CompatibleMap.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.closure_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.infinite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.ray_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.radial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.finite_rank_tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.rough_tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.RoughTest.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.gap_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.chord_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.gap_tent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.gap_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.rank_two_tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.TestPath.cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.left_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.right_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.six_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.forbid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.forbid_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.same_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.exponent_eq' depends on axioms: [propext, Quot.sound]
+'Bic.Rank.Contact.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Block.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Block.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.rough_tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Rough.image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Rough.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.asymptotic_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.asymptotic_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.asymptotic_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.CompatibleMap.atInfinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.sparse_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.sparse_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.packing_tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Radial.sparse_tracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.endpoint_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.PowerBound.excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.PathBlock.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.fifth_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Trial.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.fifth_or_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.fifth_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.bin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Touch.error_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Trial.find' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Regime.mesh_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.RoughTest.chord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Touch.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.ordered_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.ordered_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Touch.exchange_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.Sample.choose_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.Sample.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Grid.mass_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Block.vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Hyperconvex.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.JL.quot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.StraightUnit.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.sharp_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.arm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.arm_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.testPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.at_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.at_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.height_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.cross_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.height_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.height_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.d_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.Twin.dist_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Rank.jl_of_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.first_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.second_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.profile_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.rise_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.record_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.records_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.code_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.Arc.log_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.binary_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.Sector.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.critical_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.box_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.sphere_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.ExtendsBicombing.based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.ExtendsBicombing.from_based' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.ExtendsBicombing.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.ExtendsBicombing.evalHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.integral_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.ExtendsBicombing.visual_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bic.critical_visual_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Replayed Bic.Barrier
+Replayed Bic.Matching
+Replayed Bic.Basic
+Replayed Bic.TwoPairs
+Replayed Bic.Plane
+Replayed Bic.TwinMetric
+Replayed Bic.ThickMatching
+Replayed Bic.Local
+Replayed Bic.Balls
+Replayed Bic.Clip
+Replayed Bic.Extend
+Replayed Bic.CubeSelect
+Replayed Bic.RankGap
+Replayed Bic.TwinComparison
+Replayed Bic.Growth
+Replayed Bic.CompatibleBalls
+Replayed Bic.Ordered
+Replayed Bic.Sector
+Replayed Bic.Families
+Replayed Bic.Tracking
+Replayed Bic.Twin
+Replayed Bic.Equilateral
+Replayed Bic.Quadratic
+Replayed Bic.Support
+Replayed Bic.ArcMesh
+Replayed Bic.Cut
+Replayed Bic.Minimal
+Replayed Bic.FromPoint
+Replayed Bic.Approximate
+Replayed Bic.Sharp
+Replayed Bic.Curvature
+Replayed Bic.ArcDual
+Replayed Bic.Centers
+Replayed Bic.Contact
+Replayed Bic.ChordError
+Replayed Bic.Parabola
+Replayed Bic.ArcRegular
+Replayed Bic.Prescribe
+Replayed Bic.Endpoint
+Replayed Bic.Touch
+Replayed Bic.Lift
+Replayed Bic.Radial
+Replayed Bic.FindTouch
+Replayed Bic.Rectangle
+Replayed Bic.Hull
+Replayed Bic.RoughMap
+Replayed Bic.Visual
+Replayed Bic.Shoulders
+Replayed Bic.Ray
+Replayed Bic.Transport
+Replayed Bic.Grid
+Replayed Bic.Proper
+Replayed Bic.SectorJoint
+Replayed Bic.Dilation
+Replayed Bic.Transverse
+Replayed Bic.Truncation
+Replayed Bic.GridChoice
+Replayed Bic.Counting
+Replayed Bic.Endpoints
+Replayed Bic.ArcProfiles
+Replayed Bic.SectorSelect
+Replayed Bic.ExtendVisual
+Replayed Bic.DenseGrid
+Replayed Bic.Separation
+Replayed Bic.ArcRecover
+Replayed Bic.Axis
+Replayed Bic.InfinitePath
+Replayed Bic.Trigger
+Replayed Bic.ArcRound
+Replayed Bic.UnitSphere
+Replayed Bic.BoundaryMap
+Replayed Bic.ChooseScale
+Replayed Bic.ArcCode
+Replayed Bic.ProperBoundary
+Replayed Bic.RoughBoundary
+Replayed Bic.Exchange
+Replayed Bic.Bicombing
+Replayed Bic.Mixed
+Replayed Bic.OrderedTrial
+Replayed Bic.CountBin
+Replayed Bic.CountScale
+Replayed Bic.Fifth
+Replayed Bic.LocalPacking
+Replayed Bic.PackingPower
+Replayed Bic.PowerEndpoint
+Replayed Bic.PackingTracks
+Replayed Bic.SparseBoundary
+Replayed Bic.ContinuityAtInfinity
+Replayed Bic.RayDistance
+Replayed Bic.Identity
+Replayed Bic.Invariance
+Replayed Bic.ArcPacking
+Replayed Bic.SectorGap
+Replayed Bic.Critical
+Replayed Bic.HilbertCube
+Replayed Bic.BasedPaths
+Replayed Bic.SphereBoundary
+Replayed Bic.VisualMetric
+Replayed Bic.Main
+99 modules, 809 theorem constants, 188 named axiom reports PASS

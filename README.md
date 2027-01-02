@@ -4,7 +4,7 @@
 
 This repository pairs mathematical manuscripts with Lean proofs and independent computational checks. Results have stable identifiers across revisions. [History](history.md) records when they appeared.
 
-**Verification status.** Results 001–002 and 006–045 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–045 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
+**Verification status.** Results 001–002 and 006–046 use Lean 4.36.0. Results 003–005 archive proofs accepted on Prove2Me under Lean 4.33.1. No human has verified the results or checked that the formal statements match the original questions. OpenAI Codex assisted with the first five articles and conducted the research and writing for 006–015 and 017–046 under human direction. For [016](preprints/016-flow-transport/), Lean checks the existence, quality and size bound. The running-time guarantee is outside the formalization. See [disclosure and limits](AI_DISCLOSURE.md).
 
 [Preprints](preprints/) · [利用ガイド / Usage](USAGE.md) · [AI agent instructions](AGENTS.md)
 
@@ -57,6 +57,7 @@ This repository pairs mathematical manuscripts with Lean proofs and independent 
 | 043 | [How many simplices suffice to approximate persistence in all dimensions?](preprints/043-linear-rips/) | [PDF](preprints/043-linear-rips/paper.pdf) | [Rips](lean/AutonomousMath/Rips/) |
 | 044 | [When does counting paths predict mixing for nonbacktracking walks?](preprints/044-nonbacktracking-windows/) | [PDF](preprints/044-nonbacktracking-windows/paper.pdf) | [Entropic](lean/AutonomousMath/Entropic/) |
 | 045 | [How fast must covering numbers grow for Lipschitz dimension to exceed one?](preprints/045-lipschitz-dimension/) | [PDF](preprints/045-lipschitz-dimension/paper.pdf) | [Light](lean/AutonomousMath/Light/) · partial |
+| 046 | [When is the visual boundary of an injective space independent of the chosen geodesics?](preprints/046-straight-tracking/) | [PDF](preprints/046-straight-tracking/paper.pdf) | [Bic](lean/AutonomousMath/Bic/) · Thms. 1.1–1.3 |
 
 [Overview](overview.pdf) · [Catalogue](CONTENTS.md) · [Reproduction guide](REPRODUCING.md) · [Licenses](LICENSE.md)
 
